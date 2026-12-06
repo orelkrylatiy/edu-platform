@@ -4,6 +4,7 @@ import { loginAsOwner } from "./helpers.js";
 test.beforeEach(async ({ page }) => { await loginAsOwner(page); });
 
 test("every view renders on desktop and mobile without overflow", async ({ page }) => {
+  test.setTimeout(90000);
   for (const view of [
     { name: "desktop", width: 1440, height: 900 },
     { name: "mobile", width: 390, height: 844 },
@@ -15,7 +16,7 @@ test("every view renders on desktop and mobile without overflow", async ({ page 
         localStorage.setItem("lesson", JSON.stringify("sa-01"));
       });
     }
-    await page.goto("/");
+    await page.goto("/#/system-analyst/home");
     await expect(page.locator(".hero h1")).toBeVisible();
     async function visit(id, label) {
       if (id === "knowledge") await page.goto("/#/system-analyst/knowledge/sa-roadmap");

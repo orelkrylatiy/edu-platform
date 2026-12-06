@@ -70,8 +70,7 @@ test("new account registers, chooses a course and keeps private state", async ({
   await page.getByRole("textbox", {name:"Мысли, выводы, вопросы"}).fill("Only student sees this.");
   await expect(page.locator(".note-card").getByText("Сохранено",{exact:true})).toBeVisible();
   await page.reload();
-  await expect(page.locator(".hero h1")).toBeVisible();
-  await page.locator(".hero").getByRole("button", {name:"Продолжить"}).click();
+  await expect(page).toHaveURL(/#\/system-analyst\/lesson\//);
   await expect(page.getByRole("textbox",{name:"Мысли, выводы, вопросы"})).toHaveValue("Only student sees this.");
   await page.getByRole("button", {name:"Аккаунт"}).click();
   await page.getByRole("button", {name:"Все курсы",exact:true}).click();
