@@ -22,7 +22,7 @@ from .store import Store
 app = FastAPI(title="Learning Workspace", docs_url=None, redoc_url=None, openapi_url=None)
 security = HTTPBasic(auto_error=False)
 store = Store(Path(os.getenv("WORKSPACE_DB", str(ROOT / "data/workspace.sqlite3"))))
-KINDS = {"task", "note", "answer", "skill", "session", "settings", "rubric"}
+KINDS = {"task", "note", "answer", "skill", "session", "settings", "rubric", "skill_note"}
 chat_locks = defaultdict(Lock)
 
 
@@ -259,11 +259,11 @@ def save(kind: str, key: str, record: Record, user: dict = Depends(auth)):
     value = record.value
     if kind == "task" and not isinstance(value, bool):
         raise HTTPException(422, "Task requires boolean")
-    if kind == "skill" and (type(value) is not int or not 0 <= value <= 4):
+    if kind == "skill" and value is not None and (type(value) is not int or not 0 <= value <= 4):
         raise HTTPException(422, "Skill requires 0–4")
     if kind == "rubric" and (type(value) is not int or not 0 <= value <= 2):
         raise HTTPException(422, "Rubric requires 0–2")
-    if kind in {"note", "answer"} and not isinstance(value, str):
+    if kind in {"note", "answer", "skill_note"} and not isinstance(value, str):
         raise HTTPException(422, "Text required")
     if kind == "session" and (
         not isinstance(value, dict)

@@ -26,7 +26,7 @@ export function monthCells(year, month) {
   return [...Array(padding).fill(null), ...Array.from({ length: new Date(year, month + 1, 0).getDate() }, (_, i) => new Date(year, month, i + 1))];
 }
 export function remaining(timer, now = Date.now()) {
-  return timer.end ? Math.max(0, Math.ceil((timer.end - now) / 1000)) : timer.left;
+  return timer.end ? Math.max(0, Math.min(timer.left ?? Infinity, Math.ceil((timer.end - now) / 1000))) : timer.left;
 }
 
 export function getWeekDays(date = new Date()) {

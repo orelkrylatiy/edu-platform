@@ -484,3 +484,25 @@ select:hover {border-color:var(--muted);}
   .layout.has-chat {padding-bottom:46px;}
   .chat,.layout.has-chat .chat,.layout.has-nav.has-chat .chat {max-height:none;}
 }
+
+/* Course-focused navigation and account dialogs */
+.workspace-modal {width:min(720px,calc(100vw - 28px));max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:0;}
+.workspace-modal::backdrop {background:#0009;}
+.modal-body {padding:24px;min-width:0;}
+.modal-body > .section-head {margin-bottom:20px;}
+.modal-actions {display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 24px;}
+.workspace-modal .workspace-catalog {margin-top:24px;}
+.course-grid {margin-top:24px;}
+.collapsible > summary {cursor:pointer;list-style:none;}
+.collapsible > summary::after {content:"+";font-size:15px;}
+.collapsible[open] > summary::after {content:"−";}
+.compact-note {margin:12px 0;padding:16px;}
+.compact-note a {display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere;}
+.compact-note .prose {overflow-wrap:anywhere;}
+.skill-entry {padding:10px 0;border-bottom:1px solid var(--line);}
+.skill-entry .editor textarea {min-height:64px;}
+.lesson-chat {padding:7px 10px;}
+.chat-toggle {width:34px;height:34px;}
+.account-pill {max-width:150px;overflow:hidden;padding:7px 10px;}
+.account-pill span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+@media (max-width:650px){.modal-body{padding:16px;}.account-pill{max-width:82px;}.skill-row{flex-wrap:wrap;}}

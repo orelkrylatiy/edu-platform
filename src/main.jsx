@@ -1,14 +1,44 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, createContext, useContext } from "react";
 import { createRoot } from "react-dom/client";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUpRight, ArrowRight, LogOut, UserRound, Compass, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Menu, MessageCircle, Moon, PanelLeftClose, PanelRightClose, Play, Pause, RotateCcw, Settings, Sun, X, ChartNoAxesColumn, LibraryBig, Sparkles, NotebookPen, ScanLine, Target, BookOpen } from "lucide-react";
+import { ArrowUpRight, ArrowRight, LogOut, UserRound, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Menu, MessageCircle, Moon, PanelLeftClose, PanelRightClose, Play, Pause, RotateCcw, Settings, Sun, X, ChartNoAxesColumn, Sparkles, NotebookPen, ScanLine, Target } from "lucide-react";
 import { activity, dateKey, lessonComplete, monthCells, progress, remaining, getWeekDays, weekTotal, studyStreak, advanceCalendar } from "./learning.js";
 import "./style.css";
 import { Landing, CatalogView } from "./auth.jsx";
 
-const nav = [["home", "Обзор", "Overview"], ["courses", "Курсы", "Courses"], ["catalog", "Каталог", "Explore"], ["practice", "Практикум", "Practice"], ["knowledge", "Библиотека", "Library"], ["calendar", "Активность", "Activity"], ["focus", "Фокус", "Focus"], ["artifacts", "Материалы", "Artifacts"], ["review", "Повторение", "Review"], ["skills", "Навыки", "Skills"], ["settings", "Настройки", "Settings"]];
-const navIcons = { home: ScanLine, courses: LibraryBig, catalog: Compass, practice: Target, knowledge: BookOpen, calendar: CalendarDays, focus: Clock, artifacts: NotebookPen, review: RotateCcw, skills: ChartNoAxesColumn, settings: Settings };
+const nav = [["home", "Обзор", "Overview"], ["practice", "Практикум", "Practice"], ["calendar", "Активность", "Activity"], ["focus", "Фокус", "Focus"], ["artifacts", "Материалы", "Materials"]];
+const navIcons = { home: ScanLine, practice: Target, calendar: CalendarDays, focus: Clock, artifacts: NotebookPen };
+const CourseContext = createContext(null);
+const routePages = new Set(["home","lesson","practice","knowledge","calendar","focus","artifacts","review","catalog"]);
+function readRoute() {
+  const hash = window.location.hash;
+  if (!hash.startsWith("#/")) return {};
+  const [course, page, item] = hash.slice(2).split("/").map(part => { try { return decodeURIComponent(part); } catch { return ""; } });
+  return { course, page: routePages.has(page) ? page : null, item };
+}
+const routeHref = (course, page, item) => "#/" + [course, page, item].filter(Boolean).map(encodeURIComponent).join("/");
+function Modal({ title, children, onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => { dialog.current?.showModal(); }, []);
+  return <dialog ref={dialog} aria-label={title} className="workspace-modal" onCancel={onClose} onClick={(event) => { if (event.target === dialog.current) onClose(); }}><div className="modal-body"><div className="section-head"><h2>{title}</h2><button className="icon" aria-label="Close dialog" onClick={onClose}><X size={20}/></button></div>{children}</div></dialog>;
+}
+function timerSound(audio, ending = false) {
+  try {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    if (!audio.current) audio.current = new Context();
+    const ctx = audio.current;
+    void ctx.resume().then(() => {
+      const oscillator = ctx.createOscillator(), gain = ctx.createGain(), start = ctx.currentTime;
+      oscillator.frequency.value = ending ? 440 : 660;
+      gain.gain.setValueAtTime(0.09, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
+      oscillator.connect(gain); gain.connect(ctx.destination);
+      oscillator.start(start); oscillator.stop(start + 0.2);
+    }).catch(() => {});
+  } catch { /* Audio availability must not affect focus sessions. */ }
+}
 function PixelArt() {
   const cells = Array.from({length: 19 * 19}, (_,i) => {
     const x = i % 19, y = Math.floor(i / 19);
@@ -84,21 +114,16 @@ async function api(path, options = {}) {
   }
   return response.json();
 }
-const wikiDocs = {
-  "Middle System Analyst Roadmap": "sa-roadmap",
-  "SA Practice Lab": "sa-practice-lab",
-  "SA Interview Scorecard": "sa-scorecard",
-};
-const interviewWikiUrl = "https://github.com/orelkrylatiy/personal-wiki/blob/main/01%20Projects/Career%20Offer/Interview%20Preparation%20Plan.md";
 function headingSlug(label) {
   return String(label).toLocaleLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
 }
-function linkWiki(raw) {
+function linkWiki(raw, course) {
   return String(raw || "").replace(/\[\[([^\]]+)\]\]/g, (original, text) => {
     const [title, anchor] = text.split("#");
-    const doc = wikiDocs[title.trim()];
+    const doc = course?.documents?.find(item => item.title === title.trim() || item.id === title.trim())?.id;
     if (doc) return "[" + text + "](#workspace-doc/" + doc + "/" + encodeURIComponent(anchor || "") + ")";
-    if (title.trim() === "Interview Preparation Plan") return "[" + text + "](" + interviewWikiUrl + ")";
+    const external = course?.document_links?.[title.trim()];
+    if (typeof external === "string" && /^https?:\/\//.test(external)) return "[" + text + "](" + external + ")";
     return original;
   });
 }
@@ -118,7 +143,8 @@ function RenderMarkdown({ text }) {
   }}>{text}</Markdown>;
 }
 function Md({ children }) {
-  const content = linkWiki(children);
+  const course = useContext(CourseContext);
+  const content = linkWiki(children, course);
   return <>{content.split(/(<details>[\s\S]*?<\/details>)/g).map((segment, index) => {
     const hint = segment.match(/^<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>$/);
     return hint
@@ -169,6 +195,7 @@ function App() {
   }
   async function signOut() {
     await api("auth/logout", { method: "POST" });
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
     setSession({ checking: false, user: null, enrollments: [] });
   }
   if (session.checking) return <div className="landing-root auth-bootstrap"><div className="skeleton-line medium"/><div className="skeleton-hero"><div className="skeleton-line wide"/><div className="skeleton-line short"/></div></div>;
@@ -187,11 +214,15 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   const [providers, setProviders] = useState({});
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
-  const [page, setPage] = useState(initialEnrollments.length ? "home" : "catalog");
-  const [docId, setDocId] = useState("sa-roadmap");
+  const [page, setPage] = useState(() => initialEnrollments.length ? (readRoute().page || "home") : "catalog");
+  const [modal, setModal] = useState("");
+  const [sound, setSound] = useState(() => stored("timer-sound", true));
+  const audio = useRef(null);
+  const routeInitialized = useRef(false);
+  const [docId, setDocId] = useState(() => readRoute().page === "knowledge" ? readRoute().item : "");
   const [docAnchor, setDocAnchor] = useState("");
-  const [courseId, setCourseId] = useState(stored("course", "system-analyst"));
-  const [lessonId, setLessonId] = useState(stored("lesson", "sa-01"));
+  const [courseId, setCourseId] = useState(() => readRoute().course || stored("course", ""));
+  const [lessonId, setLessonId] = useState(() => readRoute().page === "lesson" ? readRoute().item : stored("lesson", ""));
   const [theme, setTheme] = useState(stored("theme", "dark"));
   const [language, setLanguage] = useState(stored("lang", "ru"));
   const [sidebar, setSidebar] = useState(() => window.innerWidth > 650);
@@ -223,15 +254,17 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   }, [accountPrefix, navWidth, chatWidth, chatSessions]);
   useEffect(() => {
     const open = (event) => {
+      const target = courses.find(c => enrollments.includes(c.id) && c.documents?.some(doc => doc.id === event.detail.id));
+      if (!target) return;
       setDocId(event.detail.id);
       setDocAnchor(event.detail.anchor || "");
-      setCourseId("system-analyst");
+      setCourseId(target.id);
       setTaskId("");
       setPage("knowledge");
     };
     window.addEventListener("workspace:open-document", open);
     return () => window.removeEventListener("workspace:open-document", open);
-  }, []);
+  }, [courses, enrollments]);
   useEffect(() => {
     if (page !== "knowledge" || !docAnchor) return;
     const handle = setTimeout(() => document.getElementById("doc-heading-" + headingSlug(docAnchor))?.scrollIntoView({ block:"start" }), 80);
@@ -254,9 +287,33 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   }, [ready, enrolledCourses.length]);
   const course = enrolledCourses.find((c) => c.id === courseId) || enrolledCourses[0];
   const lesson = [...(course?.lessons || []), ...(course?.practice || [])].find((l) => l.id === lessonId) || course?.lessons[0];
-  const lessonUnits = lesson?.kind === "practice" ? (course?.practice || []) : (course?.lessons || []);
+  const isPractice = Boolean(course?.practice?.some(item => item.id === lesson?.id));
+  const lessonUnits = isPractice ? (course?.practice || []) : (course?.lessons || []);
   const lessonIndex = lessonUnits.indexOf(lesson);
   const selectedDocument = course?.documents?.find((doc) => doc.id === docId) || course?.documents?.[0];
+  useEffect(() => {
+    const restore = () => {
+      const route = readRoute();
+      setPage(route.page || "home"); setCourseId(route.course || "");
+      if (route.page === "lesson") setLessonId(route.item || "");
+      if (route.page === "knowledge") { setDocId(route.item || ""); setDocAnchor(""); }
+      setTaskId(""); setChatOpen(false); setModal("");
+    };
+    window.addEventListener("popstate", restore);
+    window.addEventListener("hashchange", restore);
+    return () => { window.removeEventListener("popstate", restore); window.removeEventListener("hashchange", restore); };
+  }, []);
+  useEffect(() => {
+    if (!ready || !course) return;
+    const id = page === "lesson" ? lesson?.id : page === "knowledge" ? selectedDocument?.id : "";
+    const hash = routeHref(course.id, page, id);
+    if (window.location.hash !== hash) {
+      if (!routeInitialized.current) window.history.replaceState(null, "", hash);
+      else window.history.pushState(null, "", hash);
+    }
+    routeInitialized.current = true;
+  }, [ready, course, page, lesson, selectedDocument]);
+  useEffect(() => { localStorage.setItem(accountPrefix + "timer-sound", JSON.stringify(sound)); }, [sound, accountPrefix]);
   const stats = course ? progress(course, records) : { done: 0, total: 0, percent: 0, passed: 0, gates: 0 };
   const days = activity(records);
   const seconds = remaining(timer, now);
@@ -303,7 +360,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
       try {
         await api("state/" + kind + "/" + encodeURIComponent(id), { method: "PUT", body: JSON.stringify({ value }) });
         setRecords((old) => ({ ...old, [key]: value }));
-        if (kind === "note" || kind === "answer") {
+        if (kind === "note" || kind === "answer" || kind === "skill_note") {
           if (stored("draft:" + key, null) === value) localStorage.removeItem(accountPrefix + "draft:" + key);
         }
         return true;
@@ -327,7 +384,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     if (completing.current || !current.id) return;
     completing.current = true; setSavingTimer(true);
     const ok = current.length === 300 || elapsed <= 0 || await save("session", current.id, { seconds: elapsed, date: dateKey(new Date(current.started)), lesson: current.lesson });
-    if (ok) setTimer({ length: current.length, left: current.length, end: null, id: null, started: null });
+    if (ok) { if (sound) timerSound(audio, true); setTimer({ length: current.length, left: current.length, end: null, id: null, started: null }); }
     else setTimer((old) => ({ ...old, end: null, left: Math.max(0, current.length - elapsed) }));
     completing.current = false; setSavingTimer(false);
   }
@@ -338,8 +395,16 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   }, [ready, seconds, timer.end]);
 
   function toggleTimer() {
-    if (timer.end) setTimer((old) => ({ ...old, end: null, left: remaining(old) }));
-    else setTimer((old) => ({ ...old, end: Date.now() + old.left * 1000, id: old.id || crypto.randomUUID(), started: old.started || Date.now(), lesson: old.lesson || lesson?.id }));
+    const started = Date.now();
+    setNow(started);
+    if (sound) timerSound(audio, Boolean(timer.end));
+    if (timer.end) setTimer((old) => ({ ...old, end: null, left: remaining(old, started) }));
+    else setTimer((old) => ({ ...old, end: started + old.left * 1000, id: old.id || crypto.randomUUID(), started: old.started || started, lesson: old.lesson || lesson?.id }));
+  }
+  function discardTimer() {
+    if (sound) timerSound(audio, true);
+    setTimer({ length: timer.length, left: timer.length, end: null, id: null, started: null });
+    setModal("");
   }
   async function enrollCourse(c) {
     try {
@@ -348,6 +413,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
       setCourseId(c.id);
       setLessonId(c.lessons[0].id);
       setPage("home");
+      setModal("");
       setChatOpen(false);
     } catch (e) { setError(e.message); }
   }
@@ -357,9 +423,10 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     setLessonId(c.lessons[0].id);
     setTaskId("");
     setPage("home");
+    setModal(""); setChatOpen(false);
   }
-  function openLesson(c, l) { if (!c || !l) return; setCourseId(c.id); setLessonId(l.id); setTaskId(""); setChatOpen(false); setPage("lesson"); }
-  function openDocument(c, doc) { if (!c || !doc) return; setCourseId(c.id); setDocId(doc.id); setDocAnchor(""); setTaskId(""); setChatOpen(false); setPage("knowledge"); }
+  function openLesson(c, l) { if (!c || !l) return; setModal(""); setCourseId(c.id); setLessonId(l.id); setTaskId(""); setChatOpen(false); setPage("lesson"); }
+  function openDocument(c, doc) { if (!c || !doc) return; setModal(""); setCourseId(c.id); setDocId(doc.id); setDocAnchor(""); setTaskId(""); setChatOpen(false); setPage("knowledge"); }
   function openChat(id = "") { setTaskId(id); setChatOpen(true); }
   async function send(event) {
     event.preventDefault();
@@ -394,22 +461,21 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     : weeklyDelta > 0 ? t("На этой неделе уже " + fmt(weekSeconds) + " — на " + weeklyDelta + " мин больше предыдущей.", "This week: " + fmt(weekSeconds) + ", up " + weeklyDelta + " min from last week.")
     : t("На этой неделе " + activeWeek + " активных дней и " + fmt(weekSeconds) + " практики. Продолжай без перегрузки.", activeWeek + " active days and " + fmt(weekSeconds) + " this week. Keep it sustainable.");
 
-  return <div className="app">
+  return <CourseContext.Provider value={course}><div className="app">
     <header className="topbar">
       <button className="icon" aria-label={t("Навигация", "Navigation")} onClick={() => setSidebar(!sidebar)}><Menu size={19} /></button>
       <button className="brand" onClick={() => setPage("home")}><span className="logo">L<span className="logo-star">✳</span></span><span>LEARNING<span className="brand-accent">/</span>WORKSPACE</span></button>
-      <div className="top-right"><span className="account-pill" title={user.username}><UserRound size={15}/><span>{user.username}</span></span><span className="status"><i /> {t("ЛИЧНОЕ ПРОСТРАНСТВО", "PERSONAL SPACE")}</span><button className="top-timer" onClick={() => setPage("focus")} title={t("Открыть таймер", "Open focus timer")}><Clock size={14} /> {String(Math.floor(seconds / 60)).padStart(2, "0")}:{String(seconds % 60).padStart(2, "0")}</button><button className="icon" aria-label={t("Сменить тему", "Toggle theme")} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? <Moon size={19} /> : <Sun size={19} />}</button><button className="icon" aria-label="Settings" onClick={() => setPage("settings")}><Settings size={19} /></button><button className="account-signout" onClick={() => void onLogout().catch((e) => setError(e.message))} aria-label={t("Выйти из аккаунта", "Sign out")}><LogOut size={15}/><span>{t("Выйти", "Sign out")}</span></button></div>
+      <div className="top-right"><button className="account-pill secondary" aria-label={t("Аккаунт", "Account")} onClick={() => setModal("account")}><UserRound size={15}/><span>{user.username}</span></button><button className="top-timer" onClick={() => setPage("focus")} title={t("Открыть таймер", "Open focus timer")}><Clock size={14} /> {String(Math.floor(seconds / 60)).padStart(2, "0")}:{String(seconds % 60).padStart(2, "0")}</button><button className="icon" aria-label={t("Сменить тему", "Toggle theme")} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? <Moon size={19} /> : <Sun size={19} />}</button><button className="icon" aria-label="Settings" onClick={() => setModal("account")}><Settings size={19} /></button></div>
     </header>
     {error && <div className="error" role="alert">{error}<button className="icon" onClick={() => setError("")} aria-label="Close"><X size={16} /></button></div>}
     <div className={"layout " + (sidebar ? "has-nav " : "") + (chatOpen && lesson ? "has-chat" : "")} style={{ "--nav-width": navWidth + "px", "--chat-width": chatWidth + "px" }}>
       {sidebar && <aside className="sidebar"><div className="sidebar-content">
         <div className="side-label">{t("НАВИГАЦИЯ", "NAVIGATION")}<button className="icon" onClick={() => setSidebar(false)} aria-label="Collapse navigation"><PanelLeftClose size={16} /></button></div>
-        {nav.map(([id, ru, en]) => { const Icon = navIcons[id]; return <button key={id} className={"nav-item " + (page === id ? "selected" : "")} onClick={() => { setPage(id); if (window.innerWidth <= 650) setSidebar(false); }}><Icon size={17} /><span>{t(ru, en)}</span><ChevronRight size={14} className="nav-arrow" /></button>; })}
-        <div className="side-label course-label">{t("ПРОГРАММА", "PROGRAM")}</div>
-        {course && <>{enrolledCourses.length > 1 ? <select className="workspace-course-switch" aria-label={t("Активный курс", "Active course")} value={course.id} onChange={(e) => {const chosen = enrolledCourses.find((c) => c.id === e.target.value);if (chosen) openCourse(chosen);}}>{enrolledCourses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}</select> : <strong className="side-course">{course.title}</strong>}<div className="bar"><i style={{ width: stats.percent + "%" }} /></div><small className="muted">{stats.percent}%</small>
-        <div className="lessons"><span className="side-label sub-label">{t("УРОКИ / ДНИ", "LESSONS / DAYS")}</span>{course.lessons.map((l, i) => <button key={l.id} className={"lesson-link " + (page === "lesson" && l.id === lesson?.id ? "selected" : "")} onClick={() => openLesson(course, l)}><span className="mono">{String(i + 1).padStart(2, "0")}</span><span>{l.title}</span>{lessonComplete(l, records) && <Check size={14} />}</button>)}</div>
-        {Boolean(course.practice?.length) && <div className="side-group"><div className="side-label sub-label">PRACTICE LAB</div><button className="lesson-link" onClick={() => setPage("practice")}><Target size={14} /> {t("Открыть практикум", "Open practice")}</button></div>}
-        {Boolean(course.documents?.length) && <div className="side-group"><div className="side-label sub-label">SOURCE MATERIALS</div>{course.documents.map((doc) => <button key={doc.id} className="lesson-link" onClick={() => openDocument(course, doc)}><BookOpen size={14}/><span>{doc.title}</span></button>)}</div>}
+        {nav.filter(([id]) => id !== "practice" || course?.practice?.length).map(([id, ru, en]) => { const Icon = navIcons[id]; return <button key={id} className={"nav-item " + (page === id ? "selected" : "")} onClick={() => { setPage(id); if (window.innerWidth <= 650) setSidebar(false); }}><Icon size={17} /><span>{t(ru, en)}</span><ChevronRight size={14} className="nav-arrow" /></button>; })}
+        <div className="side-label course-label">{t("ПРОГРАММА", "PROGRAM")}<button className="icon" title={t("Все курсы", "All courses")} aria-label={t("Все курсы", "All courses")} onClick={() => setModal("courses")}><ArrowUpRight size={15}/></button></div>
+        {course && <>{<select className="workspace-course-switch" aria-label={t("Активный курс", "Active course")} value={course.id} onChange={(e) => {const chosen = enrolledCourses.find((c) => c.id === e.target.value);if (chosen) openCourse(chosen);}}>{enrolledCourses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}</select>}<div className="bar"><i style={{ width: stats.percent + "%" }} /></div><small className="muted">{stats.percent}%</small>
+        <details className="lessons collapsible" open><summary className="side-label sub-label">{t("УРОКИ / ДНИ", "LESSONS / DAYS")}</summary>{course.lessons.map((l, i) => <button key={l.id} className={"lesson-link " + (page === "lesson" && l.id === lesson?.id ? "selected" : "")} onClick={() => openLesson(course, l)}><span className="mono">{String(i + 1).padStart(2, "0")}</span><span>{l.title}</span>{lessonComplete(l, records) && <Check size={14} />}</button>)}</details>
+        {Boolean(course.practice?.length) && <details className="side-group collapsible" open><summary className="side-label sub-label">{t("ПРАКТИКУМ", "PRACTICE")}</summary>{course.practice.map(unit => <button key={unit.id} className={"lesson-link " + (page === "lesson" && lesson?.id === unit.id ? "selected" : "")} onClick={() => openLesson(course, unit)}><Target size={14}/><span>{unit.title}</span></button>)}</details>}
         </>}
       </div><PanelResize side="nav" value={navWidth} onChange={setNavWidth} t={t}/></aside>}
       <main className="main">
@@ -438,29 +504,29 @@ function Workspace({ user, initialEnrollments, onLogout }) {
         {page === "courses" && <><PageTitle eyebrow="LIBRARY" title={t("Твои курсы", "Your courses")} /><button className="secondary" onClick={() => setPage("catalog")}>{t("Все курсы", "Explore all courses")} <ArrowRight size={15}/></button><div className="course-grid">{enrolledCourses.slice().sort((a,b) => Number(b.id === courseId) - Number(a.id === courseId)).map((c) => {const p = progress(c, records); return <section className="card course-card" key={c.id}><span className="eyebrow">{c.lessons.length} LESSONS</span><h2>{c.title}</h2><p>{c.description}</p><div className="bar"><i style={{ width: p.percent + "%" }} /></div><div className="section-head"><span>{p.percent}%</span><button className="text-button" onClick={() => openLesson(c, c.lessons.find((l) => !lessonComplete(l, records)) || c.lessons[0])}>{t("Открыть", "Open")} <ArrowRight size={17} /></button></div></section>;})}</div></>}
         {page === "catalog" && <div className="workspace-catalog"><CatalogView courses={courses} enrolled={enrollments} english={language === "en"} onStart={enrollCourse} onOpen={openCourse} /></div>}
         {page === "lesson" && lesson && <>
-          <div className="lesson-top"><span className="eyebrow">{course.title} / {lesson.module}</span><button className="secondary" onClick={() => openChat()}><MessageCircle size={16} /> AI mentor</button></div>
-          <PageTitle eyebrow={lesson.kind === "practice" ? "PRACTICE LAB" : t("УРОК", "LESSON") + " " + String(lessonIndex + 1).padStart(2, "0")} title={lesson.title} />
+          <div className="lesson-top"><span className="eyebrow">{course.title} / {lesson.module}</span><button className="secondary lesson-chat" aria-label="AI mentor" onClick={() => openChat()}><MessageCircle size={14} /> {t("Чат", "Chat")}</button></div>
+          <PageTitle eyebrow={isPractice ? "PRACTICE LAB" : t("УРОК", "LESSON") + " " + String(lessonIndex + 1).padStart(2, "0")} title={lesson.title} />
           <div className="lesson-meta"><Clock size={15} /> {lesson.minutes} min <span>·</span> {lesson.tasks.filter((x) => records["task:" + x.id]).length}/{lesson.tasks.length} {t("заданий", "tasks")}</div>
           <article className="prose"><Md>{lesson.body}</Md></article>
           <h2 className="heading">{t("Задания", "Tasks")}</h2>
           {lesson.tasks.map((task) => <section key={task.id} className="task"><div className="task-main"><div className="check-row"><input aria-label={task.text} type="checkbox" checked={records["task:" + task.id] === true} disabled={Boolean(pendingTasks[task.id])} onChange={(e) => toggleTask(task.id, e.target.checked)} /><div className="task-copy"><Md>{task.text}</Md><small className="eyebrow task-type">{task.type}{task.optional ? " · optional" : ""}</small></div></div><button className="icon" aria-label="Discuss task" onClick={() => openChat(task.id)}><MessageCircle size={18} /></button></div>{task.type !== "theory" && <Editor key={task.id} draftKey={"answer:" + task.id} label={t("Мой ответ / артефакт", "My answer / artifact")} initial={records["answer:" + task.id] || ""} onSave={(value) => save("answer", task.id, value)} t={t} namespace={accountPrefix} />}</section>)}
           <section className="card note-card"><h2>{t("Личные заметки", "Personal notes")}</h2><Editor key={lesson.id} draftKey={"note:" + lesson.id} label={t("Мысли, выводы, вопросы", "Thoughts, takeaways, questions")} initial={records["note:" + lesson.id] || ""} onSave={(value) => save("note", lesson.id, value)} t={t} namespace={accountPrefix} /></section>
-          <div className="lesson-nav"><button className="secondary" disabled={lessonIndex <= 0} onClick={() => openLesson(course, lessonUnits[lessonIndex - 1])}><ChevronLeft size={16} /> {t("Назад", "Previous")}</button><button className="primary" disabled={lessonIndex >= lessonUnits.length - 1} onClick={() => openLesson(course, lessonUnits[lessonIndex + 1])}>{lesson.kind === "practice" ? t("Следующая практика", "Next practice") : t("Следующий урок", "Next lesson")} <ArrowRight size={16} /></button></div>
+          <div className="lesson-nav"><button className="secondary" disabled={lessonIndex <= 0} onClick={() => openLesson(course, lessonUnits[lessonIndex - 1])}><ChevronLeft size={16} /> {t("Назад", "Previous")}</button><button className="primary" disabled={lessonIndex >= lessonUnits.length - 1} onClick={() => openLesson(course, lessonUnits[lessonIndex + 1])}>{isPractice ? t("Следующая практика", "Next practice") : t("Следующий урок", "Next lesson")} <ArrowRight size={16} /></button></div>
         </>}
         {page === "practice" && <>
-          <PageTitle eyebrow="SA / PRACTICE LAB" title={t("Практикум", "Practice Lab")} />
-          <p className="page-intro">{t("Диагностика, сквозной кейс Order Management, SQL, интеграции и независимые задачи. Сохраняй собственные решения.", "Diagnostic tasks, Order Management, SQL and independent exercises. Save your own work.")}</p>
+          <PageTitle eyebrow="PRACTICE" title={t("Практикум", "Practice Lab")} />
+          <p className="page-intro">{course?.practice_description || t("Выполняй задания и сохраняй собственные решения.", "Complete exercises and save your own work.")}</p>
           {course?.practice?.length ? <>
-            <div className="practice-stats"><span>{course.practice.length} {t("разделов", "sections")}</span><span>{course.practice.filter((unit) => lessonComplete(unit, records)).length} {t("завершено", "completed")}</span><button className="inline-link" onClick={() => openDocument(course, course.documents?.find((d)=>d.id==="sa-practice-lab"))}>{t("Оригинальный Practice Lab", "Original Practice Lab")} <ArrowUpRight size={15}/></button></div>
+            <div className="practice-stats"><span>{course.practice.length} {t("разделов", "sections")}</span><span>{course.practice.filter((unit) => lessonComplete(unit, records)).length} {t("завершено", "completed")}</span></div>
             <div className="practice-grid">{course.practice.map((unit, index) => <section className="card practice-card" key={unit.id}><div className="section-head"><span className="eyebrow">{String(index+1).padStart(2,"0")} / {unit.group}</span>{lessonComplete(unit, records) && <Check size={16}/>}</div><h2>{unit.title}</h2><p>{unit.tasks.length} {t("заданий", "tasks")} · {unit.minutes} min</p><button className="inline-link" onClick={() => openLesson(course, unit)}>{t("Открыть практику", "Open exercise")} <ArrowRight size={16}/></button></section>)}</div>
           </> : <p className="muted">{t("Для этого курса пока нет отдельного практикума.", "This course has no dedicated practice lab yet.")}</p>}
         </>}
         {page === "knowledge" && <>
-          <PageTitle eyebrow="CONTENT / SOURCE LIBRARY" title={t("Библиотека курса", "Course library")} />
-          <p className="page-intro">{t("Полные исходники из Wiki, без сокращений. Внутренние ссылки открывают документы, подсказки раскрываются по нажатию.", "Complete Wiki sources, with preserved links and expandable hints.")}</p>
+          <PageTitle eyebrow="REFERENCE" title={selectedDocument?.title || t("Материал", "Reference")} />
+          
           {course?.documents?.length ? <>
             <div className="document-tabs">{course.documents.map((doc) => <button key={doc.id} className={selectedDocument?.id === doc.id ? "active" : ""} onClick={() => {setDocId(doc.id);setDocAnchor("");}}>{doc.title}</button>)}</div>
-            {selectedDocument && <article className="card document-reader"><div className="section-head"><span className="eyebrow">READ ONLY / {selectedDocument.title}</span><button className="secondary" onClick={() => {setTaskId("");setChatOpen(true);}}><MessageCircle size={15}/>{t("Обсудить документ", "Discuss document")}</button>{selectedDocument.source && <a className="inline-link" href={selectedDocument.source} target="_blank" rel="noreferrer noopener">{t("Оригинал в Wiki", "Original in Wiki")} <ArrowUpRight size={15}/></a>}</div><div className="prose"><Md>{selectedDocument.body}</Md></div></article>}
+            {selectedDocument && <article className="card document-reader"><div className="section-head"><span className="eyebrow">READ ONLY / {selectedDocument.title}</span><button className="secondary" onClick={() => {setTaskId("");setChatOpen(true);}}><MessageCircle size={15}/>{t("Обсудить документ", "Discuss document")}</button>{selectedDocument.source && <a className="inline-link" href={selectedDocument.source} target="_blank" rel="noreferrer noopener">{t("Источник", "Source")} <ArrowUpRight size={15}/></a>}</div><div className="prose"><Md>{selectedDocument.body}</Md></div></article>}
           </> : <div className="card empty">{t("Дополнительные материалы пока не подключены.", "No source documents for this course yet.")}</div>}
         </>}
         {page === "calendar" && <>
@@ -479,21 +545,23 @@ function Workspace({ user, initialEnrollments, onLogout }) {
             <div className="focus-tools">
               <button className="primary" disabled={savingTimer || !ready || seconds===0} aria-label={timer.end ? "Pause" : "Start"} onClick={toggleTimer}>{timer.end ? <Pause size={18}/> : <Play size={18}/>} {timer.end ? t("Пауза", "Pause") : t("Начать", "Start")}</button>
               <button className="secondary" disabled={savingTimer || !ready || !timer.id} aria-label="Save session and reset" onClick={() => finishTimer(timer,timer.length - remaining(timer))}><RotateCcw size={17}/>{t("Завершить и сохранить", "Finish & save")}</button>
-              <select aria-label="Focus or break duration" disabled={Boolean(timer.id)} value={timer.length} onChange={(e) => setTimer({length:+e.target.value,left:+e.target.value,end:null,id:null,started:null})}><option value={1500}>25 min</option><option value={3000}>50 min</option><option value={300}>5 min · break</option></select>
+              <button className="secondary" disabled={savingTimer || !timer.id} onClick={() => setModal("discard-timer")}>{t("Отменить сессию", "Discard session")}</button><select aria-label="Focus or break duration" disabled={Boolean(timer.id)} value={timer.length} onChange={(e) => setTimer({length:+e.target.value,left:+e.target.value,end:null,id:null,started:null})}><option value={1500}>25 min</option><option value={3000}>50 min</option><option value={5400}>90 min</option><option value={300}>5 min · break</option></select>
             </div>
             <div className="focus-foot"><span><i className="tiny-led"/> {timer.end ? t("СЕССИЯ ИДЁТ", "SESSION RUNNING") : timer.id ? t("НА ПАУЗЕ", "PAUSED") : t("ГОТОВ К РАБОТЕ", "READY")}</span><span>{t("Время сохраняется после завершения сессии", "Time is saved when the session ends")}</span></div>
           </section>
           <div className="two-col focus-cards"><section className="card"><div className="eyebrow">TODAY / {t("В ФОКУСЕ", "FOCUS")}</div><h2>{fmt(today)}</h2><p>{t("Время завершённых сессий сегодня", "Completed focus time today")}</p></section><section className="card"><div className="eyebrow">WEEK / {t("В ФОКУСЕ", "FOCUS")}</div><h2>{fmt(weekSeconds)}</h2><p>{t("Время завершённых сессий за неделю", "Completed focus time this week")}</p></section></div>
         </>}
-        {page === "artifacts" && <><PageTitle eyebrow="YOUR WORK" title={t("Твои материалы", "Your artifacts")} /><p className="muted">{t("Все сохранённые ответы и заметки по курсам.", "All saved course answers and notes.")}</p>{enrolledCourses.flatMap((c) => [...c.lessons, ...(c.practice || [])].flatMap((l) => [{ id: l.id, title: t("Заметки", "Notes"), value: records["note:" + l.id] }, ...l.tasks.map((task) => ({ id: task.id, title: task.text, value: records["answer:" + task.id] }))].filter((item) => item.value).map((item) => <section className="card artifact" key={item.id}><div className="section-head"><span className="eyebrow">{c.title} / {l.title}</span><button className="text-button" onClick={() => openLesson(c, l)}>{t("Урок", "Lesson")} <ArrowUpRight size={15} /></button></div><h2>{item.title}</h2><div className="prose"><Md>{item.value}</Md></div></section>)))}{!Object.keys(records).some((key) => (key.startsWith("answer:") || key.startsWith("note:")) && records[key]) && <div className="card empty">{t("Здесь появятся твои первые сохранённые материалы.", "Your saved work will appear here.")}</div>}</>}
+        {page === "artifacts" && course && <><PageTitle eyebrow="NOTES" title={t("Материалы", "Materials")} /><section className="card note-card"><h2>{t("Конспект курса", "Course notes")}</h2><Editor key={course.id} draftKey={"note:" + course.id} label={t("Общие заметки", "General notes")} initial={records["note:" + course.id] || ""} onSave={value => save("note", course.id, value)} t={t} namespace={accountPrefix}/></section><h2 className="heading">{t("Заметки к урокам", "Lesson notes")}</h2>{[...course.lessons, ...(course.practice || [])].map(l => <section className="card artifact compact-note" key={l.id}><div className="section-head"><a href={routeHref(course.id, "lesson", l.id)} onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); openLesson(course, l); } }}>{l.title} <ArrowUpRight size={14}/></a><small className="muted">{l.module}</small></div>{records["note:" + l.id] ? <div className="prose"><Md>{records["note:" + l.id]}</Md></div> : <small className="muted">{t("Нет заметок", "No notes yet")}</small>}</section>)}</>}
         {page === "review" && <><PageTitle eyebrow="PRACTICE / REVIEW" title={t("Повторение", "Review")} /><p className="muted">{t("Возвращайся к навыкам ниже 3/4 и незавершённым проверкам. Самооценка не заменяет самостоятельное решение.", "Revisit skills below 3/4 and unfinished assessments. Self-rating does not replace independent work.")}</p>{enrolledCourses.map((c) => <section className="card skill-card" key={c.id}><h2>{c.title}</h2>{c.skills.filter((skill) => Number.isInteger(records["skill:" + c.id + ":" + skill]) && records["skill:" + c.id + ":" + skill] < 3).map((skill) => <div className="section-head review-row" key={skill}><span>{skill} · {records["skill:" + c.id + ":" + skill]}/4</span><button className="text-button" onClick={() => {const l = c.lessons.find((l) => l.module === skill) || c.lessons[0]; openLesson(c, l); setMode("tutor"); openChat();}}>{t("Повторить", "Review")} <ArrowRight size={16} /></button></div>)}{c.lessons.filter((l) => l.tasks.some((task) => ["gate","assessment"].includes(task.type) && records["task:" + task.id] !== true) && l.tasks.some((task) => records["task:" + task.id] === true)).map((l) => <div className="section-head review-row" key={l.id}><span>{l.title}</span><button className="text-button" onClick={() => openLesson(c, l)}>{t("Проверка", "Assessment")} <ArrowRight size={16} /></button></div>)}<button className="text-button" onClick={() => {setCourseId(c.id); setLessonId(c.lessons[0].id); setTaskId(""); setMode("planner"); setChatOpen(true);}}>{t("План повторения с AI", "AI review plan")} <ArrowUpRight size={16} /></button></section>)}</>}
-        {page === "skills" && <><PageTitle eyebrow="SCORECARD" title={t("Карта компетенций", "Skill map")} /><p className="muted">{t("Самооценка 0–4. Оцени самостоятельное применение, а не просмотр уроков.", "Self-assessment 0–4. Rate independent ability, not watched lessons.")}</p>{enrolledCourses.map((c) => <section className="card skill-card" key={c.id}><h2>{c.title}</h2>{c.skills.map((skill) => <div className="skill-row" key={skill}><span>{skill}</span><div className="skill-options">{[0,1,2,3,4].map((n) => <button className={records["skill:" + c.id + ":" + skill] === n ? "chosen" : ""} key={n} onClick={() => save("skill", c.id + ":" + skill, n)}>{n}</button>)}</div><small className="muted">{records["skill:" + c.id + ":" + skill] === undefined ? t("Не оценено", "Unrated") : t("Оценено", "Rated")}</small></div>)}
-          {c.rubric?.length > 0 && <div className="rubric-block"><div className="section-head"><h3>{t("Рубрика комплексного кейса", "Case rubric")}</h3><span className="eyebrow">{c.rubric.reduce((sum, item) => sum + (records["rubric:" + c.id + ":" + item.id] || 0), 0)}/16</span></div>
+        {modal === "skills" && <Modal title={t("Карта компетенций", "Skill map")} onClose={() => setModal("")}><p className="muted">{t("Самооценка 0–4. Оцени самостоятельное применение, а не просмотр уроков.", "Self-assessment 0–4. Rate independent ability, not watched lessons.")}</p>{(course ? [course] : []).map((c) => <section className="card skill-card" key={c.id}><h2>{c.title}</h2>{c.skills.map((skill) => <div className="skill-entry" key={skill}><div className="skill-row"><span>{skill}</span><div className="skill-options">{[0,1,2,3,4].map((n) => <button className={records["skill:" + c.id + ":" + skill] === n ? "chosen" : ""} key={n} onClick={() => save("skill", c.id + ":" + skill, n)}>{n}</button>)}</div><small className="muted">{Number.isInteger(records["skill:" + c.id + ":" + skill]) ? t("Оценено", "Rated") : t("Не оценено", "Unrated")}</small><button className="text-button" onClick={() => save("skill", c.id + ":" + skill, null)}>{t("Сбросить", "Reset")}</button></div><Editor key={c.id + ":" + skill} draftKey={"skill_note:" + c.id + ":" + skill} label={t("Комментарий", "Comment")} initial={records["skill_note:" + c.id + ":" + skill] || ""} onSave={value => save("skill_note", c.id + ":" + skill, value)} t={t} namespace={accountPrefix}/></div>)}
+          {c.rubric?.length > 0 && <div className="rubric-block"><div className="section-head"><h3>{t("Рубрика комплексного кейса", "Case rubric")}</h3><span className="eyebrow">{c.rubric.reduce((sum, item) => sum + (records["rubric:" + c.id + ":" + item.id] || 0), 0)}/{c.rubric.reduce((sum, item) => sum + item.max, 0)}</span></div>
             <p className="muted">{t("0 — не выполнено, 1 — частично, 2 — самостоятельно и корректно. Оцени только после своей попытки.", "0 = missing, 1 = partial, 2 = independent and correct. Rate after your own attempt.")}</p>
             {c.rubric.map((item) => <div className="skill-row" key={item.id}><span>{item.title}</span><div className="skill-options">{[0,1,2].map((n) => <button key={n} aria-label={item.title + " " + n} className={records["rubric:" + c.id + ":" + item.id] === n ? "chosen" : ""} onClick={() => save("rubric", c.id + ":" + item.id, n)}>{n}</button>)}</div><small className="muted">{records["rubric:" + c.id + ":" + item.id] === undefined ? t("Не оценено", "Unrated") : t("Оценено", "Rated")}</small></div>)}
-            <button className="inline-link" onClick={() => openDocument(c, c.documents?.find((d) => d.id === "sa-scorecard"))}>{t("Все вопросы и критерии", "All criteria and questions")} <ArrowUpRight size={16}/></button>
-          </div>}</section>)}</>}
-        {page === "settings" && <><PageTitle eyebrow="WORKSPACE" title={t("Настройки", "Settings")} /><section className="card settings-card"><h2>{t("Интерфейс", "Appearance")}</h2><label>{t("Тема", "Theme")}<select value={theme} onChange={(e) => setTheme(e.target.value)}><option value="light">Light</option><option value="dark">Dark</option></select></label><label>{t("Язык", "Language")}<select value={language} onChange={(e) => setLanguage(e.target.value)}><option value="ru">Русский</option><option value="en">English</option></select></label><h2>AI provider</h2><label>{t("Провайдер", "Provider")}<select value={provider} onChange={(e) => setProvider(e.target.value)}>{["auto","openai","glm","humanizer","opencode"].map((p) => <option value={p} key={p} disabled={!providers[p]}>{p}{providers[p] ? "" : " (not configured)"}</option>)}</select></label><p className="muted">{t("Ключи задаются только на сервере. Статус означает наличие конфигурации, а не проверку соединения.", "Keys are configured on the server. Status indicates configuration, not connectivity.")}</p><h2>{t("Данные", "Data")}</h2><button className="secondary" onClick={exportData}>{t("Экспорт JSON", "Export JSON")} <ArrowUpRight size={16} /></button></section></>}
+
+          </div>}</section>)}</Modal>}
+        {modal === "account" && <Modal title={user.username} onClose={() => setModal("")}><div className="modal-actions"><button className="secondary" onClick={() => setModal("courses")}>{t("Все курсы", "All courses")}</button><button className="secondary" disabled={!course} onClick={() => setModal("skills")}>{t("Навыки", "Skills")}</button><button className="secondary" onClick={() => void onLogout().catch(e => setError(e.message))} aria-label={t("Выйти из аккаунта", "Sign out")}><LogOut size={15}/>{t("Выйти", "Sign out")}</button></div><section className="card settings-card"><h2>{t("Интерфейс", "Appearance")}</h2><label>{t("Тема", "Theme")}<select value={theme} onChange={(e) => setTheme(e.target.value)}><option value="light">Light</option><option value="dark">Dark</option></select></label><label>{t("Язык", "Language")}<select value={language} onChange={(e) => setLanguage(e.target.value)}><option value="ru">Русский</option><option value="en">English</option></select></label><label><span>{t("Звуки таймера", "Timer sounds")}</span><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)}/></label><h2>AI provider</h2><label>{t("Провайдер", "Provider")}<select value={provider} onChange={(e) => setProvider(e.target.value)}>{["auto","openai","glm","humanizer","opencode"].map((p) => <option value={p} key={p} disabled={!providers[p]}>{p}{providers[p] ? "" : " (not configured)"}</option>)}</select></label><p className="muted">{t("Ключи задаются только на сервере. Статус означает наличие конфигурации, а не проверку соединения.", "Keys are configured on the server. Status indicates configuration, not connectivity.")}</p><h2>{t("Данные", "Data")}</h2><button className="secondary" onClick={exportData}>{t("Экспорт JSON", "Export JSON")} <ArrowUpRight size={16} /></button></section></Modal>}
+        {modal === "courses" && <Modal title={t("Все курсы", "All courses")} onClose={() => setModal("")}><div className="workspace-catalog"><CatalogView courses={courses} enrolled={enrollments} english={language === "en"} onStart={enrollCourse} onOpen={openCourse}/></div></Modal>}
+        {modal === "discard-timer" && <Modal title={t("Отменить сессию?", "Discard session?")} onClose={() => setModal("")}><p>{t("Прошедшее время не будет записано.", "Elapsed time will not be recorded.")}</p><div className="modal-actions"><button className="secondary" onClick={() => setModal("")}>{t("Продолжить", "Continue")}</button><button className="primary" disabled={savingTimer} onClick={discardTimer}>{t("Отменить без сохранения", "Discard without saving")}</button></div></Modal>}
         </>}
       </main>
       {chatOpen && lesson && <aside className="chat" id="mentor-panel" ref={chatPanel}><PanelResize side="chat" value={chatWidth} onChange={setChatWidth} t={t}/><div className="chat-head"><div><span className="eyebrow">LEARNING / AI</span><h2>Mentor</h2></div><button className="icon" onClick={() => setChatOpen(false)} aria-label="Close chat"><PanelRightClose size={19} /></button></div><div className="context"><span className="dot" /> {activeDocument?.title || lesson.title}{activeTask && " / " + activeTask.type}</div><div className="chat-sessions">
@@ -508,7 +576,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
 <p className="mode-help" role="tooltip">{t(modeHelp[3], modeHelp[4])}</p><div className="messages">{messages.length === 0 && <div className="chat-empty">{t("Спроси о текущей теме. Новый чат не использует старую переписку, но видит учебные материалы, сохранённые ответы и заметки.", "Ask about this topic. A new chat ignores previous messages but still sees learning materials, saved answers and notes.")}</div>}{messages.map((m, i) => <article className={"message " + m.role} key={m.id || i}><span className="eyebrow">{m.role === "user" ? t("ТЫ", "YOU") : "MENTOR"} {m.provider || ""}</span><Md>{m.content}</Md></article>)}{busy && <p className="muted" role="status">{busyKey === chatKey ? t("Формируется ответ…", "Generating response…") : t("Ответ формируется в другом чате…", "Another chat is generating a response…")}</p>}</div><form className="composer" onSubmit={send}><textarea aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t("Задай вопрос…", "Ask a question…")} rows={3} /><button className="primary" disabled={busy || !draft.trim()}>{t("Отправить", "Send")} <ArrowRight size={16} /></button></form></aside>}
     </div>
     {ready && lesson && <button className="chat-toggle" type="button" aria-expanded={chatOpen} aria-controls={chatOpen ? "mentor-panel" : undefined} aria-label={chatOpen ? t("Свернуть AI-чат", "Hide AI chat") : t("Открыть AI-чат", "Show AI chat")} title={chatOpen ? t("Свернуть AI-чат", "Hide AI chat") : t("Открыть AI-чат", "Show AI chat")} onClick={() => setChatOpen((open) => !open)}>{chatOpen ? <PanelRightClose size={18}/> : <MessageCircle size={18}/>}</button>}
-  </div>;
+  </div></CourseContext.Provider>;
 }
 
 function PageTitle({ eyebrow, title }) { return <div className="page-title"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1></div>; }
