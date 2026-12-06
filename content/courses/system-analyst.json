@@ -858,5 +858,7 @@
         }
       ]
     }
-  ]
+  ],
+  "source_adapter": "system-analyst-v1",
+  "default_enrollment": true
 }

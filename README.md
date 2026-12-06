@@ -20,7 +20,7 @@ git worktree add ../edu-materials content
 ## Добавление курса
 
 1. Создай JSON по примеру `content/courses/frontend.json` и [контракту v1](https://github.com/orelkrylatiy/edu-platform/blob/main/docs/content.md).
-2. Курс: id, title, description, skills, lessons. Урок: id, title, module, minutes, body (Markdown), tasks. Задание: id, text (Markdown), type (theory, practice, gate), optional (boolean). Для практики — массив practice; для справочных документов — documents; для критериев — rubric с max=2. Каждому уроку/практике нужно хотя бы одно задание.
+2. Курс: id, title, description, skills, lessons. Урок: id, title, module, minutes, body (Markdown), tasks. Задание: id, text (Markdown), type (theory, practice, assessment, gate), optional (boolean). Для практики — массив practice; для справочных документов — documents; для критериев — rubric с max=2. Каждому уроку/практике нужно хотя бы одно задание.
 3. ID уникальны во всех курсах и неизменны после публикации. Не меняй порядок старых чекбоксов SA без миграции. Не сохраняй персональные отметки в исходниках.
-4. Черновики держи в drafts; переноси в courses только после проверки. Универсального импорта произвольного Markdown пока нет.
+4. Черновики держи в drafts; переноси в courses только после проверки. Универсального импорта произвольного Markdown пока нет. Только SA использует явный source_adapter: system-analyst-v1; default_enrollment — необязательный признак стартового курса владельца.
 5. Изменения ветки content сами по себе не публикуются. Приложение использует явно выбранную ревизию материалов; следуй инструкции в main/docs/content.md. Перед релизом проверь diff, схему, тесты и публичность содержимого.
