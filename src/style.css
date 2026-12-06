@@ -506,3 +506,9 @@ select:hover {border-color:var(--muted);}
 .account-pill {max-width:150px;overflow:hidden;padding:7px 10px;}
 .account-pill span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 @media (max-width:650px){.modal-body{padding:16px;}.account-pill{max-width:82px;}.skill-row{flex-wrap:wrap;}}
+
+.chat-tabs {display:flex;gap:12px;align-items:center;margin-bottom:8px;}
+.chat-tabs button[aria-pressed="true"] {color:var(--accent);border-bottom:1px solid var(--accent);}
+.chat-history {overflow:auto;}
+.history-item {display:flex;width:100%;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;margin:6px 0;overflow-wrap:anywhere;}
+.history-item small {color:var(--muted);}

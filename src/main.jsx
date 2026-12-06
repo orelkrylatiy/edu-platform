@@ -53,13 +53,6 @@ function PixelArt() {
   });
   return <div className="pixel-visual" aria-hidden="true"><div className="pixel-matrix">{cells}</div><div className="pixel-caption">BUILD / LEARN / REPEAT</div></div>;
 }
-const modes = [
-  ["tutor", "Наставник", "Tutor", "Объясняет тему и даёт подсказки шаг за шагом.", "Explains the topic and gives incremental hints."],
-  ["reviewer", "Ревью", "Reviewer", "Проверяет твою работу по критериям и предлагает улучшения.", "Reviews your work against criteria and suggests improvements."],
-  ["interviewer", "Интервью", "Interviewer", "Задаёт по одному вопросу без подсказок до твоего ответа.", "Asks one question at a time without hints before your attempt."],
-  ["stakeholder", "Заказчик", "Stakeholder", "Играет роль заказчика: выясняй требования своими вопросами.", "Roleplays a stakeholder; discover requirements by asking questions."],
-  ["planner", "Планировщик", "Planner", "Предлагает следующий учебный шаг на основе прогресса.", "Suggests the next learning action based on your progress."],
-];
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const panelWidth = (value, fallback, min, max) => Number.isFinite(value) ? clamp(value, min, max) : fallback;
 
@@ -230,10 +223,11 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   const [navWidth, setNavWidth] = useState(() => panelWidth(stored("nav-width", 224), 224, 176, 320));
   const [chatWidth, setChatWidth] = useState(() => panelWidth(stored("chat-width", 360), 360, 280, 600));
   const [chatSessions, setChatSessions] = useState(() => stored("chat-sessions-v1", {}));
-  const [previewMode, setPreviewMode] = useState(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyKey, setHistoryKey] = useState("");
   const chatPanel = useRef(null);
   const [taskId, setTaskId] = useState("");
-  const [mode, setMode] = useState("tutor");
+  const mode = "tutor";
   const [provider, setProvider] = useState(stored("provider", "auto"));
   const [drafts, setDrafts] = useState({});
   const [busyKey, setBusyKey] = useState(null);
@@ -319,8 +313,9 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   const seconds = remaining(timer, now);
   const next = course?.lessons.find((l) => !lessonComplete(l, records)) || course?.lessons.at(-1);
   const activeDocument = page === "knowledge" ? selectedDocument : null;
-  const activeTask = page !== "knowledge" ? lesson?.tasks.find((task) => task.id === taskId) : null;
-  const scope = activeDocument?.id || activeTask?.id || lesson?.id;
+  const activeLesson = page === "lesson" ? lesson : null;
+  const activeTask = activeLesson?.tasks.find((task) => task.id === taskId) || null;
+  const scope = activeDocument?.id || activeTask?.id || activeLesson?.id || course?.id;
   const chatScopeKey = scope + ":" + mode;
   const sessionId = chatSessions[chatScopeKey] || "";
   const chatKey = chatScopeKey + (sessionId ? ":" + sessionId : "");
@@ -336,11 +331,12 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     ...(busyKey?.startsWith(sessionPrefix) ? [busyKey.slice(sessionPrefix.length)] : []),
     sessionId,
   ])];
-  const modeHelp = modes.find(([id]) => id === (previewMode || mode));
+
   function selectChatSession(id) {
     setChatSessions((old) => ({ ...old, [chatScopeKey]: id }));
   }
   function newChatSession() {
+    setHistoryOpen(false); setHistoryKey("");
     selectChatSession(crypto.randomUUID());
   }
   function sessionLabel(id) {
@@ -348,6 +344,32 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     const first = records["chat:" + chatScopeKey + ":" + id]?.find((message) => message.role === "user");
     const pending = drafts[chatScopeKey + ":" + id]?.trim();
     return (first ? first.content.slice(0, 40) : pending ? t("Черновик: ", "Draft: ") + pending.slice(0, 30) : t("Новая сессия", "New session")) + " · " + id.slice(0, 4);
+  }
+  const knownScopes = new Map();
+  for (const c of enrolledCourses) {
+    knownScopes.set(c.id, { course: c, title: c.title });
+    for (const l of [...c.lessons, ...(c.practice || [])]) {
+      knownScopes.set(l.id, { course: c, lesson: l, title: l.title });
+      for (const task of l.tasks) knownScopes.set(task.id, { course: c, lesson: l, task, title: l.title + " / " + task.type });
+    }
+    for (const doc of c.documents || []) knownScopes.set(doc.id, { course: c, doc, title: doc.title });
+  }
+  const histories = Object.entries(records).flatMap(([key, value]) => {
+    const match = key.match(/^chat:(.+):(tutor|reviewer|interviewer|stakeholder|planner)(?::([a-f0-9-]{36}))?$/);
+    if (!match || !Array.isArray(value) || !value.length) return [];
+    const location = knownScopes.get(match[1]);
+    return [{ key, value, location, scope: match[1], mode: match[2], session: match[3] || "", title: location?.title || match[1], label: value.find(m => m.role === "user")?.content?.slice(0, 80) || t("Переписка", "Conversation") }];
+  });
+  const archived = histories.find(item => item.key === historyKey);
+  function resumeHistory(item) {
+    if (!item.location || item.mode !== "tutor") return;
+    const loc = item.location;
+    if (loc.doc) openDocument(loc.course, loc.doc);
+    else if (loc.lesson) openLesson(loc.course, loc.lesson);
+    else openCourse(loc.course);
+    setTaskId(loc.task?.id || "");
+    setChatSessions(old => ({ ...old, [item.scope + ":tutor"]: item.session }));
+    setHistoryOpen(false); setHistoryKey(""); setChatOpen(true);
   }
   const messages = records["chat:" + chatKey] || [];
   const draft = drafts[chatKey] || "";
@@ -427,14 +449,14 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   }
   function openLesson(c, l) { if (!c || !l) return; setModal(""); setCourseId(c.id); setLessonId(l.id); setTaskId(""); setChatOpen(false); setPage("lesson"); }
   function openDocument(c, doc) { if (!c || !doc) return; setModal(""); setCourseId(c.id); setDocId(doc.id); setDocAnchor(""); setTaskId(""); setChatOpen(false); setPage("knowledge"); }
-  function openChat(id = "") { setTaskId(id); setChatOpen(true); }
+  function openChat(id = "") { setTaskId(id); setHistoryOpen(false); setHistoryKey(""); setChatOpen(true); }
   async function send(event) {
     event.preventDefault();
-    if (!draft.trim() || busy || !lesson) return;
+    if (!draft.trim() || busy || !course) return;
     const text = draft.trim(); const key = chatKey;
     setBusyKey(key); setDraft("");
     try {
-      const result = await api("chat", { method: "POST", body: JSON.stringify({ lesson_id: lesson.id, task_id: activeTask?.id || null, document_id: activeDocument?.id || null, session_id: sessionId || null, text, mode, provider, language }) });
+      const result = await api("chat", { method: "POST", body: JSON.stringify({ course_id: course.id, lesson_id: activeLesson?.id || null, task_id: activeTask?.id || null, document_id: activeDocument?.id || null, session_id: sessionId || null, text, mode, provider, language }) });
       setRecords((old) => ({ ...old, ["chat:" + key]: result.messages }));
     } catch (e) { setError(e.message); setDrafts((old) => ({ ...old, [key]: old[key] || text })); }
     finally { setBusyKey(null); }
@@ -468,7 +490,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
       <div className="top-right"><button className="account-pill secondary" aria-label={t("Аккаунт", "Account")} onClick={() => setModal("account")}><UserRound size={15}/><span>{user.username}</span></button><button className="top-timer" onClick={() => setPage("focus")} title={t("Открыть таймер", "Open focus timer")}><Clock size={14} /> {String(Math.floor(seconds / 60)).padStart(2, "0")}:{String(seconds % 60).padStart(2, "0")}</button><button className="icon" aria-label={t("Сменить тему", "Toggle theme")} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? <Moon size={19} /> : <Sun size={19} />}</button><button className="icon" aria-label="Settings" onClick={() => setModal("account")}><Settings size={19} /></button></div>
     </header>
     {error && <div className="error" role="alert">{error}<button className="icon" onClick={() => setError("")} aria-label="Close"><X size={16} /></button></div>}
-    <div className={"layout " + (sidebar ? "has-nav " : "") + (chatOpen && lesson ? "has-chat" : "")} style={{ "--nav-width": navWidth + "px", "--chat-width": chatWidth + "px" }}>
+    <div className={"layout " + (sidebar ? "has-nav " : "") + (chatOpen && course ? "has-chat" : "")} style={{ "--nav-width": navWidth + "px", "--chat-width": chatWidth + "px" }}>
       {sidebar && <aside className="sidebar"><div className="sidebar-content">
         <div className="side-label">{t("НАВИГАЦИЯ", "NAVIGATION")}<button className="icon" onClick={() => setSidebar(false)} aria-label="Collapse navigation"><PanelLeftClose size={16} /></button></div>
         {nav.filter(([id]) => id !== "practice" || course?.practice?.length).map(([id, ru, en]) => { const Icon = navIcons[id]; return <button key={id} className={"nav-item " + (page === id ? "selected" : "")} onClick={() => { setPage(id); if (window.innerWidth <= 650) setSidebar(false); }}><Icon size={17} /><span>{t(ru, en)}</span><ChevronRight size={14} className="nav-arrow" /></button>; })}
@@ -496,7 +518,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
           <section className="metrics"><div><span>{t("ЭТА НЕДЕЛЯ", "THIS WEEK")}</span><strong>{Math.floor(weekSeconds/60)}<small>min</small></strong><p>{activeWeek} / 7 {t("активных дней", "active days")}</p></div><div><span>{t("КУРС ПРОЙДЕН", "COURSE COMPLETION")}</span><strong>{stats.percent}<small>%</small></strong><p>{stats.done} / {stats.total} {t("задач", "tasks")}</p></div><div><span>{t("СЕРИЯ", "STUDY STREAK")}</span><strong>{streak}<small>{t("дн.", "days")}</small></strong><p>{t("Постоянство важнее темпа", "Consistency over intensity")}</p></div></section>
           <div className="two-col">
             <section className="card next-card"><div className="section-head"><span className="eyebrow">02 / {t("СЛЕДУЮЩЕЕ ДЕЙСТВИЕ", "NEXT ACTION")}</span><ArrowUpRight size={17} /></div><div className="card-content"><span className="card-mono">{course?.title} / {next?.module}</span><h2>{next?.title}</h2><p>{t("Твой следующий урок", "Your next lesson")} · {next?.minutes} min</p></div><button className="inline-link" onClick={() => openLesson(course,next)}>{t("Перейти к уроку", "Open lesson")} <ArrowRight size={17} /></button></section>
-            <section className="card insight-card"><div className="section-head"><span className="eyebrow">03 / {t("НА ОСНОВЕ ПРОГРЕССА", "BASED ON YOUR DATA")}</span><Sparkles size={17}/></div><div className="card-content"><span className="card-mono">{t("ПЕРСОНАЛЬНОЕ НАБЛЮДЕНИЕ", "PERSONAL INSIGHT")}</span><h2>{insightTitle}</h2><p>{insightBody}</p></div><button className="inline-link" onClick={() => {setMode("planner");openChat();}}>{t("Обсудить с наставником", "Discuss with mentor")} <ArrowRight size={17}/></button></section>
+            <section className="card insight-card"><div className="section-head"><span className="eyebrow">03 / {t("НА ОСНОВЕ ПРОГРЕССА", "BASED ON YOUR DATA")}</span><Sparkles size={17}/></div><div className="card-content"><span className="card-mono">{t("ПЕРСОНАЛЬНОЕ НАБЛЮДЕНИЕ", "PERSONAL INSIGHT")}</span><h2>{insightTitle}</h2><p>{insightBody}</p></div><button className="inline-link" onClick={() => {openChat();}}>{t("Обсудить с наставником", "Discuss with mentor")} <ArrowRight size={17}/></button></section>
           </div>
           <div className="section-caption"><span>04 — {t("УЧЕБНЫЙ РИТМ", "LEARNING RHYTHM")}</span><button className="inline-link" onClick={() => setPage("calendar")}>{t("Вся активность", "All activity")} <ArrowUpRight size={15}/></button></div>
           <Calendar month={month} setMonth={setMonth} days={days} t={t} language={language} />
@@ -552,7 +574,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
           <div className="two-col focus-cards"><section className="card"><div className="eyebrow">TODAY / {t("В ФОКУСЕ", "FOCUS")}</div><h2>{fmt(today)}</h2><p>{t("Время завершённых сессий сегодня", "Completed focus time today")}</p></section><section className="card"><div className="eyebrow">WEEK / {t("В ФОКУСЕ", "FOCUS")}</div><h2>{fmt(weekSeconds)}</h2><p>{t("Время завершённых сессий за неделю", "Completed focus time this week")}</p></section></div>
         </>}
         {page === "artifacts" && course && <><PageTitle eyebrow="NOTES" title={t("Материалы", "Materials")} /><section className="card note-card"><h2>{t("Конспект курса", "Course notes")}</h2><Editor key={course.id} draftKey={"note:" + course.id} label={t("Общие заметки", "General notes")} initial={records["note:" + course.id] || ""} onSave={value => save("note", course.id, value)} t={t} namespace={accountPrefix}/></section><h2 className="heading">{t("Заметки к урокам", "Lesson notes")}</h2>{[...course.lessons, ...(course.practice || [])].map(l => <section className="card artifact compact-note" key={l.id}><div className="section-head"><a href={routeHref(course.id, "lesson", l.id)} onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); openLesson(course, l); } }}>{l.title} <ArrowUpRight size={14}/></a><small className="muted">{l.module}</small></div>{records["note:" + l.id] ? <div className="prose"><Md>{records["note:" + l.id]}</Md></div> : <small className="muted">{t("Нет заметок", "No notes yet")}</small>}</section>)}</>}
-        {page === "review" && <><PageTitle eyebrow="PRACTICE / REVIEW" title={t("Повторение", "Review")} /><p className="muted">{t("Возвращайся к навыкам ниже 3/4 и незавершённым проверкам. Самооценка не заменяет самостоятельное решение.", "Revisit skills below 3/4 and unfinished assessments. Self-rating does not replace independent work.")}</p>{enrolledCourses.map((c) => <section className="card skill-card" key={c.id}><h2>{c.title}</h2>{c.skills.filter((skill) => Number.isInteger(records["skill:" + c.id + ":" + skill]) && records["skill:" + c.id + ":" + skill] < 3).map((skill) => <div className="section-head review-row" key={skill}><span>{skill} · {records["skill:" + c.id + ":" + skill]}/4</span><button className="text-button" onClick={() => {const l = c.lessons.find((l) => l.module === skill) || c.lessons[0]; openLesson(c, l); setMode("tutor"); openChat();}}>{t("Повторить", "Review")} <ArrowRight size={16} /></button></div>)}{c.lessons.filter((l) => l.tasks.some((task) => ["gate","assessment"].includes(task.type) && records["task:" + task.id] !== true) && l.tasks.some((task) => records["task:" + task.id] === true)).map((l) => <div className="section-head review-row" key={l.id}><span>{l.title}</span><button className="text-button" onClick={() => openLesson(c, l)}>{t("Проверка", "Assessment")} <ArrowRight size={16} /></button></div>)}<button className="text-button" onClick={() => {setCourseId(c.id); setLessonId(c.lessons[0].id); setTaskId(""); setMode("planner"); setChatOpen(true);}}>{t("План повторения с AI", "AI review plan")} <ArrowUpRight size={16} /></button></section>)}</>}
+        {page === "review" && <><PageTitle eyebrow="PRACTICE / REVIEW" title={t("Повторение", "Review")} /><p className="muted">{t("Возвращайся к навыкам ниже 3/4 и незавершённым проверкам. Самооценка не заменяет самостоятельное решение.", "Revisit skills below 3/4 and unfinished assessments. Self-rating does not replace independent work.")}</p>{enrolledCourses.map((c) => <section className="card skill-card" key={c.id}><h2>{c.title}</h2>{c.skills.filter((skill) => Number.isInteger(records["skill:" + c.id + ":" + skill]) && records["skill:" + c.id + ":" + skill] < 3).map((skill) => <div className="section-head review-row" key={skill}><span>{skill} · {records["skill:" + c.id + ":" + skill]}/4</span><button className="text-button" onClick={() => {const l = c.lessons.find((l) => l.module === skill) || c.lessons[0]; openLesson(c, l);  openChat();}}>{t("Повторить", "Review")} <ArrowRight size={16} /></button></div>)}{c.lessons.filter((l) => l.tasks.some((task) => ["gate","assessment"].includes(task.type) && records["task:" + task.id] !== true) && l.tasks.some((task) => records["task:" + task.id] === true)).map((l) => <div className="section-head review-row" key={l.id}><span>{l.title}</span><button className="text-button" onClick={() => openLesson(c, l)}>{t("Проверка", "Assessment")} <ArrowRight size={16} /></button></div>)}<button className="text-button" onClick={() => {setCourseId(c.id); setLessonId(c.lessons[0].id); setTaskId("");  setChatOpen(true);}}>{t("План повторения с AI", "AI review plan")} <ArrowUpRight size={16} /></button></section>)}</>}
         {modal === "skills" && <Modal title={t("Карта компетенций", "Skill map")} onClose={() => setModal("")}><p className="muted">{t("Самооценка 0–4. Оцени самостоятельное применение, а не просмотр уроков.", "Self-assessment 0–4. Rate independent ability, not watched lessons.")}</p>{(course ? [course] : []).map((c) => <section className="card skill-card" key={c.id}><h2>{c.title}</h2>{c.skills.map((skill) => <div className="skill-entry" key={skill}><div className="skill-row"><span>{skill}</span><div className="skill-options">{[0,1,2,3,4].map((n) => <button className={records["skill:" + c.id + ":" + skill] === n ? "chosen" : ""} key={n} onClick={() => save("skill", c.id + ":" + skill, n)}>{n}</button>)}</div><small className="muted">{Number.isInteger(records["skill:" + c.id + ":" + skill]) ? t("Оценено", "Rated") : t("Не оценено", "Unrated")}</small><button className="text-button" onClick={() => save("skill", c.id + ":" + skill, null)}>{t("Сбросить", "Reset")}</button></div><Editor key={c.id + ":" + skill} draftKey={"skill_note:" + c.id + ":" + skill} label={t("Комментарий", "Comment")} initial={records["skill_note:" + c.id + ":" + skill] || ""} onSave={value => save("skill_note", c.id + ":" + skill, value)} t={t} namespace={accountPrefix}/></div>)}
           {c.rubric?.length > 0 && <div className="rubric-block"><div className="section-head"><h3>{t("Рубрика комплексного кейса", "Case rubric")}</h3><span className="eyebrow">{c.rubric.reduce((sum, item) => sum + (records["rubric:" + c.id + ":" + item.id] || 0), 0)}/{c.rubric.reduce((sum, item) => sum + item.max, 0)}</span></div>
             <p className="muted">{t("0 — не выполнено, 1 — частично, 2 — самостоятельно и корректно. Оцени только после своей попытки.", "0 = missing, 1 = partial, 2 = independent and correct. Rate after your own attempt.")}</p>
@@ -564,18 +586,15 @@ function Workspace({ user, initialEnrollments, onLogout }) {
         {modal === "discard-timer" && <Modal title={t("Отменить сессию?", "Discard session?")} onClose={() => setModal("")}><p>{t("Прошедшее время не будет записано.", "Elapsed time will not be recorded.")}</p><div className="modal-actions"><button className="secondary" onClick={() => setModal("")}>{t("Продолжить", "Continue")}</button><button className="primary" disabled={savingTimer} onClick={discardTimer}>{t("Отменить без сохранения", "Discard without saving")}</button></div></Modal>}
         </>}
       </main>
-      {chatOpen && lesson && <aside className="chat" id="mentor-panel" ref={chatPanel}><PanelResize side="chat" value={chatWidth} onChange={setChatWidth} t={t}/><div className="chat-head"><div><span className="eyebrow">LEARNING / AI</span><h2>Mentor</h2></div><button className="icon" onClick={() => setChatOpen(false)} aria-label="Close chat"><PanelRightClose size={19} /></button></div><div className="context"><span className="dot" /> {activeDocument?.title || lesson.title}{activeTask && " / " + activeTask.type}</div><div className="chat-sessions">
+      {chatOpen && course && <aside className="chat" id="mentor-panel" ref={chatPanel}><PanelResize side="chat" value={chatWidth} onChange={setChatWidth} t={t}/><div className="chat-head"><div className="chat-tabs"><button type="button" className="text-button" aria-pressed={!historyOpen} onClick={() => {setHistoryOpen(false); setHistoryKey("");}}>{t("Чат", "Chat")}</button><button type="button" className="text-button" aria-pressed={historyOpen} onClick={() => {setHistoryOpen(true); setHistoryKey("");}}>{t("История", "History")}</button></div><button className="icon" onClick={() => setChatOpen(false)} aria-label="Close chat"><PanelRightClose size={19} /></button></div><div className="context"><span className="dot" /> {activeDocument?.title || activeLesson?.title || course.title}{activeTask && " / " + activeTask.type}</div>{historyOpen ? <div className="chat-history messages">{archived ? <><div className="section-head"><button className="text-button" onClick={() => setHistoryKey("")}>{t("К истории", "Back to history")}</button>{archived.mode === "tutor" && archived.location && <button className="secondary" onClick={() => resumeHistory(archived)}>{t("Продолжить", "Continue")}</button>}</div><h3>{archived.title}</h3>{archived.value.map((m,i) => <article className={"message " + m.role} key={m.id || i}><span className="eyebrow">{m.role === "user" ? t("ТЫ", "YOU") : "AI"}</span><Md>{m.content}</Md></article>)}</> : <>{histories.length ? histories.map(item => <button key={item.key} className="history-item" onClick={() => setHistoryKey(item.key)}><strong>{item.label}</strong><small>{item.location?.course.title || ""} · {item.title}{item.mode !== "tutor" ? " · " + t("Архив", "Archive") : ""}</small></button>) : <p className="muted">{t("История пока пуста.", "No chat history yet.")}</p>}</>}</div> : <><div className="chat-sessions">
   <select aria-label={t("Сессия чата", "Chat session")} value={sessionId} onChange={(e) => selectChatSession(e.target.value)}>
     {sessionIds.map((id) => <option key={id} value={id}>{sessionLabel(id)}</option>)}
   </select>
   <button type="button" className="secondary new-chat" title={t("Начать без предыдущей переписки", "Start without previous messages")} onClick={newChatSession}>{t("+ Новый чат", "+ New chat")}</button>
 </div>
-<div className="chat-modes" role="group" aria-label={t("Режим AI", "AI mode")}>
-  {modes.map(([id, ru, en, hintRu, hintEn]) => <button key={id} type="button" className="mode-choice" aria-pressed={mode === id} title={t(hintRu, hintEn)} aria-description={t(hintRu, hintEn)} onMouseEnter={() => setPreviewMode(id)} onMouseLeave={() => setPreviewMode(null)} onFocus={() => setPreviewMode(id)} onBlur={() => setPreviewMode(null)} onClick={() => setMode(id)}>{t(ru, en)}</button>)}
-</div>
-<p className="mode-help" role="tooltip">{t(modeHelp[3], modeHelp[4])}</p><div className="messages">{messages.length === 0 && <div className="chat-empty">{t("Спроси о текущей теме. Новый чат не использует старую переписку, но видит учебные материалы, сохранённые ответы и заметки.", "Ask about this topic. A new chat ignores previous messages but still sees learning materials, saved answers and notes.")}</div>}{messages.map((m, i) => <article className={"message " + m.role} key={m.id || i}><span className="eyebrow">{m.role === "user" ? t("ТЫ", "YOU") : "MENTOR"} {m.provider || ""}</span><Md>{m.content}</Md></article>)}{busy && <p className="muted" role="status">{busyKey === chatKey ? t("Формируется ответ…", "Generating response…") : t("Ответ формируется в другом чате…", "Another chat is generating a response…")}</p>}</div><form className="composer" onSubmit={send}><textarea aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t("Задай вопрос…", "Ask a question…")} rows={3} /><button className="primary" disabled={busy || !draft.trim()}>{t("Отправить", "Send")} <ArrowRight size={16} /></button></form></aside>}
+<div className="messages">{messages.length === 0 && <div className="chat-empty">{t("Спроси о текущей теме. Новый чат не использует старую переписку, но видит учебные материалы, сохранённые ответы и заметки.", "Ask about this topic. A new chat ignores previous messages but still sees learning materials, saved answers and notes.")}</div>}{messages.map((m, i) => <article className={"message " + m.role} key={m.id || i}><span className="eyebrow">{m.role === "user" ? t("ТЫ", "YOU") : "AI"} {m.provider || ""}</span><Md>{m.content}</Md></article>)}{busy && <p className="muted" role="status">{busyKey === chatKey ? t("Формируется ответ…", "Generating response…") : t("Ответ формируется в другом чате…", "Another chat is generating a response…")}</p>}</div><form className="composer" onSubmit={send}><textarea aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t("Задай вопрос…", "Ask a question…")} rows={3} /><button className="primary" disabled={busy || !draft.trim()}>{t("Отправить", "Send")} <ArrowRight size={16} /></button></form></>}</aside>}
     </div>
-    {ready && lesson && <button className="chat-toggle" type="button" aria-expanded={chatOpen} aria-controls={chatOpen ? "mentor-panel" : undefined} aria-label={chatOpen ? t("Свернуть AI-чат", "Hide AI chat") : t("Открыть AI-чат", "Show AI chat")} title={chatOpen ? t("Свернуть AI-чат", "Hide AI chat") : t("Открыть AI-чат", "Show AI chat")} onClick={() => setChatOpen((open) => !open)}>{chatOpen ? <PanelRightClose size={18}/> : <MessageCircle size={18}/>}</button>}
+    {ready && course && <button className="chat-toggle" type="button" aria-expanded={chatOpen} aria-controls={chatOpen ? "mentor-panel" : undefined} aria-label={chatOpen ? t("Свернуть AI-чат", "Hide AI chat") : t("Открыть AI-чат", "Show AI chat")} title={chatOpen ? t("Свернуть AI-чат", "Hide AI chat") : t("Открыть AI-чат", "Show AI chat")} onClick={() => setChatOpen((open) => !open)}>{chatOpen ? <PanelRightClose size={18}/> : <MessageCircle size={18}/>}</button>}
   </div></CourseContext.Provider>;
 }
 
