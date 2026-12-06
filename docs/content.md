@@ -3,9 +3,25 @@
 The learning platform is **content-as-code**. Runtime user state belongs to SQLite,
 while courses and source documents belong to Git. These must never be mixed.
 
+## Authoring and publishing
+
+The canonical source is the [content branch](https://github.com/orelkrylatiy/edu-platform/tree/content), not main. The application pins a reviewed commit in `content.lock`; CI and manual deploy materialize only the public courses and SA sources. Drafts never enter the runtime.
+
+```sh
+git fetch origin
+git worktree add ../edu-materials content
+# edit ../edu-materials/content/courses/<slug>.json, commit on content
+# after review, update content.lock in the application branch to the full content commit SHA
+python scripts/materialize_content.py
+python -m scripts.validate_courses
+pytest
+```
+
+If no local content branch exists, use `git worktree add -b content ../edu-materials origin/content`. The materializer replaces only generated public directories, preserving `content/private`. Do not edit those generated copies. The pinned revision changes only via review/PR; content commits alone do not deploy. A plain Git checkout needs materialization before running tests, Uvicorn or Docker.
+
 ## Standard course manifest
 
-Add `content/courses/<slug>.json`. The loader validates unique IDs across
+Add `content/courses/<slug>.json` in the content worktree. The loader validates unique IDs across
 courses, lessons, practice activities, documents, and tasks. Example:
 
 ```json
@@ -110,8 +126,7 @@ planned data migration. Practice IDs are based on section titles.
 
 ## Updating from the private Wiki
 
-Edit the Markdown source files directly in this project, or synchronize
-the three exact files explicitly:
+Edit the Markdown sources in the content worktree, or synchronize the three exact files explicitly into a materialized local working copy:
 
 ```sh
 python -m scripts.sync_system_analyst /path/to/ObsidianVault
@@ -122,8 +137,7 @@ pytest tests/test_course_import.py
 
 The first command is a read-only validation/diff summary. `--apply`
 explicitly overwrites the three public course copies. **Inspect the diff**
-before committing and confirm that the new text is safe to publish in a
-public GitHub repository. The source adapter fails on unexpected structural
+before copying the reviewed files into the content worktree and committing there. Do not commit generated copies on main. Confirm that the new text is safe to publish in a public GitHub repository. Reset personal checked boxes before publishing. The source adapter fails on unexpected structural
 changes rather than silently dropping content.
 
 Only the known three document names are resolvable as in-app Obsidian

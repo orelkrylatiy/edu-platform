@@ -10,3 +10,7 @@ content/private/
 *.sqlite*
 test-results/
 playwright-report/
+
+# Materialized from the pinned content branch; never commit these copies.
+/content/courses/
+/content/system-analyst/

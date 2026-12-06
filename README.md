@@ -10,7 +10,7 @@ A self-hosted learning platform for **separate user accounts**, a browsable cour
 2. Copy `.env.example` to `.env`. Generate a strong bootstrap owner username/password and optional invite code with `python scripts/generate_credentials.py`. **Never commit these values.**
 3. Configure `WORKSPACE_PASSWORD`, `WORKSPACE_USER`, `WORKSPACE_COOKIE_SECURE=1`, and set `WORKSPACE_PUBLIC_ORIGIN=https://your-domain.example`.
 4. For invited new accounts, set `WORKSPACE_ALLOW_REGISTRATION=1` and a strong `WORKSPACE_INVITE_CODE`. Leave registration closed until you are ready to share.
-5. Deploy with `docker compose up -d --build`, or the documented VPS/systemd flow. Keep port 8000 bound to loopback behind a TLS reverse proxy. Open the domain and sign in **once** using the owner credentials. Select “Оставаться в системе” to keep a 30-day browser session.
+5. Run `python3 scripts/materialize_content.py` from the Git checkout before building. Deploy with `docker compose up -d --build`, or the documented VPS/systemd flow. Keep port 8000 bound to loopback behind a TLS reverse proxy. Open the domain and sign in **once** using the owner credentials. Select “Оставаться в системе” to keep a 30-day browser session.
 
 **Existing installations:** the schema upgrade copies the old single-user `records` table to the owner’s account, preserving notes, lessons, chat, and focus sessions without deleting the original table. The owner is automatically enrolled in System Analyst. No prior password is exposed or stored in the frontend. Old HTTP Basic browser credentials are supported as a one-time transition, but some browsers may require one new login. Logging out clears the cookie and suppresses legacy Basic auto-login.
 
@@ -22,6 +22,7 @@ A self-hosted learning platform for **separate user accounts**, a browsable cour
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python scripts/materialize_content.py
 export WORKSPACE_USER=learner
 export WORKSPACE_PASSWORD='local-test-password-use-your-own'
 export WORKSPACE_COOKIE_SECURE=0

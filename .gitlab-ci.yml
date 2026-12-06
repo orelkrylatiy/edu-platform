@@ -13,6 +13,7 @@ server-check:
   stage: test
   image: python:3.12
   script:
+    - python scripts/materialize_content.py
     - pip install -r requirements-dev.txt
     - ruff check server tests
     - ruff format server tests
@@ -33,6 +34,7 @@ browser-check:
     - apt-get update && apt-get install -y python3 python3-venv
     - python3 -m venv .venv
     - . .venv/bin/activate
+    - python scripts/materialize_content.py
     - pip install -r requirements.txt
     - npm install
     - npm run build

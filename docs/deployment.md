@@ -12,6 +12,7 @@
 ## Docker Compose
 
 ```sh
+python3 scripts/materialize_content.py # from the Git checkout
 cp .env.example .env
 python scripts/generate_credentials.py  # copy only the values you need
 # edit .env (permissions 600)
@@ -38,7 +39,7 @@ Additional browser-only preferences and drafts are moved from the former origin-
 
 ## Existing deploy-manager / systemd
 
-The manual GitHub deploy workflow `.github/workflows/deploy.yml` runs only from `main` after manual dispatch with the `production` environment. Required GitHub secrets: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, and repo variable `DEPLOY_PROJECT`. Follow `deploy/project.toml` and `deploy/edu-platform.service`; ensure the shared `data` and `.env` paths survive releases.
+The deploy workflow materializes the pinned content snapshot before transferring the release. The manual GitHub deploy workflow `.github/workflows/deploy.yml` runs only from `main` after manual dispatch with the `production` environment. Required GitHub secrets: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, and repo variable `DEPLOY_PROJECT`. Follow `deploy/project.toml` and `deploy/edu-platform.service`; ensure the shared `data` and `.env` paths survive releases.
 
 Do not run Docker and systemd on port 8000 simultaneously. OpenCode is optional: install/authenticate the CLI as a dedicated service account only, and enable it explicitly. Direct OpenAI/GLM keys are sufficient for Docker.
 
