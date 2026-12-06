@@ -45,6 +45,7 @@ test("existing account logs in, stays signed in after reload and logs out", asyn
   await reopenedPage.goto("/");
   await expect(reopenedPage.locator(".hero h1")).toBeVisible();
   await reopenedBrowser.close();
+  await page.getByRole("button", {name:"Аккаунт"}).click();
   await page.getByRole("button", {name:"Выйти из аккаунта"}).click();
   await expect(page.locator(".landing-hero")).toBeVisible();
   const privateData = await page.request.get("/api/state");
@@ -72,7 +73,8 @@ test("new account registers, chooses a course and keeps private state", async ({
   await expect(page.locator(".hero h1")).toBeVisible();
   await page.locator(".hero").getByRole("button", {name:"Продолжить"}).click();
   await expect(page.getByRole("textbox",{name:"Мысли, выводы, вопросы"})).toHaveValue("Only student sees this.");
-  await page.locator(".nav-item").filter({hasText:"Каталог"}).click();
+  await page.getByRole("button", {name:"Аккаунт"}).click();
+  await page.getByRole("button", {name:"Все курсы",exact:true}).click();
   await page.locator(".workspace-catalog .catalog-card").filter({hasText:"Frontend Engineering"})
     .getByRole("button", {name:"Записаться"}).click();
   await expect(page.locator(".hero h1")).toBeVisible();
@@ -90,6 +92,7 @@ test("new account registers, chooses a course and keeps private state", async ({
   await ownerPage.locator(".hero").getByRole("button",{name:"Продолжить"}).click();
   await expect(ownerPage.getByRole("textbox",{name:"Мысли, выводы, вопросы"})).not.toHaveValue("Only student sees this.");
   await owner.close();
+  await page.getByRole("button", {name:"Аккаунт"}).click();
   await page.getByRole("button", {name:"Выйти из аккаунта"}).click();
   await expect(page.locator(".landing-hero")).toBeVisible();
   // Check on the SAME device, not only a separate browser profile.
@@ -101,6 +104,7 @@ test("new account registers, chooses a course and keeps private state", async ({
   await expect(page.locator(".hero h1")).toBeVisible();
   await page.locator(".hero").getByRole("button", {name:"Продолжить"}).click();
   await expect(page.getByRole("textbox", {name:"Мысли, выводы, вопросы"})).not.toHaveValue("Only student sees this.");
+  await page.getByRole("button", {name:"Аккаунт"}).click();
   await page.getByRole("button", {name:"Выйти из аккаунта"}).click();
   await expect(page.locator(".landing-hero")).toBeVisible();
   await page.getByRole("button", {name:"Войти",exact:true}).first().click();

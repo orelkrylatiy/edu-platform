@@ -18,8 +18,13 @@ test("every view renders on desktop and mobile without overflow", async ({ page 
     await page.goto("/");
     await expect(page.locator(".hero h1")).toBeVisible();
     async function visit(id, label) {
-      if (id !== "home") {
-        if (view.name === "mobile") await page.getByRole("button", { name: "Навигация" }).click();
+      if (id === "knowledge") await page.goto("/#/system-analyst/knowledge/sa-roadmap");
+      else if (["courses","skills","settings"].includes(id)) {
+        await page.getByRole("button",{name:"Аккаунт"}).click();
+        if (id !== "settings") await page.getByRole("button",{name:label,exact:true}).click();
+        await expect(page.getByRole("dialog")).toBeVisible();
+      } else if (id !== "home") {
+        if (!(await page.locator(".sidebar").isVisible())) await page.getByRole("button", { name: "Навигация" }).click();
         await page.locator(".nav-item").filter({ hasText: label }).click();
       }
       await expect(page.locator(".main")).toBeVisible();
@@ -27,13 +32,14 @@ test("every view renders on desktop and mobile without overflow", async ({ page 
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: "test-results/" + view.name + "-" + id + ".png", fullPage: id !== "knowledge" });
+      if (["courses","skills","settings"].includes(id)) await page.getByRole("button",{name:"Close dialog"}).click();
     }
     await visit("home", "Обзор");
-    await visit("courses", "Курсы");
+    await visit("courses", "Все курсы");
     await visit("practice", "Практикум");
     await expect(page.locator(".practice-card")).toHaveCount(14);
     await visit("knowledge", "Библиотека");
-    await expect(page.locator(".document-tabs button")).toHaveCount(3);
+    await expect(page.locator(".document-tabs button")).toHaveCount(0);
     await expect(page.locator(".document-reader")).toContainText("Middle System Analyst");
     await visit("calendar", "Активность");
     await expect(page.locator(".calendar-grid.weekly .day")).toHaveCount(7);
@@ -46,12 +52,10 @@ test("every view renders on desktop and mobile without overflow", async ({ page 
     expect(await page.locator(".calendar-grid.monthly .day").count()).toBeGreaterThanOrEqual(28);
     await visit("focus", "Фокус");
     await visit("artifacts", "Материалы");
-    await visit("review", "Повторение");
     await visit("skills", "Навыки");
     await visit("settings", "Настройки");
-    if (view.name === "mobile") await page.getByRole("button", { name: "Навигация" }).click();
-    await page.locator(".nav-item").filter({ hasText: "Курсы" }).click();
-    await page.locator(".course-card").first().getByRole("button", { name: "Открыть" }).click();
+    if (!(await page.locator(".sidebar").isVisible())) await page.getByRole("button", { name: "Навигация" }).click();
+    await page.locator(".lessons .lesson-link").first().click();
     await expect(page.locator(".task").first()).toBeVisible();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.waitForTimeout(250);
