@@ -834,6 +834,126 @@
       ]
     },
     {
+      "id": "ml-foundations-git-basics",
+      "title": "Git: репозиторий и подготовка EDA-проекта",
+      "module": "Git и работа с данными",
+      "group": "lab",
+      "kind": "practice",
+      "minutes": 240,
+      "body": "## Первоисточник\n[Pro Git, русская версия, главы 2.1–2.5 и 3.1–3.3](https://git-scm.com/book/ru/v2).\n\n## Наша практика\nСоздать публичный учебный репозиторий с README, .gitignore, зависимостями и веткой feature/eda. Сделать минимум 3 осмысленных коммита, слить ветку, показать git log. Описать запуск ноутбука по Adult Dataset. Не добавлять секреты или приватные данные.",
+      "tasks": [
+        {
+          "id": "ml-foundations-git-basics-read",
+          "type": "theory",
+          "optional": false,
+          "text": "Прочитать [Pro Git, главы 2.1–2.5 и 3.1–3.3](https://git-scm.com/book/ru/v2) по коммитам, веткам и merge."
+        },
+        {
+          "id": "ml-foundations-git-basics-code",
+          "type": "practice",
+          "optional": false,
+          "text": "Создать репозиторий, README, .gitignore, ветку feature/eda; сделать 3 осмысленных коммита и merge. Сохранить git log."
+        },
+        {
+          "id": "ml-foundations-git-basics-check",
+          "type": "assessment",
+          "optional": false,
+          "text": "Проверить воспроизведение ноутбука по README; объяснить git status/log/branch/merge и показать отсутствие секретов."
+        },
+        {
+          "id": "ml-foundations-git-basics-report",
+          "type": "gate",
+          "optional": false,
+          "text": "Рапорт №11: ссылка на репозиторий, ветку, 3 коммита, merge, README и исправленные замечания."
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-adult-eda",
+      "title": "Итоговый EDA-проект: Adult Dataset (mlcourse.ai)",
+      "module": "Git и работа с данными",
+      "kind": "practice",
+      "minutes": 600,
+      "body": "## Оригинальное открытое задание\n[mlcourse.ai — Demo Assignment №1, Exploratory Data Analysis with Pandas](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html). [Теория Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html).\n\nАвторская лицензия исходного материала — CC BY-NC-SA 4.0. Это открытая практика pandas, **не закрытое ДЗ ментора**.\n\n## Результат\nСамостоятельно ответить на 10 исходных вопросов, сохранить воспроизводимый ноутбук, README, 3–5 выводов и ограничения. Готовое решение до сдачи не использовать.",
+      "tasks": [
+        {
+          "id": "ml-foundations-adult-eda-prepare",
+          "type": "practice",
+          "text": "Прочитать [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html): разделы об основных операциях pandas (индексация, группировка, сводные таблицы). Открыть [оригинальное ДЗ](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) в Colab или Jupyter. Загрузить adult.data.csv по адресу из исходного задания; проверить структуру данных.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q01",
+          "type": "practice",
+          "text": "Вопрос 1 оригинала: подсчитать записи по полу.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q02",
+          "type": "practice",
+          "text": "Вопрос 2: средний возраст женщин.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q03",
+          "type": "practice",
+          "text": "Вопрос 3: доля записей с Германией в native-country.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q04",
+          "type": "practice",
+          "text": "Вопросы 4–5: сравнить среднее и стандартное отклонение возраста по двум группам дохода.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q06",
+          "type": "practice",
+          "text": "Вопрос 6: проверить утверждение об образовании для группы с высоким доходом; использовать список категорий из условия.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q07",
+          "type": "practice",
+          "text": "Вопрос 7: сгруппировать возраст по race и sex, применить describe(), найти указанный в условии максимум.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q08",
+          "type": "practice",
+          "text": "Вопрос 8: сравнить доли высокого дохода у женатых и неженатых мужчин, используя определение marital-status из исходного задания.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q09",
+          "type": "practice",
+          "text": "Вопрос 9: максимальная рабочая неделя, число людей с этим значением и доля высокого дохода среди них.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q10",
+          "type": "practice",
+          "text": "Вопрос 10: сравнить среднее рабочее время по странам и группам дохода; отдельно получить значения для Японии.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-git",
+          "type": "practice",
+          "text": "Выполнить [оригинальное задание mlcourse.ai](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html); сохранить самостоятельно написанный ноутбук, README с источником/запуском и 3–5 выводов; минимум 3 осмысленных коммита, branch→merge.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-report",
+          "type": "gate",
+          "text": "Рапорт №12: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ],
+      "group": "eda"
+    }
+  ],
+  "practice": [
+    {
       "id": "ml-foundations-math-vectors",
       "title": "Матрицы и векторы",
       "module": "Факультатив — математика (перед этапом 2)",
@@ -1006,126 +1126,6 @@
           "optional": true
         }
       ]
-    }
-  ],
-  "practice": [
-    {
-      "id": "ml-foundations-git-basics",
-      "title": "Git: репозиторий и подготовка EDA-проекта",
-      "module": "Git и работа с данными",
-      "group": "lab",
-      "kind": "practice",
-      "minutes": 240,
-      "body": "## Первоисточник\n[Pro Git, русская версия, главы 2.1–2.5 и 3.1–3.3](https://git-scm.com/book/ru/v2).\n\n## Наша практика\nСоздать публичный учебный репозиторий с README, .gitignore, зависимостями и веткой feature/eda. Сделать минимум 3 осмысленных коммита, слить ветку, показать git log. Описать запуск ноутбука по Adult Dataset. Не добавлять секреты или приватные данные.",
-      "tasks": [
-        {
-          "id": "ml-foundations-git-basics-read",
-          "type": "theory",
-          "optional": false,
-          "text": "Прочитать [Pro Git, главы 2.1–2.5 и 3.1–3.3](https://git-scm.com/book/ru/v2) по коммитам, веткам и merge."
-        },
-        {
-          "id": "ml-foundations-git-basics-code",
-          "type": "practice",
-          "optional": false,
-          "text": "Создать репозиторий, README, .gitignore, ветку feature/eda; сделать 3 осмысленных коммита и merge. Сохранить git log."
-        },
-        {
-          "id": "ml-foundations-git-basics-check",
-          "type": "assessment",
-          "optional": false,
-          "text": "Проверить воспроизведение ноутбука по README; объяснить git status/log/branch/merge и показать отсутствие секретов."
-        },
-        {
-          "id": "ml-foundations-git-basics-report",
-          "type": "gate",
-          "optional": false,
-          "text": "Рапорт №11: ссылка на репозиторий, ветку, 3 коммита, merge, README и исправленные замечания."
-        }
-      ]
-    },
-    {
-      "id": "ml-foundations-adult-eda",
-      "title": "Итоговый EDA-проект: Adult Dataset (mlcourse.ai)",
-      "module": "Git и работа с данными",
-      "kind": "practice",
-      "minutes": 600,
-      "body": "## Оригинальное открытое задание\n[mlcourse.ai — Demo Assignment №1, Exploratory Data Analysis with Pandas](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html). [Теория Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html).\n\nАвторская лицензия исходного материала — CC BY-NC-SA 4.0. Это открытая практика pandas, **не закрытое ДЗ ментора**.\n\n## Результат\nСамостоятельно ответить на 10 исходных вопросов, сохранить воспроизводимый ноутбук, README, 3–5 выводов и ограничения. Готовое решение до сдачи не использовать.",
-      "tasks": [
-        {
-          "id": "ml-foundations-adult-eda-prepare",
-          "type": "practice",
-          "text": "Прочитать [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html): разделы об основных операциях pandas (индексация, группировка, сводные таблицы). Открыть [оригинальное ДЗ](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) в Colab или Jupyter. Загрузить adult.data.csv по адресу из исходного задания; проверить структуру данных.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-q01",
-          "type": "practice",
-          "text": "Вопрос 1 оригинала: подсчитать записи по полу.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-q02",
-          "type": "practice",
-          "text": "Вопрос 2: средний возраст женщин.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-q03",
-          "type": "practice",
-          "text": "Вопрос 3: доля записей с Германией в native-country.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-q04",
-          "type": "practice",
-          "text": "Вопросы 4–5: сравнить среднее и стандартное отклонение возраста по двум группам дохода.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-q06",
-          "type": "practice",
-          "text": "Вопрос 6: проверить утверждение об образовании для группы с высоким доходом; использовать список категорий из условия.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-q07",
-          "type": "practice",
-          "text": "Вопрос 7: сгруппировать возраст по race и sex, применить describe(), найти указанный в условии максимум.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-q08",
-          "type": "practice",
-          "text": "Вопрос 8: сравнить доли высокого дохода у женатых и неженатых мужчин, используя определение marital-status из исходного задания.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-q09",
-          "type": "practice",
-          "text": "Вопрос 9: максимальная рабочая неделя, число людей с этим значением и доля высокого дохода среди них.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-q10",
-          "type": "practice",
-          "text": "Вопрос 10: сравнить среднее рабочее время по странам и группам дохода; отдельно получить значения для Японии.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-git",
-          "type": "practice",
-          "text": "Выполнить [оригинальное задание mlcourse.ai](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html); сохранить самостоятельно написанный ноутбук, README с источником/запуском и 3–5 выводов; минимум 3 осмысленных коммита, branch→merge.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-report",
-          "type": "gate",
-          "text": "Рапорт №12: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
-          "optional": false
-        }
-      ],
-      "group": "eda"
     },
     {
       "id": "ml-foundations-algo-duplicate",
