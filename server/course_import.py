@@ -243,6 +243,9 @@ def build_course() -> dict:
         "practice": practice,
         "rubric": rubric,
         "documents": documents,
+        "document_links": {
+            "Interview Preparation Plan": "https://github.com/orelkrylatiy/personal-wiki/blob/main/01%20Projects/Career%20Offer/Interview%20Preparation%20Plan.md",
+        },
         "source_stats": {
             "days": len(lessons),
             "roadmap_tasks": sum(len(lesson_item["tasks"]) for lesson_item in lessons),

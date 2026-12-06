@@ -4,16 +4,13 @@ import { loginAsOwner } from "./helpers.js";
 test.beforeEach(async ({ page }) => { await loginAsOwner(page); });
 
 test("source documents retain links and practice chat gets its own context", async ({ page }) => {
-  await page.goto("/");
-  await page.locator(".nav-item").filter({ hasText: "Библиотека" }).click();
+  await page.goto("/#/system-analyst/knowledge/sa-roadmap");
   await expect(page.locator(".document-reader")).toContainText("30-day Interview Intensive");
   const internal = page.locator('.document-reader a[href^="#workspace-doc/sa-practice-lab"]').first();
   await expect(internal).toBeVisible();
   await internal.click();
-  await expect(page.locator(".document-tabs button.active")).toContainText("SA Practice Lab");
-  await page.locator(".document-tabs button").first().click();
-  const docs = page.locator(".document-tabs button");
-  await docs.nth(1).click();
+  await expect(page).toHaveURL(/knowledge\/sa-practice-lab/);
+  await expect(page.locator(".page-title")).toContainText("SA Practice Lab");
   await expect(page.locator(".document-reader")).toContainText("Order Management");
   await page.locator(".document-reader").getByRole("button", { name:"Обсудить документ" }).click();
   await expect(page.locator(".context")).toContainText("SA Practice Lab");
@@ -41,7 +38,7 @@ test("source documents retain links and practice chat gets its own context", asy
   });
   await page.getByRole("button", { name: "Отправить" }).click();
   await expect(page.locator(".message.assistant")).toContainText("Сначала выдели акторов.");
-  await page.locator(".task .icon").first().click();
+  await page.getByRole("button",{name:"Discuss task"}).first().click();
   await expect(page.locator(".messages .message")).toHaveCount(0);
 });
 

@@ -3,9 +3,25 @@
 The learning platform is **content-as-code**. Runtime user state belongs to SQLite,
 while courses and source documents belong to Git. These must never be mixed.
 
+## Authoring and publishing
+
+The canonical source is the [content branch](https://github.com/orelkrylatiy/edu-platform/tree/content), not main. The application pins a reviewed commit in `content.lock`; CI and manual deploy materialize only the public courses and SA sources. Drafts never enter the runtime.
+
+```sh
+git fetch origin
+git worktree add ../edu-materials content
+# edit ../edu-materials/content/courses/<slug>.json, commit on content
+# after review, update content.lock in the application branch to the full content commit SHA
+python scripts/materialize_content.py
+python -m scripts.validate_courses
+pytest
+```
+
+If no local content branch exists, use `git worktree add -b content ../edu-materials origin/content`. The materializer replaces only generated public directories, preserving `content/private`. Do not edit those generated copies. The pinned revision changes only via review/PR; content commits alone do not deploy. A plain Git checkout needs materialization before running tests, Uvicorn or Docker.
+
 ## Standard course manifest
 
-Add `content/courses/<slug>.json`. The loader validates unique IDs across
+Add `content/courses/<slug>.json` in the content worktree. The loader validates unique IDs across
 courses, lessons, practice activities, documents, and tasks. Example:
 
 ```json
@@ -93,7 +109,7 @@ private Wiki files, contacts, personal work history or vault exports.**
 `server/course_import.py` builds the platform course from these sources on
 each content request. The original `content/courses/system-analyst.json` is
 a **legacy fallback demo** only when the source documents are absent.
-The loader gives precedence to `content/private/system-analyst.json` for a
+The manifest opts into `source_adapter: system-analyst-v1`; generic courses do not depend on filenames or this adapter. The loader gives precedence to `content/private/system-analyst.json` for a
 private override. Avoid editing both the public fallback and source files.
 
 The adapter enforces 30 days, 119 roadmap checkboxes, 13 source Practice Lab
@@ -110,8 +126,7 @@ planned data migration. Practice IDs are based on section titles.
 
 ## Updating from the private Wiki
 
-Edit the Markdown source files directly in this project, or synchronize
-the three exact files explicitly:
+Edit the Markdown sources in the content worktree, or synchronize the three exact files explicitly into a materialized local working copy:
 
 ```sh
 python -m scripts.sync_system_analyst /path/to/ObsidianVault
@@ -122,12 +137,10 @@ pytest tests/test_course_import.py
 
 The first command is a read-only validation/diff summary. `--apply`
 explicitly overwrites the three public course copies. **Inspect the diff**
-before committing and confirm that the new text is safe to publish in a
-public GitHub repository. The source adapter fails on unexpected structural
+before copying the reviewed files into the content worktree and committing there. Do not commit generated copies on main. Confirm that the new text is safe to publish in a public GitHub repository. Reset personal checked boxes before publishing. The source adapter fails on unexpected structural
 changes rather than silently dropping content.
 
-Only the known three document names are resolvable as in-app Obsidian
-links. The roadmap's `[[Interview Preparation Plan]]` link goes back to
+Any document title or ID in the current course is resolvable as an in-app Obsidian link. Optional `document_links` maps external Wiki titles to HTTP(S) URLs. The SA adapter declares the roadmap's `[[Interview Preparation Plan]]` link goes back to
 your **private** Wiki and requires your GitHub authorization; its content
 is not copied. External HTTP links are untouched. In-app source documents
 render headings, GFM tables, links and collapsible `<details>` hints.
@@ -145,3 +158,5 @@ The full course is substantial source material, not a claim that every lesson
 has been independently pedagogically validated. Editing the curriculum or
 adding learning exercises should preserve its original framing and be clearly
 labelled as additional material.
+
+The runtime's v1 structure is fixed: ordered lessons, Markdown and tasks, optional practice/documents/rubric. It is not a generic block editor; new interactive types require code. The optional `default_enrollment: true` flag selects the initial owner course only when no enrollment exists. Course-specific practice introductions can be supplied as `practice_description`; document references remain available through in-lesson links without a separate library sidebar.

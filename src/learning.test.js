@@ -40,3 +40,5 @@ test("month navigation never skips February after January 31", () => {
   assert.equal(next.getMonth(),1);
   assert.equal(next.getDate(),1);
 });
+
+test("timer cannot display more than its starting remainder", () => { assert.equal(remaining({end: 10000,left: 5}, 4500), 5); });

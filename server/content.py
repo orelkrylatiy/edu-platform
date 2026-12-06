@@ -5,6 +5,8 @@ from pathlib import Path
 from .course_import import SOURCES, build_course
 
 ROOT = Path(__file__).resolve().parents[1]
+# Special importers are opt-in content adapters, not course-name checks.
+SOURCE_ADAPTERS = {"system-analyst-v1": (build_course, lambda: (SOURCES / "roadmap.md").exists())}
 
 
 def validate_course(course: dict, seen: set[str]) -> None:
@@ -44,13 +46,19 @@ def load_courses(public_only: bool = False) -> list[dict]:
     courses = []
     seen = set()
     for name, path in sorted(catalog.items()):
-        if name == "system-analyst.json" and (SOURCES / "roadmap.md").exists():
-            if name in private:
-                course = json.loads(path.read_text(encoding="utf-8"))
-            else:
-                course = build_course()
-        else:
-            course = json.loads(path.read_text(encoding="utf-8"))
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        course = manifest
+        adapter_name = manifest.get("source_adapter")
+        if adapter_name and name not in private:
+            if adapter_name not in SOURCE_ADAPTERS:
+                raise ValueError(f"Unknown source adapter: {adapter_name}")
+            build, available = SOURCE_ADAPTERS[adapter_name]
+            if available():
+                course = build()
+                if course["id"] != manifest["id"]:
+                    raise ValueError("Source adapter returned a different course ID")
+        if manifest.get("default_enrollment") is True:
+            course["default_enrollment"] = True
         validate_course(course, seen)
         courses.append(course)
     return courses

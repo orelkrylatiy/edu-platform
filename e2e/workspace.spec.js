@@ -17,8 +17,7 @@ test("course, notes, timer, theme and mobile navigation", async ({ page }) => {
   await note.fill("My persistent note");
   await expect(page.locator(".note-card").getByText("Сохранено", { exact: true })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("heading", { name: /Учёба — это/ })).toBeVisible();
-  await page.getByRole("button", { name: /01.*диагностика/i }).click();
+  await expect(page.getByRole("heading", { name: /диагностика/i })).toBeVisible();
   await expect(page.getByRole("checkbox").first()).toBeChecked();
   await expect(page.getByRole("textbox", { name: "Мысли, выводы, вопросы" })).toHaveValue("My persistent note");
   await page.getByRole("button", { name: "Сменить тему" }).click();
@@ -43,7 +42,7 @@ test("course, notes, timer, theme and mobile navigation", async ({ page }) => {
   await expect(page.locator(".active-day")).toHaveCount(1);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
-  await expect(page.getByRole("heading", { name: /Учёба — это/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Активность" })).toBeVisible();
   await expect(page.locator(".sidebar")).toHaveCount(0);
   await page.getByRole("button", { name: "Навигация" }).click();
   await expect(page.locator(".sidebar")).toBeVisible();
@@ -78,9 +77,7 @@ test("mentor panels resize, collapse and start isolated chat sessions", async ({
   await navHandle.focus();
   await navHandle.press("ArrowRight");
   expect((await page.locator(".sidebar").boundingBox()).width).toBeGreaterThan(navBefore);
-  await page.getByRole("button", { name: "Интервью", exact: true }).hover();
-  await expect(page.getByRole("tooltip")).toContainText("без подсказок");
-  await page.getByRole("button", { name: "Интервью", exact: true }).click();
+  await expect(chat.locator(".chat-modes")).toHaveCount(0);
   const requests = [];
   await page.route("**/api/chat", async (route) => {
     const body = route.request().postDataJSON();
@@ -102,6 +99,7 @@ test("mentor panels resize, collapse and start isolated chat sessions", async ({
   await expect(input).toHaveValue("Второй вопрос");
   await chat.getByRole("button", { name: "Отправить" }).click();
   await expect(chat.getByText("Второй вопрос", { exact: true })).toBeVisible();
+  expect(requests[0].mode).toBe("tutor");
   expect(requests[0].session_id).toBeNull();
   expect(requests[1].session_id).toMatch(/^[a-f0-9-]{36}$/);
   await chat.getByRole("combobox", { name: "Сессия чата" }).selectOption("");
@@ -110,10 +108,43 @@ test("mentor panels resize, collapse and start isolated chat sessions", async ({
   await expect(chat).toHaveCount(0);
   await page.getByRole("button", { name: "Открыть AI-чат" }).click();
   await expect(chat.getByText("Первый вопрос", { exact: true })).toBeVisible();
+  await chat.getByRole("button", {name:"История", exact:true}).click();
+  await expect(chat.locator(".history-item").filter({hasText:"Первый вопрос"})).toBeVisible();
+  await chat.getByRole("button", {name:"Чат", exact:true}).click();
   const savedChatWidth = (await chat.boundingBox()).width;
   const savedNavWidth = (await page.locator(".sidebar").boundingBox()).width;
   await page.reload();
   await page.getByRole("button", { name: "Открыть AI-чат" }).click();
   expect((await chat.boundingBox()).width).toBe(savedChatWidth);
   expect((await page.locator(".sidebar").boundingBox()).width).toBe(savedNavWidth);
+});
+
+
+test("course selection, notes, deep links, and 90-minute timer", async ({page}) => {
+  await page.goto("/");
+  await page.getByRole("button", {name:"Аккаунт"}).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", {name:"Все курсы",exact:true}).click();
+  const card = page.locator(".catalog-card").filter({hasText:"Frontend Engineering"});
+  await card.getByRole("button").click();
+  await expect(page.locator(".sidebar .workspace-course-switch")).toHaveValue("frontend");
+  await expect(page.locator(".nav-item").filter({hasText:"Практикум"})).toHaveCount(0);
+  await expect(page.locator(".sidebar")).not.toContainText("SA Practice Lab");
+  await page.locator(".lessons .lesson-link").first().click();
+  await expect(page).toHaveURL(/#\/frontend\/lesson\//);
+  const note = page.getByRole("textbox",{name:"Мысли, выводы, вопросы"});
+  await note.fill("A course-specific note");
+  await expect(page.locator(".note-card").getByText("Сохранено",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Материалы",exact:true}).click();
+  await expect(page.locator(".compact-note")).toContainText("A course-specific note");
+  await page.goBack();
+  await expect(note).toHaveValue("A course-specific note");
+  await page.getByRole("button",{name:"Фокус",exact:true}).click();
+  await page.getByLabel("Focus or break duration").selectOption("5400");
+  await page.getByRole("button",{name:"Start",exact:true}).click();
+  await expect(page.locator(".focus-time")).not.toHaveText("90:01");
+  await page.getByRole("button",{name:"Отменить сессию"}).click();
+  await page.getByRole("button",{name:"Отменить без сохранения"}).click();
+  await expect(page.locator(".focus-time")).toHaveText("90:00");
+  await page.getByRole("combobox",{name:"Активный курс"}).selectOption("system-analyst");
 });

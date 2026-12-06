@@ -76,3 +76,7 @@ so no link or explanatory note is omitted from the structured view.
   Editorial correctness is separate from faithful technical import.
 - The public repository intentionally exposes only the selected educational
   documents. Inspect new sync diffs before publishing.
+
+## Course-focused workspace
+
+The account dialog contains appearance, provider, course selection and competencies. Notes are saved under course/lesson IDs; skill comments have their own account-scoped `skill_note` record. The sidebar lists the active course only. Hash routes identify course, lesson, task and individual reference, and support browser Back/Forward. The mentor uses the active course, lesson/task or reference; general chat is course-scoped. The history tab retains older role-specific sessions as read-only archives. Existing learner records and IDs remain unchanged.

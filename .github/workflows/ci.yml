@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/materialize_content.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -24,6 +25,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/materialize_content.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -36,6 +38,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/materialize_content.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -56,6 +59,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/materialize_content.py
       - run: docker build -t learning-workspace:smoke .
       - name: Start container and validate API content
         run: |

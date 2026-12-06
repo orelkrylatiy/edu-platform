@@ -189,3 +189,24 @@ def test_chat_sessions_are_isolated_and_legacy_history_is_preserved(monkeypatch,
     assert client.post(
         "/api/chat", **kw, json={**payload, "session_id": "invalid", "text": "No"}
     ).status_code == 422
+
+
+def test_general_course_chat_and_skill_notes(monkeypatch, tmp_path):
+    monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
+    monkeypatch.setattr(module, "store", Store(tmp_path / "db.sqlite"))
+    client = TestClient(module.app)
+    kw = {"auth": ("learner", "test-password"), "headers": {"X-Workspace": "1"}}
+    assert client.post("/api/enrollments/frontend", **kw).status_code == 200
+    assert client.put("/api/state/note/frontend", **kw, json={"value": "course notes"}).status_code == 200
+    assert client.put("/api/state/skill_note/frontend:React", **kw, json={"value": "Needs practice"}).status_code == 200
+    assert client.put("/api/state/skill/frontend:React", **kw, json={"value": None}).status_code == 200
+
+    def fake(provider, messages):
+        assert "Frontend Engineering" in messages[1]["content"]
+        assert "course notes" in messages[1]["content"]
+        return "Reply", provider
+
+    monkeypatch.setattr(module, "generate", fake)
+    assert client.post("/api/chat", **kw, json={"course_id": "frontend", "text": "Help"}).status_code == 200
+    assert len(module.store.get("chat", "frontend:tutor")) == 2
+    assert client.post("/api/chat", **kw, json={"course_id": "frontend", "lesson_id": "sa-01", "text": "Help"}).status_code == 404
