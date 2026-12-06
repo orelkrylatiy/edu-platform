@@ -58,6 +58,7 @@ def auth(user: dict | None = Depends(optional_user)):
     if user is None:
         raise HTTPException(401, "Authentication required",
                             headers={"WWW-Authenticate": "Basic"})
+    ensure_default_enrollment(user)
     return user
 
 
@@ -73,7 +74,16 @@ def visible_courses(user: dict | None = None):
     return load_courses(public_only=not user or user["role"] != "owner")
 
 
+def ensure_default_enrollment(user: dict):
+    if user["role"] == "owner" and not store.enrollments(user["id"]):
+        default = next((course for course in load_courses(public_only=True)
+                        if course.get("default_enrollment") is True), None)
+        if default:
+            store.enroll(user["id"], default["id"])
+
+
 def auth_payload(user: dict):
+    ensure_default_enrollment(user)
     return {"user": user_view(user), "enrollments": store.enrollments(user["id"])}
 
 

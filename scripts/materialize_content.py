@@ -23,7 +23,11 @@ def main() -> None:
         ["git", "-C", str(ROOT), "cat-file", "-e", revision + "^{commit}"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
     ).returncode:
-        git("fetch", "--no-tags", "origin", revision)
+        try:
+            git("fetch", "--no-tags", "origin", revision)
+        except subprocess.CalledProcessError:
+            # GitLab mirrors may not mirror the independent content branch.
+            git("fetch", "--no-tags", "https://github.com/orelkrylatiy/edu-platform.git", revision)
     archive = git("archive", revision, *PUBLIC)
     with tempfile.TemporaryDirectory(dir=ROOT) as folder:
         stage = Path(folder)

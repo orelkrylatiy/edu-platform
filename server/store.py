@@ -116,11 +116,6 @@ class Store:
                             "INSERT INTO schema_meta(key,value) "
                             "VALUES('legacy_records_migrated','1')"
                         )
-                    db.execute(
-                        "INSERT OR IGNORE INTO enrollments(user_id,course_id,created_at) "
-                        "VALUES(?,'system-analyst',?)",
-                        (user_id, int(time.time())),
-                    )
                 db.commit()
                 self._initialized = True
             except Exception:
