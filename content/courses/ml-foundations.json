@@ -1,7 +1,7 @@
 {
   "id": "ml-foundations",
-  "title": "ML Engineer — этап 1. Фундамент",
-  "description": "Начальный уровень · 80 часов · Python, SQL, математика, статистика, алгоритмы и самостоятельный анализ данных. Без отдельной диагностики.",
+  "title": "ML Engineer — этап 1. База Data (62 ч + факультатив)",
+  "description": "Основная программа 62 часа: Python 24, SQL 14, статистика 10, Git+EDA 14. Дополнительно 18 часов: математика, алгоритмы, mock. Обучение и диагностика ученика не проведены.",
   "skills": [
     "Python",
     "SQL",
@@ -12,10 +12,10 @@
     "Git",
     "Алгоритмы"
   ],
-  "content_version": 1,
-  "provenance": "AI-assisted; reviewed:false; адаптация согласованного маршрута из открытых источников; закрытые материалы не скопированы",
+  "content_version": 2,
+  "provenance": "AI-assisted editorial revision 2026-12-06. Яндекс Python, Karpov SQL, Stepik 76, Pro Git, mlcourse.ai. Отбор мини-проверок, сроков и отчетов — авторская адаптация, reviewed:false.",
   "reviewed": false,
-  "overview": "80 часов. Начинаем с Python; параллельно выполняем SQL, алгоритмы и проверки. Подробный порядок, границы и бюджет: [[Как проходить курс]].",
+  "overview": "**Обязательное ядро: 62 ч, 12 рапортов.** Python 24, SQL 14, статистика 10, Git+EDA 14. **Дополнительно 18 ч:** математика/алгоритмы/mock. [[Как проходить курс]].",
   "lessons": [
     {
       "id": "ml-foundations-py-21",
@@ -1010,228 +1010,47 @@
   ],
   "practice": [
     {
-      "id": "ml-foundations-algo-duplicate",
-      "title": "Contains Duplicate",
-      "module": "Алгоритмы",
+      "id": "ml-foundations-git-basics",
+      "title": "Git: репозиторий и подготовка EDA-проекта",
+      "module": "Git и работа с данными",
+      "group": "lab",
       "kind": "practice",
-      "minutes": 60,
-      "body": "## Навык\nМножества.\n\n## Формат\nОригинальная задача [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "minutes": 240,
+      "body": "## Первоисточник\n[Pro Git, русская версия, главы 2.1–2.5 и 3.1–3.3](https://git-scm.com/book/ru/v2).\n\n## Наша практика\nСоздать публичный учебный репозиторий с README, .gitignore, зависимостями и веткой feature/eda. Сделать минимум 3 осмысленных коммита, слить ветку, показать git log. Описать запуск ноутбука по Adult Dataset. Не добавлять секреты или приватные данные.",
       "tasks": [
         {
-          "id": "ml-foundations-algo-duplicate-cases",
+          "id": "ml-foundations-git-basics-read",
+          "type": "theory",
+          "optional": false,
+          "text": "Прочитать [Pro Git, главы 2.1–2.5 и 3.1–3.3](https://git-scm.com/book/ru/v2) по коммитам, веткам и merge."
+        },
+        {
+          "id": "ml-foundations-git-basics-code",
           "type": "practice",
-          "text": "Открыть [Contains Duplicate](https://neetcode.io/problems/duplicate-integer) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": false
+          "optional": false,
+          "text": "Создать репозиторий, README, .gitignore, ветку feature/eda; сделать 3 осмысленных коммита и merge. Сохранить git log."
         },
         {
-          "id": "ml-foundations-algo-duplicate-approach",
+          "id": "ml-foundations-git-basics-check",
           "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": false
+          "optional": false,
+          "text": "Проверить воспроизведение ноутбука по README; объяснить git status/log/branch/merge и показать отсутствие секретов."
         },
         {
-          "id": "ml-foundations-algo-duplicate-solve",
-          "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-duplicate-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
-          "optional": false
-        }
-      ],
-      "group": "algorithms"
-    },
-    {
-      "id": "ml-foundations-algo-anagram",
-      "title": "Valid Anagram",
-      "module": "Алгоритмы",
-      "kind": "practice",
-      "minutes": 60,
-      "body": "## Навык\nСловари и частоты.\n\n## Формат\nОригинальная задача [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
-      "tasks": [
-        {
-          "id": "ml-foundations-algo-anagram-cases",
-          "type": "practice",
-          "text": "Открыть [Valid Anagram](https://neetcode.io/problems/is-anagram) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-anagram-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-anagram-solve",
-          "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-anagram-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
-          "optional": false
-        }
-      ],
-      "group": "algorithms"
-    },
-    {
-      "id": "ml-foundations-algo-two-sum",
-      "title": "Two Sum",
-      "module": "Алгоритмы",
-      "kind": "practice",
-      "minutes": 60,
-      "body": "## Навык\nHash Map.\n\n## Формат\nОригинальная задача [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
-      "tasks": [
-        {
-          "id": "ml-foundations-algo-two-sum-cases",
-          "type": "practice",
-          "text": "Открыть [Two Sum](https://neetcode.io/problems/two-integer-sum) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-two-sum-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-two-sum-solve",
-          "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-two-sum-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
-          "optional": false
-        }
-      ],
-      "group": "algorithms"
-    },
-    {
-      "id": "ml-foundations-algo-palindrome",
-      "title": "Valid Palindrome",
-      "module": "Алгоритмы",
-      "kind": "practice",
-      "minutes": 60,
-      "body": "## Навык\nTwo Pointers.\n\n## Формат\nОригинальная задача [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
-      "tasks": [
-        {
-          "id": "ml-foundations-algo-palindrome-cases",
-          "type": "practice",
-          "text": "Открыть [Valid Palindrome](https://neetcode.io/problems/is-palindrome) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-palindrome-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-palindrome-solve",
-          "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-palindrome-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
-          "optional": false
-        }
-      ],
-      "group": "algorithms"
-    },
-    {
-      "id": "ml-foundations-algo-parentheses",
-      "title": "Valid Parentheses",
-      "module": "Алгоритмы",
-      "kind": "practice",
-      "minutes": 60,
-      "body": "## Навык\nStack.\n\n## Формат\nОригинальная задача [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
-      "tasks": [
-        {
-          "id": "ml-foundations-algo-parentheses-cases",
-          "type": "practice",
-          "text": "Открыть [Valid Parentheses](https://neetcode.io/problems/validate-parentheses) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-parentheses-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-parentheses-solve",
-          "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-parentheses-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
-          "optional": false
-        }
-      ],
-      "group": "algorithms"
-    },
-    {
-      "id": "ml-foundations-algo-binary",
-      "title": "Binary Search",
-      "module": "Алгоритмы",
-      "kind": "practice",
-      "minutes": 60,
-      "body": "## Навык\nБинарный поиск.\n\n## Формат\nОригинальная задача [NeetCode: Binary Search](https://neetcode.io/problems/binary-search). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
-      "tasks": [
-        {
-          "id": "ml-foundations-algo-binary-cases",
-          "type": "practice",
-          "text": "Открыть [Binary Search](https://neetcode.io/problems/binary-search) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-binary-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-binary-solve",
-          "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-binary-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-algo-binary-report",
+          "id": "ml-foundations-git-basics-report",
           "type": "gate",
-          "text": "Рапорт №11: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
-          "optional": false
+          "optional": false,
+          "text": "Рапорт №11: ссылка на репозиторий, ветку, 3 коммита, merge, README и исправленные замечания."
         }
-      ],
-      "group": "algorithms"
+      ]
     },
     {
       "id": "ml-foundations-adult-eda",
-      "title": "Итоговое ДЗ: Adult Dataset",
+      "title": "Итоговый EDA-проект: Adult Dataset (mlcourse.ai)",
       "module": "Git и работа с данными",
       "kind": "practice",
       "minutes": 600,
-      "body": "## Результат\nСамостоятельно выполненное открытое [Assignment #1 (demo)](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) курса [mlcourse.ai](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html). Автор — Юрий Кашницкий (Yorko); работаем по оригинальным условиям, текст и готовые решения не копируем. Репозиторий курса: [GitHub](https://github.com/Yorko/mlcourse.ai).\n\n## Порядок\n1. Пройти нужный раздел статьи об операциях pandas — ориентир 2 часа.\n2. Выполнить все десять вопросов исходного задания, пользуясь его ноутбуком и датасетом — ориентир 7 часов.\n3. Сохранить код и README в Git, подготовить рапорт — ориентир 1 час.\n\nНе читать вкладку Solution до попытки. В конце уметь объяснить выбор фильтров, группировок и знаменателей долей. Это открытая работа на замену недоступной закрытой практике, а не копия задания какого-либо ментора.",
+      "body": "## Оригинальное открытое задание\n[mlcourse.ai — Demo Assignment №1, Exploratory Data Analysis with Pandas](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html). [Теория Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html).\n\nАвторская лицензия исходного материала — CC BY-NC-SA 4.0. Это открытая практика pandas, **не закрытое ДЗ ментора**.\n\n## Результат\nСамостоятельно ответить на 10 исходных вопросов, сохранить воспроизводимый ноутбук, README, 3–5 выводов и ограничения. Готовое решение до сдачи не использовать.",
       "tasks": [
         {
           "id": "ml-foundations-adult-eda-prepare",
@@ -1296,7 +1115,7 @@
         {
           "id": "ml-foundations-adult-eda-git",
           "type": "practice",
-          "text": "Сохранить самостоятельно заполненный ноутбук и README с источником, способом запуска и выводами в Git-репозитории: commit и push. Не добавлять исходные персональные данные или секреты.",
+          "text": "Выполнить [оригинальное задание mlcourse.ai](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html); сохранить самостоятельно написанный ноутбук, README с источником/запуском и 3–5 выводов; минимум 3 осмысленных коммита, branch→merge.",
           "optional": false
         },
         {
@@ -1309,24 +1128,240 @@
       "group": "eda"
     },
     {
+      "id": "ml-foundations-algo-duplicate",
+      "title": "Contains Duplicate",
+      "module": "Факультатив — алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nМножества.\n\n## Формат\nОригинальная задача [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-duplicate-cases",
+          "type": "practice",
+          "text": "Открыть [Contains Duplicate](https://neetcode.io/problems/duplicate-integer) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-duplicate-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-duplicate-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-duplicate-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": true
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-anagram",
+      "title": "Valid Anagram",
+      "module": "Факультатив — алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nСловари и частоты.\n\n## Формат\nОригинальная задача [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-anagram-cases",
+          "type": "practice",
+          "text": "Открыть [Valid Anagram](https://neetcode.io/problems/is-anagram) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-anagram-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-anagram-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-anagram-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": true
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-two-sum",
+      "title": "Two Sum",
+      "module": "Факультатив — алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nHash Map.\n\n## Формат\nОригинальная задача [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-two-sum-cases",
+          "type": "practice",
+          "text": "Открыть [Two Sum](https://neetcode.io/problems/two-integer-sum) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-two-sum-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-two-sum-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-two-sum-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": true
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-palindrome",
+      "title": "Valid Palindrome",
+      "module": "Факультатив — алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nTwo Pointers.\n\n## Формат\nОригинальная задача [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-palindrome-cases",
+          "type": "practice",
+          "text": "Открыть [Valid Palindrome](https://neetcode.io/problems/is-palindrome) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-palindrome-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-palindrome-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-palindrome-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": true
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-parentheses",
+      "title": "Valid Parentheses",
+      "module": "Факультатив — алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nStack.\n\n## Формат\nОригинальная задача [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-parentheses-cases",
+          "type": "practice",
+          "text": "Открыть [Valid Parentheses](https://neetcode.io/problems/validate-parentheses) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-parentheses-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-parentheses-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-parentheses-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": true
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-binary",
+      "title": "Binary Search",
+      "module": "Факультатив — алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nБинарный поиск.\n\n## Формат\nОригинальная задача [NeetCode: Binary Search](https://neetcode.io/problems/binary-search). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-binary-cases",
+          "type": "practice",
+          "text": "Открыть [Binary Search](https://neetcode.io/problems/binary-search) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-binary-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-binary-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-binary-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-algo-binary-report",
+          "type": "gate",
+          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
+          "optional": true
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
       "id": "ml-foundations-mock-python",
       "title": "Mock №1: Python и алгоритмы",
-      "module": "Ревью и mock",
+      "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 30,
-      "body": "**Когда:** После функций.\n\n## Проверка\nТипы и коллекции, передача аргументов, чтение кода; повтор одного уже выполненного алгоритмического задания без подсказок.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После функций.\n\n## Проверка\nТипы и коллекции, передача аргументов, чтение кода; повтор одного уже выполненного алгоритмического задания без подсказок.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
       "tasks": [
         {
           "id": "ml-foundations-mock-python-attempt",
           "type": "assessment",
           "text": "Пройти проверку: Типы и коллекции, передача аргументов, чтение кода; повтор одного уже выполненного алгоритмического задания без подсказок.",
-          "optional": false
+          "optional": true
         },
         {
           "id": "ml-foundations-mock-python-feedback",
           "type": "gate",
-          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
-          "optional": false
+          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
+          "optional": true
         }
       ],
       "group": "mock"
@@ -1334,22 +1369,22 @@
     {
       "id": "ml-foundations-mock-sql",
       "title": "Mock №2: SQL",
-      "module": "Ревью и mock",
+      "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 30,
-      "body": "**Когда:** После SQL.\n\n## Проверка\nФильтрация, агрегации, GROUP BY/HAVING, JOIN и подзапросы; объяснение сохраненного запроса.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После SQL.\n\n## Проверка\nФильтрация, агрегации, GROUP BY/HAVING, JOIN и подзапросы; объяснение сохраненного запроса.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
       "tasks": [
         {
           "id": "ml-foundations-mock-sql-attempt",
           "type": "assessment",
           "text": "Пройти проверку: Фильтрация, агрегации, GROUP BY/HAVING, JOIN и подзапросы; объяснение сохраненного запроса.",
-          "optional": false
+          "optional": true
         },
         {
           "id": "ml-foundations-mock-sql-feedback",
           "type": "gate",
-          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
-          "optional": false
+          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
+          "optional": true
         }
       ],
       "group": "mock"
@@ -1357,22 +1392,22 @@
     {
       "id": "ml-foundations-mock-pandas",
       "title": "Mock №3: работа с данными",
-      "module": "Ревью и mock",
+      "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 30,
-      "body": "**Когда:** После pandas.\n\n## Проверка\nФорма массивов, индексация, фильтры, groupby, пропуски; объяснение ранее написанного кода.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После pandas.\n\n## Проверка\nФорма массивов, индексация, фильтры, groupby, пропуски; объяснение ранее написанного кода.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
       "tasks": [
         {
           "id": "ml-foundations-mock-pandas-attempt",
           "type": "assessment",
           "text": "Пройти проверку: Форма массивов, индексация, фильтры, groupby, пропуски; объяснение ранее написанного кода.",
-          "optional": false
+          "optional": true
         },
         {
           "id": "ml-foundations-mock-pandas-feedback",
           "type": "gate",
-          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
-          "optional": false
+          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
+          "optional": true
         }
       ],
       "group": "mock"
@@ -1380,22 +1415,22 @@
     {
       "id": "ml-foundations-mock-final",
       "title": "Mock №4: итоговая защита",
-      "module": "Ревью и mock",
+      "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 60,
-      "body": "**Когда:** После Adult Dataset и остальных блоков.\n\n## Проверка\nPython, SQL, математика, статистика и защита всех ответов Adult Dataset: ход вычислений, результаты и ограничения.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После Adult Dataset и остальных блоков.\n\n## Проверка\nPython, SQL, математика, статистика и защита всех ответов Adult Dataset: ход вычислений, результаты и ограничения.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
       "tasks": [
         {
           "id": "ml-foundations-mock-final-attempt",
           "type": "assessment",
           "text": "Пройти проверку: Python, SQL, математика, статистика и защита всех ответов Adult Dataset: ход вычислений, результаты и ограничения.",
-          "optional": false
+          "optional": true
         },
         {
           "id": "ml-foundations-mock-final-feedback",
           "type": "gate",
-          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
-          "optional": false
+          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
+          "optional": true
         }
       ],
       "group": "mock"
@@ -1403,22 +1438,22 @@
     {
       "id": "ml-foundations-mock-reserve",
       "title": "Резерв: повторная проверка",
-      "module": "Ревью и mock",
+      "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 90,
-      "body": "**Когда:** После замечаний.\n\n## Проверка\nИсправить замечания предыдущих ревью и mock; повторно защитить неусвоенные пункты. Не добавлять новые темы.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После замечаний.\n\n## Проверка\nИсправить замечания предыдущих ревью и mock; повторно защитить неусвоенные пункты. Не добавлять новые темы.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
       "tasks": [
         {
           "id": "ml-foundations-mock-reserve-attempt",
           "type": "assessment",
           "text": "Пройти проверку: Исправить замечания предыдущих ревью и mock; повторно защитить неусвоенные пункты. Не добавлять новые темы.",
-          "optional": false
+          "optional": true
         },
         {
           "id": "ml-foundations-mock-reserve-feedback",
           "type": "gate",
-          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
-          "optional": false
+          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
+          "optional": true
         }
       ],
       "group": "mock"
