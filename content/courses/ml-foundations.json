@@ -1,0 +1,1430 @@
+{
+  "id": "ml-foundations",
+  "title": "ML Engineer — этап 1. Фундамент",
+  "description": "Начальный уровень · 80 часов · Python, SQL, математика, статистика, алгоритмы и самостоятельный анализ данных. Без отдельной диагностики.",
+  "skills": [
+    "Python",
+    "SQL",
+    "NumPy",
+    "pandas",
+    "Математика",
+    "Статистика",
+    "Git",
+    "Алгоритмы"
+  ],
+  "content_version": 1,
+  "provenance": "AI-assisted; reviewed:false; адаптация согласованного маршрута из открытых источников; закрытые материалы не скопированы",
+  "reviewed": false,
+  "overview": "80 часов. Начинаем с Python; параллельно выполняем SQL, алгоритмы и проверки. Подробный порядок, границы и бюджет: [[Как проходить курс]].",
+  "lessons": [
+    {
+      "id": "ml-foundations-py-21",
+      "title": "2.1. Ввод, вывод, числа и строки",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 90,
+      "body": "## Что изучить\ninput(), print(), int, float, str; арифметика, преобразования типов и f-строки.\n\n**Короткий пример:** `int(\"12\") + 3` дает 15, а `\"12\" + \"3\"` дает строку `\"123\"`. `f\"{3.14159:.2f}\"` дает `\"3.14\"`.\n\n## Источник и практика\n[Яндекс Хендбук, глава 2.1](https://education.yandex.ru/handbook/python/article/vvod-i-vyvod-dannykh-operatsii-s-chislami-strokami-formatirovaniye) — читать именно этот параграф. Задачи: A–E (первые пять задач). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nРазличать число и строку, корректно читать вход, преобразовывать типы и форматировать вывод. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-21-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 2.1](https://education.yandex.ru/handbook/python/article/vvod-i-vyvod-dannykh-operatsii-s-chislami-strokami-formatirovaniye); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-21-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 2.1 в Хендбуке и самостоятельно решить A–E (первые пять задач). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-21-check",
+          "type": "assessment",
+          "text": "Различать число и строку, корректно читать вход, преобразовывать типы и форматировать вывод.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-22",
+      "title": "2.2. Условный оператор",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 75,
+      "body": "## Что изучить\nif, elif, else; сравнения, and/or/not, порядок проверки условий.\n\n**Короткий пример:** `x >= 0 and x < 10` проверяет диапазон от 0 до 9 включительно.\n\n## Источник и практика\n[Яндекс Хендбук, глава 2.2](https://education.yandex.ru/handbook/python/article/uslovnyy-operator) — читать именно этот параграф. Задачи: A–E (первые пять задач). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nОбъяснить, какая ветка сработает на граничных значениях. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-22-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 2.2](https://education.yandex.ru/handbook/python/article/uslovnyy-operator); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-22-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 2.2 в Хендбуке и самостоятельно решить A–E (первые пять задач). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-22-check",
+          "type": "assessment",
+          "text": "Объяснить, какая ветка сработает на граничных значениях.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-23",
+      "title": "2.3. Циклы",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 75,
+      "body": "## Что изучить\nfor, while, range, break, continue, накопление результата.\n\n**Короткий пример:** `list(range(2, 5))` содержит 2, 3, 4; верхняя граница не включается.\n\n## Источник и практика\n[Яндекс Хендбук, глава 2.3](https://education.yandex.ru/handbook/python/article/cikly) — читать именно этот параграф. Задачи: A–E (первые пять задач). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nНаписать цикл без лишнего прохода и объяснить его завершение. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-23-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 2.3](https://education.yandex.ru/handbook/python/article/cikly); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-23-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 2.3 в Хендбуке и самостоятельно решить A–E (первые пять задач). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-23-check",
+          "type": "assessment",
+          "text": "Написать цикл без лишнего прохода и объяснить его завершение.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-24",
+      "title": "2.4. Вложенные циклы",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 60,
+      "body": "## Что изучить\nВнешний и внутренний циклы, полный перебор, счетчики.\n\n**Короткий пример:** Два вложенных цикла по 3 и 4 значения выполняют тело 12 раз.\n\n## Источник и практика\n[Яндекс Хендбук, глава 2.4](https://education.yandex.ru/handbook/python/article/vlozhennye-cikly) — читать именно этот параграф. Задачи: A–C (первые три задачи). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nОбъяснить число итераций и результат перебора. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-24-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 2.4](https://education.yandex.ru/handbook/python/article/vlozhennye-cikly); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-24-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 2.4 в Хендбуке и самостоятельно решить A–C (первые три задачи). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-24-check",
+          "type": "assessment",
+          "text": "Объяснить число итераций и результат перебора.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-24-report",
+          "type": "gate",
+          "text": "Рапорт №1: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-31",
+      "title": "3.1. Строки, кортежи, списки",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 120,
+      "body": "## Что изучить\nИндексация, срезы, методы, изменяемость списков и неизменяемость строк/кортежей.\n\n**Короткий пример:** `[10, 20, 30][1:]` возвращает `[20, 30]`; индекс последнего элемента — `-1`.\n\n## Источник и практика\n[Яндекс Хендбук, глава 3.1](https://education.yandex.ru/handbook/python/article/stroki-kortezhi-spiski) — читать именно этот параграф. Задачи: A–E (первые пять задач). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nСамостоятельно извлекать, изменять и преобразовывать последовательности. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-31-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 3.1](https://education.yandex.ru/handbook/python/article/stroki-kortezhi-spiski); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-31-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 3.1 в Хендбуке и самостоятельно решить A–E (первые пять задач). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-31-check",
+          "type": "assessment",
+          "text": "Самостоятельно извлекать, изменять и преобразовывать последовательности.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-32",
+      "title": "3.2. Множества и словари",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 120,
+      "body": "## Что изучить\nset, dict, проверка принадлежности, уникальные значения, подсчет частот.\n\n**Короткий пример:** `set([1, 1, 2])` содержит два уникальных значения; `dict.get(key, 0)` задает значение по умолчанию.\n\n## Источник и практика\n[Яндекс Хендбук, глава 3.2](https://education.yandex.ru/handbook/python/article/mnozhestva-slovari) — читать именно этот параграф. Задачи: A–E (первые пять задач). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nВыбрать множество или словарь под поиск и группировку. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-32-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 3.2](https://education.yandex.ru/handbook/python/article/mnozhestva-slovari); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-32-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 3.2 в Хендбуке и самостоятельно решить A–E (первые пять задач). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-32-check",
+          "type": "assessment",
+          "text": "Выбрать множество или словарь под поиск и группировку.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-33",
+      "title": "3.3. Списочные выражения и память",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 90,
+      "body": "## Что изучить\nComprehensions, ссылки на объекты, поверхностное копирование коллекций.\n\n**Короткий пример:** `[x*x for x in range(3)]` дает `[0, 1, 4]`. Присваивание `b = a` не создает новый список.\n\n## Источник и практика\n[Яндекс Хендбук, глава 3.3](https://education.yandex.ru/handbook/python/article/spisochnye-vyrazheniya-model-pamyati-dlya-tipov-yazyka-python) — читать именно этот параграф. Задачи: A–D (первые четыре задачи). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nПреобразовывать коллекции и не путать ссылку с копией. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-33-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 3.3](https://education.yandex.ru/handbook/python/article/spisochnye-vyrazheniya-model-pamyati-dlya-tipov-yazyka-python); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-33-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 3.3 в Хендбуке и самостоятельно решить A–D (первые четыре задачи). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-33-check",
+          "type": "assessment",
+          "text": "Преобразовывать коллекции и не путать ссылку с копией.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-34",
+      "title": "3.4. Встроенные операции с коллекциями",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 90,
+      "body": "## Что изучить\nsum, min/max, sorted, enumerate, zip; чтение раздела 3.6 для повторения.\n\n**Короткий пример:** `list(zip([1, 2], [\"a\", \"b\"]))` дает пары `(1, \"a\")`, `(2, \"b\")`.\n\n## Источник и практика\n[Яндекс Хендбук, глава 3.4](https://education.yandex.ru/handbook/python/article/vstroennye-vozmozhnosti-po-rabote-s-kollekciyami) — читать именно этот параграф. Задачи: A–D (первые четыре задачи). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nФильтровать, группировать и преобразовывать данные без pandas. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-34-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 3.4](https://education.yandex.ru/handbook/python/article/vstroennye-vozmozhnosti-po-rabote-s-kollekciyami); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-34-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 3.4 в Хендбуке и самостоятельно решить A–D (первые четыре задачи). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-34-check",
+          "type": "assessment",
+          "text": "Фильтровать, группировать и преобразовывать данные без pandas.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-34-report",
+          "type": "gate",
+          "text": "Рапорт №2: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-41",
+      "title": "4.1. Функции и область видимости",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 150,
+      "body": "## Что изучить\ndef, параметры, return, локальные и внешние имена.\n\n**Короткий пример:** `def square(x): return x*x` возвращает значение, не печатая его.\n\n## Источник и практика\n[Яндекс Хендбук, глава 4.1](https://education.yandex.ru/handbook/python/article/funkcii-oblasti-vidimosti-peredacha-parametrov-v-funkcii) — читать именно этот параграф. Задачи: A–E (первые пять задач); T пропустить. Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nРазбивать задачу на функции, различать возврат и вывод. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-41-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 4.1](https://education.yandex.ru/handbook/python/article/funkcii-oblasti-vidimosti-peredacha-parametrov-v-funkcii); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-41-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 4.1 в Хендбуке и самостоятельно решить A–E (первые пять задач); T пропустить. Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-41-check",
+          "type": "assessment",
+          "text": "Разбивать задачу на функции, различать возврат и вывод.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-42",
+      "title": "4.2. Аргументы и лямбда-функции",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 150,
+      "body": "## Что изучить\nПозиционные и именованные аргументы, значения по умолчанию, args/kwargs, lambda.\n\n**Короткий пример:** `sorted([(1, 4), (2, 3)], key=lambda p: p[1])` сортирует пары по второму элементу.\n\n## Источник и практика\n[Яндекс Хендбук, глава 4.2](https://education.yandex.ru/handbook/python/article/pozicionnye-i-imenovannye-argumenty-funkcii-vysshih-poryadkov-lyambda-funkcii) — читать именно этот параграф. Задачи: A–E (первые пять задач); T пропустить. Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nОбъяснить передачу аргументов и применить функцию высшего порядка. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-42-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 4.2](https://education.yandex.ru/handbook/python/article/pozicionnye-i-imenovannye-argumenty-funkcii-vysshih-poryadkov-lyambda-funkcii); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-42-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 4.2 в Хендбуке и самостоятельно решить A–E (первые пять задач); T пропустить. Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-42-check",
+          "type": "assessment",
+          "text": "Объяснить передачу аргументов и применить функцию высшего порядка.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-42-report",
+          "type": "gate",
+          "text": "Рапорт №3: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-51",
+      "title": "5.1. Классы и методы",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 100,
+      "body": "## Что изучить\nКласс, экземпляр, self, конструктор, поля и методы.\n\n**Короткий пример:** `__init__` инициализирует экземпляр; `self` обозначает текущий объект.\n\n## Источник и практика\n[Яндекс Хендбук, глава 5.1](https://education.yandex.ru/handbook/python/article/obuektnaya-model-python-klassy-polya-i-metody) — читать именно этот параграф. Задачи: A–C (первые три задачи); G и H не нужны. Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nСоздать простой класс и объяснить разницу класса и экземпляра. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-51-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 5.1](https://education.yandex.ru/handbook/python/article/obuektnaya-model-python-klassy-polya-i-metody); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-51-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 5.1 в Хендбуке и самостоятельно решить A–C (первые три задачи); G и H не нужны. Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-51-check",
+          "type": "assessment",
+          "text": "Создать простой класс и объяснить разницу класса и экземпляра.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-52",
+      "title": "5.2. Наследование и переопределение",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 60,
+      "body": "## Что изучить\nБазовое наследование и переопределение методов.\n\n**Короткий пример:** Подкласс может переопределить метод родителя; `super()` позволяет обратиться к реализации родительского класса.\n\n## Источник и практика\n[Яндекс Хендбук, глава 5.2](https://education.yandex.ru/handbook/python/article/volshebnye-metody-pereopredelenie-metodov-nasledovanie) — читать именно этот параграф. Задачи: A. Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nОбъяснить, какой метод будет вызван у экземпляра подкласса. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-52-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 5.2](https://education.yandex.ru/handbook/python/article/volshebnye-metody-pereopredelenie-metodov-nasledovanie); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-52-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 5.2 в Хендбуке и самостоятельно решить A. Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-52-check",
+          "type": "assessment",
+          "text": "Объяснить, какой метод будет вызван у экземпляра подкласса.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-53",
+      "title": "5.3. Исключения и модули",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 80,
+      "body": "## Что изучить\ntry, except, else, finally, import; обработка предсказуемых ошибок.\n\n**Короткий пример:** `int(\"bad\")` вызывает ValueError; его можно обработать отдельной веткой except.\n\n## Источник и практика\n[Яндекс Хендбук, глава 5.3](https://education.yandex.ru/handbook/python/article/model-isklyuchenij-python-try-except-else-finally-moduli) — читать именно этот параграф. Задачи: A и B. Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nОбработать ожидаемое исключение и импортировать модуль. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-53-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 5.3](https://education.yandex.ru/handbook/python/article/model-isklyuchenij-python-try-except-else-finally-moduli); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-53-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 5.3 в Хендбуке и самостоятельно решить A и B. Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-53-check",
+          "type": "assessment",
+          "text": "Обработать ожидаемое исключение и импортировать модуль.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-53-report",
+          "type": "gate",
+          "text": "Рапорт №4: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-61",
+      "title": "6.1. NumPy",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 240,
+      "body": "## Что изучить\nМассивы ndarray, shape, индексация, векторизация и агрегации.\n\n**Короткий пример:** `np.array([1, 2, 3]) * 2` дает массив `[2, 4, 6]`, а не повтор списка.\n\n## Источник и практика\n[Яндекс Хендбук, глава 6.1](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy) — читать именно этот параграф. Задачи: A–E (первые пять задач). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nСоздавать и преобразовывать массивы, объяснять форму и агрегаты. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-61-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 6.1](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-61-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 6.1 в Хендбуке и самостоятельно решить A–E (первые пять задач). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-61-check",
+          "type": "assessment",
+          "text": "Создавать и преобразовывать массивы, объяснять форму и агрегаты.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-py-62",
+      "title": "6.2. pandas",
+      "module": "Python",
+      "kind": "day",
+      "minutes": 300,
+      "body": "## Что изучить\nSeries, DataFrame, read_csv, фильтрация, groupby, пропуски.\n\n**Короткий пример:** `df.groupby(\"category\")[\"amount\"].sum()` агрегирует суммы по категориям.\n\n## Источник и практика\n[Яндекс Хендбук, глава 6.2](https://education.yandex.ru/handbook/python/article/modul-pandas) — читать именно этот параграф. Задачи: A–E (первые пять задач). Это оригинальные задания курса, не новые задачи.\n\n## Критерий\nЗагрузить таблицу, отфильтровать строки, получить нужные статистики. Решения должны пройти проверку; при ошибке сначала отладить код самостоятельно.",
+      "tasks": [
+        {
+          "id": "ml-foundations-py-62-read",
+          "type": "theory",
+          "text": "Прочитать [параграф 6.2](https://education.yandex.ru/handbook/python/article/modul-pandas); разобрать указанные конструкции и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-62-solve",
+          "type": "practice",
+          "text": "Открыть задачи параграфа 6.2 в Хендбуке и самостоятельно решить A–E (первые пять задач). Отправить решения в оригинальную систему проверки; сохранить код и результаты. Если требуется вход, войти в учебную систему.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-62-check",
+          "type": "assessment",
+          "text": "Загрузить таблицу, отфильтровать строки, получить нужные статистики.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-62-report",
+          "type": "gate",
+          "text": "Рапорт №5: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-sql-intro",
+      "title": "Знакомство с продуктом",
+      "module": "SQL",
+      "kind": "day",
+      "minutes": 30,
+      "body": "## Что изучить\nПонять назначение таблиц, колонок и связи с продуктовой задачей.\n\n**Пример:** Таблица содержит строки наблюдений; колонка описывает одно свойство.\n\n## Материал\n[SQL-симулятор](https://karpov.courses/simulator-sql): зарегистрироваться при необходимости, выбрать первую часть «Изучаем основы SQL» и урок «Знакомство с продуктом».\n\n## Критерий\nОбъяснить, откуда берутся данные и какие таблицы используются. Встроенные задания выполнены самостоятельно. Не переходить к дашбордам и продуктовой аналитике.",
+      "tasks": [
+        {
+          "id": "ml-foundations-sql-intro-read",
+          "type": "theory",
+          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Знакомство с продуктом». Пройти объяснение и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-intro-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные задания именно урока «Знакомство с продуктом» в PostgreSQL/Redash. Сохранить SQL и результат проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-intro-check",
+          "type": "assessment",
+          "text": "Объяснить, откуда берутся данные и какие таблицы используются.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-sql-select",
+      "title": "Базовые запросы",
+      "module": "SQL",
+      "kind": "day",
+      "minutes": 90,
+      "body": "## Что изучить\nSELECT, DISTINCT, ORDER BY, LIMIT.\n\n**Пример:** `SELECT DISTINCT city FROM clients ORDER BY city LIMIT 5;` — пример выборки разных городов.\n\n## Материал\n[SQL-симулятор](https://karpov.courses/simulator-sql): зарегистрироваться при необходимости, выбрать первую часть «Изучаем основы SQL» и урок «Базовые запросы».\n\n## Критерий\nПолучить нужные столбцы, порядок и число строк. Встроенные задания выполнены самостоятельно. Не переходить к дашбордам и продуктовой аналитике.",
+      "tasks": [
+        {
+          "id": "ml-foundations-sql-select-read",
+          "type": "theory",
+          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Базовые запросы». Пройти объяснение и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-select-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные задания именно урока «Базовые запросы» в PostgreSQL/Redash. Сохранить SQL и результат проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-select-check",
+          "type": "assessment",
+          "text": "Получить нужные столбцы, порядок и число строк.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-sql-filter",
+      "title": "Фильтрация данных",
+      "module": "SQL",
+      "kind": "day",
+      "minutes": 120,
+      "body": "## Что изучить\nWHERE, AND, OR, IN, NULL.\n\n**Пример:** `WHERE status IN ('paid', 'sent') AND amount IS NOT NULL` — пример фильтра.\n\n## Материал\n[SQL-симулятор](https://karpov.courses/simulator-sql): зарегистрироваться при необходимости, выбрать первую часть «Изучаем основы SQL» и урок «Фильтрация данных».\n\n## Критерий\nОбъяснить различие сравнения с NULL и IS NULL. Встроенные задания выполнены самостоятельно. Не переходить к дашбордам и продуктовой аналитике.",
+      "tasks": [
+        {
+          "id": "ml-foundations-sql-filter-read",
+          "type": "theory",
+          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Фильтрация данных». Пройти объяснение и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-filter-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные задания именно урока «Фильтрация данных» в PostgreSQL/Redash. Сохранить SQL и результат проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-filter-check",
+          "type": "assessment",
+          "text": "Объяснить различие сравнения с NULL и IS NULL.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-filter-report",
+          "type": "gate",
+          "text": "Рапорт №6: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-sql-agg",
+      "title": "Агрегация данных",
+      "module": "SQL",
+      "kind": "day",
+      "minutes": 120,
+      "body": "## Что изучить\nCOUNT, SUM, AVG, MIN, MAX.\n\n**Пример:** `COUNT(*)` учитывает строки, `COUNT(amount)` не учитывает NULL в amount.\n\n## Материал\n[SQL-симулятор](https://karpov.courses/simulator-sql): зарегистрироваться при необходимости, выбрать первую часть «Изучаем основы SQL» и урок «Агрегация данных».\n\n## Критерий\nОбъяснить, что именно агрегирует запрос. Встроенные задания выполнены самостоятельно. Не переходить к дашбордам и продуктовой аналитике.",
+      "tasks": [
+        {
+          "id": "ml-foundations-sql-agg-read",
+          "type": "theory",
+          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Агрегация данных». Пройти объяснение и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-agg-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные задания именно урока «Агрегация данных» в PostgreSQL/Redash. Сохранить SQL и результат проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-agg-check",
+          "type": "assessment",
+          "text": "Объяснить, что именно агрегирует запрос.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-sql-group",
+      "title": "Группировка данных",
+      "module": "SQL",
+      "kind": "day",
+      "minutes": 120,
+      "body": "## Что изучить\nGROUP BY, HAVING.\n\n**Пример:** WHERE фильтрует строки до группировки, HAVING — группы после нее.\n\n## Материал\n[SQL-симулятор](https://karpov.courses/simulator-sql): зарегистрироваться при необходимости, выбрать первую часть «Изучаем основы SQL» и урок «Группировка данных».\n\n## Критерий\nСамостоятельно получить агрегаты по группам. Встроенные задания выполнены самостоятельно. Не переходить к дашбордам и продуктовой аналитике.",
+      "tasks": [
+        {
+          "id": "ml-foundations-sql-group-read",
+          "type": "theory",
+          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Группировка данных». Пройти объяснение и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-group-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные задания именно урока «Группировка данных» в PostgreSQL/Redash. Сохранить SQL и результат проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-group-check",
+          "type": "assessment",
+          "text": "Самостоятельно получить агрегаты по группам.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-group-report",
+          "type": "gate",
+          "text": "Рапорт №7: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-sql-subquery",
+      "title": "Подзапросы",
+      "module": "SQL",
+      "kind": "day",
+      "minutes": 120,
+      "body": "## Что изучить\nВложенные запросы и промежуточные наборы данных.\n\n**Пример:** `WHERE amount > (SELECT AVG(amount) FROM orders)` сравнивает с общим средним.\n\n## Материал\n[SQL-симулятор](https://karpov.courses/simulator-sql): зарегистрироваться при необходимости, выбрать первую часть «Изучаем основы SQL» и урок «Подзапросы».\n\n## Критерий\nОбъяснить, какой результат возвращает внутренний запрос. Встроенные задания выполнены самостоятельно. Не переходить к дашбордам и продуктовой аналитике.",
+      "tasks": [
+        {
+          "id": "ml-foundations-sql-subquery-read",
+          "type": "theory",
+          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Подзапросы». Пройти объяснение и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-subquery-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные задания именно урока «Подзапросы» в PostgreSQL/Redash. Сохранить SQL и результат проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-subquery-check",
+          "type": "assessment",
+          "text": "Объяснить, какой результат возвращает внутренний запрос.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-sql-join",
+      "title": "Объединение таблиц",
+      "module": "SQL",
+      "kind": "day",
+      "minutes": 120,
+      "body": "## Что изучить\nINNER JOIN, LEFT JOIN, ключи и число строк результата.\n\n**Пример:** LEFT JOIN сохраняет строки левой таблицы, даже если справа нет совпадения.\n\n## Материал\n[SQL-симулятор](https://karpov.courses/simulator-sql): зарегистрироваться при необходимости, выбрать первую часть «Изучаем основы SQL» и урок «Объединение таблиц».\n\n## Критерий\nОбъяснить различие INNER/LEFT и причину роста числа строк при соединении. Встроенные задания выполнены самостоятельно. Не переходить к дашбордам и продуктовой аналитике.",
+      "tasks": [
+        {
+          "id": "ml-foundations-sql-join-read",
+          "type": "theory",
+          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Объединение таблиц». Пройти объяснение и примеры.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-join-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные задания именно урока «Объединение таблиц» в PostgreSQL/Redash. Сохранить SQL и результат проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-join-check",
+          "type": "assessment",
+          "text": "Объяснить различие INNER/LEFT и причину роста числа строк при соединении.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-sql-consolidate",
+      "title": "Закрепление SQL: три задачи DataLemur",
+      "module": "SQL",
+      "kind": "day",
+      "minutes": 120,
+      "body": "## Практика\nПосле первой части Karpov SQL решить три оригинальные задачи DataLemur. Не открывать решения до собственной попытки.\n\nДля каждой сначала определить ожидаемые строки, затем написать запрос и проверить ответ.",
+      "tasks": [
+        {
+          "id": "ml-foundations-sql-consolidate-solve-1",
+          "type": "practice",
+          "text": "Решить [Data Science Skills](https://datalemur.com/questions/matching-skills). Отобрать кандидатов со всеми требуемыми навыками; проверить фильтрацию и группировку. Сохранить запрос и результат автопроверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-consolidate-solve-2",
+          "type": "practice",
+          "text": "Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes). Найти страницы без соответствующих отметок; проверить соединение и отсутствующие строки. Сохранить запрос и результат автопроверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-consolidate-solve-3",
+          "type": "practice",
+          "text": "Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets). Получить распределение числа публикаций на пользователя за заданный год; проверить двухэтапную агрегацию. Сохранить запрос и результат автопроверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-sql-consolidate-report",
+          "type": "gate",
+          "text": "Рапорт №8: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-math-vectors",
+      "title": "Матрицы и векторы",
+      "module": "Математика",
+      "kind": "day",
+      "minutes": 90,
+      "body": "## Что изучить\nРазмерности, операции с векторами, скалярное произведение и умножение матриц.\n\n**Пример:** (1, 2) · (3, 4) = 11.\n\n## Источник\n[Karpov — математика для анализа данных](https://karpov.courses/mathsds), Линейная алгебра, урок 1. Использовать упражнения курса, не проходить весь модуль.\n\n## Критерий\nПроверять совместимость размерностей и вычислять скалярное произведение.",
+      "tasks": [
+        {
+          "id": "ml-foundations-math-vectors-read",
+          "type": "theory",
+          "text": "В [Karpov — математика](https://karpov.courses/mathsds) открыть «Линейная алгебра, урок 1». Изучить только указанные понятия.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-vectors-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные упражнения по указанной теме в этом уроке; сохранить вычисления и ход решения.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-vectors-check",
+          "type": "assessment",
+          "text": "Проверять совместимость размерностей и вычислять скалярное произведение.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-math-norms",
+      "title": "Нормы",
+      "module": "Математика",
+      "kind": "day",
+      "minutes": 60,
+      "body": "## Что изучить\nНормы векторов; только нужная часть урока про длину вектора.\n\n**Пример:** L2-норма вектора (3, 4) равна 5.\n\n## Источник\n[Karpov — математика для анализа данных](https://karpov.courses/mathsds), Линейная алгебра, урок 3. Использовать упражнения курса, не проходить весь модуль.\n\n## Критерий\nВычислить норму и объяснить ее смысл.",
+      "tasks": [
+        {
+          "id": "ml-foundations-math-norms-read",
+          "type": "theory",
+          "text": "В [Karpov — математика](https://karpov.courses/mathsds) открыть «Линейная алгебра, урок 3». Изучить только указанные понятия.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-norms-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные упражнения по указанной теме в этом уроке; сохранить вычисления и ход решения.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-norms-check",
+          "type": "assessment",
+          "text": "Вычислить норму и объяснить ее смысл.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-math-derivative",
+      "title": "Производные",
+      "module": "Математика",
+      "kind": "day",
+      "minutes": 90,
+      "body": "## Что изучить\nПроизводная как скорость изменения, правила простых производных.\n\n**Пример:** Для f(x)=x² производная f′(x)=2x.\n\n## Источник\n[Karpov — математика для анализа данных](https://karpov.courses/mathsds), Математический анализ I, урок 3. Использовать упражнения курса, не проходить весь модуль.\n\n## Критерий\nНайти простую производную и объяснить ее значение.",
+      "tasks": [
+        {
+          "id": "ml-foundations-math-derivative-read",
+          "type": "theory",
+          "text": "В [Karpov — математика](https://karpov.courses/mathsds) открыть «Математический анализ I, урок 3». Изучить только указанные понятия.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-derivative-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные упражнения по указанной теме в этом уроке; сохранить вычисления и ход решения.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-derivative-check",
+          "type": "assessment",
+          "text": "Найти простую производную и объяснить ее значение.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-math-optimization",
+      "title": "Оптимизация одной переменной",
+      "module": "Математика",
+      "kind": "day",
+      "minutes": 90,
+      "body": "## Что изучить\nМинимум функции одной переменной, связь с производной.\n\n**Пример:** Для f(x)=(x−2)² минимум достигается в x=2.\n\n## Источник\n[Karpov — математика для анализа данных](https://karpov.courses/mathsds), Математический анализ I, урок 4. Использовать упражнения курса, не проходить весь модуль.\n\n## Критерий\nОбъяснить, как найти минимум простой функции.",
+      "tasks": [
+        {
+          "id": "ml-foundations-math-optimization-read",
+          "type": "theory",
+          "text": "В [Karpov — математика](https://karpov.courses/mathsds) открыть «Математический анализ I, урок 4». Изучить только указанные понятия.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-optimization-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные упражнения по указанной теме в этом уроке; сохранить вычисления и ход решения.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-optimization-check",
+          "type": "assessment",
+          "text": "Объяснить, как найти минимум простой функции.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-math-multivariable",
+      "title": "Функции нескольких переменных",
+      "module": "Математика",
+      "kind": "day",
+      "minutes": 60,
+      "body": "## Что изучить\nФункции нескольких аргументов и частные производные.\n\n**Пример:** Для f(x,y)=x²+y² частная производная по x равна 2x.\n\n## Источник\n[Karpov — математика для анализа данных](https://karpov.courses/mathsds), Математический анализ II, урок 1. Использовать упражнения курса, не проходить весь модуль.\n\n## Критерий\nРазличать частные производные по разным аргументам.",
+      "tasks": [
+        {
+          "id": "ml-foundations-math-multivariable-read",
+          "type": "theory",
+          "text": "В [Karpov — математика](https://karpov.courses/mathsds) открыть «Математический анализ II, урок 1». Изучить только указанные понятия.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-multivariable-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные упражнения по указанной теме в этом уроке; сохранить вычисления и ход решения.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-multivariable-check",
+          "type": "assessment",
+          "text": "Различать частные производные по разным аргументам.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-math-gradient",
+      "title": "Градиент",
+      "module": "Математика",
+      "kind": "day",
+      "minutes": 90,
+      "body": "## Что изучить\nВектор-градиент; направление роста функции и связь с минимизацией. Матрицу Гессе пока не изучаем.\n\n**Пример:** Для f(x,y)=x²+y² градиент равен (2x, 2y).\n\n## Источник\n[Karpov — математика для анализа данных](https://karpov.courses/mathsds), Математический анализ II, урок 2. Использовать упражнения курса, не проходить весь модуль.\n\n## Критерий\nОбъяснить, что показывает градиент и почему движение против него уменьшает функцию локально.",
+      "tasks": [
+        {
+          "id": "ml-foundations-math-gradient-read",
+          "type": "theory",
+          "text": "В [Karpov — математика](https://karpov.courses/mathsds) открыть «Математический анализ II, урок 2». Изучить только указанные понятия.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-gradient-solve",
+          "type": "practice",
+          "text": "Выполнить встроенные упражнения по указанной теме в этом уроке; сохранить вычисления и ход решения.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-gradient-check",
+          "type": "assessment",
+          "text": "Объяснить, что показывает градиент и почему движение против него уменьшает функцию локально.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-math-gradient-report",
+          "type": "gate",
+          "text": "Рапорт №9: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-stat-sample",
+      "title": "Выборка и описательные статистики",
+      "module": "Статистика",
+      "kind": "day",
+      "minutes": 150,
+      "body": "## Что изучить\nГенеральная совокупность и выборка; типы переменных; среднее, медиана, мода; дисперсия и стандартное отклонение.\n\n**Пример / пояснение:** У чисел 1, 2, 9 среднее равно 4, медиана — 2.\n\n## Источник\n[Stepik, «Основы статистики»](https://stepik.org/course/76/promo), глава 1, уроки 1.2–1.5. Главы 2 и 3 пока не проходить. На странице курса автор предупреждает, что запись старая и возможны неточности.\n\n## Критерий\nОбъяснить различия мер центра и разброса.",
+      "tasks": [
+        {
+          "id": "ml-foundations-stat-sample-read",
+          "type": "theory",
+          "text": "Пройти [Основы статистики, Stepik](https://stepik.org/course/76/promo) → глава 1 → уроки 1.2–1.5. Посмотреть лекции по порядку.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-stat-sample-solve",
+          "type": "practice",
+          "text": "Решить встроенные упражнения уроков 1.2–1.5; сохранить результаты проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-stat-sample-check",
+          "type": "assessment",
+          "text": "Объяснить различия мер центра и разброса.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-stat-distribution",
+      "title": "Квартили и распределения",
+      "module": "Статистика",
+      "kind": "day",
+      "minutes": 150,
+      "body": "## Что изучить\nКвартили и boxplot, нормальное распределение, центральная предельная теорема.\n\n**Пример / пояснение:** Квартили делят упорядоченные данные на части; ЦПТ описывает распределение нормированного среднего при соответствующих условиях, а не превращает исходные данные в нормальные.\n\n## Источник\n[Stepik, «Основы статистики»](https://stepik.org/course/76/promo), глава 1, уроки 1.6–1.8. Главы 2 и 3 пока не проходить. На странице курса автор предупреждает, что запись старая и возможны неточности.\n\n## Критерий\nОбъяснить, что показывает boxplot и к чему относится ЦПТ.",
+      "tasks": [
+        {
+          "id": "ml-foundations-stat-distribution-read",
+          "type": "theory",
+          "text": "Пройти [Основы статистики, Stepik](https://stepik.org/course/76/promo) → глава 1 → уроки 1.6–1.8. Посмотреть лекции по порядку.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-stat-distribution-solve",
+          "type": "practice",
+          "text": "Решить встроенные упражнения уроков 1.6–1.8; сохранить результаты проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-stat-distribution-check",
+          "type": "assessment",
+          "text": "Объяснить, что показывает boxplot и к чему относится ЦПТ.",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "id": "ml-foundations-stat-inference",
+      "title": "Доверительные интервалы и статистический вывод",
+      "module": "Статистика",
+      "kind": "day",
+      "minutes": 180,
+      "body": "## Что изучить\nДоверительный интервал для среднего, статистический вывод и p-value.\n\n**Пример / пояснение:** p-value — вероятность при нулевой гипотезе получить результат не менее экстремальный, чем наблюдаемый; это не вероятность истинности нулевой гипотезы.\n\n## Источник\n[Stepik, «Основы статистики»](https://stepik.org/course/76/promo), глава 1, уроки 1.9–1.10. Главы 2 и 3 пока не проходить. На странице курса автор предупреждает, что запись старая и возможны неточности.\n\n## Критерий\nОбъяснить доверительный интервал и p-value без неверной трактовки.",
+      "tasks": [
+        {
+          "id": "ml-foundations-stat-inference-read",
+          "type": "theory",
+          "text": "Пройти [Основы статистики, Stepik](https://stepik.org/course/76/promo) → глава 1 → уроки 1.9–1.10. Посмотреть лекции по порядку.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-stat-inference-solve",
+          "type": "practice",
+          "text": "Решить встроенные упражнения уроков 1.9–1.10; сохранить результаты проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-stat-inference-check",
+          "type": "assessment",
+          "text": "Объяснить доверительный интервал и p-value без неверной трактовки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-stat-inference-numpy",
+          "type": "practice",
+          "text": "Контроль из согласованного плана: вручную вычислить среднее, медиану, дисперсию и стандартное отклонение для небольшого набора данных, затем проверить через NumPy. Указать, выборочная или генеральная дисперсия используется.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-stat-inference-report",
+          "type": "gate",
+          "text": "Рапорт №10: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "ml-foundations-algo-duplicate",
+      "title": "Contains Duplicate",
+      "module": "Алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "## Навык\nМножества.\n\n## Формат\nОригинальная задача [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-duplicate-cases",
+          "type": "practice",
+          "text": "Открыть [Contains Duplicate](https://neetcode.io/problems/duplicate-integer) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-duplicate-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-duplicate-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-duplicate-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": false
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-anagram",
+      "title": "Valid Anagram",
+      "module": "Алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "## Навык\nСловари и частоты.\n\n## Формат\nОригинальная задача [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-anagram-cases",
+          "type": "practice",
+          "text": "Открыть [Valid Anagram](https://neetcode.io/problems/is-anagram) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-anagram-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-anagram-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-anagram-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": false
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-two-sum",
+      "title": "Two Sum",
+      "module": "Алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "## Навык\nHash Map.\n\n## Формат\nОригинальная задача [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-two-sum-cases",
+          "type": "practice",
+          "text": "Открыть [Two Sum](https://neetcode.io/problems/two-integer-sum) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-two-sum-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-two-sum-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-two-sum-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": false
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-palindrome",
+      "title": "Valid Palindrome",
+      "module": "Алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "## Навык\nTwo Pointers.\n\n## Формат\nОригинальная задача [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-palindrome-cases",
+          "type": "practice",
+          "text": "Открыть [Valid Palindrome](https://neetcode.io/problems/is-palindrome) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-palindrome-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-palindrome-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-palindrome-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": false
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-parentheses",
+      "title": "Valid Parentheses",
+      "module": "Алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "## Навык\nStack.\n\n## Формат\nОригинальная задача [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-parentheses-cases",
+          "type": "practice",
+          "text": "Открыть [Valid Parentheses](https://neetcode.io/problems/validate-parentheses) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-parentheses-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-parentheses-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-parentheses-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": false
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-algo-binary",
+      "title": "Binary Search",
+      "module": "Алгоритмы",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "## Навык\nБинарный поиск.\n\n## Формат\nОригинальная задача [NeetCode: Binary Search](https://neetcode.io/problems/binary-search). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "tasks": [
+        {
+          "id": "ml-foundations-algo-binary-cases",
+          "type": "practice",
+          "text": "Открыть [Binary Search](https://neetcode.io/problems/binary-search) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-binary-approach",
+          "type": "assessment",
+          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-binary-solve",
+          "type": "practice",
+          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-binary-review",
+          "type": "assessment",
+          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-algo-binary-report",
+          "type": "gate",
+          "text": "Рапорт №11: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ],
+      "group": "algorithms"
+    },
+    {
+      "id": "ml-foundations-adult-eda",
+      "title": "Итоговое ДЗ: Adult Dataset",
+      "module": "Git и работа с данными",
+      "kind": "practice",
+      "minutes": 600,
+      "body": "## Результат\nСамостоятельно выполненное открытое [Assignment #1 (demo)](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) курса [mlcourse.ai](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html). Автор — Юрий Кашницкий (Yorko); работаем по оригинальным условиям, текст и готовые решения не копируем. Репозиторий курса: [GitHub](https://github.com/Yorko/mlcourse.ai).\n\n## Порядок\n1. Пройти нужный раздел статьи об операциях pandas — ориентир 2 часа.\n2. Выполнить все десять вопросов исходного задания, пользуясь его ноутбуком и датасетом — ориентир 7 часов.\n3. Сохранить код и README в Git, подготовить рапорт — ориентир 1 час.\n\nНе читать вкладку Solution до попытки. В конце уметь объяснить выбор фильтров, группировок и знаменателей долей. Это открытая работа на замену недоступной закрытой практике, а не копия задания какого-либо ментора.",
+      "tasks": [
+        {
+          "id": "ml-foundations-adult-eda-prepare",
+          "type": "practice",
+          "text": "Прочитать [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html): разделы об основных операциях pandas (индексация, группировка, сводные таблицы). Открыть [оригинальное ДЗ](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) в Colab или Jupyter. Загрузить adult.data.csv по адресу из исходного задания; проверить структуру данных.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q01",
+          "type": "practice",
+          "text": "Вопрос 1 оригинала: подсчитать записи по полу.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q02",
+          "type": "practice",
+          "text": "Вопрос 2: средний возраст женщин.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q03",
+          "type": "practice",
+          "text": "Вопрос 3: доля записей с Германией в native-country.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q04",
+          "type": "practice",
+          "text": "Вопросы 4–5: сравнить среднее и стандартное отклонение возраста по двум группам дохода.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q06",
+          "type": "practice",
+          "text": "Вопрос 6: проверить утверждение об образовании для группы с высоким доходом; использовать список категорий из условия.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q07",
+          "type": "practice",
+          "text": "Вопрос 7: сгруппировать возраст по race и sex, применить describe(), найти указанный в условии максимум.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q08",
+          "type": "practice",
+          "text": "Вопрос 8: сравнить доли высокого дохода у женатых и неженатых мужчин, используя определение marital-status из исходного задания.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q09",
+          "type": "practice",
+          "text": "Вопрос 9: максимальная рабочая неделя, число людей с этим значением и доля высокого дохода среди них.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-q10",
+          "type": "practice",
+          "text": "Вопрос 10: сравнить среднее рабочее время по странам и группам дохода; отдельно получить значения для Японии.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-git",
+          "type": "practice",
+          "text": "Сохранить самостоятельно заполненный ноутбук и README с источником, способом запуска и выводами в Git-репозитории: commit и push. Не добавлять исходные персональные данные или секреты.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-adult-eda-report",
+          "type": "gate",
+          "text": "Рапорт №12: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "optional": false
+        }
+      ],
+      "group": "eda"
+    },
+    {
+      "id": "ml-foundations-mock-python",
+      "title": "Mock №1: Python и алгоритмы",
+      "module": "Ревью и mock",
+      "kind": "practice",
+      "minutes": 30,
+      "body": "**Когда:** После функций.\n\n## Проверка\nТипы и коллекции, передача аргументов, чтение кода; повтор одного уже выполненного алгоритмического задания без подсказок.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "tasks": [
+        {
+          "id": "ml-foundations-mock-python-attempt",
+          "type": "assessment",
+          "text": "Пройти проверку: Типы и коллекции, передача аргументов, чтение кода; повтор одного уже выполненного алгоритмического задания без подсказок.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-mock-python-feedback",
+          "type": "gate",
+          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
+          "optional": false
+        }
+      ],
+      "group": "mock"
+    },
+    {
+      "id": "ml-foundations-mock-sql",
+      "title": "Mock №2: SQL",
+      "module": "Ревью и mock",
+      "kind": "practice",
+      "minutes": 30,
+      "body": "**Когда:** После SQL.\n\n## Проверка\nФильтрация, агрегации, GROUP BY/HAVING, JOIN и подзапросы; объяснение сохраненного запроса.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "tasks": [
+        {
+          "id": "ml-foundations-mock-sql-attempt",
+          "type": "assessment",
+          "text": "Пройти проверку: Фильтрация, агрегации, GROUP BY/HAVING, JOIN и подзапросы; объяснение сохраненного запроса.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-mock-sql-feedback",
+          "type": "gate",
+          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
+          "optional": false
+        }
+      ],
+      "group": "mock"
+    },
+    {
+      "id": "ml-foundations-mock-pandas",
+      "title": "Mock №3: работа с данными",
+      "module": "Ревью и mock",
+      "kind": "practice",
+      "minutes": 30,
+      "body": "**Когда:** После pandas.\n\n## Проверка\nФорма массивов, индексация, фильтры, groupby, пропуски; объяснение ранее написанного кода.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "tasks": [
+        {
+          "id": "ml-foundations-mock-pandas-attempt",
+          "type": "assessment",
+          "text": "Пройти проверку: Форма массивов, индексация, фильтры, groupby, пропуски; объяснение ранее написанного кода.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-mock-pandas-feedback",
+          "type": "gate",
+          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
+          "optional": false
+        }
+      ],
+      "group": "mock"
+    },
+    {
+      "id": "ml-foundations-mock-final",
+      "title": "Mock №4: итоговая защита",
+      "module": "Ревью и mock",
+      "kind": "practice",
+      "minutes": 60,
+      "body": "**Когда:** После Adult Dataset и остальных блоков.\n\n## Проверка\nPython, SQL, математика, статистика и защита всех ответов Adult Dataset: ход вычислений, результаты и ограничения.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "tasks": [
+        {
+          "id": "ml-foundations-mock-final-attempt",
+          "type": "assessment",
+          "text": "Пройти проверку: Python, SQL, математика, статистика и защита всех ответов Adult Dataset: ход вычислений, результаты и ограничения.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-mock-final-feedback",
+          "type": "gate",
+          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
+          "optional": false
+        }
+      ],
+      "group": "mock"
+    },
+    {
+      "id": "ml-foundations-mock-reserve",
+      "title": "Резерв: повторная проверка",
+      "module": "Ревью и mock",
+      "kind": "practice",
+      "minutes": 90,
+      "body": "**Когда:** После замечаний.\n\n## Проверка\nИсправить замечания предыдущих ревью и mock; повторно защитить неусвоенные пункты. Не добавлять новые темы.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "tasks": [
+        {
+          "id": "ml-foundations-mock-reserve-attempt",
+          "type": "assessment",
+          "text": "Пройти проверку: Исправить замечания предыдущих ревью и mock; повторно защитить неусвоенные пункты. Не добавлять новые темы.",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-mock-reserve-feedback",
+          "type": "gate",
+          "text": "Сохранить обратную связь, исправить критические замечания и подтвердить понимание повторным объяснением.",
+          "optional": false
+        }
+      ],
+      "group": "mock"
+    }
+  ],
+  "practice_description": "Шесть оригинальных задач NeetCode, открытое ДЗ Adult Dataset и четыре mock с резервом на исправления. Проходи их в контрольные моменты из [[Как проходить курс]].",
+  "documents": [
+    {
+      "id": "ml-foundations-guide",
+      "title": "Как проходить курс",
+      "body": "# Как проходить курс\n\n**Уровень:** начальный. **Объем:** 80 часов, ориентир 3–4 недели при 25 ч/неделю. Отдельной диагностики нет: начинаем с уроков и сокращаем знакомые темы только после самостоятельного подтверждения.\n\n## Бюджет\n| Блок | Часы |\n|---|---:|\n| Python | 30 |\n| SQL | 14 |\n| Математика и статистика | 16 |\n| Git и работа с данными | 10 |\n| Алгоритмы | 6 |\n| Ревью и mock | 4 |\n| Итого | 80 |\n\n## Последовательность\n- Неделя 1 (25 ч): Python 2.1–4.2, базовый SQL, первые алгоритмы; mock после функций.\n- Неделя 2 (25 ч): ООП, исключения, NumPy/pandas, SQL и математика; mock после pandas/SQL по факту окончания.\n- Неделя 3 (25 ч): закончить SQL, математику, статистику, Adult Dataset, алгоритмы и ревью.\n- Неделя 4 (5 ч): завершение работы, исправления, итоговый mock.\n\nПрактические активности и mock проходят в указанные контрольные моменты, а не только после всех уроков. Время является бюджетом, а не гарантией освоения.\n\n## Работа\nТеория → самостоятельный код → тесты → ревью → исправления → защита → рапорт. Не генерировать решения нейронкой. Если после 30 минут самостоятельной попытки нет прогресса, запросить объяснение или наводящую подсказку. [Colab](https://colab.research.google.com/) — среда для практики; [Python Tutor](https://pythontutor.ru/visualizer/) — визуальная отладка.\n\nВ каждом рапорте фиксировать код/ответы, время, ошибки и вопросы. Ничего не отмечать выполненным без результата.\n\n## Python: границы маршрута\nРешаем ровно указанные в уроках первые задачи (A–E, A–D, A–C или указанные буквы). Это отбор согласованного плана, а не утверждение, что исходный наставник назначил именно эти количества. Полный каталог упражнений может требовать входа. 2.5/3.6 — повторение; 2.6, 3.5, 3.7, 4.3, 4.5, 5.5, 6.3 не проходим; 4.1/4.2 T и 5.1 G/H исключены; 5.2 — A, 5.3 — A/B. 4.4, 5.4 и 6.4 не отдельные обязательные уроки.\n\n## Приемка этапа\nПять Python-блоков, три SQL-рапорта, математика, статистика, шесть алгоритмов и открытое Adult Dataset завершены; всего 12 рапортов. Четыре mock и повторная проверка выполнены. Ученик способен самостоятельно писать код, выполнять запросы, анализировать данные и объяснять математический минимум. Далее — Classic ML, не раньше подтверждения навыков.\n\n## Границы\nНа этом этапе нет отдельного курса pytest, большой ML-модели, Airflow/MLflow, Docker, NLP, продвинутого Python, сложных алгоритмов или закрытых GitLab-заданий. Теория и практика взяты из открытых материалов; учебная навигация, короткие пояснения, бюджет и критерии — AI-assisted, требуют редакторского просмотра владельцем.\n\nИсточники: [Яндекс Python](https://education.yandex.ru/handbook/python), [SQL Karpov](https://karpov.courses/simulator-sql), [DataLemur](https://datalemur.com/questions?category=SQL), [Karpov математика](https://karpov.courses/mathsds), [Stepik 76](https://stepik.org/course/76/info), [NeetCode](https://neetcode.io/roadmap), [mlcourse.ai](https://github.com/Yorko/mlcourse.ai). Внешние задания решаются в оригинальных сервисах, доступ и автопроверка могут требовать учетной записи. Непубличные учебные материалы не воспроизводятся.",
+      "read_only": true
+    }
+  ],
+  "rubric": [
+    {
+      "id": "ml-foundations-rubric-correct",
+      "title": "Корректность кода и результатов",
+      "max": 2
+    },
+    {
+      "id": "ml-foundations-rubric-independent",
+      "title": "Самостоятельность решения",
+      "max": 2
+    },
+    {
+      "id": "ml-foundations-rubric-understanding",
+      "title": "Понимание и объяснение решений",
+      "max": 2
+    },
+    {
+      "id": "ml-foundations-rubric-review",
+      "title": "Исправление замечаний и защита",
+      "max": 2
+    }
+  ]
+}
