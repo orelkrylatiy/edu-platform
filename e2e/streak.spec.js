@@ -4,7 +4,9 @@ import { dateKey } from "../src/learning.js";
 
 test("daily streak, completed Pomodoro and timer audio", async ({ page }) => {
   await loginAsOwner(page);
-  const yesterday = new Date();
+  const noon = new Date();
+  noon.setHours(12, 0, 0, 0);
+  const yesterday = new Date(noon);
   yesterday.setDate(yesterday.getDate() - 1);
   const history = [{
     kind: "session",
@@ -43,7 +45,7 @@ test("daily streak, completed Pomodoro and timer audio", async ({ page }) => {
       }
     };
   });
-  await page.clock.install();
+  await page.clock.install({ time: noon });
   await page.goto("/");
   await expect(page.getByTestId("current-streak")).toContainText("1");
   await expect(page.getByLabel("Мотивация на сегодня")).toBeVisible();
