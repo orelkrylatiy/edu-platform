@@ -39,7 +39,7 @@ export function weekTotal(activity, anchor = new Date()) {
 }
 export function studyStreak(activity, anchor = new Date()) {
   const date = new Date(anchor.getFullYear(),anchor.getMonth(),anchor.getDate());
-  if (!activity[dateKey(date)]) date.setDate(date.getDate()-1);
+  if (!(activity[dateKey(date)] > 0)) date.setDate(date.getDate()-1);
   let count=0;
   while (activity[dateKey(date)] > 0 && count < 10000) {count++;date.setDate(date.getDate()-1);}
   return count;
@@ -50,4 +50,46 @@ export function advanceCalendar(anchor, expanded, delta) {
   const date = new Date(anchor.getFullYear(),anchor.getMonth(),anchor.getDate());
   date.setDate(date.getDate() + delta*7);
   return date;
+}
+
+/** Historical records are retained; only positive saved focus time earns a day. */
+export function streakSummary(days, anchor = new Date()) {
+  const today = dateKey(anchor);
+  const keys = Object.keys(days).filter(key => key <= today && days[key] > 0).sort();
+  let best = 0;
+  let run = 0;
+  let previous = "";
+  for (const key of keys) {
+    const day = new Date(key + "T12:00:00");
+    if (Number.isNaN(day.getTime()) || dateKey(day) !== key) continue;
+    day.setDate(day.getDate() - 1);
+    run = dateKey(day) === previous ? run + 1 : 1;
+    best = Math.max(best, run);
+    previous = key;
+  }
+  return {
+    current: studyStreak(days, anchor),
+    best,
+    activeDays: keys.length,
+    todayDone: days[today] > 0,
+    week: getWeekDays(anchor).map(day => {
+      const key = dateKey(day);
+      return { key, day, done: key <= today && days[key] > 0, today: key === today, future: key > today };
+    }),
+  };
+}
+
+/** A Pomodoro is a fully completed focus timer, not a break or an early save. */
+export function focusSummary(records, anchor = new Date()) {
+  const today = dateKey(anchor);
+  let sessions = 0;
+  let completed = 0;
+  let seconds = 0;
+  for (const [key, value] of Object.entries(records)) {
+    if (!key.startsWith("session:") || value?.date !== today || !Number.isFinite(value.seconds) || value.seconds <= 0 || value.duration === 300) continue;
+    sessions++;
+    seconds += value.seconds;
+    if (value.completed === true || (value.completed === undefined && [1500, 3000, 5400].includes(value.seconds))) completed++;
+  }
+  return { sessions, completed, seconds };
 }

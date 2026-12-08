@@ -42,3 +42,36 @@ test("month navigation never skips February after January 31", () => {
 });
 
 test("timer cannot display more than its starting remainder", () => { assert.equal(remaining({end: 10000,left: 5}, 4500), 5); });
+
+import { streakSummary, focusSummary } from "./learning.js";
+
+test("streak preserves yesterday until midnight and tracks historical best", () => {
+  const days = {"2026-12-01": 60, "2026-12-02": 60, "2026-12-03": 60, "2026-12-07": 1500, "2026-12-10": 1500};
+  const summary = streakSummary(days, new Date(2026, 11, 8));
+  assert.equal(summary.current, 1);
+  assert.equal(summary.best, 3);
+  assert.equal(summary.activeDays, 4);
+  assert.equal(summary.todayDone, false);
+  assert.equal(summary.week.find(day => day.today).done, false);
+  assert.equal(summary.week.find(day => day.key === "2026-12-10").done, false);
+  assert.equal(streakSummary(days, new Date(2026, 11, 9)).current, 0);
+  assert.equal(streakSummary({...days, "2026-12-08": 1}, new Date(2026, 11, 8)).current, 2);
+});
+
+test("streak handles year rollover and empty history", () => {
+  assert.equal(streakSummary({"2026-12-31": 1, "2027-01-01": 1}, new Date(2027, 0, 1)).best, 2);
+  assert.equal(streakSummary({}, new Date(2027, 0, 1)).best, 0);
+});
+
+test("daily focus counts complete timers separately from early saves and breaks", () => {
+  const records = {
+    "session:a": { date: "2026-12-08", seconds: 1500, duration: 1500, completed: true },
+    "session:b": { date: "2026-12-08", seconds: 1500, duration: 3000, completed: false },
+    "session:c": { date: "2026-12-08", seconds: 3000 },
+    "session:d": { date: "2026-12-08", seconds: 300, duration: 300, completed: true },
+    "session:e": { date: "2026-12-07", seconds: 1500 },
+    "session:f": { date: "2026-12-08", seconds: 0 },
+    "task:a": true,
+  };
+  assert.deepEqual(focusSummary(records, new Date(2026, 11, 8)), { sessions: 3, completed: 2, seconds: 6000 });
+});
