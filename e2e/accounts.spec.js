@@ -7,14 +7,18 @@ const submit = (page, endpoint, data) => page.request.post("/api/auth/" + endpoi
 test("guest can browse the public catalog without exposing course content", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".landing-root .landing-hero h1")).toContainText("Учись глубже.");
-  await expect(page.locator(".landing-catalog-wrap .catalog-card")).toHaveCount(2);
+  const publicCatalog = await page.request.get("/api/catalog");
+  expect(publicCatalog.status()).toBe(200);
+  const list = await publicCatalog.json();
+  expect(list.length).toBeGreaterThan(0);
+  await expect(page.locator(".landing-catalog-wrap .catalog-card")).toHaveCount(list.length);
+  for (const course of list) {
+    await expect(page.locator(".landing-catalog-wrap .catalog-card h3").filter({ hasText: course.title })).toHaveCount(1);
+  }
   await expect(page.locator(".landing-catalog-wrap")).toContainText("Middle System Analyst");
   await page.screenshot({ path:"test-results/guest-landing-desktop.png", fullPage:true });
   const apiContent = await page.request.get("/api/content");
   expect(apiContent.status()).toBe(401);
-  const publicCatalog = await page.request.get("/api/catalog");
-  expect(publicCatalog.status()).toBe(200);
-  const list = await publicCatalog.json();
   expect(list[0].lessons).toBeGreaterThan(0);
   expect(JSON.stringify(list)).not.toContain("source_stats");
   await page.setViewportSize({width:390,height:844});

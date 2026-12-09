@@ -514,3 +514,35 @@ select:hover {border-color:var(--muted);}
 .history-item small {color:var(--muted);}
 
 @media (max-width:650px){.topbar .account-pill{display:flex;justify-content:center;align-items:center;width:32px;height:32px;padding:0;flex-shrink:0;}.topbar .account-pill span{display:none;}.topbar .brand{min-width:0;}.topbar .brand>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.topbar .top-right{flex-shrink:0;}}
+
+/* Personal rhythm: uses existing workspace theme tokens. */
+.daily-streak { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; border-color: var(--accent); background: var(--panel); }
+.daily-streak > svg, .streak-flame { color: var(--accent); flex-shrink: 0; }
+.daily-streak > div { flex: 1; min-width: 0; }
+.daily-streak p { margin: 4px 0 0; }
+.streak-card { display: grid; gap: 18px; }
+.streak-heading { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.streak-heading h2 { font-size: 34px; margin: 2px 0 0; line-height: 1; }
+.streak-heading h2 small { color: var(--muted); font-size: 15px; }
+.streak-flame { background: var(--accent-soft); border: 1px solid var(--accent); padding: 12px; border-radius: 12px; display: grid; place-items: center; }
+.streak-status { margin-left: auto; font-size: 12px; color: var(--muted); }
+.streak-status.done { color: var(--accent); }
+.streak-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.streak-day { display: grid; gap: 7px; justify-items: center; color: var(--muted); font: 11px var(--mono); text-transform: uppercase; }
+.streak-day i { display: grid; place-items: center; width: min(100%, 40px); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; font-style: normal; }
+.streak-day.done i { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.streak-day.current i { outline: 1px solid var(--accent); outline-offset: 3px; }
+.streak-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.streak-numbers > div { border: 1px solid var(--line); padding: 12px; display: grid; gap: 6px; }
+.streak-numbers span { color: var(--muted); font-size: 12px; }
+.streak-numbers strong { font: 600 19px var(--mono); }
+.streak-card > p { margin: 0; }
+.streak-card > button { justify-self: start; }
+.focus-sound { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 12px 0; color: var(--muted); font-size: 12px; }
+.focus-sound label { display: inline-flex; gap: 6px; align-items: center; }
+@media (max-width: 650px) {
+  .daily-streak { flex-wrap: wrap; gap: 8px; }
+  .daily-streak > div { flex-basis: calc(100% - 40px); }
+  .streak-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .streak-status { margin-left: 0; }
+}
