@@ -148,3 +148,27 @@ test("course selection, notes, deep links, and 90-minute timer", async ({page}) 
   await expect(page.locator(".focus-time")).toHaveText("90:00");
   await page.getByRole("combobox",{name:"Активный курс"}).selectOption("system-analyst");
 });
+
+
+test("focus noise controls persist independently of timer alerts", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
+  expect((await page.request.get("/favicon.svg")).ok()).toBe(true);
+  await page.getByRole("button", { name: "Фокус", exact: true }).click();
+  const noise = page.getByLabel("Фоновый шум");
+  const volume = page.getByLabel("Громкость шума");
+  await expect(noise).toHaveValue("off");
+  await expect(volume).toBeDisabled();
+  await noise.selectOption("grey");
+  await expect(volume).toBeEnabled();
+  await volume.fill("0.5");
+  await page.getByLabel("Звуки таймера").uncheck();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await page.reload();
+  await expect(noise).toHaveValue("grey");
+  await expect(volume).toHaveValue("0.5");
+  await expect(page.getByLabel("Звуки таймера")).not.toBeChecked();
+  await noise.selectOption("off");
+  await expect(volume).toBeDisabled();
+});

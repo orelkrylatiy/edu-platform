@@ -75,3 +75,25 @@ test("daily focus counts complete timers separately from early saves and breaks"
   };
   assert.deepEqual(focusSummary(records, new Date(2026, 11, 8)), { sessions: 3, completed: 2, seconds: 6000 });
 });
+
+import { fillNoise, noiseKind, noiseLevel } from "./focus-noise.js";
+
+test("focus noise settings reject invalid values and clamp volume", () => {
+  assert.equal(noiseKind("grey"), "grey");
+  assert.equal(noiseKind("unexpected"), "off");
+  assert.equal(noiseLevel(2), 1);
+  assert.equal(noiseLevel(-1), 0);
+  assert.equal(noiseLevel(NaN), 0.35);
+});
+
+test("noise buffers are finite, bounded, and silent when off", () => {
+  for (const kind of ["white", "pink", "brown", "grey", "off"]) {
+    let state = 12345;
+    const samples = fillNoise(new Float32Array(4096), kind, () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 4294967296;
+    });
+    assert.ok(samples.every(value => Number.isFinite(value) && Math.abs(value) <= 1));
+    assert.equal(samples.some(value => value !== 0), kind !== "off");
+  }
+});

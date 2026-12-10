@@ -4,6 +4,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowUpRight, ArrowRight, LogOut, UserRound, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Menu, MessageCircle, Moon, PanelLeftClose, PanelRightClose, Play, Pause, RotateCcw, Settings, Sun, X, ChartNoAxesColumn, Sparkles, NotebookPen, ScanLine, Target, Flame } from "lucide-react";
 import { activity, dateKey, lessonComplete, monthCells, progress, remaining, getWeekDays, weekTotal, streakSummary, focusSummary, advanceCalendar } from "./learning.js";
+import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
 import "./style.css";
 import { Landing, CatalogView } from "./auth.jsx";
 
@@ -221,6 +222,9 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   const [modal, setModal] = useState("");
   const [sound, setSound] = useState(() => stored("timer-sound", true));
   const audio = useRef(null);
+  const [noise, setNoise] = useState(() => noiseKind(stored("focus-noise", "off")));
+  const [noiseVolume, setNoiseVolume] = useState(() => noiseLevel(stored("focus-noise-volume", 0.35)));
+  const noiseAudio = useRef(null);
   const soundedSession = useRef(null);
   const [dailyPrompt, setDailyPrompt] = useState("");
   const dailyShown = useRef("");
@@ -338,6 +342,31 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   }, [ready, course, page, localDay, accountPrefix]);
   useEffect(() => () => { if (audio.current) void audio.current.close().catch(() => {}); }, []);
   const seconds = remaining(timer, now);
+  const noiseActive = ready && Boolean(timer.end) && seconds > 0 && !savingTimer && noise !== "off";
+  useEffect(() => {
+    try {
+      localStorage.setItem(accountPrefix + "focus-noise", JSON.stringify(noise));
+      localStorage.setItem(accountPrefix + "focus-noise-volume", JSON.stringify(noiseVolume));
+    } catch { /* Browser storage is optional. */ }
+  }, [accountPrefix, noise, noiseVolume]);
+  useEffect(() => {
+    if (!noiseActive) return;
+    const playback = createFocusNoise(noise);
+    if (!playback) return;
+    noiseAudio.current = playback;
+    // A restored timer may need another gesture under browser autoplay rules.
+    const resume = () => playback.resume();
+    resume();
+    window.addEventListener("pointerdown", resume);
+    window.addEventListener("keydown", resume);
+    return () => {
+      window.removeEventListener("pointerdown", resume);
+      window.removeEventListener("keydown", resume);
+      playback.stop();
+      noiseAudio.current = null;
+    };
+  }, [noiseActive, noise]);
+  useEffect(() => { noiseAudio.current?.volume(noiseVolume); }, [noiseActive, noise, noiseVolume]);
   const next = course?.lessons.find((l) => !lessonComplete(l, records)) || course?.lessons.at(-1);
   const activeDocument = page === "knowledge" ? selectedDocument : null;
   const activeLesson = page === "lesson" ? lesson : null;
@@ -607,6 +636,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
               <button className="secondary" disabled={savingTimer || !timer.id} onClick={() => setModal("discard-timer")}>{t("Отменить сессию", "Discard session")}</button><select aria-label="Focus or break duration" disabled={Boolean(timer.id)} value={timer.length} onChange={(e) => setTimer({length:+e.target.value,left:+e.target.value,end:null,id:null,started:null})}><option value={1500}>25 min</option><option value={3000}>50 min</option><option value={5400}>90 min</option><option value={300}>5 min · break</option></select>
             </div>
             <div className="focus-sound"><button className="text-button" disabled={!sound} onClick={() => timerSound(audio, true)}>{t("Проверить звук", "Test sound")}</button><label><input type="checkbox" checked={sound} onChange={event => setSound(event.target.checked)}/> {t("Звуки таймера", "Timer sounds")}</label></div>
+            <div className="focus-sound focus-noise"><label>{t("Фоновый шум", "Background noise")} <select value={noise} onChange={event => setNoise(event.target.value)}><option value="off">{t("Выключен", "Off")}</option><option value="white">{t("Белый", "White")}</option><option value="pink">{t("Розовый", "Pink")}</option><option value="brown">{t("Коричневый", "Brown")}</option><option value="grey">{t("Серый (прибл.)", "Grey (approx.)")}</option></select></label><label>{t("Громкость шума", "Noise volume")} <input type="range" min="0" max="1" step="0.05" value={noiseVolume} disabled={noise === "off"} onChange={event => setNoiseVolume(Number(event.target.value))}/></label><span className="muted">{t("Только во время таймера. После перезагрузки может понадобиться клик.", "Only while the timer runs. A click may be needed after reload.")}</span></div>
             <div className="focus-foot"><span><i className="tiny-led"/> {timer.end ? t("СЕССИЯ ИДЁТ", "SESSION RUNNING") : timer.id ? t("НА ПАУЗЕ", "PAUSED") : t("ГОТОВ К РАБОТЕ", "READY")}</span><span>{t("Время сохраняется после завершения сессии", "Time is saved when the session ends")}</span></div>
           </section>
           <div className="two-col focus-cards"><section className="card"><div className="eyebrow">TODAY / {t("В ФОКУСЕ", "FOCUS")}</div><h2>{fmt(today)}</h2><p>{t("Сохранённое время сегодня", "Saved focus time today")}</p><p><strong data-testid="today-pomodoros">{focusToday.completed}</strong> {t("Pomodoro завершено", "Pomodoros completed")} · {focusToday.sessions} {t("сохранённых сессий", "saved sessions")}</p></section><section className="card"><div className="eyebrow">WEEK / {t("В ФОКУСЕ", "FOCUS")}</div><h2>{fmt(weekSeconds)}</h2><p>{t("Время завершённых сессий за неделю", "Completed focus time this week")}</p></section></div>

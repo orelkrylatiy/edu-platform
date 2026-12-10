@@ -546,3 +546,7 @@ select:hover {border-color:var(--muted);}
   .streak-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .streak-status { margin-left: 0; }
 }
+
+.focus-noise select { max-width: 100%; padding: 6px 10px; }
+.focus-noise input[type="range"] { width: 110px; accent-color: var(--accent); }
+.focus-noise > span { flex-basis: 100%; text-align: center; }
