@@ -1,7 +1,7 @@
 {
   "id": "ml-foundations",
-  "title": "ML Engineer — этап 1. База Data (62 ч + факультатив)",
-  "description": "Основная программа 62 часа: Python 24, SQL 14, статистика 10, Git+EDA 14. Дополнительно 18 часов: математика, алгоритмы, mock. Обучение и диагностика ученика не проведены.",
+  "title": "ML Engineer — этап 1. База Data",
+  "description": "Фундамент: Python, SQL, статистика, Git и EDA. Основной маршрут 49 ч 30 мин; с повторением 51 ч 35 мин. Дополнительные математика, алгоритмы и mock — 18 ч до учета пересечений.",
   "skills": [
     "Python",
     "SQL",
@@ -12,36 +12,30 @@
     "Git",
     "Алгоритмы"
   ],
-  "content_version": 2,
-  "provenance": "AI-assisted editorial revision 2026-12-06. Яндекс Python, Karpov SQL, Stepik 76, Pro Git, mlcourse.ai. Отбор мини-проверок, сроков и отчетов — авторская адаптация, reviewed:false.",
+  "content_version": 3,
+  "provenance": "AI-assisted editorial revision 2026-12-10. Original references: Yandex Python, Karpov SQL, Stepik 76, mlcourse.ai; concrete external tasks HackerRank, LeetCode, NeetCode, DataLemur; math sources OpenStax/3Blue1Brown. Local checks and mock scenarios are editorial exercises, not mentor assignments. Full human review and runtime validation pending.",
   "reviewed": false,
-  "overview": "**Обязательное ядро: 62 ч, 12 рапортов.** Python 24, SQL 14, статистика 10, Git+EDA 14. **Дополнительно 18 ч:** математика/алгоритмы/mock. [[Как проходить курс]].",
+  "overview": "**Основной маршрут: 49 ч 30 мин.** Знакомые базовые уроки необязательны. С повторением: 51 ч 35 мин. Дополнительно: 18 ч (математика, алгоритмы, mock; без двойного учета уже решенных задач). [[Как проходить курс]].",
   "lessons": [
     {
       "id": "ml-foundations-py-21",
       "title": "Урок 1. Ввод, вывод, числа и строки",
       "module": "Python",
       "kind": "day",
-      "minutes": 150,
-      "body": "## Первоисточник\n[Яндекс Хендбук §2.1](https://education.yandex.ru/handbook/python/article/vvod-i-vyvod-dannykh-operatsii-s-chislami-strokami-formatirovaniye). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nСоздать функцию parse_sum: '7 5' → 12, '-2 2' → 0; отдельно вывести 3.14159 до 2 знаков.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 15,
+      "body": "## Материал\n[параграф 2.1](https://education.yandex.ru/handbook/python/article/vvod-i-vyvod-dannykh-operatsii-s-chislami-strokami-formatirovaniye)\nПреобразования типов, числовые операции и форматирование.\n\n## Практика\n1. [Python: Division](https://www.hackerrank.com/challenges/python-division/problem)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Урок можно пропустить, если тема знакома. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-21-read",
           "type": "theory",
-          "text": "Прочитать [параграф 2.1](https://education.yandex.ru/handbook/python/article/vvod-i-vyvod-dannykh-operatsii-s-chislami-strokami-formatirovaniye); разобрать указанные конструкции и примеры.",
-          "optional": false
+          "text": "Повторение по необходимости: [параграф 2.1](https://education.yandex.ru/handbook/python/article/vvod-i-vyvod-dannykh-operatsii-s-chislami-strokami-formatirovaniye). Преобразования типов, числовые операции и форматирование.",
+          "optional": true
         },
         {
-          "id": "ml-foundations-py-21-solve",
+          "id": "ml-foundations-py-21-v3-exercise-1",
+          "text": "Решить [Python: Division](https://www.hackerrank.com/challenges/python-division/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 2.1; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-21-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Создать функцию parse_sum: '7 5' → 12, '-2 2' → 0; отдельно вывести 3.14159 до 2 знаков. Сохранить код и тесты.",
-          "optional": false
+          "optional": true
         }
       ]
     },
@@ -50,26 +44,20 @@
       "title": "Урок 2. Условный оператор",
       "module": "Python",
       "kind": "day",
-      "minutes": 60,
-      "body": "## Первоисточник\n[Яндекс Хендбук §2.2](https://education.yandex.ru/handbook/python/article/uslovnyy-operator). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nСоздать sign(x): -1 → negative, 0 → zero, 1 → positive.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 15,
+      "body": "## Материал\n[параграф 2.2](https://education.yandex.ru/handbook/python/article/uslovnyy-operator)\nУсловия и граничные значения.\n\n## Практика\n1. [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Урок можно пропустить, если тема знакома. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-22-read",
           "type": "theory",
-          "text": "Прочитать [параграф 2.2](https://education.yandex.ru/handbook/python/article/uslovnyy-operator); разобрать указанные конструкции и примеры.",
-          "optional": false
+          "text": "Повторение по необходимости: [параграф 2.2](https://education.yandex.ru/handbook/python/article/uslovnyy-operator). Условия и граничные значения.",
+          "optional": true
         },
         {
-          "id": "ml-foundations-py-22-solve",
+          "id": "ml-foundations-py-22-v3-exercise-1",
+          "text": "Решить [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 2.2; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-22-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Создать sign(x): -1 → negative, 0 → zero, 1 → positive. Сохранить код и тесты.",
-          "optional": false
+          "optional": true
         }
       ]
     },
@@ -78,26 +66,20 @@
       "title": "Урок 3. Циклы",
       "module": "Python",
       "kind": "day",
-      "minutes": 90,
-      "body": "## Первоисточник\n[Яндекс Хендбук §2.3](https://education.yandex.ru/handbook/python/article/cikly). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nСоздать sum_even(n): n=0 → 0, n=4 → 6, n=5 → 6.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 15,
+      "body": "## Материал\n[параграф 2.3](https://education.yandex.ru/handbook/python/article/cikly)\nЦикл и range.\n\n## Практика\n1. [Loops](https://www.hackerrank.com/challenges/python-loops/problem)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Урок можно пропустить, если тема знакома. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-23-read",
           "type": "theory",
-          "text": "Прочитать [параграф 2.3](https://education.yandex.ru/handbook/python/article/cikly); разобрать указанные конструкции и примеры.",
-          "optional": false
+          "text": "Повторение по необходимости: [параграф 2.3](https://education.yandex.ru/handbook/python/article/cikly). Цикл и range.",
+          "optional": true
         },
         {
-          "id": "ml-foundations-py-23-solve",
+          "id": "ml-foundations-py-23-v3-exercise-1",
+          "text": "Решить [Loops](https://www.hackerrank.com/challenges/python-loops/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 2.3; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-23-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Создать sum_even(n): n=0 → 0, n=4 → 6, n=5 → 6. Сохранить код и тесты.",
-          "optional": false
+          "optional": true
         }
       ]
     },
@@ -106,32 +88,20 @@
       "title": "Урок 4. Вложенные циклы",
       "module": "Python",
       "kind": "day",
-      "minutes": 90,
-      "body": "## Первоисточник\n[Яндекс Хендбук §2.4](https://education.yandex.ru/handbook/python/article/vlozhennye-cikly). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nСоздать pairs(n,m): (0,3) → [], (2,3) → 6 пар.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 20,
+      "body": "## Материал\n[параграф 2.4](https://education.yandex.ru/handbook/python/article/vlozhennye-cikly)\nПеребор сочетаний; допустимо обычными вложенными циклами для этого урока, если площадка принимает такой код.\n\n## Практика\n1. [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Урок можно пропустить, если тема знакома. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-24-read",
           "type": "theory",
-          "text": "Прочитать [параграф 2.4](https://education.yandex.ru/handbook/python/article/vlozhennye-cikly); разобрать указанные конструкции и примеры.",
-          "optional": false
+          "text": "Повторение по необходимости: [параграф 2.4](https://education.yandex.ru/handbook/python/article/vlozhennye-cikly). Перебор сочетаний; допустимо обычными вложенными циклами для этого урока, если площадка принимает такой код.",
+          "optional": true
         },
         {
-          "id": "ml-foundations-py-24-solve",
+          "id": "ml-foundations-py-24-v3-exercise-1",
+          "text": "Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 2.4; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-24-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Создать pairs(n,m): (0,3) → [], (2,3) → 6 пар. Сохранить код и тесты.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-24-report",
-          "type": "gate",
-          "text": "Рапорт №1: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
-          "optional": false
+          "optional": true
         }
       ]
     },
@@ -140,20 +110,14 @@
       "title": "Урок 5. Чему вы научились",
       "module": "Python",
       "kind": "day",
-      "minutes": 30,
-      "body": "[Яндекс Хендбук §2.5](https://education.yandex.ru/handbook/python/article/2.5.chemu-vi-nauchilis) — итог главы 2, а не новый набор упражнений. Самопроверка разработана отдельно: sum_even(0)=0, sum_even(1)=0, sum_even(4)=6. §2.6 пропускается.",
+      "minutes": 10,
+      "body": "## Материал\n[§2.5](https://education.yandex.ru/handbook/python/article/2.5.chemu-vi-nauchilis)\nИтог базовых конструкций. Если они знакомы, весь урок можно пропустить.\n\n## Практика\nОтдельной задачи нет: повторение по необходимости.\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Урок можно пропустить, если тема знакома. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-25-read",
           "type": "theory",
-          "optional": false,
-          "text": "Прочитать итог [§2.5](https://education.yandex.ru/handbook/python/article/2.5.chemu-vi-nauchilis)."
-        },
-        {
-          "id": "ml-foundations-py-25-check",
-          "type": "assessment",
-          "optional": false,
-          "text": "Решить собственную проверку sum_even(n), показать тесты 0,1,4, объяснить решение."
+          "optional": true,
+          "text": "Повторение по необходимости: [§2.5](https://education.yandex.ru/handbook/python/article/2.5.chemu-vi-nauchilis). Итог базовых конструкций. Если они знакомы, весь урок можно пропустить."
         }
       ]
     },
@@ -162,26 +126,20 @@
       "title": "Урок 6. Строки, кортежи, списки",
       "module": "Python",
       "kind": "day",
-      "minutes": 90,
-      "body": "## Первоисточник\n[Яндекс Хендбук §3.1](https://education.yandex.ru/handbook/python/article/stroki-kortezhi-spiski). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nСоздать reverse_words: [] → [], ['a','b'] → ['b','a']; входной список не изменять.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 20,
+      "body": "## Материал\n[параграф 3.1](https://education.yandex.ru/handbook/python/article/stroki-kortezhi-spiski)\nСтроки, срезы и списки. Не решать повторно, если задача уже принята в алгоритмах.\n\n## Практика\n1. [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Урок можно пропустить, если тема знакома. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-31-read",
           "type": "theory",
-          "text": "Прочитать [параграф 3.1](https://education.yandex.ru/handbook/python/article/stroki-kortezhi-spiski); разобрать указанные конструкции и примеры.",
-          "optional": false
+          "text": "Повторение по необходимости: [параграф 3.1](https://education.yandex.ru/handbook/python/article/stroki-kortezhi-spiski). Строки, срезы и списки. Не решать повторно, если задача уже принята в алгоритмах.",
+          "optional": true
         },
         {
-          "id": "ml-foundations-py-31-solve",
+          "id": "ml-foundations-py-31-v3-exercise-1",
+          "text": "Решить [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) на Python 3. Критерий: все тесты приняты площадкой. Уже принятое решение из блока алгоритмов повторно не выполнять.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 3.1; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-31-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Создать reverse_words: [] → [], ['a','b'] → ['b','a']; входной список не изменять. Сохранить код и тесты.",
-          "optional": false
+          "optional": true
         }
       ]
     },
@@ -190,25 +148,31 @@
       "title": "Урок 7. Множества и словари",
       "module": "Python",
       "kind": "day",
-      "minutes": 90,
-      "body": "## Первоисточник\n[Яндекс Хендбук §3.2](https://education.yandex.ru/handbook/python/article/mnozhestva-slovari). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nСоздать frequencies: [] → {}, [2,2,1] → {2:2,1:1}.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 45,
+      "body": "## Материал\n[параграф 3.2](https://education.yandex.ru/handbook/python/article/mnozhestva-slovari)\nМножества и словари. Это также первые три задачи блока алгоритмов; одно принятое решение засчитывается в обоих местах.\n\n## Практика\n1. [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)\n2. [Valid Anagram](https://leetcode.com/problems/valid-anagram/)\n3. [Two Sum](https://leetcode.com/problems/two-sum/)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-32-read",
           "type": "theory",
-          "text": "Прочитать [параграф 3.2](https://education.yandex.ru/handbook/python/article/mnozhestva-slovari); разобрать указанные конструкции и примеры.",
+          "text": "[параграф 3.2](https://education.yandex.ru/handbook/python/article/mnozhestva-slovari). Множества и словари. Это также первые три задачи блока алгоритмов; одно принятое решение засчитывается в обоих местах.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-32-solve",
+          "id": "ml-foundations-py-32-v3-exercise-1",
+          "text": "Решить [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) на Python 3. Критерий: все тесты приняты площадкой. Уже принятое решение из блока алгоритмов повторно не выполнять.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 3.2; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-32-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Создать frequencies: [] → {}, [2,2,1] → {2:2,1:1}. Сохранить код и тесты.",
+          "id": "ml-foundations-py-32-v3-exercise-2",
+          "text": "Решить [Valid Anagram](https://leetcode.com/problems/valid-anagram/) на Python 3. Критерий: все тесты приняты площадкой. Уже принятое решение из блока алгоритмов повторно не выполнять.",
+          "type": "practice",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-32-v3-exercise-3",
+          "text": "Решить [Two Sum](https://leetcode.com/problems/two-sum/) на Python 3. Критерий: все тесты приняты площадкой. Уже принятое решение из блока алгоритмов повторно не выполнять.",
+          "type": "practice",
           "optional": false
         }
       ]
@@ -218,25 +182,25 @@
       "title": "Урок 8. Списочные выражения и память",
       "module": "Python",
       "kind": "day",
-      "minutes": 90,
-      "body": "## Первоисточник\n[Яндекс Хендбук §3.3](https://education.yandex.ru/handbook/python/article/spisochnye-vyrazheniya-model-pamyati-dlya-tipov-yazyka-python). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nНа примере a=[1,2], b=a, c=a.copy() доказать отличие ссылки и копии.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 60,
+      "body": "## Материал\n[параграф 3.3](https://education.yandex.ru/handbook/python/article/spisochnye-vyrazheniya-model-pamyati-dlya-tipov-yazyka-python)\nСписочные выражения, изменяемость, ссылки, поверхностное копирование.\n\n## Практика\n1. [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem)\n\nЛокальная мини-задача (добавлена редактором): создать `a=[[1,2],[3]]`, `b=a.copy()`, `d=copy.deepcopy(a)`. Изменить `b[0]`, добавив 9. Проверить через assert: внешний список b не является a, вложенный список b[0] является a[0], d остался равен [[1,2],[3]]. Объяснить, почему.\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-33-read",
           "type": "theory",
-          "text": "Прочитать [параграф 3.3](https://education.yandex.ru/handbook/python/article/spisochnye-vyrazheniya-model-pamyati-dlya-tipov-yazyka-python); разобрать указанные конструкции и примеры.",
+          "text": "[параграф 3.3](https://education.yandex.ru/handbook/python/article/spisochnye-vyrazheniya-model-pamyati-dlya-tipov-yazyka-python). Списочные выражения, изменяемость, ссылки, поверхностное копирование.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-33-solve",
+          "id": "ml-foundations-py-33-v3-exercise-1",
+          "text": "Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 3.3; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-33-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: На примере a=[1,2], b=a, c=a.copy() доказать отличие ссылки и копии. Сохранить код и тесты.",
+          "id": "ml-foundations-py-33-v3-local",
+          "text": "Локальная мини-задача (добавлена редактором): создать `a=[[1,2],[3]]`, `b=a.copy()`, `d=copy.deepcopy(a)`. Изменить `b[0]`, добавив 9. Проверить через assert: внешний список b не является a, вложенный список b[0] является a[0], d остался равен [[1,2],[3]]. Объяснить, почему.",
+          "type": "practice",
           "optional": false
         }
       ]
@@ -247,30 +211,30 @@
       "module": "Python",
       "kind": "day",
       "minutes": 60,
-      "body": "## Первоисточник\n[Яндекс Хендбук §3.4](https://education.yandex.ru/handbook/python/article/vstroennye-vozmozhnosti-po-rabote-s-kollekciyami). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nДля имён ['a','b','c'] и баллов [3,1,2] отсортировать пары по баллам.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "body": "## Материал\n[параграф 3.4](https://education.yandex.ru/handbook/python/article/vstroennye-vozmozhnosti-po-rabote-s-kollekciyami)\nzip, enumerate, итераторы и itertools.\n\n## Практика\n1. [Zipped!](https://www.hackerrank.com/challenges/zipped/problem)\n2. [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem)\n3. [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-34-read",
           "type": "theory",
-          "text": "Прочитать [параграф 3.4](https://education.yandex.ru/handbook/python/article/vstroennye-vozmozhnosti-po-rabote-s-kollekciyami); разобрать указанные конструкции и примеры.",
+          "text": "[параграф 3.4](https://education.yandex.ru/handbook/python/article/vstroennye-vozmozhnosti-po-rabote-s-kollekciyami). zip, enumerate, итераторы и itertools.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-34-solve",
+          "id": "ml-foundations-py-34-v3-exercise-1",
+          "text": "Решить [Zipped!](https://www.hackerrank.com/challenges/zipped/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 3.4; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-34-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Для имён ['a','b','c'] и баллов [3,1,2] отсортировать пары по баллам. Сохранить код и тесты.",
+          "id": "ml-foundations-py-34-v3-exercise-2",
+          "text": "Решить [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem) на Python 3. Критерий: все тесты приняты площадкой.",
+          "type": "practice",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-34-report",
-          "type": "gate",
-          "text": "Рапорт №2: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "id": "ml-foundations-py-34-v3-exercise-3",
+          "text": "Решить [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem) на Python 3. Критерий: все тесты приняты площадкой.",
+          "type": "practice",
           "optional": false
         }
       ]
@@ -280,26 +244,20 @@
       "title": "Урок 10. Функции и область видимости",
       "module": "Python",
       "kind": "day",
-      "minutes": 150,
-      "body": "## Первоисточник\n[Яндекс Хендбук §4.1](https://education.yandex.ru/handbook/python/article/funkcii-oblasti-vidimosti-peredacha-parametrov-v-funkcii). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. Исключить T.\n\n## Дополнительная проверка (наша, не из Хендбука)\nФункция mean([2,4,6]) → 4.0, mean([]) → None; проверить type hints и return.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 30,
+      "body": "## Материал\n[параграф 4.1](https://education.yandex.ru/handbook/python/article/funkcii-oblasti-vidimosti-peredacha-parametrov-v-funkcii)\ndef, return и область видимости; при уверенном знании урок можно пропустить.\n\n## Практика\n1. [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Урок можно пропустить, если тема знакома. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-41-read",
           "type": "theory",
-          "text": "Прочитать [параграф 4.1](https://education.yandex.ru/handbook/python/article/funkcii-oblasti-vidimosti-peredacha-parametrov-v-funkcii); разобрать указанные конструкции и примеры.",
-          "optional": false
+          "text": "Повторение по необходимости: [параграф 4.1](https://education.yandex.ru/handbook/python/article/funkcii-oblasti-vidimosti-peredacha-parametrov-v-funkcii). def, return и область видимости; при уверенном знании урок можно пропустить.",
+          "optional": true
         },
         {
-          "id": "ml-foundations-py-41-solve",
+          "id": "ml-foundations-py-41-v3-exercise-1",
+          "text": "Решить [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 4.1; сохранить код и статус. Точные буквенные диапазоны не проверены. Исключить T.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-41-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Функция mean([2,4,6]) → 4.0, mean([]) → None; проверить type hints и return. Сохранить код и тесты.",
-          "optional": false
+          "optional": true
         }
       ]
     },
@@ -308,31 +266,25 @@
       "title": "Урок 11. Аргументы и лямбда-функции",
       "module": "Python",
       "kind": "day",
-      "minutes": 90,
-      "body": "## Первоисточник\n[Яндекс Хендбук §4.2](https://education.yandex.ru/handbook/python/article/pozicionnye-i-imenovannye-argumenty-funkcii-vysshih-poryadkov-lyambda-funkcii). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. Исключить T.\n\n## Дополнительная проверка (наша, не из Хендбука)\nОтсортировать [('b',2),('a',1)] по второму элементу через key=lambda.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 60,
+      "body": "## Материал\n[параграф 4.2](https://education.yandex.ru/handbook/python/article/pozicionnye-i-imenovannye-argumenty-funkcii-vysshih-poryadkov-lyambda-funkcii)\nlambda, функции высшего порядка, позиционные и именованные аргументы.\n\n## Практика\n1. [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem)\n\nЛокальная мини-задача (редакторская): реализовать `summarize(*values, scale=1, **meta)`, возвращающую `(sum(values)*scale, meta)`. Проверить вызовы `summarize(2,3,scale=2,source='test')` и `summarize()`: результаты `(10, {'source':'test'})` и `(0,{})`. Без глобального состояния.\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-42-read",
           "type": "theory",
-          "text": "Прочитать [параграф 4.2](https://education.yandex.ru/handbook/python/article/pozicionnye-i-imenovannye-argumenty-funkcii-vysshih-poryadkov-lyambda-funkcii); разобрать указанные конструкции и примеры.",
+          "text": "[параграф 4.2](https://education.yandex.ru/handbook/python/article/pozicionnye-i-imenovannye-argumenty-funkcii-vysshih-poryadkov-lyambda-funkcii). lambda, функции высшего порядка, позиционные и именованные аргументы.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-42-solve",
+          "id": "ml-foundations-py-42-v3-exercise-1",
+          "text": "Решить [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 4.2; сохранить код и статус. Точные буквенные диапазоны не проверены. Исключить T.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-42-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Отсортировать [('b',2),('a',1)] по второму элементу через key=lambda. Сохранить код и тесты.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-42-report",
-          "type": "gate",
-          "text": "Рапорт №3: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "id": "ml-foundations-py-42-v3-local",
+          "text": "Локальная мини-задача (редакторская): реализовать `summarize(*values, scale=1, **meta)`, возвращающую `(sum(values)*scale, meta)`. Проверить вызовы `summarize(2,3,scale=2,source='test')` и `summarize()`: результаты `(10, {'source':'test'})` и `(0,{})`. Без глобального состояния.",
+          "type": "practice",
           "optional": false
         }
       ]
@@ -342,25 +294,19 @@
       "title": "Урок 12. Классы и методы",
       "module": "Python",
       "kind": "day",
-      "minutes": 90,
-      "body": "## Первоисточник\n[Яндекс Хендбук §5.1](https://education.yandex.ru/handbook/python/article/obuektnaya-model-python-klassy-polya-i-metody). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. Исключить G и H.\n\n## Дополнительная проверка (наша, не из Хендбука)\nКласс Counter с inc/reset: проверить независимость двух экземпляров.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 60,
+      "body": "## Материал\n[параграф 5.1](https://education.yandex.ru/handbook/python/article/obuektnaya-model-python-klassy-polya-i-metody)\nКлассы, конструктор, методы, независимость экземпляров.\n\n## Практика\n1. [Classes: Dealing with Complex Numbers](https://www.hackerrank.com/challenges/class-1-dealing-with-complex-numbers/problem)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-51-read",
           "type": "theory",
-          "text": "Прочитать [параграф 5.1](https://education.yandex.ru/handbook/python/article/obuektnaya-model-python-klassy-polya-i-metody); разобрать указанные конструкции и примеры.",
+          "text": "[параграф 5.1](https://education.yandex.ru/handbook/python/article/obuektnaya-model-python-klassy-polya-i-metody). Классы, конструктор, методы, независимость экземпляров.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-51-solve",
+          "id": "ml-foundations-py-51-v3-exercise-1",
+          "text": "Решить [Classes: Dealing with Complex Numbers](https://www.hackerrank.com/challenges/class-1-dealing-with-complex-numbers/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 5.1; сохранить код и статус. Точные буквенные диапазоны не проверены. Исключить G и H.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-51-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Класс Counter с inc/reset: проверить независимость двух экземпляров. Сохранить код и тесты.",
           "optional": false
         }
       ]
@@ -371,24 +317,18 @@
       "module": "Python",
       "kind": "day",
       "minutes": 30,
-      "body": "## Первоисточник\n[Яндекс Хендбук §5.2](https://education.yandex.ru/handbook/python/article/volshebnye-metody-pereopredelenie-metodov-nasledovanie). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. Пометка ментора 5.2 — A неоднозначна.\n\n## Дополнительная проверка (наша, не из Хендбука)\nAnimal.speak() и Dog.speak(): продемонстрировать переопределение.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "body": "## Материал\n[параграф 5.2](https://education.yandex.ru/handbook/python/article/volshebnye-metody-pereopredelenie-metodov-nasledovanie)\nНаследование и вызов родительского конструктора. Выбрать Python 3.\n\n## Практика\n1. [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-52-read",
           "type": "theory",
-          "text": "Прочитать [параграф 5.2](https://education.yandex.ru/handbook/python/article/volshebnye-metody-pereopredelenie-metodov-nasledovanie); разобрать указанные конструкции и примеры.",
+          "text": "[параграф 5.2](https://education.yandex.ru/handbook/python/article/volshebnye-metody-pereopredelenie-metodov-nasledovanie). Наследование и вызов родительского конструктора. Выбрать Python 3.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-52-solve",
+          "id": "ml-foundations-py-52-v3-exercise-1",
+          "text": "Решить [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 5.2; сохранить код и статус. Точные буквенные диапазоны не проверены. Пометка ментора 5.2 — A неоднозначна.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-52-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Animal.speak() и Dog.speak(): продемонстрировать переопределение. Сохранить код и тесты.",
           "optional": false
         }
       ]
@@ -398,31 +338,19 @@
       "title": "Урок 14. Исключения и модули",
       "module": "Python",
       "kind": "day",
-      "minutes": 60,
-      "body": "## Первоисточник\n[Яндекс Хендбук §5.3](https://education.yandex.ru/handbook/python/article/model-isklyuchenij-python-try-except-else-finally-moduli). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. Пометка ментора 5.3 — A, B неоднозначна.\n\n## Дополнительная проверка (наша, не из Хендбука)\nparse_int('3') → 3, parse_int('bad') → None; обработать ValueError.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 45,
+      "body": "## Материал\n[параграф 5.3](https://education.yandex.ru/handbook/python/article/model-isklyuchenij-python-try-except-else-finally-moduli)\nValueError, ZeroDivisionError, импорт и обработка исключений.\n\n## Практика\n1. [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem)\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-53-read",
           "type": "theory",
-          "text": "Прочитать [параграф 5.3](https://education.yandex.ru/handbook/python/article/model-isklyuchenij-python-try-except-else-finally-moduli); разобрать указанные конструкции и примеры.",
+          "text": "[параграф 5.3](https://education.yandex.ru/handbook/python/article/model-isklyuchenij-python-try-except-else-finally-moduli). ValueError, ZeroDivisionError, импорт и обработка исключений.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-53-solve",
+          "id": "ml-foundations-py-53-v3-exercise-1",
+          "text": "Решить [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 5.3; сохранить код и статус. Точные буквенные диапазоны не проверены. Пометка ментора 5.3 — A, B неоднозначна.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-53-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: parse_int('3') → 3, parse_int('bad') → None; обработать ValueError. Сохранить код и тесты.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-53-report",
-          "type": "gate",
-          "text": "Рапорт №4: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
           "optional": false
         }
       ]
@@ -432,25 +360,43 @@
       "title": "Урок 15. NumPy",
       "module": "Python",
       "kind": "day",
-      "minutes": 90,
-      "body": "## Первоисточник\n[Яндекс Хендбук §6.1](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nNumPy: массив [[1,2],[3,4]], суммы строк [3,7], mean 2.5.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 240,
+      "body": "## Материал\n[параграф 6.1](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy)\nshape, индексация, оси, reshape, транспонирование, агрегаты, векторизация.\n\n## Практика\n1. [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem)\n2. [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem)\n3. [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem)\n4. [Mean, Var, and Std](https://www.hackerrank.com/challenges/np-mean-var-and-std/problem)\n\nЛокальная мини-задача (редакторская): для `x=np.array([[1.,2.,3.],[4.,5.,6.]])` вычесть из каждого столбца его среднее без цикла. Проверить shape (2,3) и нулевые средние столбцов через np.allclose. Не изменять исходный x.\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-61-read",
           "type": "theory",
-          "text": "Прочитать [параграф 6.1](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy); разобрать указанные конструкции и примеры.",
+          "text": "[параграф 6.1](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy). shape, индексация, оси, reshape, транспонирование, агрегаты, векторизация.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-61-solve",
+          "id": "ml-foundations-py-61-v3-exercise-1",
+          "text": "Решить [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem) на Python 3. Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 6.1; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-61-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: NumPy: массив [[1,2],[3,4]], суммы строк [3,7], mean 2.5. Сохранить код и тесты.",
+          "id": "ml-foundations-py-61-v3-exercise-2",
+          "text": "Решить [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem) на Python 3. Критерий: все тесты приняты площадкой.",
+          "type": "practice",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-61-v3-exercise-3",
+          "text": "Решить [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem) на Python 3. Критерий: все тесты приняты площадкой.",
+          "type": "practice",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-61-v3-exercise-4",
+          "text": "Решить [Mean, Var, and Std](https://www.hackerrank.com/challenges/np-mean-var-and-std/problem) на Python 3. Критерий: все тесты приняты площадкой.",
+          "type": "practice",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-61-v3-local",
+          "text": "Локальная мини-задача (редакторская): для `x=np.array([[1.,2.,3.],[4.,5.,6.]])` вычесть из каждого столбца его среднее без цикла. Проверить shape (2,3) и нулевые средние столбцов через np.allclose. Не изменять исходный x.",
+          "type": "practice",
           "optional": false
         }
       ]
@@ -460,31 +406,43 @@
       "title": "Урок 16. pandas",
       "module": "Python",
       "kind": "day",
-      "minutes": 180,
-      "body": "## Первоисточник\n[Яндекс Хендбук §6.2](https://education.yandex.ru/handbook/python/article/modul-pandas). Условия задач Яндекс Контеста публично не проверены.\n\n## Практика\nРешить **три доступные задачи** через кнопку «задачи» этого раздела и сохранить статус. Это наша количественная планка, не оригинальное назначение ментора. \n\n## Дополнительная проверка (наша, не из Хендбука)\nPandas: сгруппировать A=[1,NaN] и B=[3]; посчитать средние и пропуски.\n\n## Сдача\nПоказать принятый код, тесты и объяснение без помощи ИИ.",
+      "minutes": 300,
+      "body": "## Материал\n[параграф 6.2](https://education.yandex.ru/handbook/python/article/modul-pandas)\nDataFrame, фильтрация, пропуски, groupby, merge. В задачах LeetCode выбирать Pandas/Python, не SQL.\n\n## Практика\n1. [Select Data](https://leetcode.com/problems/select-data/)\n2. [Drop Missing Data](https://leetcode.com/problems/drop-missing-data/)\n3. [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/)\n4. [Combine Two Tables](https://leetcode.com/problems/combine-two-tables/)\n\nЛокальная мини-задача (редакторская): прочитать CSV из `io.StringIO('group,value\\nA,2\\nA,\\nB,4\\n')` через pandas. Получить среднее по group и число пропусков в value по group. Проверить A=2.0, B=4.0, пропуски A=1 и B=0. Работа с реальным датасетом — в итоговом ДЗ.\n\n**Готово:** внешние тесты приняты, локальная проверка (если есть) проходит. Не требуется рапорт или повторная сдача принятой задачи.",
       "tasks": [
         {
           "id": "ml-foundations-py-62-read",
           "type": "theory",
-          "text": "Прочитать [параграф 6.2](https://education.yandex.ru/handbook/python/article/modul-pandas); разобрать указанные конструкции и примеры.",
+          "text": "[параграф 6.2](https://education.yandex.ru/handbook/python/article/modul-pandas). DataFrame, фильтрация, пропуски, groupby, merge. В задачах LeetCode выбирать Pandas/Python, не SQL.",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-62-solve",
+          "id": "ml-foundations-py-62-v3-exercise-1",
+          "text": "Решить [Select Data](https://leetcode.com/problems/select-data/) на Python 3 (Pandas). Критерий: все тесты приняты площадкой.",
           "type": "practice",
-          "text": "Решить минимум 3 задачи в Яндекс Контесте из раздела 6.2; сохранить код и статус. Точные буквенные диапазоны не проверены. ",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-62-check",
-          "type": "assessment",
-          "text": "Собственная мини-проверка: Pandas: сгруппировать A=[1,NaN] и B=[3]; посчитать средние и пропуски. Сохранить код и тесты.",
+          "id": "ml-foundations-py-62-v3-exercise-2",
+          "text": "Решить [Drop Missing Data](https://leetcode.com/problems/drop-missing-data/) на Python 3 (Pandas). Критерий: все тесты приняты площадкой.",
+          "type": "practice",
           "optional": false
         },
         {
-          "id": "ml-foundations-py-62-report",
-          "type": "gate",
-          "text": "Рапорт №5: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "id": "ml-foundations-py-62-v3-exercise-3",
+          "text": "Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Python 3 (Pandas). Критерий: все тесты приняты площадкой.",
+          "type": "practice",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-62-v3-exercise-4",
+          "text": "Решить [Combine Two Tables](https://leetcode.com/problems/combine-two-tables/) на Python 3 (Pandas). Критерий: все тесты приняты площадкой.",
+          "type": "practice",
+          "optional": false
+        },
+        {
+          "id": "ml-foundations-py-62-v3-local",
+          "text": "Локальная мини-задача (редакторская): прочитать CSV из `io.StringIO('group,value\\nA,2\\nA,\\nB,4\\n')` через pandas. Получить среднее по group и число пропусков в value по group. Проверить A=2.0, B=4.0, пропуски A=1 и B=0. Работа с реальным датасетом — в итоговом ДЗ.",
+          "type": "practice",
           "optional": false
         }
       ]
@@ -495,24 +453,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 30,
-      "body": "## Первоисточник\n[Karpov Courses: Симулятор SQL, первая часть «Изучаем основы SQL»](https://karpov.courses/simulator-sql). Официальное оглавление проверено: семь модулей. Для доступа к практике требуется регистрация. Номера внутренних задач не проверены.\n\n## Практика\nвойти, открыть первую часть и показать один принятый SELECT. Пройти соответствующий модуль оригинального курса, сохранить SQL и результаты автопроверки.\n\n## Приемка\nОбъяснить, какие строки возвращает запрос и почему, разобрать одну собственную ошибку.",
+      "body": "## Материал и практика\n[Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → первая часть «Изучаем основы SQL» → модуль «Знакомство с продуктом».\nПройти материал и все встроенные обязательные задания этого модуля в порядке оригинального курса. Не искать дополнительные задания. Требуется регистрация; внутренние ID упражнений не проверены.\n\n**Готово:** обязательные упражнения модуля приняты симулятором. Для вводного модуля без упражнений достаточно завершить его шаги.",
       "tasks": [
         {
           "id": "ml-foundations-sql-intro-read",
           "type": "theory",
-          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Знакомство с продуктом». Пройти объяснение и примеры.",
+          "text": "Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Знакомство с продуктом». Пройти объяснение и примеры.",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-intro-solve",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Знакомство с продуктом» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. войти, открыть первую часть и показать один принятый SELECT.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-intro-check",
-          "type": "assessment",
-          "text": "Показать рабочий SQL-код и фактический результат: войти, открыть первую часть и показать один принятый SELECT; отдельно объяснить одну ошибку.",
+          "text": "Выполнить все обязательные встроенные задания модуля «Знакомство с продуктом» в порядке курса. Если в модуле только вводные шаги, завершить их. Критерий — принятие площадкой.",
           "optional": false
         }
       ]
@@ -523,24 +475,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 90,
-      "body": "## Первоисточник\n[Karpov Courses: Симулятор SQL, первая часть «Изучаем основы SQL»](https://karpov.courses/simulator-sql). Официальное оглавление проверено: семь модулей. Для доступа к практике требуется регистрация. Номера внутренних задач не проверены.\n\n## Практика\nSELECT, DISTINCT, ORDER BY: два принятых запроса. Пройти соответствующий модуль оригинального курса, сохранить SQL и результаты автопроверки.\n\n## Приемка\nОбъяснить, какие строки возвращает запрос и почему, разобрать одну собственную ошибку.",
+      "body": "## Материал и практика\n[Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → первая часть «Изучаем основы SQL» → модуль «Базовые запросы».\nПройти материал и все встроенные обязательные задания этого модуля в порядке оригинального курса. Не искать дополнительные задания. Требуется регистрация; внутренние ID упражнений не проверены.\n\n**Готово:** обязательные упражнения модуля приняты симулятором. Для вводного модуля без упражнений достаточно завершить его шаги.",
       "tasks": [
         {
           "id": "ml-foundations-sql-select-read",
           "type": "theory",
-          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Базовые запросы». Пройти объяснение и примеры.",
+          "text": "Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Базовые запросы». Пройти объяснение и примеры.",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-select-solve",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Базовые запросы» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. SELECT, DISTINCT, ORDER BY: два принятых запроса.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-select-check",
-          "type": "assessment",
-          "text": "Показать рабочий SQL-код и фактический результат: SELECT, DISTINCT, ORDER BY: два принятых запроса; отдельно объяснить одну ошибку.",
+          "text": "Выполнить все обязательные встроенные задания модуля «Базовые запросы» в порядке курса. Критерий — принятие площадкой.",
           "optional": false
         }
       ]
@@ -551,30 +497,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Первоисточник\n[Karpov Courses: Симулятор SQL, первая часть «Изучаем основы SQL»](https://karpov.courses/simulator-sql). Официальное оглавление проверено: семь модулей. Для доступа к практике требуется регистрация. Номера внутренних задач не проверены.\n\n## Практика\nWHERE, AND, OR, IS NULL: два принятых запроса и один NULL-кейс. Пройти соответствующий модуль оригинального курса, сохранить SQL и результаты автопроверки.\n\n## Приемка\nОбъяснить, какие строки возвращает запрос и почему, разобрать одну собственную ошибку.",
+      "body": "## Материал и практика\n[Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → первая часть «Изучаем основы SQL» → модуль «Фильтрация данных».\nПройти материал и все встроенные обязательные задания этого модуля в порядке оригинального курса. Не искать дополнительные задания. Требуется регистрация; внутренние ID упражнений не проверены.\n\n**Готово:** обязательные упражнения модуля приняты симулятором. Для вводного модуля без упражнений достаточно завершить его шаги.",
       "tasks": [
         {
           "id": "ml-foundations-sql-filter-read",
           "type": "theory",
-          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Фильтрация данных». Пройти объяснение и примеры.",
+          "text": "Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Фильтрация данных». Пройти объяснение и примеры.",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-filter-solve",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Фильтрация данных» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. WHERE, AND, OR, IS NULL: два принятых запроса и один NULL-кейс.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-filter-check",
-          "type": "assessment",
-          "text": "Показать рабочий SQL-код и фактический результат: WHERE, AND, OR, IS NULL: два принятых запроса и один NULL-кейс; отдельно объяснить одну ошибку.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-filter-report",
-          "type": "gate",
-          "text": "Рапорт №6: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "text": "Выполнить все обязательные встроенные задания модуля «Фильтрация данных» в порядке курса. Критерий — принятие площадкой.",
           "optional": false
         }
       ]
@@ -585,24 +519,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Первоисточник\n[Karpov Courses: Симулятор SQL, первая часть «Изучаем основы SQL»](https://karpov.courses/simulator-sql). Официальное оглавление проверено: семь модулей. Для доступа к практике требуется регистрация. Номера внутренних задач не проверены.\n\n## Практика\nCOUNT, SUM, AVG: два принятых запроса, разница COUNT(*) и COUNT(col). Пройти соответствующий модуль оригинального курса, сохранить SQL и результаты автопроверки.\n\n## Приемка\nОбъяснить, какие строки возвращает запрос и почему, разобрать одну собственную ошибку.",
+      "body": "## Материал и практика\n[Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → первая часть «Изучаем основы SQL» → модуль «Агрегация данных».\nПройти материал и все встроенные обязательные задания этого модуля в порядке оригинального курса. Не искать дополнительные задания. Требуется регистрация; внутренние ID упражнений не проверены.\n\n**Готово:** обязательные упражнения модуля приняты симулятором. Для вводного модуля без упражнений достаточно завершить его шаги.",
       "tasks": [
         {
           "id": "ml-foundations-sql-agg-read",
           "type": "theory",
-          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Агрегация данных». Пройти объяснение и примеры.",
+          "text": "Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Агрегация данных». Пройти объяснение и примеры.",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-agg-solve",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Агрегация данных» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. COUNT, SUM, AVG: два принятых запроса, разница COUNT(*) и COUNT(col).",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-agg-check",
-          "type": "assessment",
-          "text": "Показать рабочий SQL-код и фактический результат: COUNT, SUM, AVG: два принятых запроса, разница COUNT(*) и COUNT(col); отдельно объяснить одну ошибку.",
+          "text": "Выполнить все обязательные встроенные задания модуля «Агрегация данных» в порядке курса. Критерий — принятие площадкой.",
           "optional": false
         }
       ]
@@ -613,30 +541,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Первоисточник\n[Karpov Courses: Симулятор SQL, первая часть «Изучаем основы SQL»](https://karpov.courses/simulator-sql). Официальное оглавление проверено: семь модулей. Для доступа к практике требуется регистрация. Номера внутренних задач не проверены.\n\n## Практика\nGROUP BY и HAVING: два принятых запроса, разница HAVING и WHERE. Пройти соответствующий модуль оригинального курса, сохранить SQL и результаты автопроверки.\n\n## Приемка\nОбъяснить, какие строки возвращает запрос и почему, разобрать одну собственную ошибку.",
+      "body": "## Материал и практика\n[Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → первая часть «Изучаем основы SQL» → модуль «Группировка данных».\nПройти материал и все встроенные обязательные задания этого модуля в порядке оригинального курса. Не искать дополнительные задания. Требуется регистрация; внутренние ID упражнений не проверены.\n\n**Готово:** обязательные упражнения модуля приняты симулятором. Для вводного модуля без упражнений достаточно завершить его шаги.",
       "tasks": [
         {
           "id": "ml-foundations-sql-group-read",
           "type": "theory",
-          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Группировка данных». Пройти объяснение и примеры.",
+          "text": "Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Группировка данных». Пройти объяснение и примеры.",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-group-solve",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Группировка данных» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. GROUP BY и HAVING: два принятых запроса, разница HAVING и WHERE.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-group-check",
-          "type": "assessment",
-          "text": "Показать рабочий SQL-код и фактический результат: GROUP BY и HAVING: два принятых запроса, разница HAVING и WHERE; отдельно объяснить одну ошибку.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-group-report",
-          "type": "gate",
-          "text": "Рапорт №7: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
+          "text": "Выполнить все обязательные встроенные задания модуля «Группировка данных» в порядке курса. Критерий — принятие площадкой.",
           "optional": false
         }
       ]
@@ -647,24 +563,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Первоисточник\n[Karpov Courses: Симулятор SQL, первая часть «Изучаем основы SQL»](https://karpov.courses/simulator-sql). Официальное оглавление проверено: семь модулей. Для доступа к практике требуется регистрация. Номера внутренних задач не проверены.\n\n## Практика\nвложенный SELECT: принятый запрос и объяснение внутреннего результата. Пройти соответствующий модуль оригинального курса, сохранить SQL и результаты автопроверки.\n\n## Приемка\nОбъяснить, какие строки возвращает запрос и почему, разобрать одну собственную ошибку.",
+      "body": "## Материал и практика\n[Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → первая часть «Изучаем основы SQL» → модуль «Подзапросы».\nПройти материал и все встроенные обязательные задания этого модуля в порядке оригинального курса. Не искать дополнительные задания. Требуется регистрация; внутренние ID упражнений не проверены.\n\n**Готово:** обязательные упражнения модуля приняты симулятором. Для вводного модуля без упражнений достаточно завершить его шаги.",
       "tasks": [
         {
           "id": "ml-foundations-sql-subquery-read",
           "type": "theory",
-          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Подзапросы». Пройти объяснение и примеры.",
+          "text": "Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Подзапросы». Пройти объяснение и примеры.",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-subquery-solve",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Подзапросы» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. вложенный SELECT: принятый запрос и объяснение внутреннего результата.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-subquery-check",
-          "type": "assessment",
-          "text": "Показать рабочий SQL-код и фактический результат: вложенный SELECT: принятый запрос и объяснение внутреннего результата; отдельно объяснить одну ошибку.",
+          "text": "Выполнить все обязательные встроенные задания модуля «Подзапросы» в порядке курса. Критерий — принятие площадкой.",
           "optional": false
         }
       ]
@@ -675,24 +585,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Первоисточник\n[Karpov Courses: Симулятор SQL, первая часть «Изучаем основы SQL»](https://karpov.courses/simulator-sql). Официальное оглавление проверено: семь модулей. Для доступа к практике требуется регистрация. Номера внутренних задач не проверены.\n\n## Практика\nINNER/LEFT JOIN: два принятых запроса, проверить дубли и NULL. Пройти соответствующий модуль оригинального курса, сохранить SQL и результаты автопроверки.\n\n## Приемка\nОбъяснить, какие строки возвращает запрос и почему, разобрать одну собственную ошибку.",
+      "body": "## Материал и практика\n[Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → первая часть «Изучаем основы SQL» → модуль «Объединение таблиц».\nПройти материал и все встроенные обязательные задания этого модуля в порядке оригинального курса. Не искать дополнительные задания. Требуется регистрация; внутренние ID упражнений не проверены.\n\n**Готово:** обязательные упражнения модуля приняты симулятором. Для вводного модуля без упражнений достаточно завершить его шаги.",
       "tasks": [
         {
           "id": "ml-foundations-sql-join-read",
           "type": "theory",
-          "text": "Открыть [SQL-симулятор Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Объединение таблиц». Пройти объяснение и примеры.",
+          "text": "Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Объединение таблиц». Пройти объяснение и примеры.",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-join-solve",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Объединение таблиц» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. INNER/LEFT JOIN: два принятых запроса, проверить дубли и NULL.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-join-check",
-          "type": "assessment",
-          "text": "Показать рабочий SQL-код и фактический результат: INNER/LEFT JOIN: два принятых запроса, проверить дубли и NULL; отдельно объяснить одну ошибку.",
+          "text": "Выполнить все обязательные встроенные задания модуля «Объединение таблиц» в порядке курса. Критерий — принятие площадкой.",
           "optional": false
         }
       ]
@@ -703,30 +607,24 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Первоисточник\n[Karpov Courses: Симулятор SQL, первая часть «Изучаем основы SQL»](https://karpov.courses/simulator-sql). Официальное оглавление проверено: семь модулей. Для доступа к практике требуется регистрация. Номера внутренних задач не проверены.\n\n## Практика\nчетыре независимых запроса на фильтр, группировку, JOIN, подзапрос. Пройти соответствующий модуль оригинального курса, сохранить SQL и результаты автопроверки.\n\n## Приемка\nОбъяснить, какие строки возвращает запрос и почему, разобрать одну собственную ошибку.",
+      "body": "## Практика\n1. [Data Science Skills](https://datalemur.com/questions/matching-skills)\n2. [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes)\n3. [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets)\n\n**Готово:** три запроса приняты DataLemur; для второй задачи использовать LEFT JOIN или NOT EXISTS, для третьей — двухэтапную агрегацию.",
       "tasks": [
         {
-          "id": "ml-foundations-sql-consolidate-solve-1",
+          "id": "ml-foundations-sql-consolidate-v3-datalemur-1",
+          "text": "Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL. Критерий — Accepted.",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Закрепление SQL: три задачи DataLemur» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. четыре независимых запроса на фильтр, группировку, JOIN, подзапрос.",
           "optional": false
         },
         {
-          "id": "ml-foundations-sql-consolidate-solve-2",
+          "id": "ml-foundations-sql-consolidate-v3-datalemur-2",
+          "text": "Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) на PostgreSQL. Критерий — Accepted.",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Закрепление SQL: три задачи DataLemur» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. четыре независимых запроса на фильтр, группировку, JOIN, подзапрос.",
           "optional": false
         },
         {
-          "id": "ml-foundations-sql-consolidate-solve-3",
+          "id": "ml-foundations-sql-consolidate-v3-datalemur-3",
+          "text": "Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) на PostgreSQL. Критерий — Accepted.",
           "type": "practice",
-          "text": "Решить оригинальные задания модуля «Закрепление SQL: три задачи DataLemur» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. четыре независимых запроса на фильтр, группировку, JOIN, подзапрос.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-consolidate-report",
-          "type": "gate",
-          "text": "Рапорт №8: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
           "optional": false
         }
       ]
@@ -737,24 +635,18 @@
       "module": "Статистика",
       "kind": "day",
       "minutes": 200,
-      "body": "## Первоисточник\n[Stepik «Основы статистики» №76 — первая глава](https://stepik.org/course/76/promo), ориентир уроки 1.1–1.5. Для просмотра упражнений может потребоваться вход; точные ID упражнений не проверены.\n\n## Практика\nПройти оригинальные задания выбранных уроков. **Дополнительная проверка, составленная нами (не из Stepik):** Вручную посчитать среднее 3.5, медиану 2, моду 2 для [1,2,2,9].\n\n## Сдача\nСтатус заданий Stepik, собственный расчет/ответ и объяснение ошибок.",
+      "body": "## Материал\n[Stepik — Основы статистики](https://stepik.org/course/76/promo) → глава 1 → уроки 1.1–1.5. Введение, выборка, типы переменных, меры центра и разброса.\n\n## Практика\nПройти все встроенные обязательные упражнения именно этих уроков. Не переходить к другим главам. Точные ID упражнений не проверены.\n\n**Готово:** упражнения приняты Stepik.",
       "tasks": [
         {
           "id": "ml-foundations-stat-sample-read",
           "type": "theory",
-          "text": "Открыть [Stepik 76](https://stepik.org/course/76/promo), первая глава, уроки 1.1–1.5.",
+          "text": "Пройти [Stepik 76](https://stepik.org/course/76/promo) → глава 1 → уроки 1.1–1.5. Введение, выборка, типы переменных, меры центра и разброса.",
           "optional": false
         },
         {
           "id": "ml-foundations-stat-sample-solve",
           "type": "practice",
-          "text": "Решить упражнения первой главы Stepik, сохранить статусы. Собственная проверка: Вручную посчитать среднее 3.5, медиану 2, моду 2 для [1,2,2,9].",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-stat-sample-check",
-          "type": "assessment",
-          "text": "Показать решение: Вручную посчитать среднее 3.5, медиану 2, моду 2 для [1,2,2,9].",
+          "text": "Решить встроенные обязательные упражнения уроков 1.1–1.5 в порядке Stepik; критерий — принятые ответы.",
           "optional": false
         }
       ]
@@ -765,31 +657,19 @@
       "module": "Статистика",
       "kind": "day",
       "minutes": 200,
-      "body": "## Первоисточник\n[Stepik «Основы статистики» №76 — первая глава](https://stepik.org/course/76/promo), ориентир уроки 1.5–1.8. Для просмотра упражнений может потребоваться вход; точные ID упражнений не проверены.\n\n## Практика\nПройти оригинальные задания выбранных уроков. **Дополнительная проверка, составленная нами (не из Stepik):** Для [1,2,2,9] вычислить размах 8; объяснить дисперсию, стандартное отклонение и boxplot.\n\n## Сдача\nСтатус заданий Stepik, собственный расчет/ответ и объяснение ошибок.",
+      "body": "## Материал\n[Stepik — Основы статистики](https://stepik.org/course/76/promo) → глава 1 → уроки 1.6–1.8. Квартили, нормальное распределение, ЦПТ.\n\n## Практика\nПройти все встроенные обязательные упражнения именно этих уроков. Не переходить к другим главам. Точные ID упражнений не проверены.\n\n**Готово:** упражнения приняты Stepik.",
       "tasks": [
         {
           "id": "ml-foundations-stat-distribution-read",
           "type": "theory",
-          "text": "Открыть [Stepik 76](https://stepik.org/course/76/promo), первая глава, уроки 1.5–1.8.",
+          "text": "Пройти [Stepik 76](https://stepik.org/course/76/promo) → глава 1 → уроки 1.6–1.8. Квартили, нормальное распределение, ЦПТ.",
           "optional": false
         },
         {
           "id": "ml-foundations-stat-distribution-solve",
           "type": "practice",
-          "text": "Решить упражнения первой главы Stepik, сохранить статусы. Собственная проверка: Для [1,2,2,9] вычислить размах 8; объяснить дисперсию, стандартное отклонение и boxplot.",
+          "text": "Решить встроенные обязательные упражнения уроков 1.6–1.8 в порядке Stepik; критерий — принятые ответы.",
           "optional": false
-        },
-        {
-          "id": "ml-foundations-stat-distribution-check",
-          "type": "assessment",
-          "text": "Показать решение: Для [1,2,2,9] вычислить размах 8; объяснить дисперсию, стандартное отклонение и boxplot.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-stat-distribution-report",
-          "type": "gate",
-          "optional": false,
-          "text": "Рапорт №9: результаты первой главы Stepik, расчеты мер центра/разброса, ошибки и исправления."
         }
       ]
     },
@@ -799,36 +679,18 @@
       "module": "Статистика",
       "kind": "day",
       "minutes": 200,
-      "body": "## Первоисточник\n[Stepik «Основы статистики» №76 — первая глава](https://stepik.org/course/76/promo), ориентир уроки 1.9–1.10. Для просмотра упражнений может потребоваться вход; точные ID упражнений не проверены.\n\n## Практика\nПройти оригинальные задания выбранных уроков. **Дополнительная проверка, составленная нами (не из Stepik):** Письменно объяснить корректную частотную интерпретацию 95%-го доверительного интервала и смысл p-value.\n\n## Сдача\nСтатус заданий Stepik, собственный расчет/ответ и объяснение ошибок.",
+      "body": "## Материал\n[Stepik — Основы статистики](https://stepik.org/course/76/promo) → глава 1 → уроки 1.9–1.10. Доверительные интервалы и статистический вывод.\n\n## Практика\nПройти все встроенные обязательные упражнения именно этих уроков. Не переходить к другим главам. Точные ID упражнений не проверены.\n\n**Готово:** упражнения приняты Stepik.",
       "tasks": [
         {
           "id": "ml-foundations-stat-inference-read",
           "type": "theory",
-          "text": "Открыть [Stepik 76](https://stepik.org/course/76/promo), первая глава, уроки 1.9–1.10.",
+          "text": "Пройти [Stepik 76](https://stepik.org/course/76/promo) → глава 1 → уроки 1.9–1.10. Доверительные интервалы и статистический вывод.",
           "optional": false
         },
         {
           "id": "ml-foundations-stat-inference-solve",
           "type": "practice",
-          "text": "Решить упражнения первой главы Stepik, сохранить статусы. Собственная проверка: Письменно объяснить корректную частотную интерпретацию 95%-го доверительного интервала и смысл p-value.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-stat-inference-check",
-          "type": "assessment",
-          "text": "Показать решение: Письменно объяснить корректную частотную интерпретацию 95%-го доверительного интервала и смысл p-value.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-stat-inference-numpy",
-          "type": "practice",
-          "text": "Решить упражнения первой главы Stepik, сохранить статусы. Собственная проверка: Письменно объяснить корректную частотную интерпретацию 95%-го доверительного интервала и смысл p-value.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-stat-inference-report",
-          "type": "gate",
-          "text": "Рапорт №10: результаты первой главы Stepik, корректная интерпретация CI и p-value, замечания и исправления.",
+          "text": "Решить встроенные обязательные упражнения уроков 1.9–1.10 в порядке Stepik; критерий — принятые ответы.",
           "optional": false
         }
       ]
@@ -839,32 +701,14 @@
       "module": "Git и работа с данными",
       "group": "lab",
       "kind": "practice",
-      "minutes": 240,
-      "body": "## Первоисточник\n[Pro Git, русская версия, главы 2.1–2.5 и 3.1–3.3](https://git-scm.com/book/ru/v2).\n\n## Наша практика\nСоздать публичный учебный репозиторий с README, .gitignore, зависимостями и веткой feature/eda. Сделать минимум 3 осмысленных коммита, слить ветку, показать git log. Описать запуск ноутбука по Adult Dataset. Не добавлять секреты или приватные данные.",
+      "minutes": 30,
+      "body": "## Подготовка к итоговой работе\nВ существующем или новом учебном репозитории создать `notebooks/`, README и `.gitignore` (исключить `.env`, виртуальное окружение и временные файлы). В README указать Python и зависимости для следующего урока. Один commit. Не требуется отдельная ветка, merge или публичность репозитория.\n\nЕсли Git незнаком: [Pro Git, основы](https://git-scm.com/book/ru/v2/Основы-Git-Запись-изменений-в-репозиторий) — справочник. **Готово:** commit с README и структурой виден в git log.",
       "tasks": [
         {
-          "id": "ml-foundations-git-basics-read",
-          "type": "theory",
-          "optional": false,
-          "text": "Прочитать [Pro Git, главы 2.1–2.5 и 3.1–3.3](https://git-scm.com/book/ru/v2) по коммитам, веткам и merge."
-        },
-        {
-          "id": "ml-foundations-git-basics-code",
+          "id": "ml-foundations-git-basics-v3-setup",
+          "text": "Создать README, .gitignore и notebooks/ (пустую папку сохранить через .gitkeep). Сделать один commit; проверить git log. Если уже есть учебный репозиторий, использовать его.",
           "type": "practice",
-          "optional": false,
-          "text": "Создать репозиторий, README, .gitignore, ветку feature/eda; сделать 3 осмысленных коммита и merge. Сохранить git log."
-        },
-        {
-          "id": "ml-foundations-git-basics-check",
-          "type": "assessment",
-          "optional": false,
-          "text": "Проверить воспроизведение ноутбука по README; объяснить git status/log/branch/merge и показать отсутствие секретов."
-        },
-        {
-          "id": "ml-foundations-git-basics-report",
-          "type": "gate",
-          "optional": false,
-          "text": "Рапорт №11: ссылка на репозиторий, ветку, 3 коммита, merge, README и исправленные замечания."
+          "optional": false
         }
       ]
     },
@@ -874,7 +718,7 @@
       "module": "Git и работа с данными",
       "kind": "practice",
       "minutes": 600,
-      "body": "## Оригинальное открытое задание\n[mlcourse.ai — Demo Assignment №1, Exploratory Data Analysis with Pandas](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html). [Теория Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html).\n\nАвторская лицензия исходного материала — CC BY-NC-SA 4.0. Это открытая практика pandas, **не закрытое ДЗ ментора**.\n\n## Результат\nСамостоятельно ответить на 10 исходных вопросов, сохранить воспроизводимый ноутбук, README, 3–5 выводов и ограничения. Готовое решение до сдачи не использовать.",
+      "body": "## Оригинальное открытое задание\n[mlcourse.ai — Demo Assignment №1, Exploratory Data Analysis with Pandas](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html). [Теория Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html).\n\nВыполнить все 10 вопросов оригинала самостоятельно в ноутбуке, не открывая Solution. Затем перезапустить ядро и выполнить все ячейки сверху вниз; сохранить ноутбук и README с инструкцией запуска и 3–5 выводами. Один commit с итоговой работой достаточен. Отдельный рапорт не нужен.\n\nЛицензия источника CC BY-NC-SA 4.0. Это открытая практика, не закрытое ДЗ ментора.",
       "tasks": [
         {
           "id": "ml-foundations-adult-eda-prepare",
@@ -937,15 +781,9 @@
           "optional": false
         },
         {
-          "id": "ml-foundations-adult-eda-git",
+          "id": "ml-foundations-adult-eda-v3-notebook",
+          "text": "Перезапустить ядро и выполнить все ячейки без ошибок; сохранить ноутбук, README с источником/запуском и 3–5 выводами; сделать commit.",
           "type": "practice",
-          "text": "Выполнить [оригинальное задание mlcourse.ai](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html); сохранить самостоятельно написанный ноутбук, README с источником/запуском и 3–5 выводов; минимум 3 осмысленных коммита, branch→merge.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-adult-eda-report",
-          "type": "gate",
-          "text": "Рапорт №12: предъяви самостоятельно выполненный код или ответы, затраченное время, ошибки и непонятные моменты. Объясни решение без подсказок и исправь замечания ревью.",
           "optional": false
         }
       ],
@@ -959,24 +797,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "**Дополнительно, вне обязательных 62 часов.** Тема: Матрицы и векторы. [Karpov Maths](https://karpov.courses/mathsds), [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra). Точные номера внутренних уроков Karpov не подтверждены. Самостоятельно решить два числовых примера и объяснить применение понятия к ML.",
+      "body": "## Материал\n[Vectors](https://www.3blue1brown.com/lessons/vectors/), [Linear transformations](https://www.3blue1brown.com/lessons/linear-transformations/) и [Dot products](https://www.3blue1brown.com/lessons/dot-products/)\n\n## Практика\nВычислить вручную: (1) скалярное произведение (2,-1,3) и (4,0,-2); (2) произведение матрицы [[1,2],[3,4]] на вектор [2,-1]. Затем проверить через np.dot и оператор @. Не использовать NumPy до ручного решения.\n\nУпражнение составлено редактором, не является заданием источника. Готово, когда ручное решение и численная проверка согласуются.",
       "tasks": [
         {
-          "id": "ml-foundations-math-vectors-read",
+          "id": "ml-foundations-math-vectors-v3-material",
+          "text": "Изучить [Vectors](https://www.3blue1brown.com/lessons/vectors/), [Linear transformations](https://www.3blue1brown.com/lessons/linear-transformations/) и [Dot products](https://www.3blue1brown.com/lessons/dot-products/).",
           "type": "theory",
-          "text": "Факультатив: найти тему «Матрицы и векторы» в [Karpov](https://karpov.courses/mathsds) либо [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra); не считать непроверенные номера уроков точными.",
           "optional": true
         },
         {
-          "id": "ml-foundations-math-vectors-solve",
+          "id": "ml-foundations-math-vectors-v3-exercise",
+          "text": "Вычислить вручную: (1) скалярное произведение (2,-1,3) и (4,0,-2); (2) произведение матрицы [[1,2],[3,4]] на вектор [2,-1]. Затем проверить через np.dot и оператор @. Не использовать NumPy до ручного решения.",
           "type": "practice",
-          "text": "Факультатив: выполнить два числовых примера и сохранить вычисления.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-math-vectors-check",
-          "type": "assessment",
-          "text": "Проверять совместимость размерностей и вычислять скалярное произведение.",
           "optional": true
         }
       ]
@@ -987,24 +819,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 60,
-      "body": "**Дополнительно, вне обязательных 62 часов.** Тема: Нормы. [Karpov Maths](https://karpov.courses/mathsds), [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra). Точные номера внутренних уроков Karpov не подтверждены. Самостоятельно решить два числовых примера и объяснить применение понятия к ML.",
+      "body": "## Материал\n[OpenStax 2.2 Vectors in Three Dimensions](https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions) — часть о длине вектора\n\n## Практика\nДля v=(-3,4,0) вручную вычислить L1 и L2; для u=(2,-2,1) вычислить обе нормы и сравнить. Проверить через np.linalg.norm с ord=1 и ord=2.\n\nУпражнение составлено редактором, не является заданием источника. Готово, когда ручное решение и численная проверка согласуются.",
       "tasks": [
         {
-          "id": "ml-foundations-math-norms-read",
+          "id": "ml-foundations-math-norms-v3-material",
+          "text": "Изучить [OpenStax 2.2 Vectors in Three Dimensions](https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions) — часть о длине вектора.",
           "type": "theory",
-          "text": "Факультатив: найти тему «Нормы» в [Karpov](https://karpov.courses/mathsds) либо [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra); не считать непроверенные номера уроков точными.",
           "optional": true
         },
         {
-          "id": "ml-foundations-math-norms-solve",
+          "id": "ml-foundations-math-norms-v3-exercise",
+          "text": "Для v=(-3,4,0) вручную вычислить L1 и L2; для u=(2,-2,1) вычислить обе нормы и сравнить. Проверить через np.linalg.norm с ord=1 и ord=2.",
           "type": "practice",
-          "text": "Факультатив: выполнить два числовых примера и сохранить вычисления.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-math-norms-check",
-          "type": "assessment",
-          "text": "Вычислить норму и объяснить ее смысл.",
           "optional": true
         }
       ]
@@ -1015,24 +841,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "**Дополнительно, вне обязательных 62 часов.** Тема: Производные. [Karpov Maths](https://karpov.courses/mathsds), [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra). Точные номера внутренних уроков Karpov не подтверждены. Самостоятельно решить два числовых примера и объяснить применение понятия к ML.",
+      "body": "## Материал\n[3Blue1Brown: The paradox of the derivative](https://www.3blue1brown.com/lessons/derivatives/)\n\n## Практика\nВычислить производную f(x)=3x²-2x+1 и ее значение при x=2; для g(x)=x³ вычислить производную при x=-1. Сравнить с центральной разностью (f(x+h)-f(x-h))/(2h), h=1e-5, абсолютная ошибка < 1e-4.\n\nУпражнение составлено редактором, не является заданием источника. Готово, когда ручное решение и численная проверка согласуются.",
       "tasks": [
         {
-          "id": "ml-foundations-math-derivative-read",
+          "id": "ml-foundations-math-derivative-v3-material",
+          "text": "Изучить [3Blue1Brown: The paradox of the derivative](https://www.3blue1brown.com/lessons/derivatives/).",
           "type": "theory",
-          "text": "Факультатив: найти тему «Производные» в [Karpov](https://karpov.courses/mathsds) либо [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra); не считать непроверенные номера уроков точными.",
           "optional": true
         },
         {
-          "id": "ml-foundations-math-derivative-solve",
+          "id": "ml-foundations-math-derivative-v3-exercise",
+          "text": "Вычислить производную f(x)=3x²-2x+1 и ее значение при x=2; для g(x)=x³ вычислить производную при x=-1. Сравнить с центральной разностью (f(x+h)-f(x-h))/(2h), h=1e-5, абсолютная ошибка < 1e-4.",
           "type": "practice",
-          "text": "Факультатив: выполнить два числовых примера и сохранить вычисления.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-math-derivative-check",
-          "type": "assessment",
-          "text": "Найти простую производную и объяснить ее значение.",
           "optional": true
         }
       ]
@@ -1043,24 +863,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "**Дополнительно, вне обязательных 62 часов.** Тема: Оптимизация одной переменной. [Karpov Maths](https://karpov.courses/mathsds), [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra). Точные номера внутренних уроков Karpov не подтверждены. Самостоятельно решить два числовых примера и объяснить применение понятия к ML.",
+      "body": "## Материал\n[OpenStax 4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima) — critical points и local extrema\n\n## Практика\nНайти минимум f(x)=(x-3)²+2 через f'(x)=0 и объяснить, почему это минимум. Для g(x)=2x²+8x+1 найти вершину и значение функции; проверить подстановкой соседних точек x±0.1.\n\nУпражнение составлено редактором, не является заданием источника. Готово, когда ручное решение и численная проверка согласуются.",
       "tasks": [
         {
-          "id": "ml-foundations-math-optimization-read",
+          "id": "ml-foundations-math-optimization-v3-material",
+          "text": "Изучить [OpenStax 4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima) — critical points и local extrema.",
           "type": "theory",
-          "text": "Факультатив: найти тему «Оптимизация одной переменной» в [Karpov](https://karpov.courses/mathsds) либо [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra); не считать непроверенные номера уроков точными.",
           "optional": true
         },
         {
-          "id": "ml-foundations-math-optimization-solve",
+          "id": "ml-foundations-math-optimization-v3-exercise",
+          "text": "Найти минимум f(x)=(x-3)²+2 через f'(x)=0 и объяснить, почему это минимум. Для g(x)=2x²+8x+1 найти вершину и значение функции; проверить подстановкой соседних точек x±0.1.",
           "type": "practice",
-          "text": "Факультатив: выполнить два числовых примера и сохранить вычисления.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-math-optimization-check",
-          "type": "assessment",
-          "text": "Объяснить, как найти минимум простой функции.",
           "optional": true
         }
       ]
@@ -1071,24 +885,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 60,
-      "body": "**Дополнительно, вне обязательных 62 часов.** Тема: Функции нескольких переменных. [Karpov Maths](https://karpov.courses/mathsds), [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra). Точные номера внутренних уроков Karpov не подтверждены. Самостоятельно решить два числовых примера и объяснить применение понятия к ML.",
+      "body": "## Материал\n[OpenStax 4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables) — Functions of Two Variables; [4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives) — Derivatives of a Function of Two Variables\n\n## Практика\nДля f(x,y)=x²+3xy+y² найти обе частные производные и вычислить их в (1,2). Проверить каждую центральной разностью, изменяя только соответствующую координату; ошибка <1e-4.\n\nУпражнение составлено редактором, не является заданием источника. Готово, когда ручное решение и численная проверка согласуются.",
       "tasks": [
         {
-          "id": "ml-foundations-math-multivariable-read",
+          "id": "ml-foundations-math-multivariable-v3-material",
+          "text": "Изучить [OpenStax 4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables) — Functions of Two Variables; [4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives) — Derivatives of a Function of Two Variables.",
           "type": "theory",
-          "text": "Факультатив: найти тему «Функции нескольких переменных» в [Karpov](https://karpov.courses/mathsds) либо [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra); не считать непроверенные номера уроков точными.",
           "optional": true
         },
         {
-          "id": "ml-foundations-math-multivariable-solve",
+          "id": "ml-foundations-math-multivariable-v3-exercise",
+          "text": "Для f(x,y)=x²+3xy+y² найти обе частные производные и вычислить их в (1,2). Проверить каждую центральной разностью, изменяя только соответствующую координату; ошибка <1e-4.",
           "type": "practice",
-          "text": "Факультатив: выполнить два числовых примера и сохранить вычисления.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-math-multivariable-check",
-          "type": "assessment",
-          "text": "Различать частные производные по разным аргументам.",
           "optional": true
         }
       ]
@@ -1099,30 +907,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "**Дополнительно, вне обязательных 62 часов.** Тема: Градиент. [Karpov Maths](https://karpov.courses/mathsds), [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra). Точные номера внутренних уроков Karpov не подтверждены. Самостоятельно решить два числовых примера и объяснить применение понятия к ML.",
+      "body": "## Материал\n[OpenStax 4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient) — Gradient; [3Blue1Brown: Gradient descent](https://www.3blue1brown.com/lessons/gradient-descent/)\n\n## Практика\nДля f(x,y)=(x-2)²+(y+1)² вычислить градиент в (0,0), сделать один шаг против градиента с learning rate 0.1. Затем написать цикл из 20 шагов с тем же rate и проверить: loss монотонно уменьшается и финальный loss <0.001.\n\nУпражнение составлено редактором, не является заданием источника. Готово, когда ручное решение и численная проверка согласуются.",
       "tasks": [
         {
-          "id": "ml-foundations-math-gradient-read",
+          "id": "ml-foundations-math-gradient-v3-material",
+          "text": "Изучить [OpenStax 4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient) — Gradient; [3Blue1Brown: Gradient descent](https://www.3blue1brown.com/lessons/gradient-descent/).",
           "type": "theory",
-          "text": "Факультатив: найти тему «Градиент» в [Karpov](https://karpov.courses/mathsds) либо [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra); не считать непроверенные номера уроков точными.",
           "optional": true
         },
         {
-          "id": "ml-foundations-math-gradient-solve",
+          "id": "ml-foundations-math-gradient-v3-exercise",
+          "text": "Для f(x,y)=(x-2)²+(y+1)² вычислить градиент в (0,0), сделать один шаг против градиента с learning rate 0.1. Затем написать цикл из 20 шагов с тем же rate и проверить: loss монотонно уменьшается и финальный loss <0.001.",
           "type": "practice",
-          "text": "Факультатив: выполнить два числовых примера и сохранить вычисления.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-math-gradient-check",
-          "type": "assessment",
-          "text": "Объяснить, что показывает градиент и почему движение против него уменьшает функцию локально.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-math-gradient-report",
-          "type": "gate",
-          "text": "Дополнительный математический отчёт, НЕ один из 12 обязательных рапортов.",
           "optional": true
         }
       ]
@@ -1133,30 +929,12 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nМножества.\n\n## Формат\nОригинальная задача [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "body": "## Оригинальная задача\n[NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer)\nРешить на Python самостоятельно. Перед отправкой проверить примеры из условия; после принятия устно объяснить временную и пространственную сложность. Не нужно отдельного рапорта. Если задача уже принята в уроке Python, повторно не решать.",
       "tasks": [
-        {
-          "id": "ml-foundations-algo-duplicate-cases",
-          "type": "practice",
-          "text": "Открыть [Contains Duplicate](https://neetcode.io/problems/duplicate-integer) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-duplicate-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": true
-        },
         {
           "id": "ml-foundations-algo-duplicate-solve",
           "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-duplicate-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "text": "Решить [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.",
           "optional": true
         }
       ],
@@ -1168,30 +946,12 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nСловари и частоты.\n\n## Формат\nОригинальная задача [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "body": "## Оригинальная задача\n[NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram)\nРешить на Python самостоятельно. Перед отправкой проверить примеры из условия; после принятия устно объяснить временную и пространственную сложность. Не нужно отдельного рапорта. Если задача уже принята в уроке Python, повторно не решать.",
       "tasks": [
-        {
-          "id": "ml-foundations-algo-anagram-cases",
-          "type": "practice",
-          "text": "Открыть [Valid Anagram](https://neetcode.io/problems/is-anagram) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-anagram-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": true
-        },
         {
           "id": "ml-foundations-algo-anagram-solve",
           "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-anagram-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "text": "Решить [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.",
           "optional": true
         }
       ],
@@ -1203,30 +963,12 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nHash Map.\n\n## Формат\nОригинальная задача [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "body": "## Оригинальная задача\n[NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum)\nРешить на Python самостоятельно. Перед отправкой проверить примеры из условия; после принятия устно объяснить временную и пространственную сложность. Не нужно отдельного рапорта. Если задача уже принята в уроке Python, повторно не решать.",
       "tasks": [
-        {
-          "id": "ml-foundations-algo-two-sum-cases",
-          "type": "practice",
-          "text": "Открыть [Two Sum](https://neetcode.io/problems/two-integer-sum) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-two-sum-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": true
-        },
         {
           "id": "ml-foundations-algo-two-sum-solve",
           "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-two-sum-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "text": "Решить [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.",
           "optional": true
         }
       ],
@@ -1238,30 +980,12 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nTwo Pointers.\n\n## Формат\nОригинальная задача [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "body": "## Оригинальная задача\n[NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome)\nРешить на Python самостоятельно. Перед отправкой проверить примеры из условия; после принятия устно объяснить временную и пространственную сложность. Не нужно отдельного рапорта. Если задача уже принята в уроке Python, повторно не решать.",
       "tasks": [
-        {
-          "id": "ml-foundations-algo-palindrome-cases",
-          "type": "practice",
-          "text": "Открыть [Valid Palindrome](https://neetcode.io/problems/is-palindrome) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-palindrome-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": true
-        },
         {
           "id": "ml-foundations-algo-palindrome-solve",
           "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-palindrome-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "text": "Решить [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.",
           "optional": true
         }
       ],
@@ -1273,30 +997,12 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nStack.\n\n## Формат\nОригинальная задача [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "body": "## Оригинальная задача\n[NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses)\nРешить на Python самостоятельно. Перед отправкой проверить примеры из условия; после принятия устно объяснить временную и пространственную сложность. Не нужно отдельного рапорта. Если задача уже принята в уроке Python, повторно не решать.",
       "tasks": [
-        {
-          "id": "ml-foundations-algo-parentheses-cases",
-          "type": "practice",
-          "text": "Открыть [Valid Parentheses](https://neetcode.io/problems/validate-parentheses) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-parentheses-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": true
-        },
         {
           "id": "ml-foundations-algo-parentheses-solve",
           "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-parentheses-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
+          "text": "Решить [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.",
           "optional": true
         }
       ],
@@ -1308,36 +1014,12 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n## Навык\nБинарный поиск.\n\n## Формат\nОригинальная задача [NeetCode: Binary Search](https://neetcode.io/problems/binary-search). Сначала тестовые случаи и обсуждение решения; код — только после выбора подхода. Не смотреть готовое решение до самостоятельной попытки.\n\n**Приемка:** тесты проходят, сложность объяснена, решение воспроизводится без подсказок.",
+      "body": "## Оригинальная задача\n[NeetCode: Binary Search](https://neetcode.io/problems/binary-search)\nРешить на Python самостоятельно. Перед отправкой проверить примеры из условия; после принятия устно объяснить временную и пространственную сложность. Не нужно отдельного рапорта. Если задача уже принята в уроке Python, повторно не решать.",
       "tasks": [
-        {
-          "id": "ml-foundations-algo-binary-cases",
-          "type": "practice",
-          "text": "Открыть [Binary Search](https://neetcode.io/problems/binary-search) ([карта NeetCode](https://neetcode.io/roadmap)). Прочитать исходное условие и записать короткие обычные и граничные тесты, не открывая решение.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-binary-approach",
-          "type": "assessment",
-          "text": "Вслух объяснить простой подход, возможное улучшение, временную и пространственную сложность.",
-          "optional": true
-        },
         {
           "id": "ml-foundations-algo-binary-solve",
           "type": "practice",
-          "text": "Самостоятельно написать Python-функцию с типами, проверить тесты руками и отправить код в оригинальную систему проверки.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-binary-review",
-          "type": "assessment",
-          "text": "Зафиксировать результат проверки, объяснить ошибки и исправить их.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-algo-binary-report",
-          "type": "gate",
-          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
+          "text": "Решить [NeetCode: Binary Search](https://neetcode.io/problems/binary-search) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.",
           "optional": true
         }
       ],
@@ -1349,18 +1031,12 @@
       "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 30,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После функций.\n\n## Проверка\nТипы и коллекции, передача аргументов, чтение кода; повтор одного уже выполненного алгоритмического задания без подсказок.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "## Mock — 30 минут\nLive coding: написать `counts(items)` для списка строк, возвращающую словарь частот. Проверить [], ['x','x','y'] и ['']. Затем предсказать результат изменения вложенного списка после shallow copy; объяснить default mutable argument и сложность counts. Критерий: три теста проходят, ответы объяснены без подсказок.\n\nПроводится с интервьюером (AI или человек), без поиска готовых решений.",
       "tasks": [
         {
-          "id": "ml-foundations-mock-python-attempt",
+          "id": "ml-foundations-mock-python-v3-scenario",
+          "text": "Live coding: написать `counts(items)` для списка строк, возвращающую словарь частот. Проверить [], ['x','x','y'] и ['']. Затем предсказать результат изменения вложенного списка после shallow copy; объяснить default mutable argument и сложность counts. Критерий: три теста проходят, ответы объяснены без подсказок.",
           "type": "assessment",
-          "text": "Пройти проверку: Типы и коллекции, передача аргументов, чтение кода; повтор одного уже выполненного алгоритмического задания без подсказок.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-mock-python-feedback",
-          "type": "gate",
-          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
           "optional": true
         }
       ],
@@ -1372,18 +1048,12 @@
       "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 30,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После SQL.\n\n## Проверка\nФильтрация, агрегации, GROUP BY/HAVING, JOIN и подзапросы; объяснение сохраненного запроса.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "## Mock — 30 минут\nТаблицы `users(id,city)` и `orders(id,user_id,amount)`: (1) получить город и сумму заказов по городу; (2) найти id пользователей без заказов; (3) вывести id пользователей с минимум двумя заказами. Данные для проверки: users=(1,A),(2,A),(3,B); orders=(10,1,20),(11,1,30),(12,2,5). Критерий: результаты соответственно A=55 (города без заказов не включать), id=3 и id=1; объяснить дубликаты и NULL. Ответы сверяет интервьюер после попытки.\n\nПроводится с интервьюером (AI или человек), без поиска готовых решений.",
       "tasks": [
         {
-          "id": "ml-foundations-mock-sql-attempt",
+          "id": "ml-foundations-mock-sql-v3-scenario",
+          "text": "Таблицы `users(id,city)` и `orders(id,user_id,amount)`: (1) получить город и сумму заказов по городу; (2) найти id пользователей без заказов; (3) вывести id пользователей с минимум двумя заказами. Данные для проверки: users=(1,A),(2,A),(3,B); orders=(10,1,20),(11,1,30),(12,2,5). Критерий: результаты соответственно A=55 (города без заказов не включать), id=3 и id=1; объяснить дубликаты и NULL. Ответы сверяет интервьюер после попытки.",
           "type": "assessment",
-          "text": "Пройти проверку: Фильтрация, агрегации, GROUP BY/HAVING, JOIN и подзапросы; объяснение сохраненного запроса.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-mock-sql-feedback",
-          "type": "gate",
-          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
           "optional": true
         }
       ],
@@ -1395,18 +1065,12 @@
       "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 30,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После pandas.\n\n## Проверка\nФорма массивов, индексация, фильтры, groupby, пропуски; объяснение ранее написанного кода.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "## Mock — 30 минут\nНа массиве [[1,2],[3,4]] получить средние по столбцам; на DataFrame group=['A','A','B'], value=[2,None,4] получить число строк и среднее по каждой группе. Затем объяснить difference count/size, axis и пропуски. Критерий: код выполняется, ответы соответствуют данным, нет подсказок.\n\nПроводится с интервьюером (AI или человек), без поиска готовых решений.",
       "tasks": [
         {
-          "id": "ml-foundations-mock-pandas-attempt",
+          "id": "ml-foundations-mock-pandas-v3-scenario",
+          "text": "На массиве [[1,2],[3,4]] получить средние по столбцам; на DataFrame group=['A','A','B'], value=[2,None,4] получить число строк и среднее по каждой группе. Затем объяснить difference count/size, axis и пропуски. Критерий: код выполняется, ответы соответствуют данным, нет подсказок.",
           "type": "assessment",
-          "text": "Пройти проверку: Форма массивов, индексация, фильтры, groupby, пропуски; объяснение ранее написанного кода.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-mock-pandas-feedback",
-          "type": "gate",
-          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
           "optional": true
         }
       ],
@@ -1418,18 +1082,12 @@
       "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 60,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После Adult Dataset и остальных блоков.\n\n## Проверка\nPython, SQL, математика, статистика и защита всех ответов Adult Dataset: ход вычислений, результаты и ограничения.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "## Mock — 60 минут\nОткрыть собственный Adult Dataset notebook: объяснить решения вопросов 4, 8 и 9, запустить все ячейки, без подсказок написать группировку `native-country` с долей дохода >50K. Объяснить, почему маленькие группы могут давать нестабильные доли; ответить на вопросы о выборочной дисперсии и JOIN. Критерий: ноутбук воспроизводится, новая группировка корректна, нет критичных непонятых ответов.\n\nПроводится с интервьюером (AI или человек), без поиска готовых решений.",
       "tasks": [
         {
-          "id": "ml-foundations-mock-final-attempt",
+          "id": "ml-foundations-mock-final-v3-scenario",
+          "text": "Открыть собственный Adult Dataset notebook: объяснить решения вопросов 4, 8 и 9, запустить все ячейки, без подсказок написать группировку `native-country` с долей дохода >50K. Объяснить, почему маленькие группы могут давать нестабильные доли; ответить на вопросы о выборочной дисперсии и JOIN. Критерий: ноутбук воспроизводится, новая группировка корректна, нет критичных непонятых ответов.",
           "type": "assessment",
-          "text": "Пройти проверку: Python, SQL, математика, статистика и защита всех ответов Adult Dataset: ход вычислений, результаты и ограничения.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-mock-final-feedback",
-          "type": "gate",
-          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
           "optional": true
         }
       ],
@@ -1441,30 +1099,24 @@
       "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 90,
-      "body": "**Дополнительно: не входит в обязательные 62 часа.**\n\n**Когда:** После замечаний.\n\n## Проверка\nИсправить замечания предыдущих ревью и mock; повторно защитить неусвоенные пункты. Не добавлять новые темы.\n\n**Формат:** вопросы без подсказок, объяснение кода и ошибок. Интервьюер может быть ИИ или человек; прохождение не означает реальную аттестацию работодателем.",
+      "body": "## Mock — 90 минут\nТолько если предыдущий mock выявил пробел: повторить конкретный не пройденный пункт из его сценария после исправления. Если все пройдено, пропустить. Никакого отдельного отчета.\n\nПроводится с интервьюером (AI или человек), без поиска готовых решений.",
       "tasks": [
         {
-          "id": "ml-foundations-mock-reserve-attempt",
+          "id": "ml-foundations-mock-reserve-v3-scenario",
+          "text": "Только если предыдущий mock выявил пробел: повторить конкретный не пройденный пункт из его сценария после исправления. Если все пройдено, пропустить. Никакого отдельного отчета.",
           "type": "assessment",
-          "text": "Пройти проверку: Исправить замечания предыдущих ревью и mock; повторно защитить неусвоенные пункты. Не добавлять новые темы.",
-          "optional": true
-        },
-        {
-          "id": "ml-foundations-mock-reserve-feedback",
-          "type": "gate",
-          "text": "Дополнительная проверка алгоритмов, НЕ входит в 12 обязательных рапортов этапа 1.",
           "optional": true
         }
       ],
       "group": "mock"
     }
   ],
-  "practice_description": "Шесть оригинальных задач NeetCode, открытое ДЗ Adult Dataset и четыре mock с резервом на исправления. Проходи их в контрольные моменты из [[Как проходить курс]].",
+  "practice_description": "Конкретные упражнения, математическая подготовка и mock-интервью. Одно принятое решение не требуется решать повторно. Рапорты не нужны.",
   "documents": [
     {
       "id": "ml-foundations-guide",
       "title": "Как проходить курс",
-      "body": "# Этап 1 — База Data (62 часа)\n\n**Статус:** маршрут подготовлен, выполнение и диагностика не проведены. 62 часа — плановый ориентир, не гарантия освоения. 18 часов факультатива не обязательны.\n\n## Первоисточники\n\n- [Яндекс Хендбук Python](https://education.yandex.ru/handbook/python). Названия тем сверены, условия Яндекс Контеста требуют входа; минимум 3 задачи — наша адаптация.\n- [Karpov SQL](https://karpov.courses/simulator-sql). Первая часть из 7 модулей, PostgreSQL/Redash после регистрации.\n- [Stepik 76](https://stepik.org/course/76/promo). Первая глава статистики.\n- [Pro Git](https://git-scm.com/book/ru/v2). Главы 2.1–2.5, 3.1–3.3.\n- [mlcourse.ai, Demo Assignment 1 — Adult](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html). Открытая EDA-практика, лицензия CC BY-NC-SA 4.0.\n\n## План и проверка\n\n| Блок | Часы | Рапорты |\n|---|---:|---|\n| Python | 24 | №1–5 |\n| SQL | 14 | №6–8 |\n| Статистика | 10 | №9–10 |\n| Git и EDA | 14 | №11–12 |\n| **Итого** | **62** | **12** |\n\nФакультативы сверх ядра: математика для этапа 2 — 8 ч, алгоритмы — 6 ч, mock — 4 ч. Сохранены в курсе с необязательными заданиями.\n\n## Python\n\n- **Урок 1. Ввод, вывод, числа и строки** (150 мин) — [источник](https://education.yandex.ru/handbook/python/article/vvod-i-vyvod-dannykh-operatsii-s-chislami-strokami-formatirovaniye). **Результат:** Собственная мини-проверка: Создать функцию parse_sum: '7 5' → 12, '-2 2' → 0; отдельно вывести 3.14159 до 2 знаков. Сохранить код и тесты.\n- **Урок 2. Условный оператор** (60 мин) — [источник](https://education.yandex.ru/handbook/python/article/uslovnyy-operator). **Результат:** Собственная мини-проверка: Создать sign(x): -1 → negative, 0 → zero, 1 → positive. Сохранить код и тесты.\n- **Урок 3. Циклы** (90 мин) — [источник](https://education.yandex.ru/handbook/python/article/cikly). **Результат:** Собственная мини-проверка: Создать sum_even(n): n=0 → 0, n=4 → 6, n=5 → 6. Сохранить код и тесты.\n- **Урок 4. Вложенные циклы** (90 мин) — [источник](https://education.yandex.ru/handbook/python/article/vlozhennye-cikly). **Результат:** Собственная мини-проверка: Создать pairs(n,m): (0,3) → [], (2,3) → 6 пар. Сохранить код и тесты.\n- **Урок 5. Чему вы научились** (30 мин) — [источник](https://education.yandex.ru/handbook/python/article/2.5.chemu-vi-nauchilis). **Результат:** Решить собственную проверку sum_even(n), показать тесты 0,1,4, объяснить решение.\n- **Урок 6. Строки, кортежи, списки** (90 мин) — [источник](https://education.yandex.ru/handbook/python/article/stroki-kortezhi-spiski). **Результат:** Собственная мини-проверка: Создать reverse_words: [] → [], ['a','b'] → ['b','a']; входной список не изменять. Сохранить код и тесты.\n- **Урок 7. Множества и словари** (90 мин) — [источник](https://education.yandex.ru/handbook/python/article/mnozhestva-slovari). **Результат:** Собственная мини-проверка: Создать frequencies: [] → {}, [2,2,1] → {2:2,1:1}. Сохранить код и тесты.\n- **Урок 8. Списочные выражения и память** (90 мин) — [источник](https://education.yandex.ru/handbook/python/article/spisochnye-vyrazheniya-model-pamyati-dlya-tipov-yazyka-python). **Результат:** Собственная мини-проверка: На примере a=[1,2], b=a, c=a.copy() доказать отличие ссылки и копии. Сохранить код и тесты.\n- **Урок 9. Встроенные операции с коллекциями** (60 мин) — [источник](https://education.yandex.ru/handbook/python/article/vstroennye-vozmozhnosti-po-rabote-s-kollekciyami). **Результат:** Собственная мини-проверка: Для имён ['a','b','c'] и баллов [3,1,2] отсортировать пары по баллам. Сохранить код и тесты.\n- **Урок 10. Функции и область видимости** (150 мин) — [источник](https://education.yandex.ru/handbook/python/article/funkcii-oblasti-vidimosti-peredacha-parametrov-v-funkcii). **Результат:** Собственная мини-проверка: Функция mean([2,4,6]) → 4.0, mean([]) → None; проверить type hints и return. Сохранить код и тесты.\n- **Урок 11. Аргументы и лямбда-функции** (90 мин) — [источник](https://education.yandex.ru/handbook/python/article/pozicionnye-i-imenovannye-argumenty-funkcii-vysshih-poryadkov-lyambda-funkcii). **Результат:** Собственная мини-проверка: Отсортировать [('b',2),('a',1)] по второму элементу через key=lambda. Сохранить код и тесты.\n- **Урок 12. Классы и методы** (90 мин) — [источник](https://education.yandex.ru/handbook/python/article/obuektnaya-model-python-klassy-polya-i-metody). **Результат:** Собственная мини-проверка: Класс Counter с inc/reset: проверить независимость двух экземпляров. Сохранить код и тесты.\n- **Урок 13. Наследование и переопределение** (30 мин) — [источник](https://education.yandex.ru/handbook/python/article/volshebnye-metody-pereopredelenie-metodov-nasledovanie). **Результат:** Собственная мини-проверка: Animal.speak() и Dog.speak(): продемонстрировать переопределение. Сохранить код и тесты.\n- **Урок 14. Исключения и модули** (60 мин) — [источник](https://education.yandex.ru/handbook/python/article/model-isklyuchenij-python-try-except-else-finally-moduli). **Результат:** Собственная мини-проверка: parse_int('3') → 3, parse_int('bad') → None; обработать ValueError. Сохранить код и тесты.\n- **Урок 15. NumPy** (90 мин) — [источник](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy). **Результат:** Собственная мини-проверка: NumPy: массив [[1,2],[3,4]], суммы строк [3,7], mean 2.5. Сохранить код и тесты.\n- **Урок 16. pandas** (180 мин) — [источник](https://education.yandex.ru/handbook/python/article/modul-pandas). **Результат:** Собственная мини-проверка: Pandas: сгруппировать A=[1,NaN] и B=[3]; посчитать средние и пропуски. Сохранить код и тесты.\n\n## SQL\n\n- **Урок 17. Знакомство с продуктом** (30 мин) — [источник](https://karpov.courses/simulator-sql). **Результат:** Показать рабочий SQL-код и фактический результат: войти, открыть первую часть и показать один принятый SELECT; отдельно объяснить одну ошибку.\n- **Урок 18. Базовые запросы** (90 мин) — [источник](https://karpov.courses/simulator-sql). **Результат:** Показать рабочий SQL-код и фактический результат: SELECT, DISTINCT, ORDER BY: два принятых запроса; отдельно объяснить одну ошибку.\n- **Урок 19. Фильтрация данных** (120 мин) — [источник](https://karpov.courses/simulator-sql). **Результат:** Показать рабочий SQL-код и фактический результат: WHERE, AND, OR, IS NULL: два принятых запроса и один NULL-кейс; отдельно объяснить одну ошибку.\n- **Урок 20. Агрегация данных** (120 мин) — [источник](https://karpov.courses/simulator-sql). **Результат:** Показать рабочий SQL-код и фактический результат: COUNT, SUM, AVG: два принятых запроса, разница COUNT(*) и COUNT(col); отдельно объяснить одну ошибку.\n- **Урок 21. Группировка данных** (120 мин) — [источник](https://karpov.courses/simulator-sql). **Результат:** Показать рабочий SQL-код и фактический результат: GROUP BY и HAVING: два принятых запроса, разница HAVING и WHERE; отдельно объяснить одну ошибку.\n- **Урок 22. Подзапросы** (120 мин) — [источник](https://karpov.courses/simulator-sql). **Результат:** Показать рабочий SQL-код и фактический результат: вложенный SELECT: принятый запрос и объяснение внутреннего результата; отдельно объяснить одну ошибку.\n- **Урок 23. Объединение таблиц** (120 мин) — [источник](https://karpov.courses/simulator-sql). **Результат:** Показать рабочий SQL-код и фактический результат: INNER/LEFT JOIN: два принятых запроса, проверить дубли и NULL; отдельно объяснить одну ошибку.\n- **Урок 24. Закрепление SQL: три задачи DataLemur** (120 мин) — [источник](https://karpov.courses/simulator-sql). **Результат:** Решить оригинальные задания модуля «Закрепление SQL: три задачи DataLemur» [Karpov SQL](https://karpov.courses/simulator-sql), сохранить SQL/статус. четыре независимых запроса на фильтр, группировку, JOIN, подзапрос.\n\n## Статистика\n\n- **Урок 25. Выборка и меры центральной тенденции** (200 мин) — [источник](https://stepik.org/course/76/promo). **Результат:** Показать решение: Вручную посчитать среднее 3.5, медиану 2, моду 2 для [1,2,2,9].\n- **Урок 26. Разброс, квартили, нормальное распределение и ЦПТ** (200 мин) — [источник](https://stepik.org/course/76/promo). **Результат:** Показать решение: Для [1,2,2,9] вычислить размах 8; объяснить дисперсию, стандартное отклонение и boxplot.\n- **Урок 27. Доверительные интервалы и идея статистического вывода** (200 мин) — [источник](https://stepik.org/course/76/promo). **Результат:** Показать решение: Письменно объяснить корректную частотную интерпретацию 95%-го доверительного интервала и смысл p-value.\n\n## Git и открытый итоговый проект\n\n- **Урок 28. Git: репозиторий и подготовка EDA-проекта** (240 мин) — [источник](https://git-scm.com/book/ru/v2). Создать репозиторий, README, .gitignore, ветку feature/eda; сделать 3 осмысленных коммита и merge. Сохранить git log.\n- **Урок 29. Итоговый EDA-проект: Adult Dataset (mlcourse.ai)** (600 мин) — [источник](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html). Прочитать [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html): разделы об основных операциях pandas (индексация, группировка, сводные таблицы). Открыть [оригинальное ДЗ](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) в Colab или Jupyter. Загрузить adult.data.csv по адресу из исходного задания; проверить структуру данных. Вопрос 1 оригинала: подсчитать записи по полу. Вопрос 2: средний возраст женщин. Вопрос 3: доля записей с Германией в native-country. Вопросы 4–5: сравнить среднее и стандартное отклонение возраста по двум группам дохода. Вопрос 6: проверить утверждение об образовании для группы с высоким доходом; использовать список категорий из условия. Вопрос 7: сгруппировать возраст по race и sex, применить describe(), найти указанный в условии максимум. Вопрос 8: сравнить доли высокого дохода у женатых и неженатых мужчин, используя определение marital-status из исходного задания. Вопрос 9: максимальная рабочая неделя, число людей с этим значением и доля высокого дохода среди них. Вопрос 10: сравнить среднее рабочее время по странам и группам дохода; отдельно получить значения для Японии. Выполнить [оригинальное задание mlcourse.ai](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html); сохранить самостоятельно написанный ноутбук, README с источником/запуском и 3–5 выводов; минимум 3 осмысленных коммита, branch→merge.\n\n## Распределение времени по неделям\n\n| Неделя | Python | SQL | Статистика | Git + EDA | Всего |\n|---|---:|---:|---:|---:|---:|\n| 1 | 10 | 3 | 1 | 2 | 16 |\n| 2 | 8 | 5 | 2 | 1 | 16 |\n| 3 | 6 | 4 | 5 | 1 | 16 |\n| 4 | 0 | 2 | 2 | 10 | 14 |\n| **Всего** | **24** | **14** | **10** | **14** | **62** |\n\n## Условия приёмки\n\n- [ ] Принятые задачи Яндекс Хендбука и собственные мини-проверки Python.\n- [ ] SQL: семь модулей Karpov; независимые запросы WHERE, GROUP BY, JOIN, подзапрос.\n- [ ] Статистика: первая глава Stepik, вычисления и интерпретация результатов.\n- [ ] Git: публичный учебный репозиторий, README, ветка, три коммита, merge.\n- [ ] EDA: самостоятельно выполнить 10 вопросов опубликованного Adult Dataset; воспроизводимый ноутбук с выводами.\n- [ ] 12 рапортов с доказательствами, исправлениями, затраченным временем и защитой без ИИ.\n\n## Что ещё не подтверждено\n\n- Точные условия и буквы задач в Яндекс Контесте без авторизации.\n- Неоднозначные сокращения ментора по параграфам 5.2 и 5.3.\n- Содержание двух закрытых GitLab ДЗ.\n- Реалистичность 62 часов без диагностики.\n\n## Форма отчёта\n\n```text\nДата:\nРаздел / ссылка:\nПринятые задачи:\nКод / коммит:\nЗатрачено минут:\nПодсказки ИИ:\nОшибки и исправления:\nСледующее действие:\n```\n\n**Публикация:** `content` содержит учебные исходники; само приложение использует зафиксированный `main/content.lock`, который отдельно обновляется после ревью.\n",
+      "body": "# Этап 1 — База Data\n\n**Основной маршрут: 49 ч 30 мин.** Знакомые базовые уроки необязательны. С повторением: 51 ч 35 мин. Дополнительно: 18 ч (математика, алгоритмы, mock; без двойного учета уже решенных задач).\n\n## Как учиться\nОткрыть указанный материал, выполнить точные задания, проверить результат на платформе или локальными тестами. Никаких обязательных рапортов. Знакомые базовые уроки помечены необязательными; при необходимости вернуться к ним. Если задание уже принято, повторять его в другом разделе не нужно. После изменения содержания старые галочки не считаются доказательством выполнения новых задач.\n\n## Обязательный маршрут\n\n| Блок | Ориентир | Практика |\n|---|---:|---|\n| Python | 15 ч | HackerRank, LeetCode, локальные тесты |\n| SQL | 14 ч | Karpov и три задачи DataLemur |\n| Статистика | 10 ч | Stepik, глава 1 |\n| Git и EDA | 10 ч 30 мин | Оригинальное ДЗ Adult Dataset |\n\n## Конкретные уроки и задания\n\n### Урок 1. Ввод, вывод, числа и строки — 15 мин (по необходимости)\n- Повторение по необходимости: [параграф 2.1](https://education.yandex.ru/handbook/python/article/vvod-i-vyvod-dannykh-operatsii-s-chislami-strokami-formatirovaniye). Преобразования типов, числовые операции и форматирование.\n- Решить [Python: Division](https://www.hackerrank.com/challenges/python-division/problem) на Python 3. Критерий: все тесты приняты площадкой.\n\n### Урок 2. Условный оператор — 15 мин (по необходимости)\n- Повторение по необходимости: [параграф 2.2](https://education.yandex.ru/handbook/python/article/uslovnyy-operator). Условия и граничные значения.\n- Решить [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem) на Python 3. Критерий: все тесты приняты площадкой.\n\n### Урок 3. Циклы — 15 мин (по необходимости)\n- Повторение по необходимости: [параграф 2.3](https://education.yandex.ru/handbook/python/article/cikly). Цикл и range.\n- Решить [Loops](https://www.hackerrank.com/challenges/python-loops/problem) на Python 3. Критерий: все тесты приняты площадкой.\n\n### Урок 4. Вложенные циклы — 20 мин (по необходимости)\n- Повторение по необходимости: [параграф 2.4](https://education.yandex.ru/handbook/python/article/vlozhennye-cikly). Перебор сочетаний; допустимо обычными вложенными циклами для этого урока, если площадка принимает такой код.\n- Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3. Критерий: все тесты приняты площадкой.\n\n### Урок 5. Чему вы научились — 10 мин (по необходимости)\n- Повторение по необходимости: [§2.5](https://education.yandex.ru/handbook/python/article/2.5.chemu-vi-nauchilis). Итог базовых конструкций. Если они знакомы, весь урок можно пропустить.\n\n### Урок 6. Строки, кортежи, списки — 20 мин (по необходимости)\n- Повторение по необходимости: [параграф 3.1](https://education.yandex.ru/handbook/python/article/stroki-kortezhi-spiski). Строки, срезы и списки. Не решать повторно, если задача уже принята в алгоритмах.\n- Решить [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) на Python 3. Критерий: все тесты приняты площадкой. Уже принятое решение из блока алгоритмов повторно не выполнять.\n\n### Урок 7. Множества и словари — 45 мин\n- [параграф 3.2](https://education.yandex.ru/handbook/python/article/mnozhestva-slovari). Множества и словари. Это также первые три задачи блока алгоритмов; одно принятое решение засчитывается в обоих местах.\n- Решить [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) на Python 3. Критерий: все тесты приняты площадкой. Уже принятое решение из блока алгоритмов повторно не выполнять.\n- Решить [Valid Anagram](https://leetcode.com/problems/valid-anagram/) на Python 3. Критерий: все тесты приняты площадкой. Уже принятое решение из блока алгоритмов повторно не выполнять.\n- Решить [Two Sum](https://leetcode.com/problems/two-sum/) на Python 3. Критерий: все тесты приняты площадкой. Уже принятое решение из блока алгоритмов повторно не выполнять.\n\n### Урок 8. Списочные выражения и память — 60 мин\n- [параграф 3.3](https://education.yandex.ru/handbook/python/article/spisochnye-vyrazheniya-model-pamyati-dlya-tipov-yazyka-python). Списочные выражения, изменяемость, ссылки, поверхностное копирование.\n- Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3. Критерий: все тесты приняты площадкой.\n- Локальная мини-задача (добавлена редактором): создать `a=[[1,2],[3]]`, `b=a.copy()`, `d=copy.deepcopy(a)`. Изменить `b[0]`, добавив 9. Проверить через assert: внешний список b не является a, вложенный список b[0] является a[0], d остался равен [[1,2],[3]]. Объяснить, почему.\n\n### Урок 9. Встроенные операции с коллекциями — 60 мин\n- [параграф 3.4](https://education.yandex.ru/handbook/python/article/vstroennye-vozmozhnosti-po-rabote-s-kollekciyami). zip, enumerate, итераторы и itertools.\n- Решить [Zipped!](https://www.hackerrank.com/challenges/zipped/problem) на Python 3. Критерий: все тесты приняты площадкой.\n- Решить [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem) на Python 3. Критерий: все тесты приняты площадкой.\n- Решить [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem) на Python 3. Критерий: все тесты приняты площадкой.\n\n### Урок 10. Функции и область видимости — 30 мин (по необходимости)\n- Повторение по необходимости: [параграф 4.1](https://education.yandex.ru/handbook/python/article/funkcii-oblasti-vidimosti-peredacha-parametrov-v-funkcii). def, return и область видимости; при уверенном знании урок можно пропустить.\n- Решить [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem) на Python 3. Критерий: все тесты приняты площадкой.\n\n### Урок 11. Аргументы и лямбда-функции — 60 мин\n- [параграф 4.2](https://education.yandex.ru/handbook/python/article/pozicionnye-i-imenovannye-argumenty-funkcii-vysshih-poryadkov-lyambda-funkcii). lambda, функции высшего порядка, позиционные и именованные аргументы.\n- Решить [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem) на Python 3. Критерий: все тесты приняты площадкой.\n- Локальная мини-задача (редакторская): реализовать `summarize(*values, scale=1, **meta)`, возвращающую `(sum(values)*scale, meta)`. Проверить вызовы `summarize(2,3,scale=2,source='test')` и `summarize()`: результаты `(10, {'source':'test'})` и `(0,{})`. Без глобального состояния.\n\n### Урок 12. Классы и методы — 60 мин\n- [параграф 5.1](https://education.yandex.ru/handbook/python/article/obuektnaya-model-python-klassy-polya-i-metody). Классы, конструктор, методы, независимость экземпляров.\n- Решить [Classes: Dealing with Complex Numbers](https://www.hackerrank.com/challenges/class-1-dealing-with-complex-numbers/problem) на Python 3. Критерий: все тесты приняты площадкой.\n\n### Урок 13. Наследование и переопределение — 30 мин\n- [параграф 5.2](https://education.yandex.ru/handbook/python/article/volshebnye-metody-pereopredelenie-metodov-nasledovanie). Наследование и вызов родительского конструктора. Выбрать Python 3.\n- Решить [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem) на Python 3. Критерий: все тесты приняты площадкой.\n\n### Урок 14. Исключения и модули — 45 мин\n- [параграф 5.3](https://education.yandex.ru/handbook/python/article/model-isklyuchenij-python-try-except-else-finally-moduli). ValueError, ZeroDivisionError, импорт и обработка исключений.\n- Решить [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem) на Python 3. Критерий: все тесты приняты площадкой.\n\n### Урок 15. NumPy — 240 мин\n- [параграф 6.1](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy). shape, индексация, оси, reshape, транспонирование, агрегаты, векторизация.\n- Решить [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem) на Python 3. Критерий: все тесты приняты площадкой.\n- Решить [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem) на Python 3. Критерий: все тесты приняты площадкой.\n- Решить [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem) на Python 3. Критерий: все тесты приняты площадкой.\n- Решить [Mean, Var, and Std](https://www.hackerrank.com/challenges/np-mean-var-and-std/problem) на Python 3. Критерий: все тесты приняты площадкой.\n- Локальная мини-задача (редакторская): для `x=np.array([[1.,2.,3.],[4.,5.,6.]])` вычесть из каждого столбца его среднее без цикла. Проверить shape (2,3) и нулевые средние столбцов через np.allclose. Не изменять исходный x.\n\n### Урок 16. pandas — 300 мин\n- [параграф 6.2](https://education.yandex.ru/handbook/python/article/modul-pandas). DataFrame, фильтрация, пропуски, groupby, merge. В задачах LeetCode выбирать Pandas/Python, не SQL.\n- Решить [Select Data](https://leetcode.com/problems/select-data/) на Python 3 (Pandas). Критерий: все тесты приняты площадкой.\n- Решить [Drop Missing Data](https://leetcode.com/problems/drop-missing-data/) на Python 3 (Pandas). Критерий: все тесты приняты площадкой.\n- Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Python 3 (Pandas). Критерий: все тесты приняты площадкой.\n- Решить [Combine Two Tables](https://leetcode.com/problems/combine-two-tables/) на Python 3 (Pandas). Критерий: все тесты приняты площадкой.\n- Локальная мини-задача (редакторская): прочитать CSV из `io.StringIO('group,value\\nA,2\\nA,\\nB,4\\n')` через pandas. Получить среднее по group и число пропусков в value по group. Проверить A=2.0, B=4.0, пропуски A=1 и B=0. Работа с реальным датасетом — в итоговом ДЗ.\n\n### Урок 17. Знакомство с продуктом — 30 мин\n- Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Знакомство с продуктом». Пройти объяснение и примеры.\n- Выполнить все обязательные встроенные задания модуля «Знакомство с продуктом» в порядке курса. Если в модуле только вводные шаги, завершить их. Критерий — принятие площадкой.\n\n### Урок 18. Базовые запросы — 90 мин\n- Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Базовые запросы». Пройти объяснение и примеры.\n- Выполнить все обязательные встроенные задания модуля «Базовые запросы» в порядке курса. Критерий — принятие площадкой.\n\n### Урок 19. Фильтрация данных — 120 мин\n- Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Фильтрация данных». Пройти объяснение и примеры.\n- Выполнить все обязательные встроенные задания модуля «Фильтрация данных» в порядке курса. Критерий — принятие площадкой.\n\n### Урок 20. Агрегация данных — 120 мин\n- Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Агрегация данных». Пройти объяснение и примеры.\n- Выполнить все обязательные встроенные задания модуля «Агрегация данных» в порядке курса. Критерий — принятие площадкой.\n\n### Урок 21. Группировка данных — 120 мин\n- Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Группировка данных». Пройти объяснение и примеры.\n- Выполнить все обязательные встроенные задания модуля «Группировка данных» в порядке курса. Критерий — принятие площадкой.\n\n### Урок 22. Подзапросы — 120 мин\n- Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Подзапросы». Пройти объяснение и примеры.\n- Выполнить все обязательные встроенные задания модуля «Подзапросы» в порядке курса. Критерий — принятие площадкой.\n\n### Урок 23. Объединение таблиц — 120 мин\n- Открыть [Karpov Courses: Симулятор SQL](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Объединение таблиц». Пройти объяснение и примеры.\n- Выполнить все обязательные встроенные задания модуля «Объединение таблиц» в порядке курса. Критерий — принятие площадкой.\n\n### Урок 24. Закрепление SQL: три задачи DataLemur — 120 мин\n- Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL. Критерий — Accepted.\n- Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) на PostgreSQL. Критерий — Accepted.\n- Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) на PostgreSQL. Критерий — Accepted.\n\n### Урок 25. Выборка и меры центральной тенденции — 200 мин\n- Пройти [Stepik 76](https://stepik.org/course/76/promo) → глава 1 → уроки 1.1–1.5. Введение, выборка, типы переменных, меры центра и разброса.\n- Решить встроенные обязательные упражнения уроков 1.1–1.5 в порядке Stepik; критерий — принятые ответы.\n\n### Урок 26. Разброс, квартили, нормальное распределение и ЦПТ — 200 мин\n- Пройти [Stepik 76](https://stepik.org/course/76/promo) → глава 1 → уроки 1.6–1.8. Квартили, нормальное распределение, ЦПТ.\n- Решить встроенные обязательные упражнения уроков 1.6–1.8 в порядке Stepik; критерий — принятые ответы.\n\n### Урок 27. Доверительные интервалы и идея статистического вывода — 200 мин\n- Пройти [Stepik 76](https://stepik.org/course/76/promo) → глава 1 → уроки 1.9–1.10. Доверительные интервалы и статистический вывод.\n- Решить встроенные обязательные упражнения уроков 1.9–1.10 в порядке Stepik; критерий — принятые ответы.\n\n### Урок 28. Git: репозиторий и подготовка EDA-проекта — 30 мин\n- Создать README, .gitignore и notebooks/ (пустую папку сохранить через .gitkeep). Сделать один commit; проверить git log. Если уже есть учебный репозиторий, использовать его.\n\n### Урок 29. Итоговый EDA-проект: Adult Dataset (mlcourse.ai) — 600 мин\n- Прочитать [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html): разделы об основных операциях pandas (индексация, группировка, сводные таблицы). Открыть [оригинальное ДЗ](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) в Colab или Jupyter. Загрузить adult.data.csv по адресу из исходного задания; проверить структуру данных.\n- Вопрос 1 оригинала: подсчитать записи по полу.\n- Вопрос 2: средний возраст женщин.\n- Вопрос 3: доля записей с Германией в native-country.\n- Вопросы 4–5: сравнить среднее и стандартное отклонение возраста по двум группам дохода.\n- Вопрос 6: проверить утверждение об образовании для группы с высоким доходом; использовать список категорий из условия.\n- Вопрос 7: сгруппировать возраст по race и sex, применить describe(), найти указанный в условии максимум.\n- Вопрос 8: сравнить доли высокого дохода у женатых и неженатых мужчин, используя определение marital-status из исходного задания.\n- Вопрос 9: максимальная рабочая неделя, число людей с этим значением и доля высокого дохода среди них.\n- Вопрос 10: сравнить среднее рабочее время по странам и группам дохода; отдельно получить значения для Японии.\n- Перезапустить ядро и выполнить все ячейки без ошибок; сохранить ноутбук, README с источником/запуском и 3–5 выводами; сделать commit.\n\n## Дополнительная практика\n\n### Матрицы и векторы — 90 мин\n- Изучить [Vectors](https://www.3blue1brown.com/lessons/vectors/), [Linear transformations](https://www.3blue1brown.com/lessons/linear-transformations/) и [Dot products](https://www.3blue1brown.com/lessons/dot-products/).\n- Вычислить вручную: (1) скалярное произведение (2,-1,3) и (4,0,-2); (2) произведение матрицы [[1,2],[3,4]] на вектор [2,-1]. Затем проверить через np.dot и оператор @. Не использовать NumPy до ручного решения.\n\n### Нормы — 60 мин\n- Изучить [OpenStax 2.2 Vectors in Three Dimensions](https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions) — часть о длине вектора.\n- Для v=(-3,4,0) вручную вычислить L1 и L2; для u=(2,-2,1) вычислить обе нормы и сравнить. Проверить через np.linalg.norm с ord=1 и ord=2.\n\n### Производные — 90 мин\n- Изучить [3Blue1Brown: The paradox of the derivative](https://www.3blue1brown.com/lessons/derivatives/).\n- Вычислить производную f(x)=3x²-2x+1 и ее значение при x=2; для g(x)=x³ вычислить производную при x=-1. Сравнить с центральной разностью (f(x+h)-f(x-h))/(2h), h=1e-5, абсолютная ошибка < 1e-4.\n\n### Оптимизация одной переменной — 90 мин\n- Изучить [OpenStax 4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima) — critical points и local extrema.\n- Найти минимум f(x)=(x-3)²+2 через f'(x)=0 и объяснить, почему это минимум. Для g(x)=2x²+8x+1 найти вершину и значение функции; проверить подстановкой соседних точек x±0.1.\n\n### Функции нескольких переменных — 60 мин\n- Изучить [OpenStax 4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables) — Functions of Two Variables; [4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives) — Derivatives of a Function of Two Variables.\n- Для f(x,y)=x²+3xy+y² найти обе частные производные и вычислить их в (1,2). Проверить каждую центральной разностью, изменяя только соответствующую координату; ошибка <1e-4.\n\n### Градиент — 90 мин\n- Изучить [OpenStax 4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient) — Gradient; [3Blue1Brown: Gradient descent](https://www.3blue1brown.com/lessons/gradient-descent/).\n- Для f(x,y)=(x-2)²+(y+1)² вычислить градиент в (0,0), сделать один шаг против градиента с learning rate 0.1. Затем написать цикл из 20 шагов с тем же rate и проверить: loss монотонно уменьшается и финальный loss <0.001.\n\n### Contains Duplicate — 60 мин\n- Решить [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.\n\n### Valid Anagram — 60 мин\n- Решить [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.\n\n### Two Sum — 60 мин\n- Решить [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.\n\n### Valid Palindrome — 60 мин\n- Решить [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.\n\n### Valid Parentheses — 60 мин\n- Решить [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.\n\n### Binary Search — 60 мин\n- Решить [NeetCode: Binary Search](https://neetcode.io/problems/binary-search) на Python, проверить примеры из условия и отправить. Критерий — Accepted и объяснение сложности. Если уже принята в Python-блоке, повтор не нужен.\n\n### Mock №1: Python и алгоритмы — 30 мин\n- Live coding: написать `counts(items)` для списка строк, возвращающую словарь частот. Проверить [], ['x','x','y'] и ['']. Затем предсказать результат изменения вложенного списка после shallow copy; объяснить default mutable argument и сложность counts. Критерий: три теста проходят, ответы объяснены без подсказок.\n\n### Mock №2: SQL — 30 мин\n- Таблицы `users(id,city)` и `orders(id,user_id,amount)`: (1) получить город и сумму заказов по городу; (2) найти id пользователей без заказов; (3) вывести id пользователей с минимум двумя заказами. Данные для проверки: users=(1,A),(2,A),(3,B); orders=(10,1,20),(11,1,30),(12,2,5). Критерий: результаты соответственно A=55 (города без заказов не включать), id=3 и id=1; объяснить дубликаты и NULL. Ответы сверяет интервьюер после попытки.\n\n### Mock №3: работа с данными — 30 мин\n- На массиве [[1,2],[3,4]] получить средние по столбцам; на DataFrame group=['A','A','B'], value=[2,None,4] получить число строк и среднее по каждой группе. Затем объяснить difference count/size, axis и пропуски. Критерий: код выполняется, ответы соответствуют данным, нет подсказок.\n\n### Mock №4: итоговая защита — 60 мин\n- Открыть собственный Adult Dataset notebook: объяснить решения вопросов 4, 8 и 9, запустить все ячейки, без подсказок написать группировку `native-country` с долей дохода >50K. Объяснить, почему маленькие группы могут давать нестабильные доли; ответить на вопросы о выборочной дисперсии и JOIN. Критерий: ноутбук воспроизводится, новая группировка корректна, нет критичных непонятых ответов.\n\n### Резерв: повторная проверка — 90 мин\n- Только если предыдущий mock выявил пробел: повторить конкретный не пройденный пункт из его сценария после исправления. Если все пройдено, пропустить. Никакого отдельного отчета.\n\n## Условия перехода\nПринятые упражнения Python/SQL, завершенная глава Stepik, воспроизводимый ноутбук Adult Dataset с самостоятельными ответами; рекомендованы четыре mock-проверки. Часы — плановый ориентир. При необходимости восполнить математические пробелы до линейных моделей. Не изучать темы следующего этапа преждевременно.\n\n## Ограничения проверки\nУсловия закрытых заданий ментора и внутренние ID Karpov/Stepik/Яндекс Контеста недоступны без авторизации. Яндекс оставлен источником теории, задания заменены прямыми ссылками. Локальные упражнения и mock-сценарии составлены редактором. Автопроверка аккаунтов и полный runtime test не выполнялись. Публикация приложения требует отдельного ревью и обновления content.lock.\n",
       "read_only": true,
       "source": "content/guides/ml-stage-1.md"
     }
