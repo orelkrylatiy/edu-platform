@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { activity, lessonComplete, monthCells, progress, remaining } from "./learning.js";
+import { activity, lessonComplete, nextStudyLesson, monthCells, progress, remaining } from "./learning.js";
 const course = { lessons: [{ tasks: [{ id: "a" }, { id: "b", type: "gate" }, { id: "c", optional: true }] }] };
 test("optional tasks do not reduce progress", () => {
   const records = { "task:a": true, "task:b": true };
@@ -96,4 +96,17 @@ test("noise buffers are finite, bounded, and silent when off", () => {
     assert.ok(samples.every(value => Number.isFinite(value) && Math.abs(value) <= 1));
     assert.equal(samples.some(value => value !== 0), kind !== "off");
   }
+});
+
+
+test("recommended route skips optional-only review lessons", () => {
+  const optional = { id: "review", tasks: [{ id: "optional", optional: true }] };
+  const first = { id: "first", tasks: [{ id: "first-task", optional: false }] };
+  const second = { id: "second", tasks: [{ id: "second-task", optional: false }] };
+  const course = { lessons: [optional, first, second] };
+  assert.equal(nextStudyLesson(course, {}).id, "first");
+  assert.equal(nextStudyLesson(course, {"task:first-task": true}).id, "second");
+  assert.equal(nextStudyLesson(course, {"task:first-task": true, "task:second-task": true}).id, "second");
+  assert.equal(nextStudyLesson({lessons: [optional]}, {}).id, "review");
+  assert.equal(nextStudyLesson(undefined, {}), undefined);
 });

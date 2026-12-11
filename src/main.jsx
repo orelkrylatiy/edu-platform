@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowUpRight, ArrowRight, LogOut, UserRound, CalendarDays, Check, ChevronLeft, ChevronRight, Clock, Menu, MessageCircle, Moon, PanelLeftClose, PanelRightClose, Play, Pause, RotateCcw, Settings, Sun, X, ChartNoAxesColumn, Sparkles, NotebookPen, ScanLine, Target, Flame } from "lucide-react";
-import { activity, dateKey, lessonComplete, monthCells, progress, remaining, getWeekDays, weekTotal, streakSummary, focusSummary, advanceCalendar } from "./learning.js";
+import { activity, dateKey, lessonComplete, nextStudyLesson, monthCells, progress, remaining, getWeekDays, weekTotal, streakSummary, focusSummary, advanceCalendar } from "./learning.js";
 import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
 import "./style.css";
 import { Landing, CatalogView } from "./auth.jsx";
@@ -367,7 +367,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     };
   }, [noiseActive, noise]);
   useEffect(() => { noiseAudio.current?.volume(noiseVolume); }, [noiseActive, noise, noiseVolume]);
-  const next = course?.lessons.find((l) => !lessonComplete(l, records)) || course?.lessons.at(-1);
+  const next = nextStudyLesson(course, records);
   const activeDocument = page === "knowledge" ? selectedDocument : null;
   const activeLesson = page === "lesson" ? lesson : null;
   const activeTask = activeLesson?.tasks.find((task) => task.id === taskId) || null;
@@ -589,7 +589,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
           <div className="section-caption"><span>05 — {t("СЕРИЯ И ПРОГРЕСС", "STREAK & PROGRESS")}</span></div>
           <StreakCard rhythm={rhythm} focusToday={focusToday} stats={stats} t={t} language={language} onFocus={() => setPage("focus")} />
         </>}
-        {page === "courses" && <><PageTitle eyebrow="LIBRARY" title={t("Твои курсы", "Your courses")} /><button className="secondary" onClick={() => setPage("catalog")}>{t("Все курсы", "Explore all courses")} <ArrowRight size={15}/></button><div className="course-grid">{enrolledCourses.slice().sort((a,b) => Number(b.id === courseId) - Number(a.id === courseId)).map((c) => {const p = progress(c, records); return <section className="card course-card" key={c.id}><span className="eyebrow">{c.lessons.length} LESSONS</span><h2>{c.title}</h2><p>{c.description}</p><div className="bar"><i style={{ width: p.percent + "%" }} /></div><div className="section-head"><span>{p.percent}%</span><button className="text-button" onClick={() => openLesson(c, c.lessons.find((l) => !lessonComplete(l, records)) || c.lessons[0])}>{t("Открыть", "Open")} <ArrowRight size={17} /></button></div></section>;})}</div></>}
+        {page === "courses" && <><PageTitle eyebrow="LIBRARY" title={t("Твои курсы", "Your courses")} /><button className="secondary" onClick={() => setPage("catalog")}>{t("Все курсы", "Explore all courses")} <ArrowRight size={15}/></button><div className="course-grid">{enrolledCourses.slice().sort((a,b) => Number(b.id === courseId) - Number(a.id === courseId)).map((c) => {const p = progress(c, records); return <section className="card course-card" key={c.id}><span className="eyebrow">{c.lessons.length} LESSONS</span><h2>{c.title}</h2><p>{c.description}</p><div className="bar"><i style={{ width: p.percent + "%" }} /></div><div className="section-head"><span>{p.percent}%</span><button className="text-button" onClick={() => openLesson(c, nextStudyLesson(c, records))}>{t("Открыть", "Open")} <ArrowRight size={17} /></button></div></section>;})}</div></>}
         {page === "catalog" && <div className="workspace-catalog"><CatalogView courses={courses} enrolled={enrollments} english={language === "en"} onStart={enrollCourse} onOpen={openCourse} /></div>}
         {page === "lesson" && lesson && <>
           <div className="lesson-top"><span className="eyebrow">{course.title} / {lesson.module}</span><button className="secondary lesson-chat" aria-label="AI mentor" onClick={() => openChat()}><MessageCircle size={14} /> {t("Чат", "Chat")}</button></div>

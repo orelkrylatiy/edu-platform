@@ -11,6 +11,13 @@ export function lessonComplete(lesson, records) {
   const required = lesson.tasks.filter((task) => !task.optional);
   return required.length > 0 && required.every((task) => records["task:" + task.id] === true);
 }
+// Optional-only review lessons must not block the recommended study route.
+export function nextStudyLesson(course, records) {
+  const lessons = course?.lessons || [];
+  const required = lessons.filter(lesson => lesson.tasks.some(task => !task.optional));
+  const route = required.length ? required : lessons;
+  return route.find(lesson => !lessonComplete(lesson, records)) || route.at(-1);
+}
 export function activity(records) {
   const days = {};
   Object.entries(records).forEach(([key, value]) => {
