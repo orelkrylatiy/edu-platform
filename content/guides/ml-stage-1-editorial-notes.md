@@ -120,3 +120,5 @@ Additional removed task IDs:
 - https://www.hackerrank.com/challenges/python-loops/problem — original task statement verified
 - https://www.hackerrank.com/challenges/write-a-function/problem — original task statement verified
 - https://www.hackerrank.com/challenges/zipped/problem — original task statement verified
+
+- Additional source: https://ubogoeva.github.io/R4Analytics/posts/review_of_statistics_course.html — opened via Stepik's own course notice. The first-part correction covers actual errors in variance, CLT and confidence intervals. Only that section is recommended; no new assignment. Total retained source URLs: 53 (52 plus this correction).
