@@ -13,7 +13,7 @@
     "Алгоритмы"
   ],
   "content_version": 4,
-  "provenance": "AI-assisted editorial revision 2026-12-10. Original references: Yandex Python, Karpov SQL, Stepik 76, mlcourse.ai; concrete external tasks HackerRank, LeetCode, NeetCode, DataLemur; math sources OpenStax/3Blue1Brown. Local checks and mock scenarios are editorial exercises, not mentor assignments. Full human review and runtime validation pending. | Revision 4: editorial cleanup of existing plan; primary Yandex links updated to official Contest track; original Karpov mathematics syllabus restored; synthetic exercises removed. No new exercise statements. Reviewed:false.",
+  "provenance": "AI-assisted editorial revision 2026-12-10. Original references: Yandex Python, Karpov SQL, Stepik 76, mlcourse.ai; concrete external tasks HackerRank, LeetCode, NeetCode, DataLemur; math sources OpenStax/3Blue1Brown. Local checks and mock scenarios are editorial exercises, not mentor assignments. Full human review and runtime validation pending. | Revision 4: editorial cleanup of existing plan; primary Yandex links updated to official Contest track; original Karpov mathematics syllabus restored; synthetic exercises removed. No new exercise statements. Reviewed:false. | Second/third editorial pass: opened retained public source pages; verified task statements and alignment, not authenticated submissions. Removed off-topic exercises and secondary math reading; retained original course sequence and existing estimates. Stepik public landing page confirmed; chapter titles cross-checked against third-party syllabus. Raw CSV file page and original loading cell confirmed; raw download not tested.",
   "reviewed": false,
   "overview": "**Основной маршрут: ориентир 49 ч 30 мин.** Знакомые базовые темы можно пропустить. Практика — по конкретным заданиям и оригинальным курсам. [[Как проходить курс]].",
   "lessons": [
@@ -33,7 +33,7 @@
         },
         {
           "id": "ml-foundations-py-21-v3-exercise-1",
-          "text": "Решить [Python: Division](https://www.hackerrank.com/challenges/python-division/problem) на Python 3.",
+          "text": "Решить [Python: Division](https://www.hackerrank.com/challenges/python-division/problem) на Python 3: обычное и целочисленное деление.",
           "type": "practice",
           "optional": true
         }
@@ -55,7 +55,7 @@
         },
         {
           "id": "ml-foundations-py-22-v3-exercise-1",
-          "text": "Решить [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem) на Python 3.",
+          "text": "Решить [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem) на Python 3: условия и чётность.",
           "type": "practice",
           "optional": true
         }
@@ -77,7 +77,7 @@
         },
         {
           "id": "ml-foundations-py-23-v3-exercise-1",
-          "text": "Решить [Loops](https://www.hackerrank.com/challenges/python-loops/problem) на Python 3.",
+          "text": "Решить [Loops](https://www.hackerrank.com/challenges/python-loops/problem) на Python 3: квадраты чисел в цикле.",
           "type": "practice",
           "optional": true
         }
@@ -121,7 +121,7 @@
       "module": "Python",
       "kind": "day",
       "minutes": 20,
-      "body": "## Материал\n[Яндекс Хендбук §3.1](https://contest.yandex.ru/tracks/python/collections-and-memory/strings-tuples-lists) — Индексы, срезы, методы строк и списков, кортежи.\n\nПовторение по необходимости. Практика — по ссылкам в заданиях. Решение считается выполненным после принятия автотестами. Решения этих задач также засчитываются в разделе «Алгоритмы».",
+      "body": "## Материал\n[Яндекс Хендбук §3.1](https://contest.yandex.ru/tracks/python/collections-and-memory/strings-tuples-lists) — Индексы, срезы, методы строк и списков, кортежи.\n\nПовторение по необходимости. Практика — по ссылкам в заданиях. Решение считается выполненным после принятия автотестами. Если аналогичное решение уже принято на другой площадке, повторять его в разделе «Алгоритмы» не нужно.",
       "tasks": [
         {
           "id": "ml-foundations-py-31-read",
@@ -131,7 +131,7 @@
         },
         {
           "id": "ml-foundations-py-31-v3-exercise-1",
-          "text": "Решить [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) на Python 3.",
+          "text": "Решить [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) на Python 3: проверка палиндрома после нормализации строки.",
           "type": "practice",
           "optional": true
         }
@@ -143,7 +143,7 @@
       "module": "Python",
       "kind": "day",
       "minutes": 45,
-      "body": "## Материал\n[Яндекс Хендбук §3.2](https://contest.yandex.ru/tracks/python/collections-and-memory/sets-and-dictionaries) — set, dict, проверка принадлежности, частоты.\n\nПрактика — по ссылкам в заданиях. Решение считается выполненным после принятия автотестами. Решения этих задач также засчитываются в разделе «Алгоритмы».",
+      "body": "## Материал\n[Яндекс Хендбук §3.2](https://contest.yandex.ru/tracks/python/collections-and-memory/sets-and-dictionaries) — set, dict, проверка принадлежности, частоты.\n\nПрактика — по ссылкам в заданиях. Решение считается выполненным после принятия автотестами. Если аналогичное решение уже принято на другой площадке, повторять его в разделе «Алгоритмы» не нужно.",
       "tasks": [
         {
           "id": "ml-foundations-py-32-read",
@@ -153,19 +153,19 @@
         },
         {
           "id": "ml-foundations-py-32-v3-exercise-1",
-          "text": "Решить [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) на Python 3.",
+          "text": "Решить [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) на Python 3: поиск повторов.",
           "type": "practice",
           "optional": false
         },
         {
           "id": "ml-foundations-py-32-v3-exercise-2",
-          "text": "Решить [Valid Anagram](https://leetcode.com/problems/valid-anagram/) на Python 3.",
+          "text": "Решить [Valid Anagram](https://leetcode.com/problems/valid-anagram/) на Python 3: сравнение частот символов.",
           "type": "practice",
           "optional": false
         },
         {
           "id": "ml-foundations-py-32-v3-exercise-3",
-          "text": "Решить [Two Sum](https://leetcode.com/problems/two-sum/) на Python 3.",
+          "text": "Решить [Two Sum](https://leetcode.com/problems/two-sum/) на Python 3: поиск пары элементов с заданной суммой.",
           "type": "practice",
           "optional": false
         }
@@ -187,7 +187,7 @@
         },
         {
           "id": "ml-foundations-py-33-v3-exercise-1",
-          "text": "Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3.",
+          "text": "Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3: перебор координат через списочное выражение.",
           "type": "practice",
           "optional": false
         }
@@ -209,19 +209,19 @@
         },
         {
           "id": "ml-foundations-py-34-v3-exercise-1",
-          "text": "Решить [Zipped!](https://www.hackerrank.com/challenges/zipped/problem) на Python 3.",
+          "text": "Решить [Zipped!](https://www.hackerrank.com/challenges/zipped/problem) на Python 3: объединение последовательностей через zip и средние баллы.",
           "type": "practice",
           "optional": false
         },
         {
           "id": "ml-foundations-py-34-v3-exercise-2",
-          "text": "Решить [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem) на Python 3.",
+          "text": "Решить [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem) на Python 3: декартово произведение.",
           "type": "practice",
           "optional": false
         },
         {
           "id": "ml-foundations-py-34-v3-exercise-3",
-          "text": "Решить [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem) на Python 3.",
+          "text": "Решить [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem) на Python 3: перебор сочетаний.",
           "type": "practice",
           "optional": false
         }
@@ -243,7 +243,7 @@
         },
         {
           "id": "ml-foundations-py-41-v3-exercise-1",
-          "text": "Решить [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem) на Python 3.",
+          "text": "Решить [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem) на Python 3: функция проверки високосного года.",
           "type": "practice",
           "optional": true
         }
@@ -255,17 +255,17 @@
       "module": "Python",
       "kind": "day",
       "minutes": 60,
-      "body": "## Материал\n[Яндекс Хендбук §4.2](https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions) — Позиционные и именованные аргументы, значения по умолчанию, *args, **kwargs, lambda, функции высшего порядка.\n\nПрактика — по ссылкам в заданиях. Решение считается выполненным после принятия автотестами.",
+      "body": "## Материал\n[Яндекс Хендбук §4.2](https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions) — Позиционные и именованные аргументы, значения по умолчанию, `*args`, `**kwargs`, lambda, функции высшего порядка.\n\nПрактика — по ссылкам в заданиях. Решение считается выполненным после принятия автотестами.",
       "tasks": [
         {
           "id": "ml-foundations-py-42-read",
           "type": "theory",
-          "text": "Изучить [Яндекс Хендбук §4.2](https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions): Позиционные и именованные аргументы, значения по умолчанию, *args, **kwargs, lambda, функции высшего порядка.",
+          "text": "Изучить [Яндекс Хендбук §4.2](https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions): Позиционные и именованные аргументы, значения по умолчанию, `*args`, `**kwargs`, lambda, функции высшего порядка.",
           "optional": false
         },
         {
           "id": "ml-foundations-py-42-v3-exercise-1",
-          "text": "Решить [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem) на Python 3.",
+          "text": "Решить [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem) на Python 3: преобразование чисел Фибоначчи с помощью map и lambda.",
           "type": "practice",
           "optional": false
         }
@@ -277,18 +277,12 @@
       "module": "Python",
       "kind": "day",
       "minutes": 60,
-      "body": "## Материал\n[Яндекс Хендбук §5.1](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-object-model-classes-fields-methods) — Классы, экземпляры, конструктор, методы.\n\nПрактика — по ссылкам в заданиях. Решение считается выполненным после принятия автотестами.",
+      "body": "## Материал\n[Яндекс Хендбук §5.1](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-object-model-classes-fields-methods) — классы, экземпляры, атрибуты, методы, `__init__` и `self`. Практика с наследованием — в следующем уроке.",
       "tasks": [
         {
           "id": "ml-foundations-py-51-read",
           "type": "theory",
           "text": "Изучить [Яндекс Хендбук §5.1](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-object-model-classes-fields-methods): Классы, экземпляры, конструктор, методы.",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-51-v3-exercise-1",
-          "text": "Решить [Classes: Dealing with Complex Numbers](https://www.hackerrank.com/challenges/class-1-dealing-with-complex-numbers/problem) на Python 3.",
-          "type": "practice",
           "optional": false
         }
       ]
@@ -309,7 +303,7 @@
         },
         {
           "id": "ml-foundations-py-52-v3-exercise-1",
-          "text": "Решить [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem) на Python 3.",
+          "text": "Решить [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem) на Python 3: наследование класса и вычисление итоговой оценки.",
           "type": "practice",
           "optional": false
         }
@@ -331,7 +325,7 @@
         },
         {
           "id": "ml-foundations-py-53-v3-exercise-1",
-          "text": "Решить [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem) на Python 3.",
+          "text": "Решить [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem) на Python 3: обработка ошибок преобразования и деления.",
           "type": "practice",
           "optional": false
         }
@@ -343,35 +337,29 @@
       "module": "Python",
       "kind": "day",
       "minutes": 240,
-      "body": "## Материал\n[Яндекс Хендбук §6.1](https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy) — ndarray, shape, индексация, оси, reshape, транспонирование, агрегаты, векторизация.\n\nПрактика — по ссылкам в заданиях. Решение считается выполненным после принятия автотестами.",
+      "body": "## Материал\n[Яндекс Хендбук §6.1](https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy) — массивы, индексация, форма, операции над массивами и транспонирование.\n\nВыполни три задачи HackerRank по ссылкам ниже. Для преобразования в одномерный массив и агрегирования по осям используй короткую справку из самих условий.",
       "tasks": [
         {
           "id": "ml-foundations-py-61-read",
           "type": "theory",
-          "text": "Изучить [Яндекс Хендбук §6.1](https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy): ndarray, shape, индексация, оси, reshape, транспонирование, агрегаты, векторизация.",
+          "text": "Изучить [Яндекс Хендбук §6.1](https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy): создание массивов, форма, индексация, операции и транспонирование.",
           "optional": false
         },
         {
           "id": "ml-foundations-py-61-v3-exercise-1",
-          "text": "Решить [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem) на Python 3.",
+          "text": "Решить [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem) на Python 3: изменение формы массива.",
           "type": "practice",
           "optional": false
         },
         {
           "id": "ml-foundations-py-61-v3-exercise-2",
-          "text": "Решить [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem) на Python 3.",
+          "text": "Решить [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem) на Python 3: транспонирование и преобразование массива в одномерный.",
           "type": "practice",
           "optional": false
         },
         {
           "id": "ml-foundations-py-61-v3-exercise-3",
-          "text": "Решить [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem) на Python 3.",
-          "type": "practice",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-61-v3-exercise-4",
-          "text": "Решить [Mean, Var, and Std](https://www.hackerrank.com/challenges/np-mean-var-and-std/problem) на Python 3.",
+          "text": "Решить [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem) на Python 3: сумма и произведение по осям.",
           "type": "practice",
           "optional": false
         }
@@ -383,37 +371,25 @@
       "module": "Python",
       "kind": "day",
       "minutes": 300,
-      "body": "## Материал\n[Яндекс Хендбук §6.2](https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas) — Series, DataFrame, CSV, фильтрация, сортировка, пропуски и группировка.\n\nПрактика — по ссылкам в заданиях. Решение считается выполненным после принятия автотестами. В задачах LeetCode выбрать язык Pandas.",
+      "body": "## Материал\n[Яндекс Хендбук §6.2](https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas) — Series, DataFrame, CSV, выбор строк и столбцов, сортировка, группировка и агрегация.\n\nВ задачах LeetCode выбрать Pandas. Основная практика анализа данных — итоговое ДЗ Adult Dataset.",
       "tasks": [
         {
           "id": "ml-foundations-py-62-read",
           "type": "theory",
-          "text": "Изучить [Яндекс Хендбук §6.2](https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas): Series, DataFrame, CSV, фильтрация, сортировка, пропуски и группировка.",
+          "text": "Изучить [Яндекс Хендбук §6.2](https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas): Series, DataFrame, CSV, фильтрация, сортировка, группировка и агрегация.",
           "optional": false
         },
         {
           "id": "ml-foundations-py-62-v3-exercise-1",
-          "text": "Решить [Select Data](https://leetcode.com/problems/select-data/) на Pandas.",
-          "type": "practice",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-62-v3-exercise-2",
-          "text": "Решить [Drop Missing Data](https://leetcode.com/problems/drop-missing-data/) на Pandas.",
+          "text": "Решить [Select Data](https://leetcode.com/problems/select-data/) на Pandas: выбор строки и столбцов.",
           "type": "practice",
           "optional": false
         },
         {
           "id": "ml-foundations-py-62-v3-exercise-3",
-          "text": "Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Pandas.",
+          "text": "Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Pandas: группировка по дате и агрегация уникальных товаров. Дополнительная практика, если базовые группировки уже понятны.",
           "type": "practice",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-py-62-v3-exercise-4",
-          "text": "Решить [Combine Two Tables](https://leetcode.com/problems/combine-two-tables/) на Pandas.",
-          "type": "practice",
-          "optional": false
+          "optional": true
         }
       ]
     },
@@ -423,18 +399,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 30,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Знакомство с продуктом».\n\nПройти материал и встроенные задания в указанном модуле. Для доступа нужен аккаунт.",
+      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Знакомство с продуктом».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
       "tasks": [
         {
           "id": "ml-foundations-sql-intro-read",
           "type": "theory",
-          "text": "Пройти объяснения в модуле «Знакомство с продуктом» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить урок «Знакомство с продуктом» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-intro-solve",
           "type": "practice",
-          "text": "Завершить модуль «Знакомство с продуктом» в симуляторе: пройти встроенные задания и получить зачёт на платформе.",
+          "text": "Завершить вводные шаги урока в симуляторе.",
           "optional": false
         }
       ]
@@ -445,18 +421,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 90,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Базовые запросы».\n\nПройти материал и встроенные задания в указанном модуле. Для доступа нужен аккаунт.",
+      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Базовые запросы».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
       "tasks": [
         {
           "id": "ml-foundations-sql-select-read",
           "type": "theory",
-          "text": "Пройти объяснения в модуле «Базовые запросы» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить урок «Базовые запросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-select-solve",
           "type": "practice",
-          "text": "Завершить модуль «Базовые запросы» в симуляторе: пройти встроенные задания и получить зачёт на платформе.",
+          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
           "optional": false
         }
       ]
@@ -467,18 +443,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Фильтрация данных».\n\nПройти материал и встроенные задания в указанном модуле. Для доступа нужен аккаунт.",
+      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Фильтрация данных».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
       "tasks": [
         {
           "id": "ml-foundations-sql-filter-read",
           "type": "theory",
-          "text": "Пройти объяснения в модуле «Фильтрация данных» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить урок «Фильтрация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-filter-solve",
           "type": "practice",
-          "text": "Завершить модуль «Фильтрация данных» в симуляторе: пройти встроенные задания и получить зачёт на платформе.",
+          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
           "optional": false
         }
       ]
@@ -489,18 +465,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Агрегация данных».\n\nПройти материал и встроенные задания в указанном модуле. Для доступа нужен аккаунт.",
+      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Агрегация данных».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
       "tasks": [
         {
           "id": "ml-foundations-sql-agg-read",
           "type": "theory",
-          "text": "Пройти объяснения в модуле «Агрегация данных» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить урок «Агрегация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-agg-solve",
           "type": "practice",
-          "text": "Завершить модуль «Агрегация данных» в симуляторе: пройти встроенные задания и получить зачёт на платформе.",
+          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
           "optional": false
         }
       ]
@@ -511,18 +487,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Группировка данных».\n\nПройти материал и встроенные задания в указанном модуле. Для доступа нужен аккаунт.",
+      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Группировка данных».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
       "tasks": [
         {
           "id": "ml-foundations-sql-group-read",
           "type": "theory",
-          "text": "Пройти объяснения в модуле «Группировка данных» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить урок «Группировка данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-group-solve",
           "type": "practice",
-          "text": "Завершить модуль «Группировка данных» в симуляторе: пройти встроенные задания и получить зачёт на платформе.",
+          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
           "optional": false
         }
       ]
@@ -533,18 +509,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Подзапросы».\n\nПройти материал и встроенные задания в указанном модуле. Для доступа нужен аккаунт.",
+      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Подзапросы».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
       "tasks": [
         {
           "id": "ml-foundations-sql-subquery-read",
           "type": "theory",
-          "text": "Пройти объяснения в модуле «Подзапросы» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить урок «Подзапросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-subquery-solve",
           "type": "practice",
-          "text": "Завершить модуль «Подзапросы» в симуляторе: пройти встроенные задания и получить зачёт на платформе.",
+          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
           "optional": false
         }
       ]
@@ -555,18 +531,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Объединение таблиц».\n\nПройти материал и встроенные задания в указанном модуле. Для доступа нужен аккаунт.",
+      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Объединение таблиц».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
       "tasks": [
         {
           "id": "ml-foundations-sql-join-read",
           "type": "theory",
-          "text": "Пройти объяснения в модуле «Объединение таблиц» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить урок «Объединение таблиц» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-join-solve",
           "type": "practice",
-          "text": "Завершить модуль «Объединение таблиц» в симуляторе: пройти встроенные задания и получить зачёт на платформе.",
+          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
           "optional": false
         }
       ]
@@ -581,19 +557,19 @@
       "tasks": [
         {
           "id": "ml-foundations-sql-consolidate-v3-datalemur-1",
-          "text": "Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL..",
+          "text": "Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL: отбор кандидатов по набору навыков.",
           "type": "practice",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-consolidate-v3-datalemur-2",
-          "text": "Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) на PostgreSQL..",
+          "text": "Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) на PostgreSQL: страницы без лайков.",
           "type": "practice",
           "optional": false
         },
         {
           "id": "ml-foundations-sql-consolidate-v3-datalemur-3",
-          "text": "Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) на PostgreSQL..",
+          "text": "Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) на PostgreSQL: распределение числа твитов по пользователям.",
           "type": "practice",
           "optional": false
         }
@@ -605,12 +581,12 @@
       "module": "Статистика",
       "kind": "day",
       "minutes": 200,
-      "body": "## Источник\n[Основы статистики — Stepik](https://stepik.org/course/76/syllabus), уроки 1.1–1.5: введение, выборка, типы переменных, меры центра и разброса.\n\nЗавершить материал и задания этих уроков на Stepik.",
+      "body": "## Источник\n[Основы статистики — Stepik](https://stepik.org/course/76/promo), уроки 1.1–1.5: введение, выборка, типы переменных, меры центра и разброса.\n\nЗавершить материал и задания этих уроков на Stepik.",
       "tasks": [
         {
           "id": "ml-foundations-stat-sample-read",
           "type": "theory",
-          "text": "Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/syllabus), глава 1, уроки 1.1–1.5: введение, выборка, типы переменных, меры центра и разброса.",
+          "text": "Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.1–1.5: введение, выборка, типы переменных, меры центра и разброса.",
           "optional": false
         },
         {
@@ -627,12 +603,12 @@
       "module": "Статистика",
       "kind": "day",
       "minutes": 200,
-      "body": "## Источник\n[Основы статистики — Stepik](https://stepik.org/course/76/syllabus), уроки 1.6–1.8: квартили и boxplot, нормальное распределение, ЦПТ.\n\nЗавершить материал и задания этих уроков на Stepik.",
+      "body": "## Источник\n[Основы статистики — Stepik](https://stepik.org/course/76/promo), уроки 1.6–1.8: квартили и boxplot, нормальное распределение, ЦПТ.\n\nЗавершить материал и задания этих уроков на Stepik.",
       "tasks": [
         {
           "id": "ml-foundations-stat-distribution-read",
           "type": "theory",
-          "text": "Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/syllabus), глава 1, уроки 1.6–1.8: квартили и boxplot, нормальное распределение, ЦПТ.",
+          "text": "Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.6–1.8: квартили и boxplot, нормальное распределение, ЦПТ.",
           "optional": false
         },
         {
@@ -649,12 +625,12 @@
       "module": "Статистика",
       "kind": "day",
       "minutes": 200,
-      "body": "## Источник\n[Основы статистики — Stepik](https://stepik.org/course/76/syllabus), уроки 1.9–1.10: доверительные интервалы для среднего, статистический вывод и p-value.\n\nЗавершить материал и задания этих уроков на Stepik.",
+      "body": "## Источник\n[Основы статистики — Stepik](https://stepik.org/course/76/promo), уроки 1.9–1.10: доверительные интервалы для среднего, статистический вывод и p-value.\n\nЗавершить материал и задания этих уроков на Stepik.",
       "tasks": [
         {
           "id": "ml-foundations-stat-inference-read",
           "type": "theory",
-          "text": "Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/syllabus), глава 1, уроки 1.9–1.10: доверительные интервалы для среднего, статистический вывод и p-value.",
+          "text": "Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.9–1.10: доверительные интервалы для среднего, статистический вывод и p-value.",
           "optional": false
         },
         {
@@ -672,7 +648,7 @@
       "group": "lab",
       "kind": "practice",
       "minutes": 30,
-      "body": "## Подготовка к итоговому проекту\n[Pro Git, глава 2.1](https://git-scm.com/book/ru/v2/Git-основы-Создание-Git-репозитория) и [глава 2.2](https://git-scm.com/book/ru/v2/Git-основы-Запись-изменений-в-репозиторий) — при необходимости. Используй свой существующий учебный репозиторий или создай новый.",
+      "body": "## Подготовка к итоговому проекту\n[Pro Git](https://git-scm.com/book/ru/v2), §2.1 «Создание Git-репозитория» и §2.2 «Запись изменений в репозиторий» — при необходимости. Можно использовать существующий учебный репозиторий.",
       "tasks": [
         {
           "id": "ml-foundations-git-basics-v3-setup",
@@ -688,12 +664,12 @@
       "module": "Git и работа с данными",
       "kind": "practice",
       "minutes": 600,
-      "body": "## Оригинальное домашнее задание\n[mlcourse.ai — Demo Assignment 1: Adult Dataset](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html). [CSV](https://raw.githubusercontent.com/Yorko/mlcourse.ai/main/data/adult.data.csv). [Topic 1: Pandas](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html).\n\nВыполнить все десять вопросов оригинала в одном Jupyter/Colab notebook. Формулировки в карточках — навигация по оригиналу, при расхождении использовать исходное условие. Результат — воспроизводимый ноутбук в репозитории.",
+      "body": "## Оригинальное домашнее задание\n[mlcourse.ai — Demo Assignment 1: Adult Dataset](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html). [Topic 1: Pandas](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html). [Файл adult.data.csv](https://github.com/Yorko/mlcourse.ai/blob/main/data/adult.data.csv).\n\nВыполни десять вопросов оригинала в одном Jupyter/Colab notebook. Для загрузки данных используй исходную ячейку с DATA_URL из задания. Итог — ноутбук, который запускается с чистого ядра.",
       "tasks": [
         {
           "id": "ml-foundations-adult-eda-prepare",
           "type": "practice",
-          "text": "Открыть [оригинальное ДЗ №1](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) и [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html). В Jupyter/Colab загрузить [adult.data.csv](https://raw.githubusercontent.com/Yorko/mlcourse.ai/main/data/adult.data.csv) и проверить столбцы.",
+          "text": "Открыть [оригинальное ДЗ №1](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) и [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html) — выбор данных, описательная статистика, группировка и сводные таблицы. В Jupyter/Colab выполнить исходную ячейку загрузки CSV и проверить столбцы.",
           "optional": false
         },
         {
@@ -723,13 +699,13 @@
         {
           "id": "ml-foundations-adult-eda-q06",
           "type": "practice",
-          "text": "№6. Проверить, все ли записи группы >50K относятся к перечисленным в оригинале категориям высшего образования.",
+          "text": "№6. Проверить, все ли люди с доходом >50K относятся к категориям образования из вопроса 6 оригинального ДЗ.",
           "optional": false
         },
         {
           "id": "ml-foundations-adult-eda-q07",
           "type": "practice",
-          "text": "№7. Статистика возраста по `race` и `sex`; найти максимальный возраст мужчин группы `Amer-Indian-Eskimo`.",
+          "text": "№7. Получить статистики возраста по расе и полу через groupby и describe; найти максимальный возраст мужчин группы Amer-Indian-Eskimo.",
           "optional": false
         },
         {
@@ -767,12 +743,12 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "## Основной источник\n[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы, векторы и системы линейных уравнений. Пройти материал и встроенные упражнения по указанной теме.\n\n## Дополнительное объяснение\n[Vectors](https://www.3blue1brown.com/lessons/vectors/), [Linear transformations](https://www.3blue1brown.com/lessons/linear-transformations/) и [Dot products](https://www.3blue1brown.com/lessons/dot-products/).\n\nФакультатив перед этапом 2.",
+      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы и векторы. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
       "tasks": [
         {
           "id": "ml-foundations-math-vectors-v4-original",
           "type": "theory",
-          "text": "[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы, векторы и системы линейных уравнений. Пройти материал и встроенные упражнения по указанной теме.",
+          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы и векторы. Выполнить упражнения соответствующей части урока.",
           "optional": true
         }
       ]
@@ -783,12 +759,12 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 60,
-      "body": "## Основной источник\n[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — часть о нормах векторов и матриц. Пройти материал и встроенные упражнения по указанной теме.\n\n## Дополнительное объяснение\n[OpenStax 2.2 Vectors in Three Dimensions](https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions) — часть о длине вектора.\n\nФакультатив перед этапом 2.",
+      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — только нормы векторов. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
       "tasks": [
         {
           "id": "ml-foundations-math-norms-v4-original",
           "type": "theory",
-          "text": "[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — часть о нормах векторов и матриц. Пройти материал и встроенные упражнения по указанной теме.",
+          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — только нормы векторов. Выполнить упражнения соответствующей части урока.",
           "optional": true
         }
       ]
@@ -799,12 +775,12 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "## Основной источник\n[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ I, урок 3 — непрерывность и дифференцируемость. Пройти материал и встроенные упражнения по указанной теме.\n\n## Дополнительное объяснение\n[3Blue1Brown: The paradox of the derivative](https://www.3blue1brown.com/lessons/derivatives/).\n\nФакультатив перед этапом 2.",
+      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 3 — производная и дифференцируемость. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
       "tasks": [
         {
           "id": "ml-foundations-math-derivative-v4-original",
           "type": "theory",
-          "text": "[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ I, урок 3 — непрерывность и дифференцируемость. Пройти материал и встроенные упражнения по указанной теме.",
+          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 3 — производная и дифференцируемость. Выполнить упражнения соответствующей части урока.",
           "optional": true
         }
       ]
@@ -815,12 +791,12 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "## Основной источник\n[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Пройти материал и встроенные упражнения по указанной теме.\n\n## Дополнительное объяснение\n[OpenStax 4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima) — critical points и local extrema.\n\nФакультатив перед этапом 2.",
+      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
       "tasks": [
         {
           "id": "ml-foundations-math-optimization-v4-original",
           "type": "theory",
-          "text": "[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Пройти материал и встроенные упражнения по указанной теме.",
+          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Выполнить упражнения соответствующей части урока.",
           "optional": true
         }
       ]
@@ -831,12 +807,12 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 60,
-      "body": "## Основной источник\n[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Пройти материал и встроенные упражнения по указанной теме.\n\n## Дополнительное объяснение\n[OpenStax 4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables) — Functions of Two Variables; [4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives) — Derivatives of a Function of Two Variables.\n\nФакультатив перед этапом 2.",
+      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
       "tasks": [
         {
           "id": "ml-foundations-math-multivariable-v4-original",
           "type": "theory",
-          "text": "[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Пройти материал и встроенные упражнения по указанной теме.",
+          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Выполнить упражнения соответствующей части урока.",
           "optional": true
         }
       ]
@@ -847,12 +823,12 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "## Основной источник\n[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент; матрицу Гессе пока не изучать. Пройти материал и встроенные упражнения по указанной теме.\n\n## Дополнительное объяснение\n[OpenStax 4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient) — Gradient; [3Blue1Brown: Gradient descent](https://www.3blue1brown.com/lessons/gradient-descent/).\n\nФакультатив перед этапом 2.",
+      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент, без матрицы Гессе. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
       "tasks": [
         {
           "id": "ml-foundations-math-gradient-v4-original",
           "type": "theory",
-          "text": "[Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент; матрицу Гессе пока не изучать. Пройти материал и встроенные упражнения по указанной теме.",
+          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент, без матрицы Гессе. Выполнить упражнения соответствующей части урока.",
           "optional": true
         }
       ]
@@ -863,7 +839,7 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "## Оригинальная задача\n[NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question)\n\nРезультат — принятые тесты и объяснение сложности. Если задача уже решена в Python-блоке, повторять не нужно.",
+      "body": "## Оригинальная задача\n[NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question)\n\nРезультат — принятые тесты и объяснение сложности. Если аналогичная задача уже принята в Python-блоке, повторно решать её не нужно; отметку можно поставить вручную.",
       "tasks": [
         {
           "id": "ml-foundations-algo-duplicate-solve",
@@ -880,7 +856,7 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "## Оригинальная задача\n[NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram/question)\n\nРезультат — принятые тесты и объяснение сложности. Если задача уже решена в Python-блоке, повторять не нужно.",
+      "body": "## Оригинальная задача\n[NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram/question)\n\nРезультат — принятые тесты и объяснение сложности. Если аналогичная задача уже принята в Python-блоке, повторно решать её не нужно; отметку можно поставить вручную.",
       "tasks": [
         {
           "id": "ml-foundations-algo-anagram-solve",
@@ -897,7 +873,7 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "## Оригинальная задача\n[NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum/question)\n\nРезультат — принятые тесты и объяснение сложности. Если задача уже решена в Python-блоке, повторять не нужно.",
+      "body": "## Оригинальная задача\n[NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum/question)\n\nРезультат — принятые тесты и объяснение сложности. Если аналогичная задача уже принята в Python-блоке, повторно решать её не нужно; отметку можно поставить вручную.",
       "tasks": [
         {
           "id": "ml-foundations-algo-two-sum-solve",
@@ -914,7 +890,7 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "## Оригинальная задача\n[NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome/question)\n\nРезультат — принятые тесты и объяснение сложности. Если задача уже решена в Python-блоке, повторять не нужно.",
+      "body": "## Оригинальная задача\n[NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome/question)\n\nРезультат — принятые тесты и объяснение сложности. Если аналогичная задача уже принята в Python-блоке, повторно решать её не нужно; отметку можно поставить вручную.",
       "tasks": [
         {
           "id": "ml-foundations-algo-palindrome-solve",
@@ -931,7 +907,7 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "## Оригинальная задача\n[NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses/question)\n\nРезультат — принятые тесты и объяснение сложности. Если задача уже решена в Python-блоке, повторять не нужно.",
+      "body": "## Оригинальная задача\n[NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses/question)\n\nРезультат — принятые тесты и объяснение сложности. Если аналогичная задача уже принята в Python-блоке, повторно решать её не нужно; отметку можно поставить вручную.",
       "tasks": [
         {
           "id": "ml-foundations-algo-parentheses-solve",
@@ -948,7 +924,7 @@
       "module": "Факультатив — алгоритмы",
       "kind": "practice",
       "minutes": 60,
-      "body": "## Оригинальная задача\n[NeetCode: Binary Search](https://neetcode.io/problems/binary-search/question)\n\nРезультат — принятые тесты и объяснение сложности. Если задача уже решена в Python-блоке, повторять не нужно.",
+      "body": "## Оригинальная задача\n[NeetCode: Binary Search](https://neetcode.io/problems/binary-search/question)\n\nРезультат — принятые тесты и объяснение сложности. Если аналогичная задача уже принята в Python-блоке, повторно решать её не нужно; отметку можно поставить вручную.",
       "tasks": [
         {
           "id": "ml-foundations-algo-binary-solve",
@@ -999,12 +975,12 @@
       "module": "Факультатив — mock",
       "kind": "practice",
       "minutes": 30,
-      "body": "## Устная проверка\nРазобрать свои решения NumPy и pandas из уроков 15–16: индексация, оси, пропуски, группировка.\n\nБез готовых ответов. Дополнительные задания не требуются.",
+      "body": "## Устная проверка\nРазобрать свои решения NumPy и pandas из уроков 15–16: индексация, форма массива, фильтрация и группировка.\n\nДополнительные задания не требуются.",
       "tasks": [
         {
           "id": "ml-foundations-mock-pandas-v4-review",
           "type": "assessment",
-          "text": "Разобрать свои решения NumPy и pandas из уроков 15–16: индексация, оси, пропуски, группировка.",
+          "text": "Разобрать свои решения NumPy и pandas из уроков 15–16: индексация, форма массива, фильтрация и группировка.",
           "optional": true
         }
       ],
@@ -1050,7 +1026,7 @@
     {
       "id": "ml-foundations-guide",
       "title": "Как проходить курс",
-      "body": "# Этап 1 — База Data\n\n**Ориентир:** 49 ч 30 мин основной маршрут, 51 ч 35 мин с повторением. Факультативы — до 18 ч до вычета повторных задач. Время является прежним плановым бюджетом, а не нормой для каждого ученика.\n\n## Как проходить\n\nИзучи указанный раздел, выполни задания в оригинальной системе, отметь выполненное после принятия тестов. Для Stepik и Karpov заверши задания указанных уроков. Код и ссылки на результаты можно хранить в артефактах по желанию. Знакомые темы и факультативы можно пропустить. Принятое решение засчитывается в обоих разделах, если одна задача встречается дважды.\n\n## Маршрут\n\n### Урок 1. Ввод, вывод, числа и строки — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.1](https://contest.yandex.ru/tracks/python/basic-python-constructs/input-output-numbers-strings-formatting): Ввод и вывод, числовые операции, преобразование типов, f-строки.\n- Решить [Python: Division](https://www.hackerrank.com/challenges/python-division/problem) на Python 3.\n\n### Урок 2. Условный оператор — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.2](https://contest.yandex.ru/tracks/python/basic-python-constructs/conditional-statements): if/elif/else, сравнения, логические операторы.\n- Решить [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem) на Python 3.\n\n### Урок 3. Циклы — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.3](https://contest.yandex.ru/tracks/python/basic-python-constructs/loops): for, while, range, накопление результата.\n- Решить [Loops](https://www.hackerrank.com/challenges/python-loops/problem) на Python 3.\n\n### Урок 4. Вложенные циклы — 20 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.4](https://contest.yandex.ru/tracks/python/basic-python-constructs/nested-loops): Внешний и внутренний циклы, перебор сочетаний.\n\n### Урок 5. Чему вы научились — 10 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.5](https://contest.yandex.ru/tracks/python/basic-python-constructs/what-you-learned): Повторение базовых конструкций.\n\n### Урок 6. Строки, кортежи, списки — 20 мин (по необходимости)\n- Изучить [Яндекс Хендбук §3.1](https://contest.yandex.ru/tracks/python/collections-and-memory/strings-tuples-lists): Индексы, срезы, методы строк и списков, кортежи.\n- Решить [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) на Python 3.\n\n### Урок 7. Множества и словари — 45 мин\n- Изучить [Яндекс Хендбук §3.2](https://contest.yandex.ru/tracks/python/collections-and-memory/sets-and-dictionaries): set, dict, проверка принадлежности, частоты.\n- Решить [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) на Python 3.\n- Решить [Valid Anagram](https://leetcode.com/problems/valid-anagram/) на Python 3.\n- Решить [Two Sum](https://leetcode.com/problems/two-sum/) на Python 3.\n\n### Урок 8. Списочные выражения и память — 60 мин\n- Изучить [Яндекс Хендбук §3.3](https://contest.yandex.ru/tracks/python/collections-and-memory/list-comprehensions-and-python-memory-model): List comprehensions, изменяемость, ссылки и копирование.\n- Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3.\n\n### Урок 9. Встроенные операции с коллекциями — 60 мин\n- Изучить [Яндекс Хендбук §3.4](https://contest.yandex.ru/tracks/python/collections-and-memory/built-in-collection-tools): zip, enumerate, итераторы, itertools.\n- Решить [Zipped!](https://www.hackerrank.com/challenges/zipped/problem) на Python 3.\n- Решить [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem) на Python 3.\n- Решить [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem) на Python 3.\n\n### Урок 10. Функции и область видимости — 30 мин (по необходимости)\n- Изучить [Яндекс Хендбук §4.1](https://contest.yandex.ru/tracks/python/functions-in-python/functions-scopes-and-parameters): def, return, аргументы, области видимости.\n- Решить [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem) на Python 3.\n\n### Урок 11. Аргументы и лямбда-функции — 60 мин\n- Изучить [Яндекс Хендбук §4.2](https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions): Позиционные и именованные аргументы, значения по умолчанию, *args, **kwargs, lambda, функции высшего порядка.\n- Решить [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem) на Python 3.\n\n### Урок 12. Классы и методы — 60 мин\n- Изучить [Яндекс Хендбук §5.1](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-object-model-classes-fields-methods): Классы, экземпляры, конструктор, методы.\n- Решить [Classes: Dealing with Complex Numbers](https://www.hackerrank.com/challenges/class-1-dealing-with-complex-numbers/problem) на Python 3.\n\n### Урок 13. Наследование и переопределение — 30 мин\n- Изучить [Яндекс Хендбук §5.2](https://contest.yandex.ru/tracks/python/object-oriented-programming/magic-methods-overriding-and-inheritance): Волшебные методы, наследование, переопределение.\n- Решить [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem) на Python 3.\n\n### Урок 14. Исключения и модули — 45 мин\n- Изучить [Яндекс Хендбук §5.3](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-exceptions-and-modules): Исключения, try/except/else/finally, модули.\n- Решить [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem) на Python 3.\n\n### Урок 15. NumPy — 240 мин\n- Изучить [Яндекс Хендбук §6.1](https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy): ndarray, shape, индексация, оси, reshape, транспонирование, агрегаты, векторизация.\n- Решить [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem) на Python 3.\n- Решить [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem) на Python 3.\n- Решить [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem) на Python 3.\n- Решить [Mean, Var, and Std](https://www.hackerrank.com/challenges/np-mean-var-and-std/problem) на Python 3.\n\n### Урок 16. pandas — 300 мин\n- Изучить [Яндекс Хендбук §6.2](https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas): Series, DataFrame, CSV, фильтрация, сортировка, пропуски и группировка.\n- Решить [Select Data](https://leetcode.com/problems/select-data/) на Pandas.\n- Решить [Drop Missing Data](https://leetcode.com/problems/drop-missing-data/) на Pandas.\n- Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Pandas.\n- Решить [Combine Two Tables](https://leetcode.com/problems/combine-two-tables/) на Pandas.\n\n### Урок 17. Знакомство с продуктом — 30 мин\n- Пройти объяснения в модуле «Знакомство с продуктом» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Завершить модуль «Знакомство с продуктом» в симуляторе: пройти встроенные задания и получить зачёт на платформе.\n\n### Урок 18. Базовые запросы — 90 мин\n- Пройти объяснения в модуле «Базовые запросы» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Завершить модуль «Базовые запросы» в симуляторе: пройти встроенные задания и получить зачёт на платформе.\n\n### Урок 19. Фильтрация данных — 120 мин\n- Пройти объяснения в модуле «Фильтрация данных» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Завершить модуль «Фильтрация данных» в симуляторе: пройти встроенные задания и получить зачёт на платформе.\n\n### Урок 20. Агрегация данных — 120 мин\n- Пройти объяснения в модуле «Агрегация данных» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Завершить модуль «Агрегация данных» в симуляторе: пройти встроенные задания и получить зачёт на платформе.\n\n### Урок 21. Группировка данных — 120 мин\n- Пройти объяснения в модуле «Группировка данных» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Завершить модуль «Группировка данных» в симуляторе: пройти встроенные задания и получить зачёт на платформе.\n\n### Урок 22. Подзапросы — 120 мин\n- Пройти объяснения в модуле «Подзапросы» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Завершить модуль «Подзапросы» в симуляторе: пройти встроенные задания и получить зачёт на платформе.\n\n### Урок 23. Объединение таблиц — 120 мин\n- Пройти объяснения в модуле «Объединение таблиц» первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Завершить модуль «Объединение таблиц» в симуляторе: пройти встроенные задания и получить зачёт на платформе.\n\n### Урок 24. Закрепление SQL: три задачи DataLemur — 120 мин\n- Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL..\n- Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) на PostgreSQL..\n- Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) на PostgreSQL..\n\n### Урок 25. Выборка и меры центральной тенденции — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/syllabus), глава 1, уроки 1.1–1.5: введение, выборка, типы переменных, меры центра и разброса.\n- Решить встроенные задания уроков 1.1–1.5 на Stepik.\n\n### Урок 26. Разброс, квартили, нормальное распределение и ЦПТ — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/syllabus), глава 1, уроки 1.6–1.8: квартили и boxplot, нормальное распределение, ЦПТ.\n- Решить встроенные задания уроков 1.6–1.8 на Stepik.\n\n### Урок 27. Доверительные интервалы и идея статистического вывода — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/syllabus), глава 1, уроки 1.9–1.10: доверительные интервалы для среднего, статистический вывод и p-value.\n- Решить встроенные задания уроков 1.9–1.10 на Stepik.\n\n### Урок 28. Git: репозиторий и подготовка EDA-проекта — 30 мин\n- Подготовить репозиторий для Adult Dataset: README, .gitignore и папка notebooks/; сделать commit. Если всё уже есть, переходить к проекту.\n\n### Урок 29. Итоговый EDA-проект: Adult Dataset (mlcourse.ai) — 600 мин\n- Открыть [оригинальное ДЗ №1](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) и [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html). В Jupyter/Colab загрузить [adult.data.csv](https://raw.githubusercontent.com/Yorko/mlcourse.ai/main/data/adult.data.csv) и проверить столбцы.\n- №1. Количество мужчин и женщин в датасете.\n- №2. Средний возраст женщин.\n- №3. Доля записей с `native-country = Germany` в процентах.\n- №4–5. Среднее и стандартное отклонение возраста для групп `salary >50K` и `salary <=50K`.\n- №6. Проверить, все ли записи группы >50K относятся к перечисленным в оригинале категориям высшего образования.\n- №7. Статистика возраста по `race` и `sex`; найти максимальный возраст мужчин группы `Amer-Indian-Eskimo`.\n- №8. Сравнить доли дохода >50K среди женатых и остальных мужчин. Женатые — значения `marital-status`, начинающиеся с `Married`.\n- №9. Максимальное значение `hours-per-week`, число людей с этим значением и доля дохода >50K среди них.\n- №10. Среднее рабочее время по странам и группам дохода; отдельно результаты для Японии.\n- Запустить ноутбук целиком с чистого ядра. Сохранить ответы на все 10 вопросов, README с источником и запуском; сделать commit.\n\n## Факультативы\n\n### Матрицы и векторы — 90 мин\n- [Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы, векторы и системы линейных уравнений. Пройти материал и встроенные упражнения по указанной теме.\n\n### Нормы — 60 мин\n- [Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — часть о нормах векторов и матриц. Пройти материал и встроенные упражнения по указанной теме.\n\n### Производные — 90 мин\n- [Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ I, урок 3 — непрерывность и дифференцируемость. Пройти материал и встроенные упражнения по указанной теме.\n\n### Оптимизация одной переменной — 90 мин\n- [Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Пройти материал и встроенные упражнения по указанной теме.\n\n### Функции нескольких переменных — 60 мин\n- [Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Пройти материал и встроенные упражнения по указанной теме.\n\n### Градиент — 90 мин\n- [Karpov Courses — Математика для анализа данных](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент; матрицу Гессе пока не изучать. Пройти материал и встроенные упражнения по указанной теме.\n\n### Contains Duplicate — 60 мин\n- Решить [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question) на Python.\n\n### Valid Anagram — 60 мин\n- Решить [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram/question) на Python.\n\n### Two Sum — 60 мин\n- Решить [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum/question) на Python.\n\n### Valid Palindrome — 60 мин\n- Решить [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome/question) на Python.\n\n### Valid Parentheses — 60 мин\n- Решить [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses/question) на Python.\n\n### Binary Search — 60 мин\n- Решить [NeetCode: Binary Search](https://neetcode.io/problems/binary-search/question) на Python.\n\n### Mock №1: Python и алгоритмы — 30 мин\n- Разобрать свои решения [Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question), [Valid Anagram](https://neetcode.io/problems/is-anagram/question) и [Two Sum](https://neetcode.io/problems/two-integer-sum/question): подход, сложность, граничные случаи.\n\n### Mock №2: SQL — 30 мин\n- Разобрать свои решения [Data Science Skills](https://datalemur.com/questions/matching-skills), [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) и [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets).\n\n### Mock №3: работа с данными — 30 мин\n- Разобрать свои решения NumPy и pandas из уроков 15–16: индексация, оси, пропуски, группировка.\n\n### Mock №4: итоговая защита — 60 мин\n- Защитить собственный [ноутбук Adult Dataset](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html): объяснить ответы на вопросы 4–5, 8 и 9, запустить все ячейки.\n\n### Резерв: повторная проверка — 90 мин\n- Повторная защита только тех решений, в которых были ошибки.\n\n## Результат этапа\n\nПринятые обязательные упражнения Python и SQL, завершённые уроки 1.1–1.10 Stepik, один воспроизводимый ноутбук Adult Dataset с ответами на все 10 вопросов. Математику при необходимости завершить перед этапом 2.\n",
+      "body": "# Этап 1 — База Data\n\n**Ориентир:** 49 ч 30 мин основной маршрут, 51 ч 35 мин с повторением. Факультативы — до 18 ч до вычета повторных задач. Время — прежний плановый бюджет, не обязательная норма.\n\n## Как проходить\n\nОткрывай указанный материал, затем решай задания по прямым ссылкам. На Stepik и Karpov проходи указанные уроки и встроенные задания. Критерий для задач с автопроверкой — принятые тесты. Знакомые темы и факультативы можно пропустить. Если аналогичная задача уже принята на другой площадке, повторять её не нужно; отметку можно поставить вручную. Задачи HackerRank и LeetCode — уже выбранные в предыдущей редакции альтернативы задачам Яндекса, а не буквенные задачи Яндекс Контеста.\n\n## Маршрут\n\n### Урок 1. Ввод, вывод, числа и строки — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.1](https://contest.yandex.ru/tracks/python/basic-python-constructs/input-output-numbers-strings-formatting): Ввод и вывод, числовые операции, преобразование типов, f-строки.\n- Решить [Python: Division](https://www.hackerrank.com/challenges/python-division/problem) на Python 3: обычное и целочисленное деление.\n\n### Урок 2. Условный оператор — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.2](https://contest.yandex.ru/tracks/python/basic-python-constructs/conditional-statements): if/elif/else, сравнения, логические операторы.\n- Решить [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem) на Python 3: условия и чётность.\n\n### Урок 3. Циклы — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.3](https://contest.yandex.ru/tracks/python/basic-python-constructs/loops): for, while, range, накопление результата.\n- Решить [Loops](https://www.hackerrank.com/challenges/python-loops/problem) на Python 3: квадраты чисел в цикле.\n\n### Урок 4. Вложенные циклы — 20 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.4](https://contest.yandex.ru/tracks/python/basic-python-constructs/nested-loops): Внешний и внутренний циклы, перебор сочетаний.\n\n### Урок 5. Чему вы научились — 10 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.5](https://contest.yandex.ru/tracks/python/basic-python-constructs/what-you-learned): Повторение базовых конструкций.\n\n### Урок 6. Строки, кортежи, списки — 20 мин (по необходимости)\n- Изучить [Яндекс Хендбук §3.1](https://contest.yandex.ru/tracks/python/collections-and-memory/strings-tuples-lists): Индексы, срезы, методы строк и списков, кортежи.\n- Решить [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) на Python 3: проверка палиндрома после нормализации строки.\n\n### Урок 7. Множества и словари — 45 мин\n- Изучить [Яндекс Хендбук §3.2](https://contest.yandex.ru/tracks/python/collections-and-memory/sets-and-dictionaries): set, dict, проверка принадлежности, частоты.\n- Решить [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) на Python 3: поиск повторов.\n- Решить [Valid Anagram](https://leetcode.com/problems/valid-anagram/) на Python 3: сравнение частот символов.\n- Решить [Two Sum](https://leetcode.com/problems/two-sum/) на Python 3: поиск пары элементов с заданной суммой.\n\n### Урок 8. Списочные выражения и память — 60 мин\n- Изучить [Яндекс Хендбук §3.3](https://contest.yandex.ru/tracks/python/collections-and-memory/list-comprehensions-and-python-memory-model): List comprehensions, изменяемость, ссылки и копирование.\n- Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3: перебор координат через списочное выражение.\n\n### Урок 9. Встроенные операции с коллекциями — 60 мин\n- Изучить [Яндекс Хендбук §3.4](https://contest.yandex.ru/tracks/python/collections-and-memory/built-in-collection-tools): zip, enumerate, итераторы, itertools.\n- Решить [Zipped!](https://www.hackerrank.com/challenges/zipped/problem) на Python 3: объединение последовательностей через zip и средние баллы.\n- Решить [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem) на Python 3: декартово произведение.\n- Решить [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem) на Python 3: перебор сочетаний.\n\n### Урок 10. Функции и область видимости — 30 мин (по необходимости)\n- Изучить [Яндекс Хендбук §4.1](https://contest.yandex.ru/tracks/python/functions-in-python/functions-scopes-and-parameters): def, return, аргументы, области видимости.\n- Решить [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem) на Python 3: функция проверки високосного года.\n\n### Урок 11. Аргументы и лямбда-функции — 60 мин\n- Изучить [Яндекс Хендбук §4.2](https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions): Позиционные и именованные аргументы, значения по умолчанию, `*args`, `**kwargs`, lambda, функции высшего порядка.\n- Решить [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem) на Python 3: преобразование чисел Фибоначчи с помощью map и lambda.\n\n### Урок 12. Классы и методы — 60 мин\n- Изучить [Яндекс Хендбук §5.1](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-object-model-classes-fields-methods): Классы, экземпляры, конструктор, методы.\n\n### Урок 13. Наследование и переопределение — 30 мин\n- Изучить [Яндекс Хендбук §5.2](https://contest.yandex.ru/tracks/python/object-oriented-programming/magic-methods-overriding-and-inheritance): Волшебные методы, наследование, переопределение.\n- Решить [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem) на Python 3: наследование класса и вычисление итоговой оценки.\n\n### Урок 14. Исключения и модули — 45 мин\n- Изучить [Яндекс Хендбук §5.3](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-exceptions-and-modules): Исключения, try/except/else/finally, модули.\n- Решить [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem) на Python 3: обработка ошибок преобразования и деления.\n\n### Урок 15. NumPy — 240 мин\n- Изучить [Яндекс Хендбук §6.1](https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy): создание массивов, форма, индексация, операции и транспонирование.\n- Решить [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem) на Python 3: изменение формы массива.\n- Решить [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem) на Python 3: транспонирование и преобразование массива в одномерный.\n- Решить [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem) на Python 3: сумма и произведение по осям.\n\n### Урок 16. pandas — 300 мин\n- Изучить [Яндекс Хендбук §6.2](https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas): Series, DataFrame, CSV, фильтрация, сортировка, группировка и агрегация.\n- Решить [Select Data](https://leetcode.com/problems/select-data/) на Pandas: выбор строки и столбцов.\n- Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Pandas: группировка по дате и агрегация уникальных товаров. Дополнительная практика, если базовые группировки уже понятны. (необязательно)\n\n### Урок 17. Знакомство с продуктом — 30 мин\n- Изучить урок «Знакомство с продуктом» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Завершить вводные шаги урока в симуляторе.\n\n### Урок 18. Базовые запросы — 90 мин\n- Изучить урок «Базовые запросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 19. Фильтрация данных — 120 мин\n- Изучить урок «Фильтрация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 20. Агрегация данных — 120 мин\n- Изучить урок «Агрегация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 21. Группировка данных — 120 мин\n- Изучить урок «Группировка данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 22. Подзапросы — 120 мин\n- Изучить урок «Подзапросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 23. Объединение таблиц — 120 мин\n- Изучить урок «Объединение таблиц» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 24. Закрепление SQL: три задачи DataLemur — 120 мин\n- Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL: отбор кандидатов по набору навыков.\n- Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) на PostgreSQL: страницы без лайков.\n- Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) на PostgreSQL: распределение числа твитов по пользователям.\n\n### Урок 25. Выборка и меры центральной тенденции — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.1–1.5: введение, выборка, типы переменных, меры центра и разброса.\n- Решить встроенные задания уроков 1.1–1.5 на Stepik.\n\n### Урок 26. Разброс, квартили, нормальное распределение и ЦПТ — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.6–1.8: квартили и boxplot, нормальное распределение, ЦПТ.\n- Решить встроенные задания уроков 1.6–1.8 на Stepik.\n\n### Урок 27. Доверительные интервалы и идея статистического вывода — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.9–1.10: доверительные интервалы для среднего, статистический вывод и p-value.\n- Решить встроенные задания уроков 1.9–1.10 на Stepik.\n\n### Урок 28. Git: репозиторий и подготовка EDA-проекта — 30 мин\n- Подготовить репозиторий для Adult Dataset: README, .gitignore и папка notebooks/; сделать commit. Если всё уже есть, переходить к проекту.\n- [Pro Git](https://git-scm.com/book/ru/v2), §2.1–2.2 — по необходимости.\n\n### Урок 29. Итоговый EDA-проект: Adult Dataset (mlcourse.ai) — 600 мин\n- Открыть [оригинальное ДЗ №1](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) и [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html) — выбор данных, описательная статистика, группировка и сводные таблицы. В Jupyter/Colab выполнить исходную ячейку загрузки CSV и проверить столбцы.\n- №1. Количество мужчин и женщин в датасете.\n- №2. Средний возраст женщин.\n- №3. Доля записей с `native-country = Germany` в процентах.\n- №4–5. Среднее и стандартное отклонение возраста для групп `salary >50K` и `salary <=50K`.\n- №6. Проверить, все ли люди с доходом >50K относятся к категориям образования из вопроса 6 оригинального ДЗ.\n- №7. Получить статистики возраста по расе и полу через groupby и describe; найти максимальный возраст мужчин группы Amer-Indian-Eskimo.\n- №8. Сравнить доли дохода >50K среди женатых и остальных мужчин. Женатые — значения `marital-status`, начинающиеся с `Married`.\n- №9. Максимальное значение `hours-per-week`, число людей с этим значением и доля дохода >50K среди них.\n- №10. Среднее рабочее время по странам и группам дохода; отдельно результаты для Японии.\n- Запустить ноутбук целиком с чистого ядра. Сохранить ответы на все 10 вопросов, README с источником и запуском; сделать commit.\n\n## Факультативы\n\n### Матрицы и векторы — 90 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы и векторы. Выполнить упражнения соответствующей части урока.\n\n### Нормы — 60 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — только нормы векторов. Выполнить упражнения соответствующей части урока.\n\n### Производные — 90 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 3 — производная и дифференцируемость. Выполнить упражнения соответствующей части урока.\n\n### Оптимизация одной переменной — 90 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Выполнить упражнения соответствующей части урока.\n\n### Функции нескольких переменных — 60 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Выполнить упражнения соответствующей части урока.\n\n### Градиент — 90 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент, без матрицы Гессе. Выполнить упражнения соответствующей части урока.\n\n### Contains Duplicate — 60 мин\n- Решить [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question) на Python.\n\n### Valid Anagram — 60 мин\n- Решить [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram/question) на Python.\n\n### Two Sum — 60 мин\n- Решить [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum/question) на Python.\n\n### Valid Palindrome — 60 мин\n- Решить [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome/question) на Python.\n\n### Valid Parentheses — 60 мин\n- Решить [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses/question) на Python.\n\n### Binary Search — 60 мин\n- Решить [NeetCode: Binary Search](https://neetcode.io/problems/binary-search/question) на Python.\n\n### Mock №1: Python и алгоритмы — 30 мин\n- Разобрать свои решения [Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question), [Valid Anagram](https://neetcode.io/problems/is-anagram/question) и [Two Sum](https://neetcode.io/problems/two-integer-sum/question): подход, сложность, граничные случаи.\n\n### Mock №2: SQL — 30 мин\n- Разобрать свои решения [Data Science Skills](https://datalemur.com/questions/matching-skills), [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) и [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets).\n\n### Mock №3: работа с данными — 30 мин\n- Разобрать свои решения NumPy и pandas из уроков 15–16: индексация, форма массива, фильтрация и группировка.\n\n### Mock №4: итоговая защита — 60 мин\n- Защитить собственный [ноутбук Adult Dataset](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html): объяснить ответы на вопросы 4–5, 8 и 9, запустить все ячейки.\n\n### Резерв: повторная проверка — 90 мин\n- Повторная защита только тех решений, в которых были ошибки.\n\n## Результат этапа\n\nПринятые обязательные упражнения Python и SQL, завершённые уроки 1.1–1.10 Stepik, один воспроизводимый ноутбук Adult Dataset с ответами на все 10 вопросов.\n",
       "read_only": true,
       "source": "content/guides/ml-stage-1.md"
     }
