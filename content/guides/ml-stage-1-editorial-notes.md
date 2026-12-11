@@ -1,0 +1,124 @@
+# ML foundations v4 — editorial change log
+
+Scope: existing stage 1 only. No new curriculum, exercises, source statements or stage 2/3 edits. Based on content v3 (commit 9842683f3dc8b816874e1f82dd4bedcc5c44ec11).
+
+- Official Yandex Handbook moved to contest.yandex.ru/tracks/python; all 16 lesson links were checked against public navigation. The old course's exact contest task letters could not be verified anonymously, so the existing v3 HackerRank/LeetCode practice selections are retained rather than inventing Yandex task names or claiming equivalence.
+- The four synthetic local checks and the duplicate optional List Comprehensions in lesson 4 were removed from learner-visible data. The original task remains in lesson 8.
+- SQL uses the existing seven named Karpov modules and three existing DataLemur tasks. Stepik retains chapter 1, lessons 1.1–1.10. Internal individual task IDs require platform access.
+- Math follows the six topics of the original Karpov course, whose lesson numbers and titles are publicly confirmed. Extra 3Blue1Brown/OpenStax references were removed from learner route. No fabricated problems. Mock uses existing accepted solutions and the original EDA assignment, not synthetic interview questions.
+- Adult EDA question 7's target group and question 8's marital-status rule clarified against the original assignment. Assignment and CSV file page checked; original loading cell retained. Raw download was not tested.
+- All existing activity, document and rubric IDs preserved. Retained task IDs unchanged; new IDs for semantically changed optional math and mock tasks. Removed task IDs are not reused. Legacy user records remain in SQLite; no automatic equivalence or transfer of checkboxes to newly assigned exercises.
+- Existing time budgets retained as estimates; optional algorithms overlap with Python. No additional report requirements.
+- JSON structure checked for stable activity IDs, task text/optional flags and unique IDs. Full application validation via main pin PR required before publishing. Human review still pending (reviewed:false).
+
+Removed task IDs (22):
+- `ml-foundations-py-24-v3-exercise-1`
+- `ml-foundations-py-33-v3-local`
+- `ml-foundations-py-42-v3-local`
+- `ml-foundations-py-61-v3-local`
+- `ml-foundations-py-62-v3-local`
+- `ml-foundations-math-vectors-v3-material`
+- `ml-foundations-math-vectors-v3-exercise`
+- `ml-foundations-math-norms-v3-material`
+- `ml-foundations-math-norms-v3-exercise`
+- `ml-foundations-math-derivative-v3-material`
+- `ml-foundations-math-derivative-v3-exercise`
+- `ml-foundations-math-optimization-v3-material`
+- `ml-foundations-math-optimization-v3-exercise`
+- `ml-foundations-math-multivariable-v3-material`
+- `ml-foundations-math-multivariable-v3-exercise`
+- `ml-foundations-math-gradient-v3-material`
+- `ml-foundations-math-gradient-v3-exercise`
+- `ml-foundations-mock-python-v3-scenario`
+- `ml-foundations-mock-sql-v3-scenario`
+- `ml-foundations-mock-pandas-v3-scenario`
+- `ml-foundations-mock-final-v3-scenario`
+- `ml-foundations-mock-reserve-v3-scenario`
+
+New task IDs (11):
+- `ml-foundations-math-vectors-v4-original`
+- `ml-foundations-math-norms-v4-original`
+- `ml-foundations-math-derivative-v4-original`
+- `ml-foundations-math-optimization-v4-original`
+- `ml-foundations-math-multivariable-v4-original`
+- `ml-foundations-math-gradient-v4-original`
+- `ml-foundations-mock-python-v4-review`
+- `ml-foundations-mock-sql-v4-review`
+- `ml-foundations-mock-pandas-v4-review`
+- `ml-foundations-mock-final-v4-review`
+- `ml-foundations-mock-reserve-v4-review`
+
+## Second and third review — 2026-12-11
+
+All 52 retained public URLs were opened in this review (Yandex 4.2 through its official chapter navigation). Public pages/statements were readable; the Stepik landing page confirmed course identity but the live syllabus requires client-side loading, so chapter numbers/titles were cross-checked against https://www.classcentral.com/course/stepik-osnovy-statistiki-10529 and the existing plan. Stepik warns of inaccuracies in old material. No authenticated submission flows or closed exercise IDs were tested. The raw CSV URL could not be fetched by the review tool; the GitHub file page and the original assignment's DATA_URL cell were verified. No claim of successful execution of the notebook.
+
+- Removed complex-number arithmetic/operator overloading from introductory OOP; retained the existing inheritance exercise in 5.2.
+- Removed Drop Missing Data and Combine Two Tables (dropna/merge not taught in current handbook chapter). Group Sold Products By The Date remains optional because its custom aggregation goes beyond introductory groupby; Select Data remains required. Main EDA is the original Adult assignment.
+- Removed Mean, Var, and Std from NumPy: variance/standard deviation are covered later in the agreed statistics block. Retained shape/transpose and axis operations, with the original exercise's own explanation where needed.
+- Original Karpov math topics preserved, extra sources removed. No Hessian, spectral decomposition, or additional textbooks.
+- All ten Adult EDA prompts checked against the original. No model training or extra EDA project. SQL exercise statements and the seven Karpov module names checked. No invented questions, no duplicate compulsory reports.
+- LeetCode and NeetCode variants differ slightly in inputs/return ordering; reuse a previously accepted analogous solution without claiming a second submission. Existing learner records are not modified; deleted IDs are not reused.
+- Existing estimates preserved, not measured durations; all 29 lessons and 17 optional activities retained. No stage 2/3 changes.
+
+Additional removed task IDs:
+- `ml-foundations-py-51-v3-exercise-1`
+- `ml-foundations-py-62-v3-exercise-2`
+- `ml-foundations-py-62-v3-exercise-4`
+- `ml-foundations-py-61-v3-exercise-4`
+
+## Retained URLs and review result
+
+- https://contest.yandex.ru/tracks/python/basic-python-constructs/conditional-statements — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/basic-python-constructs/input-output-numbers-strings-formatting — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/basic-python-constructs/loops — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/basic-python-constructs/nested-loops — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/basic-python-constructs/what-you-learned — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/collections-and-memory/built-in-collection-tools — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/collections-and-memory/list-comprehensions-and-python-memory-model — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/collections-and-memory/sets-and-dictionaries — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/collections-and-memory/strings-tuples-lists — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/functions-in-python/functions-scopes-and-parameters — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/object-oriented-programming/magic-methods-overriding-and-inheritance — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/object-oriented-programming/python-exceptions-and-modules — official article/navigation verified
+- https://contest.yandex.ru/tracks/python/object-oriented-programming/python-object-model-classes-fields-methods — official article/navigation verified
+- https://datalemur.com/questions/matching-skills — original task statement verified
+- https://datalemur.com/questions/sql-histogram-tweets — original task statement verified
+- https://datalemur.com/questions/sql-page-with-no-likes — original task statement verified
+- https://git-scm.com/book/ru/v2 — book contents and chapter titles verified
+- https://github.com/Yorko/mlcourse.ai/blob/main/data/adult.data.csv — file page verified; raw download not tested
+- https://karpov.courses/mathsds — public syllabus verified; enrolled lesson content not tested
+- https://karpov.courses/simulator-sql — public syllabus verified; enrolled lesson content not tested
+- https://leetcode.com/problems/contains-duplicate/ — original task statement verified
+- https://leetcode.com/problems/group-sold-products-by-the-date/ — original task statement verified
+- https://leetcode.com/problems/select-data/ — original task statement verified
+- https://leetcode.com/problems/two-sum/ — original task statement verified
+- https://leetcode.com/problems/valid-anagram/ — original task statement verified
+- https://leetcode.com/problems/valid-palindrome/ — original task statement verified
+- https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html — original reading/assignment verified
+- https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html — original reading/assignment verified
+- https://neetcode.io/problems/binary-search/question — original task statement verified
+- https://neetcode.io/problems/duplicate-integer/question — original task statement verified
+- https://neetcode.io/problems/is-anagram/question — original task statement verified
+- https://neetcode.io/problems/is-palindrome/question — original task statement verified
+- https://neetcode.io/problems/two-integer-sum/question — original task statement verified
+- https://neetcode.io/problems/validate-parentheses/question — original task statement verified
+- https://stepik.org/course/76/promo — public course page; live lesson list/submission not verified
+- https://www.hackerrank.com/challenges/30-inheritance/problem — original task statement verified
+- https://www.hackerrank.com/challenges/exceptions/problem — original task statement verified
+- https://www.hackerrank.com/challenges/itertools-combinations/problem — original task statement verified
+- https://www.hackerrank.com/challenges/itertools-product/problem — original task statement verified
+- https://www.hackerrank.com/challenges/list-comprehensions/problem — original task statement verified
+- https://www.hackerrank.com/challenges/map-and-lambda-expression/problem — original task statement verified
+- https://www.hackerrank.com/challenges/np-shape-reshape/problem — original task statement verified
+- https://www.hackerrank.com/challenges/np-sum-and-prod/problem — original task statement verified
+- https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem — original task statement verified
+- https://www.hackerrank.com/challenges/py-if-else/problem — original task statement verified
+- https://www.hackerrank.com/challenges/python-division/problem — original task statement verified
+- https://www.hackerrank.com/challenges/python-loops/problem — original task statement verified
+- https://www.hackerrank.com/challenges/write-a-function/problem — original task statement verified
+- https://www.hackerrank.com/challenges/zipped/problem — original task statement verified
+
+- Additional source: https://ubogoeva.github.io/R4Analytics/posts/review_of_statistics_course.html — opened via Stepik's own course notice. The first-part correction covers actual errors in variance, CLT and confidence intervals. Only that section is recommended; no new assignment. Total retained source URLs: 53 (52 plus this correction).
