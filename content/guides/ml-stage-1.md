@@ -91,6 +91,8 @@
 - Изучить SQLBolt [2: Queries with constraints (1)](https://sqlbolt.com/lesson/select_queries_with_constraints), [3: Queries with constraints (2)](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4: Filtering and sorting](https://sqlbolt.com/lesson/filtering_sorting_query_results): WHERE, BETWEEN, IN, LIKE, DISTINCT, ORDER BY, LIMIT/OFFSET.
 - Выполнить все задания Exercise 2, 3 и 4 на страницах уроков [2](https://sqlbolt.com/lesson/select_queries_with_constraints), [3](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4](https://sqlbolt.com/lesson/filtering_sorting_query_results). Результат — все задания пройдены в SQLBolt.
 
+В PostgreSQL LIKE обычно чувствителен к регистру; для поиска без учёта регистра используй ILIKE. См. [официальную документацию PostgreSQL, раздел LIKE](https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE).
+
 ### Урок 20. Агрегация данных — 120 мин
 - Изучить [SQLBolt 10: Queries with aggregates (1)](https://sqlbolt.com/lesson/select_queries_with_aggregates): COUNT, MIN, MAX, AVG, SUM и GROUP BY.
 - Выполнить все 3 задания Exercise 10 на [странице урока 10](https://sqlbolt.com/lesson/select_queries_with_aggregates). Результат — все задания пройдены в SQLBolt.
@@ -161,7 +163,7 @@
 
 ### Функции нескольких переменных — 60 мин
 - Изучить [OpenStax Calculus 3, §4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables): Functions of Two Variables; [§4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives): только первые частные производные по x и y.
-- Решить §4.1 №1 и §4.3 №113; сверить ответы по номерам. Не переходить к производным высших порядков.
+- Решить §4.1 №1 и первую часть Example 4.15 в §4.3: найти обе частные производные многочлена, считая вторую переменную константой. Сначала решить самостоятельно, затем сверить с ответом №1 и разбором Example 4.15. Не переходить к производным высших порядков.
 
 ### Градиент — 90 мин
 - Изучить [OpenStax Calculus 3, §4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient): определение градиента и смысл направления наибольшего роста. Не читать доказательства, касательные к линиям уровня и трёхмерные обобщения.

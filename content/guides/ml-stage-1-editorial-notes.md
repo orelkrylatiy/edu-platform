@@ -147,3 +147,6 @@ Retired task IDs:
 - ml-foundations-math-optimization-v4-original
 - ml-foundations-math-multivariable-v4-original
 - ml-foundations-math-gradient-v4-original
+
+## Repeat verification of v5
+Opened all 22 replacement source pages (11 SQLBolt, 2 PGExercises, 8 OpenStax, 1 norms chapter). Verified SQLBolt exercise counts for lessons 1, 10, 11 and named tasks; PGExercises statements and expected results; OpenStax §7.5 no.19 is BC matrix multiplication, §2.3 nos.123/125 are dot products, §3.3 nos.107/109 are polynomial derivatives, §4.3 no.129 is quadratic extrema, §4.1 no.1 is evaluation, §4.6 no.280 is a two-variable gradient, and norms E3 exists. Replaced Calculus 3 §4.3 no.113 (limit definition required) with original Example 4.15(1), independently solve before reading solution. Added PostgreSQL LIKE/ILIKE clarification, based on the official documentation. SQLBolt interactive JavaScript and PGExercises query runner were not executed; public statements accessible. No claim of access from learner's network. No changes outside the requested source blocks and guide.
