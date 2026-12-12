@@ -1,7 +1,24 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { activity, lessonComplete, nextStudyLesson, monthCells, progress, remaining } from "./learning.js";
-const course = { lessons: [{ tasks: [{ id: "a" }, { id: "b", type: "gate" }, { id: "c", optional: true }] }] };
+import {
+  activity,
+  lessonComplete,
+  nextStudyLesson,
+  monthCells,
+  progress,
+  remaining,
+} from "./learning.js";
+const course = {
+  lessons: [
+    {
+      tasks: [
+        { id: "a" },
+        { id: "b", type: "gate" },
+        { id: "c", optional: true },
+      ],
+    },
+  ],
+};
 test("optional tasks do not reduce progress", () => {
   const records = { "task:a": true, "task:b": true };
   assert.equal(progress(course, records).percent, 100);
@@ -10,7 +27,13 @@ test("optional tasks do not reduce progress", () => {
 });
 test("calendar and sessions", () => {
   assert.equal(monthCells(2024, 1).filter(Boolean).length, 29);
-  assert.equal(activity({ "session:1": { date: "2026-11-26", seconds: 1500 }, "session:2": { date: "2026-11-26", seconds: 60 } })["2026-11-26"], 1560);
+  assert.equal(
+    activity({
+      "session:1": { date: "2026-11-26", seconds: 1500 },
+      "session:2": { date: "2026-11-26", seconds: 60 },
+    })["2026-11-26"],
+    1560,
+  );
 });
 test("timer uses absolute deadline", () => {
   assert.equal(remaining({ end: 5000, left: 20 }, 2500), 3);
@@ -19,61 +42,104 @@ test("timer uses absolute deadline", () => {
 
 import { getWeekDays, weekTotal, studyStreak } from "./learning.js";
 test("week starts on Monday even across month", () => {
-  const dates = getWeekDays(new Date(2026,10,1));
+  const dates = getWeekDays(new Date(2026, 10, 1));
   assert.equal(dates[0].getDay(), 1);
   assert.equal(dates[0].getDate(), 26);
   assert.equal(dates[6].getDate(), 1);
 });
 test("weekly seconds use active week only", () => {
-  const entries = {"2026-10-26":1500, "2026-11-01":3000, "2026-11-02":100};
-  assert.equal(weekTotal(entries,new Date(2026,10,1)),4500);
+  const entries = { "2026-10-26": 1500, "2026-11-01": 3000, "2026-11-02": 100 };
+  assert.equal(weekTotal(entries, new Date(2026, 10, 1)), 4500);
 });
 test("streak allows today to be unfinished", () => {
-  assert.equal(studyStreak({"2026-11-24":100,"2026-11-25":100},new Date(2026,10,26)),2);
-  assert.equal(studyStreak({},new Date(2026,10,26)),0);
+  assert.equal(
+    studyStreak(
+      { "2026-11-24": 100, "2026-11-25": 100 },
+      new Date(2026, 10, 26),
+    ),
+    2,
+  );
+  assert.equal(studyStreak({}, new Date(2026, 10, 26)), 0);
 });
 
 import { advanceCalendar } from "./learning.js";
 test("month navigation never skips February after January 31", () => {
-  const next = advanceCalendar(new Date(2027,0,31),true,1);
-  assert.equal(next.getFullYear(),2027);
-  assert.equal(next.getMonth(),1);
-  assert.equal(next.getDate(),1);
+  const next = advanceCalendar(new Date(2027, 0, 31), true, 1);
+  assert.equal(next.getFullYear(), 2027);
+  assert.equal(next.getMonth(), 1);
+  assert.equal(next.getDate(), 1);
 });
 
-test("timer cannot display more than its starting remainder", () => { assert.equal(remaining({end: 10000,left: 5}, 4500), 5); });
+test("timer cannot display more than its starting remainder", () => {
+  assert.equal(remaining({ end: 10000, left: 5 }, 4500), 5);
+});
 
 import { streakSummary, focusSummary } from "./learning.js";
 
 test("streak preserves yesterday until midnight and tracks historical best", () => {
-  const days = {"2026-12-01": 60, "2026-12-02": 60, "2026-12-03": 60, "2026-12-07": 1500, "2026-12-10": 1500};
+  const days = {
+    "2026-12-01": 60,
+    "2026-12-02": 60,
+    "2026-12-03": 60,
+    "2026-12-07": 1500,
+    "2026-12-10": 1500,
+  };
   const summary = streakSummary(days, new Date(2026, 11, 8));
   assert.equal(summary.current, 1);
   assert.equal(summary.best, 3);
   assert.equal(summary.activeDays, 4);
   assert.equal(summary.todayDone, false);
-  assert.equal(summary.week.find(day => day.today).done, false);
-  assert.equal(summary.week.find(day => day.key === "2026-12-10").done, false);
+  assert.equal(summary.week.find((day) => day.today).done, false);
+  assert.equal(
+    summary.week.find((day) => day.key === "2026-12-10").done,
+    false,
+  );
   assert.equal(streakSummary(days, new Date(2026, 11, 9)).current, 0);
-  assert.equal(streakSummary({...days, "2026-12-08": 1}, new Date(2026, 11, 8)).current, 2);
+  assert.equal(
+    streakSummary({ ...days, "2026-12-08": 1 }, new Date(2026, 11, 8)).current,
+    2,
+  );
 });
 
 test("streak handles year rollover and empty history", () => {
-  assert.equal(streakSummary({"2026-12-31": 1, "2027-01-01": 1}, new Date(2027, 0, 1)).best, 2);
+  assert.equal(
+    streakSummary({ "2026-12-31": 1, "2027-01-01": 1 }, new Date(2027, 0, 1))
+      .best,
+    2,
+  );
   assert.equal(streakSummary({}, new Date(2027, 0, 1)).best, 0);
 });
 
 test("daily focus counts complete timers separately from early saves and breaks", () => {
   const records = {
-    "session:a": { date: "2026-12-08", seconds: 1500, duration: 1500, completed: true },
-    "session:b": { date: "2026-12-08", seconds: 1500, duration: 3000, completed: false },
+    "session:a": {
+      date: "2026-12-08",
+      seconds: 1500,
+      duration: 1500,
+      completed: true,
+    },
+    "session:b": {
+      date: "2026-12-08",
+      seconds: 1500,
+      duration: 3000,
+      completed: false,
+    },
     "session:c": { date: "2026-12-08", seconds: 3000 },
-    "session:d": { date: "2026-12-08", seconds: 300, duration: 300, completed: true },
+    "session:d": {
+      date: "2026-12-08",
+      seconds: 300,
+      duration: 300,
+      completed: true,
+    },
     "session:e": { date: "2026-12-07", seconds: 1500 },
     "session:f": { date: "2026-12-08", seconds: 0 },
     "task:a": true,
   };
-  assert.deepEqual(focusSummary(records, new Date(2026, 11, 8)), { sessions: 3, completed: 2, seconds: 6000 });
+  assert.deepEqual(focusSummary(records, new Date(2026, 11, 8)), {
+    sessions: 3,
+    completed: 2,
+    seconds: 6000,
+  });
 });
 
 import { fillNoise, noiseKind, noiseLevel } from "./focus-noise.js";
@@ -93,31 +159,58 @@ test("noise buffers are finite, bounded, and silent when off", () => {
       state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
       return state / 4294967296;
     });
-    assert.ok(samples.every(value => Number.isFinite(value) && Math.abs(value) <= 1));
-    assert.equal(samples.some(value => value !== 0), kind !== "off");
+    assert.ok(
+      samples.every((value) => Number.isFinite(value) && Math.abs(value) <= 1),
+    );
+    assert.equal(
+      samples.some((value) => value !== 0),
+      kind !== "off",
+    );
   }
 });
 
-
 test("recommended route skips optional-only review lessons", () => {
-  const optional = { id: "review", tasks: [{ id: "optional", optional: true }] };
+  const optional = {
+    id: "review",
+    tasks: [{ id: "optional", optional: true }],
+  };
   const first = { id: "first", tasks: [{ id: "first-task", optional: false }] };
-  const second = { id: "second", tasks: [{ id: "second-task", optional: false }] };
+  const second = {
+    id: "second",
+    tasks: [{ id: "second-task", optional: false }],
+  };
   const course = { lessons: [optional, first, second] };
   assert.equal(nextStudyLesson(course, {}).id, "first");
-  assert.equal(nextStudyLesson(course, {"task:first-task": true}).id, "second");
-  assert.equal(nextStudyLesson(course, {"task:first-task": true, "task:second-task": true}).id, "second");
-  assert.equal(nextStudyLesson({lessons: [optional]}, {}).id, "review");
+  assert.equal(
+    nextStudyLesson(course, { "task:first-task": true }).id,
+    "second",
+  );
+  assert.equal(
+    nextStudyLesson(course, {
+      "task:first-task": true,
+      "task:second-task": true,
+    }).id,
+    "second",
+  );
+  assert.equal(nextStudyLesson({ lessons: [optional] }, {}).id, "review");
   assert.equal(nextStudyLesson(undefined, {}), undefined);
 });
 
-
 test("optional-only activities can be completed without affecting core progress", () => {
-  const practice = { id: "elective", tasks: [{ id: "a", optional: true }, { id: "b", optional: true }] };
+  const practice = {
+    id: "elective",
+    tasks: [
+      { id: "a", optional: true },
+      { id: "b", optional: true },
+    ],
+  };
   const course = { lessons: [{ tasks: [{ id: "required" }] }, practice] };
   assert.equal(lessonComplete(practice, {}), false);
-  assert.equal(lessonComplete(practice, {"task:a": true}), false);
-  assert.equal(lessonComplete(practice, {"task:a": true, "task:b": true}), true);
-  assert.equal(progress(course, {"task:a": true, "task:b": true}).done, 0);
-  assert.equal(lessonComplete({tasks: []}, {}), false);
+  assert.equal(lessonComplete(practice, { "task:a": true }), false);
+  assert.equal(
+    lessonComplete(practice, { "task:a": true, "task:b": true }),
+    true,
+  );
+  assert.equal(progress(course, { "task:a": true, "task:b": true }).done, 0);
+  assert.equal(lessonComplete({ tasks: [] }, {}), false);
 });

@@ -1,4 +1,5 @@
 """Course catalog and source validation for the public and private learning packs."""
+
 import json
 from pathlib import Path
 
@@ -11,7 +12,11 @@ SOURCE_ADAPTERS = {"system-analyst-v1": (build_course, lambda: (SOURCES / "roadm
 
 def validate_course(course: dict, seen: set[str]) -> None:
     required = {"id", "title", "skills", "lessons"}
-    if not required.issubset(course) or not course["title"] or not isinstance(course["skills"], list):
+    if (
+        not required.issubset(course)
+        or not course["title"]
+        or not isinstance(course["skills"], list)
+    ):
         raise ValueError("Invalid course manifest")
     if not isinstance(course["lessons"], list) or not course["lessons"]:
         raise ValueError("Course needs lessons")

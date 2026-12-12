@@ -1,4 +1,5 @@
 """Guard the source-first ML foundation curriculum in the materialized public pack."""
+
 from server.content import load_courses
 
 

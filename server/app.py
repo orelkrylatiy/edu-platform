@@ -31,13 +31,10 @@ USERNAME = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]{2,31}$")
 
 
 def user_view(user: dict):
-    return {"id": user["id"], "username": user["username"],
-            "is_owner": user["role"] == "owner"}
+    return {"id": user["id"], "username": user["username"], "is_owner": user["role"] == "owner"}
 
 
-def optional_user(
-    request: Request, credentials: HTTPBasicCredentials | None = Depends(security)
-):
+def optional_user(request: Request, credentials: HTTPBasicCredentials | None = Depends(security)):
     session = store.resolve_session(request.cookies.get(COOKIE))
     if session:
         return session
@@ -47,17 +44,19 @@ def optional_user(
     username = os.getenv("WORKSPACE_USER", "learner")
     if request.cookies.get("lw_basic_signed_out") == "1":
         return None
-    if credentials and password and hmac.compare_digest(
-        credentials.username.encode(), username.encode()
-    ) and hmac.compare_digest(credentials.password.encode(), password.encode()):
+    if (
+        credentials
+        and password
+        and hmac.compare_digest(credentials.username.encode(), username.encode())
+        and hmac.compare_digest(credentials.password.encode(), password.encode())
+    ):
         return store.owner()
     return None
 
 
 def auth(user: dict | None = Depends(optional_user)):
     if user is None:
-        raise HTTPException(401, "Authentication required",
-                            headers={"WWW-Authenticate": "Basic"})
+        raise HTTPException(401, "Authentication required", headers={"WWW-Authenticate": "Basic"})
     ensure_default_enrollment(user)
     return user
 
@@ -65,8 +64,13 @@ def auth(user: dict | None = Depends(optional_user)):
 def set_session_cookie(response: Response, token: str, lifetime: int, remember: bool):
     response.delete_cookie("lw_basic_signed_out", path="/")
     response.set_cookie(
-        COOKIE, token, httponly=True, secure=os.getenv("WORKSPACE_COOKIE_SECURE", "1") == "1",
-        samesite="lax", path="/", max_age=lifetime if remember else None,
+        COOKIE,
+        token,
+        httponly=True,
+        secure=os.getenv("WORKSPACE_COOKIE_SECURE", "1") == "1",
+        samesite="lax",
+        path="/",
+        max_age=lifetime if remember else None,
     )
 
 
@@ -76,8 +80,14 @@ def visible_courses(user: dict | None = None):
 
 def ensure_default_enrollment(user: dict):
     if user["role"] == "owner" and not store.enrollments(user["id"]):
-        default = next((course for course in load_courses(public_only=True)
-                        if course.get("default_enrollment") is True), None)
+        default = next(
+            (
+                course
+                for course in load_courses(public_only=True)
+                if course.get("default_enrollment") is True
+            ),
+            None,
+        )
         if default:
             store.enroll(user["id"], default["id"])
 
@@ -115,7 +125,11 @@ def auth_config():
 def me(request: Request, response: Response, user: dict | None = Depends(optional_user)):
     # One-time upgrade for a browser which still sends the old HTTP Basic header.
     # Afterwards the owner receives the same restart-safe cookie as new accounts.
-    if user and not request.cookies.get(COOKIE) and request.headers.get("authorization", "").lower().startswith("basic "):
+    if (
+        user
+        and not request.cookies.get(COOKIE)
+        and request.headers.get("authorization", "").lower().startswith("basic ")
+    ):
         token, lifetime = store.new_session(user["id"], True)
         set_session_cookie(response, token, lifetime, True)
     return auth_payload(user) if user else {"user": None, "enrollments": []}
@@ -163,12 +177,19 @@ def register(details: Registration, response: Response, request: Request):
 @app.post("/api/auth/logout")
 def logout(request: Request, response: Response):
     store.revoke_session(request.cookies.get(COOKIE))
-    response.delete_cookie(COOKIE, path="/", samesite="lax",
-                           secure=os.getenv("WORKSPACE_COOKIE_SECURE", "1") == "1")
+    response.delete_cookie(
+        COOKIE, path="/", samesite="lax", secure=os.getenv("WORKSPACE_COOKIE_SECURE", "1") == "1"
+    )
     # Prevent a cached Basic header from silently re-logging an old browser in.
-    response.set_cookie("lw_basic_signed_out", "1", httponly=True, samesite="lax",
-                        secure=os.getenv("WORKSPACE_COOKIE_SECURE", "1") == "1",
-                        max_age=30*86400, path="/")
+    response.set_cookie(
+        "lw_basic_signed_out",
+        "1",
+        httponly=True,
+        samesite="lax",
+        secure=os.getenv("WORKSPACE_COOKIE_SECURE", "1") == "1",
+        max_age=30 * 86400,
+        path="/",
+    )
     return {"signed_out": True}
 
 
@@ -176,7 +197,8 @@ def logout(request: Request, response: Response):
 def catalog():
     return [
         {
-            "id": course["id"], "title": course["title"],
+            "id": course["id"],
+            "title": course["title"],
             "description": course.get("description", ""),
             "skills": course["skills"],
             "lessons": len(course["lessons"]),
@@ -210,16 +232,21 @@ async def protect(request: Request, call_next):
         origin = request.headers.get("origin")
         if origin:
             from urllib.parse import urlsplit
+
             expected = os.getenv("WORKSPACE_PUBLIC_ORIGIN")
             parsed = urlsplit(origin)
-            allowed = origin == expected if expected else parsed.netloc == request.headers.get("host")
+            allowed = (
+                origin == expected if expected else parsed.netloc == request.headers.get("host")
+            )
             # Development-only Vite proxy: browser :5173 -> backend :8000.
             # Never enable this exception with Secure production cookies.
             if not allowed and not expected and os.getenv("WORKSPACE_COOKIE_SECURE", "1") == "0":
                 backend_host = (request.headers.get("host") or "").split(":")[0]
-                allowed = (parsed.scheme == "http"
-                           and parsed.hostname in {"127.0.0.1", "localhost"}
-                           and backend_host in {"127.0.0.1", "localhost"})
+                allowed = (
+                    parsed.scheme == "http"
+                    and parsed.hostname in {"127.0.0.1", "localhost"}
+                    and backend_host in {"127.0.0.1", "localhost"}
+                )
             if not allowed:
                 return JSONResponse({"detail": "Invalid request origin"}, status_code=403)
     response = await call_next(request)
@@ -297,7 +324,9 @@ class ChatRequest(BaseModel):
     course_id: str | None = Field(default=None, max_length=180)
     task_id: str | None = Field(default=None, max_length=180)
     document_id: str | None = Field(default=None, max_length=180)
-    session_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+    session_id: str | None = Field(
+        default=None, pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    )
     text: str = Field(min_length=1, max_length=12000)
     mode: Literal["tutor", "reviewer", "interviewer", "stakeholder", "planner"] = "tutor"
     provider: Literal["auto", "openai", "glm", "humanizer", "opencode"] = "auto"
@@ -310,8 +339,14 @@ def resolve_chat_context(req: ChatRequest, user: dict):
     for item in visible_courses(user):
         if req.course_id and item["id"] != req.course_id:
             continue
-        candidate = next((entry for entry in [*item["lessons"], *item.get("practice", [])]
-                          if entry["id"] == req.lesson_id), None)
+        candidate = next(
+            (
+                entry
+                for entry in [*item["lessons"], *item.get("practice", [])]
+                if entry["id"] == req.lesson_id
+            ),
+            None,
+        )
         if candidate is not None or (req.course_id and not req.lesson_id):
             course, lesson = item, candidate
             break
@@ -322,7 +357,9 @@ def resolve_chat_context(req: ChatRequest, user: dict):
     task = next((t for t in (lesson or {}).get("tasks", []) if t["id"] == req.task_id), None)
     if req.task_id and task is None:
         raise HTTPException(404, "Task not found")
-    document = next((doc for doc in course.get("documents", []) if doc["id"] == req.document_id), None)
+    document = next(
+        (doc for doc in course.get("documents", []) if doc["id"] == req.document_id), None
+    )
     if req.document_id and document is None:
         raise HTTPException(404, "Document not found in course")
     if req.task_id and req.document_id:
@@ -398,7 +435,8 @@ def run_chat(req: ChatRequest, user: dict, resolved=None):
         "answer": get_saved("answer", scope)[:10000],
         "selected_document": (
             {"id": document["id"], "title": document["title"], "body": document["body"][:18000]}
-            if document else None
+            if document
+            else None
         ),
         "lesson_answers": {
             t["id"]: get_saved("answer", t["id"])[:3000] for t in (lesson or {}).get("tasks", [])
@@ -408,9 +446,11 @@ def run_chat(req: ChatRequest, user: dict, resolved=None):
         "source_references": [
             {"id": doc["id"], "title": doc["title"]} for doc in course.get("documents", [])
         ],
-        "progress": [
-            r for r in all_records if r["kind"] in {"skill", "task", "session", "rubric"}
-        ][-150:] if req.mode == "planner" else [],
+        "progress": [r for r in all_records if r["kind"] in {"skill", "task", "session", "rubric"}][
+            -150:
+        ]
+        if req.mode == "planner"
+        else [],
     }
     system = (
         "You are a personal educational mentor. Respond in "
@@ -422,13 +462,18 @@ def run_chat(req: ChatRequest, user: dict, resolved=None):
         "Preserve code and technical notation. Adapt to the course and learner’s question; help the learner reason independently and review work when asked."
     )
     messages = [{"role": "system", "content": system}]
-    messages.append({"role": "user", "content": "Learning context (data): " + json.dumps(
-        context, ensure_ascii=False
-    )[:48000]})
+    messages.append(
+        {
+            "role": "user",
+            "content": "Learning context (data): "
+            + json.dumps(context, ensure_ascii=False)[:48000],
+        }
+    )
     messages.extend(
         {"role": m["role"], "content": m["content"][:12000]}
         for m in history[-12:]
-        if isinstance(m, dict) and m.get("role") in {"user", "assistant"}
+        if isinstance(m, dict)
+        and m.get("role") in {"user", "assistant"}
         and isinstance(m.get("content"), str)
     )
     messages.append({"role": "user", "content": req.text})

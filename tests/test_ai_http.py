@@ -19,12 +19,13 @@ def test_direct_providers_mocked_http(monkeypatch, provider, key_name, expected)
         response.append(request)
         assert str(request.url) == expected
         assert request.headers["Authorization"] == "Bearer safe-test-key"
-        assert b"\"messages\"" in request.content
+        assert b'"messages"' in request.content
         return httpx.Response(200, json={"choices": [{"message": {"content": "Feedback"}}]})
 
     client_class = httpx.Client
     monkeypatch.setattr(
-        ai.httpx, "Client",
+        ai.httpx,
+        "Client",
         lambda **options: client_class(transport=httpx.MockTransport(handler), **options),
     )
     answer, selected = ai.generate(provider, [{"role": "user", "content": "Hello"}])
@@ -41,7 +42,8 @@ def test_provider_http_error_does_not_store_credentials(monkeypatch):
 
     client_class = httpx.Client
     monkeypatch.setattr(
-        ai.httpx, "Client",
+        ai.httpx,
+        "Client",
         lambda **options: client_class(transport=httpx.MockTransport(handler), **options),
     )
     with pytest.raises(httpx.HTTPStatusError):

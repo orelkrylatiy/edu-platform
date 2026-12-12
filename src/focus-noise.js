@@ -13,7 +13,13 @@ export function noiseLevel(value) {
 // Pink noise uses a parallel IIR approximation; brown uses a leaky integrator.
 // Grey starts from white and is shaped by filters in the audio graph.
 export function fillNoise(samples, kind, random = Math.random) {
-  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  let b0 = 0,
+    b1 = 0,
+    b2 = 0,
+    b3 = 0,
+    b4 = 0,
+    b5 = 0,
+    b6 = 0;
   let brown = 0;
   for (let i = 0; i < samples.length; i++) {
     const white = random() * 2 - 1;
@@ -80,7 +86,11 @@ export function createFocusNoise(kind) {
       },
       volume(value) {
         if (!stopped) {
-          gain.gain.setTargetAtTime(noiseLevel(value) * 0.12, ctx.currentTime, 0.04);
+          gain.gain.setTargetAtTime(
+            noiseLevel(value) * 0.12,
+            ctx.currentTime,
+            0.04,
+          );
         }
       },
       stop() {
@@ -88,7 +98,7 @@ export function createFocusNoise(kind) {
         stopped = true;
         source.stop();
         source.disconnect();
-        filters.forEach(filter => filter.disconnect());
+        filters.forEach((filter) => filter.disconnect());
         gain.disconnect();
         if (ctx.state !== "closed") void ctx.close().catch(() => {});
       },

@@ -3,6 +3,7 @@
 Existing records(kind,id,value) are retained and copied once to the bootstrap
 owner. The old table is never dropped: migrations are non-destructive.
 """
+
 import hashlib
 import json
 import os
@@ -96,8 +97,7 @@ class Store:
                         (username, PASSWORDS.hash(password), int(time.time())),
                     )
                     owner = db.execute(
-                        "SELECT id,password_hash FROM users WHERE role='owner' "
-                        "ORDER BY id LIMIT 1"
+                        "SELECT id,password_hash FROM users WHERE role='owner' ORDER BY id LIMIT 1"
                     ).fetchone()
                 # Password is only a bootstrap secret. Once created, the owner's
                 # regular login is backed by the DB hash, not an environment file.
@@ -146,9 +146,7 @@ class Store:
 
     def user(self, user_id: int):
         with self.connect() as db:
-            row = db.execute(
-                "SELECT id,username,role FROM users WHERE id=?", (user_id,)
-            ).fetchone()
+            row = db.execute("SELECT id,username,role FROM users WHERE id=?", (user_id,)).fetchone()
         return dict(zip(("id", "username", "role"), row)) if row else None
 
     def authenticate(self, username: str, password: str):
@@ -189,8 +187,7 @@ class Store:
         with self.connect() as db:
             db.execute("DELETE FROM sessions WHERE expires_at<=?", (now,))
             db.execute(
-                "INSERT INTO sessions(token_hash,user_id,expires_at,created_at) "
-                "VALUES(?,?,?,?)",
+                "INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)",
                 (hash_token(token), user_id, now + lifetime, now),
             )
         return token, lifetime
@@ -215,22 +212,25 @@ class Store:
     def enroll(self, user_id: int, course_id: str):
         with self.connect() as db:
             db.execute(
-                "INSERT OR IGNORE INTO enrollments(user_id,course_id,created_at) "
-                "VALUES(?,?,?)",
+                "INSERT OR IGNORE INTO enrollments(user_id,course_id,created_at) VALUES(?,?,?)",
                 (user_id, course_id, int(time.time())),
             )
 
     def enrolled(self, user_id: int, course_id: str) -> bool:
         with self.connect() as db:
-            return db.execute(
-                "SELECT 1 FROM enrollments WHERE user_id=? AND course_id=?",
-                (user_id, course_id),
-            ).fetchone() is not None
+            return (
+                db.execute(
+                    "SELECT 1 FROM enrollments WHERE user_id=? AND course_id=?",
+                    (user_id, course_id),
+                ).fetchone()
+                is not None
+            )
 
     def enrollments(self, user_id: int):
         with self.connect() as db:
             return [
-                row[0] for row in db.execute(
+                row[0]
+                for row in db.execute(
                     "SELECT course_id FROM enrollments WHERE user_id=? ORDER BY created_at,course_id",
                     (user_id,),
                 )
@@ -239,9 +239,7 @@ class Store:
     def all(self, user_id: int | None = None):
         with self.connect() as db:
             if user_id is None:
-                owner = db.execute(
-                    "SELECT id FROM users WHERE role='owner' LIMIT 1"
-                ).fetchone()
+                owner = db.execute("SELECT id FROM users WHERE role='owner' LIMIT 1").fetchone()
                 user_id = owner[0] if owner else None
             if user_id is None:
                 rows = db.execute("SELECT kind,id,value FROM records").fetchall()
@@ -250,15 +248,12 @@ class Store:
                     "SELECT kind,id,value FROM user_records WHERE user_id=?",
                     (user_id,),
                 ).fetchall()
-        return [{"kind": kind, "id": key, "value": json.loads(value)}
-                for kind, key, value in rows]
+        return [{"kind": kind, "id": key, "value": json.loads(value)} for kind, key, value in rows]
 
     def put(self, kind: str, key: str, value, user_id: int | None = None):
         with self.connect() as db:
             if user_id is None:
-                owner = db.execute(
-                    "SELECT id FROM users WHERE role='owner' LIMIT 1"
-                ).fetchone()
+                owner = db.execute("SELECT id FROM users WHERE role='owner' LIMIT 1").fetchone()
                 user_id = owner[0] if owner else None
             serialized = json.dumps(value, ensure_ascii=False)
             if user_id is None:
@@ -277,9 +272,7 @@ class Store:
     def get(self, kind: str, key: str, default=None, user_id: int | None = None):
         with self.connect() as db:
             if user_id is None:
-                owner = db.execute(
-                    "SELECT id FROM users WHERE role='owner' LIMIT 1"
-                ).fetchone()
+                owner = db.execute("SELECT id FROM users WHERE role='owner' LIMIT 1").fetchone()
                 user_id = owner[0] if owner else None
             if user_id is None:
                 row = db.execute(
@@ -325,8 +318,7 @@ class Store:
                 (user_id, today),
             )
             cur = db.execute(
-                "UPDATE ai_usage SET requests=requests+1 WHERE user_id=? AND day=? "
-                "AND requests<?",
+                "UPDATE ai_usage SET requests=requests+1 WHERE user_id=? AND day=? AND requests<?",
                 (user_id, today, daily_limit),
             )
         return cur.rowcount == 1
@@ -335,7 +327,6 @@ class Store:
         today = time.strftime("%Y-%m-%d", time.gmtime())
         with self.connect() as db:
             db.execute(
-                "UPDATE ai_usage SET requests=MAX(0,requests-1) "
-                "WHERE user_id=? AND day=?",
+                "UPDATE ai_usage SET requests=MAX(0,requests-1) WHERE user_id=? AND day=?",
                 (user_id, today),
             )

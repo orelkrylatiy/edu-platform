@@ -11,13 +11,20 @@ def configured():
         "auto": True,
         "openai": bool(os.getenv("OPENAI_API_KEY")),
         "glm": bool(os.getenv("ZAI_API_KEY")),
-        "humanizer": installed and os.getenv("WORKSPACE_ENABLE_HUMANIZER") == "1"
-        and bool(os.getenv("ZAI_API_KEY") or os.getenv("OPENAI_API_KEY") or (
-            os.getenv("WORKSPACE_ENABLE_OPENCODE") == "1" and shutil.which("opencode")
-            and os.getenv("HUMANIZER_OPENCODE_MODEL")
-        )),
+        "humanizer": installed
+        and os.getenv("WORKSPACE_ENABLE_HUMANIZER") == "1"
+        and bool(
+            os.getenv("ZAI_API_KEY")
+            or os.getenv("OPENAI_API_KEY")
+            or (
+                os.getenv("WORKSPACE_ENABLE_OPENCODE") == "1"
+                and shutil.which("opencode")
+                and os.getenv("HUMANIZER_OPENCODE_MODEL")
+            )
+        ),
         "opencode": (
-            installed and os.getenv("WORKSPACE_ENABLE_OPENCODE") == "1"
+            installed
+            and os.getenv("WORKSPACE_ENABLE_OPENCODE") == "1"
             and bool(os.getenv("HUMANIZER_OPENCODE_MODEL"))
             and bool(shutil.which("opencode"))
         ),
@@ -43,7 +50,11 @@ def generate(provider, messages):
 
             candidates = []
             if os.getenv("ZAI_API_KEY"):
-                candidates.append(ZaiAnthropicProvider(model=os.getenv("ZAI_MODEL", "glm-5.3-flash"), api_key_env=("ZAI_API_KEY",)))
+                candidates.append(
+                    ZaiAnthropicProvider(
+                        model=os.getenv("ZAI_MODEL", "glm-5.3-flash"), api_key_env=("ZAI_API_KEY",)
+                    )
+                )
             if configured()["opencode"]:
                 candidates.append(OpenCodeCLIProvider(model=os.environ["HUMANIZER_OPENCODE_MODEL"]))
             if os.getenv("OPENAI_API_KEY"):

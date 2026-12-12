@@ -1,38 +1,66 @@
 import { test, expect } from "@playwright/test";
 import { loginAsOwner } from "./helpers.js";
 
-test.beforeEach(async ({ page }) => { await loginAsOwner(page); });
+test.beforeEach(async ({ page }) => {
+  await loginAsOwner(page);
+});
 
 test("course, notes, timer, theme and mobile navigation", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Учёба — это/ })).toBeVisible();
-  await page.screenshot({ path: "test-results/dashboard-desktop.png", fullPage: true });
-  await page.locator(".hero").getByRole("button", { name: "Продолжить" }).click();
-  await expect(page.getByRole("heading", { name: /диагностика/i })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /Учёба — это/ }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: "test-results/dashboard-desktop.png",
+    fullPage: true,
+  });
+  await page
+    .locator(".hero")
+    .getByRole("button", { name: "Продолжить" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: /диагностика/i }),
+  ).toBeVisible();
   const checkbox = page.getByRole("checkbox").first();
   await checkbox.check();
   await expect(checkbox).toBeEnabled();
   await expect(checkbox).toBeChecked();
   const note = page.getByRole("textbox", { name: "Мысли, выводы, вопросы" });
   await note.fill("My persistent note");
-  await expect(page.locator(".note-card").getByText("Сохранено", { exact: true })).toBeVisible();
+  await expect(
+    page.locator(".note-card").getByText("Сохранено", { exact: true }),
+  ).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("heading", { name: /диагностика/i })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /диагностика/i }),
+  ).toBeVisible();
   await expect(page.getByRole("checkbox").first()).toBeChecked();
-  await expect(page.getByRole("textbox", { name: "Мысли, выводы, вопросы" })).toHaveValue("My persistent note");
+  await expect(
+    page.getByRole("textbox", { name: "Мысли, выводы, вопросы" }),
+  ).toHaveValue("My persistent note");
   await page.getByRole("button", { name: "Сменить тему" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Сменить тему" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.locator(".lesson-top").getByRole("button", { name: "AI mentor" }).click();
+  await page
+    .locator(".lesson-top")
+    .getByRole("button", { name: "AI mentor" })
+    .click();
   await expect(page.locator(".chat")).toBeVisible();
   await expect(page.locator(".context")).toContainText(/диагностика/i);
-  await page.screenshot({ path: "test-results/lesson-dark.png", fullPage: true });
+  await page.screenshot({
+    path: "test-results/lesson-dark.png",
+    fullPage: true,
+  });
   await page.getByRole("button", { name: "Close chat" }).click();
   await page.getByRole("button", { name: "Фокус", exact: true }).click();
-  await expect(page.getByRole("heading", { name: /Меньше шума/ })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /Меньше шума/ }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Start", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Pause", exact: true }),
+  ).toBeVisible();
   await page.waitForTimeout(1500);
   await page.getByRole("button", { name: "Pause", exact: true }).click();
   await page.getByRole("button", { name: "Save session and reset" }).click();
@@ -48,15 +76,26 @@ test("course, notes, timer, theme and mobile navigation", async ({ page }) => {
   await expect(page.locator(".sidebar")).toBeVisible();
   await page.getByRole("button", { name: "Collapse navigation" }).click();
   await expect(page.locator(".sidebar")).toHaveCount(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.screenshot({ path: "test-results/dashboard-mobile.png", fullPage: true });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: "test-results/dashboard-mobile.png",
+    fullPage: true,
+  });
 });
 
-
-test("mentor panels resize, collapse and start isolated chat sessions", async ({ page }) => {
+test("mentor panels resize, collapse and start isolated chat sessions", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.locator(".hero").getByRole("button", { name: "Продолжить" }).click();
+  await page
+    .locator(".hero")
+    .getByRole("button", { name: "Продолжить" })
+    .click();
   await page.getByRole("button", { name: "Открыть AI-чат" }).click();
   const chat = page.locator(".chat");
   await expect(chat).toBeVisible();
@@ -76,13 +115,22 @@ test("mentor panels resize, collapse and start isolated chat sessions", async ({
   const navBefore = (await page.locator(".sidebar").boundingBox()).width;
   await navHandle.focus();
   await navHandle.press("ArrowRight");
-  expect((await page.locator(".sidebar").boundingBox()).width).toBeGreaterThan(navBefore);
+  expect((await page.locator(".sidebar").boundingBox()).width).toBeGreaterThan(
+    navBefore,
+  );
   await expect(chat.locator(".chat-modes")).toHaveCount(0);
   const requests = [];
   await page.route("**/api/chat", async (route) => {
     const body = route.request().postDataJSON();
     requests.push(body);
-    await route.fulfill({ json: { messages: [{ role: "user", content: body.text }, { role: "assistant", content: "Ответ" }] } });
+    await route.fulfill({
+      json: {
+        messages: [
+          { role: "user", content: body.text },
+          { role: "assistant", content: "Ответ" },
+        ],
+      },
+    });
   });
   const input = chat.getByRole("textbox", { name: "Message" });
   await input.fill("Первый вопрос");
@@ -108,51 +156,72 @@ test("mentor panels resize, collapse and start isolated chat sessions", async ({
   await expect(chat).toHaveCount(0);
   await page.getByRole("button", { name: "Открыть AI-чат" }).click();
   await expect(chat.getByText("Первый вопрос", { exact: true })).toBeVisible();
-  await chat.getByRole("button", {name:"История", exact:true}).click();
-  await expect(chat.locator(".history-item").filter({hasText:"Первый вопрос"})).toBeVisible();
-  await chat.getByRole("button", {name:"Чат", exact:true}).click();
+  await chat.getByRole("button", { name: "История", exact: true }).click();
+  await expect(
+    chat.locator(".history-item").filter({ hasText: "Первый вопрос" }),
+  ).toBeVisible();
+  await chat.getByRole("button", { name: "Чат", exact: true }).click();
   const savedChatWidth = (await chat.boundingBox()).width;
   const savedNavWidth = (await page.locator(".sidebar").boundingBox()).width;
   await page.reload();
   await page.getByRole("button", { name: "Открыть AI-чат" }).click();
   expect((await chat.boundingBox()).width).toBe(savedChatWidth);
-  expect((await page.locator(".sidebar").boundingBox()).width).toBe(savedNavWidth);
+  expect((await page.locator(".sidebar").boundingBox()).width).toBe(
+    savedNavWidth,
+  );
 });
 
-
-test("course selection, notes, deep links, and 90-minute timer", async ({page}) => {
+test("course selection, notes, deep links, and 90-minute timer", async ({
+  page,
+}) => {
   await page.goto("/");
-  await page.getByRole("button", {name:"Аккаунт"}).click();
+  await page.getByRole("button", { name: "Аккаунт" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("button", {name:"Все курсы",exact:true}).click();
-  const card = page.locator(".catalog-card").filter({hasText:"Frontend Engineering"});
+  await page.getByRole("button", { name: "Все курсы", exact: true }).click();
+  const card = page
+    .locator(".catalog-card")
+    .filter({ hasText: "Frontend Engineering" });
   await card.getByRole("button").click();
-  await expect(page.locator(".sidebar .workspace-course-switch")).toHaveValue("frontend");
-  await expect(page.locator(".nav-item").filter({hasText:"Практикум"})).toHaveCount(0);
+  await expect(page.locator(".sidebar .workspace-course-switch")).toHaveValue(
+    "frontend",
+  );
+  await expect(
+    page.locator(".nav-item").filter({ hasText: "Практикум" }),
+  ).toHaveCount(0);
   await expect(page.locator(".sidebar")).not.toContainText("SA Practice Lab");
   await page.locator(".lessons .lesson-link").first().click();
   await expect(page).toHaveURL(/#\/frontend\/lesson\//);
-  const note = page.getByRole("textbox",{name:"Мысли, выводы, вопросы"});
+  const note = page.getByRole("textbox", { name: "Мысли, выводы, вопросы" });
   await note.fill("A course-specific note");
-  await expect(page.locator(".note-card").getByText("Сохранено",{exact:true})).toBeVisible();
-  await page.getByRole("button",{name:"Материалы",exact:true}).click();
-  await expect(page.locator(".compact-note")).toContainText("A course-specific note");
+  await expect(
+    page.locator(".note-card").getByText("Сохранено", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Материалы", exact: true }).click();
+  await expect(page.locator(".compact-note")).toContainText(
+    "A course-specific note",
+  );
   await page.goBack();
   await expect(note).toHaveValue("A course-specific note");
-  await page.getByRole("button",{name:"Фокус",exact:true}).click();
+  await page.getByRole("button", { name: "Фокус", exact: true }).click();
   await page.getByLabel("Focus or break duration").selectOption("5400");
-  await page.getByRole("button",{name:"Start",exact:true}).click();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page.locator(".focus-time")).not.toHaveText("90:01");
-  await page.getByRole("button",{name:"Отменить сессию"}).click();
-  await page.getByRole("button",{name:"Отменить без сохранения"}).click();
+  await page.getByRole("button", { name: "Отменить сессию" }).click();
+  await page.getByRole("button", { name: "Отменить без сохранения" }).click();
   await expect(page.locator(".focus-time")).toHaveText("90:00");
-  await page.getByRole("combobox",{name:"Активный курс"}).selectOption("system-analyst");
+  await page
+    .getByRole("combobox", { name: "Активный курс" })
+    .selectOption("system-analyst");
 });
 
-
-test("focus noise controls persist independently of timer alerts", async ({ page }) => {
+test("focus noise controls persist independently of timer alerts", async ({
+  page,
+}) => {
   await page.goto("/");
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+    "href",
+    "/favicon.svg",
+  );
   expect((await page.request.get("/favicon.svg")).ok()).toBe(true);
   await page.getByRole("button", { name: "Фокус", exact: true }).click();
   const noise = page.getByLabel("Фоновый шум");

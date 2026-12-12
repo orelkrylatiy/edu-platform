@@ -1,23 +1,44 @@
 export function dateKey(date = new Date()) {
-  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
 }
 export function progress(course, records) {
-  const tasks = course.lessons.flatMap((lesson) => lesson.tasks.filter((task) => !task.optional));
-  const done = tasks.filter((task) => records["task:" + task.id] === true).length;
+  const tasks = course.lessons.flatMap((lesson) =>
+    lesson.tasks.filter((task) => !task.optional),
+  );
+  const done = tasks.filter(
+    (task) => records["task:" + task.id] === true,
+  ).length;
   const gates = tasks.filter((task) => task.type === "gate");
-  return { total: tasks.length, done, percent: tasks.length ? Math.round(done / tasks.length * 100) : 0, gates: gates.length, passed: gates.filter((task) => records["task:" + task.id] === true).length };
+  return {
+    total: tasks.length,
+    done,
+    percent: tasks.length ? Math.round((done / tasks.length) * 100) : 0,
+    gates: gates.length,
+    passed: gates.filter((task) => records["task:" + task.id] === true).length,
+  };
 }
 export function lessonComplete(lesson, records) {
   const required = lesson.tasks.filter((task) => !task.optional);
   const tracked = required.length ? required : lesson.tasks;
-  return tracked.length > 0 && tracked.every((task) => records["task:" + task.id] === true);
+  return (
+    tracked.length > 0 &&
+    tracked.every((task) => records["task:" + task.id] === true)
+  );
 }
 // Optional-only review lessons must not block the recommended study route.
 export function nextStudyLesson(course, records) {
   const lessons = course?.lessons || [];
-  const required = lessons.filter(lesson => lesson.tasks.some(task => !task.optional));
+  const required = lessons.filter((lesson) =>
+    lesson.tasks.some((task) => !task.optional),
+  );
   const route = required.length ? required : lessons;
-  return route.find(lesson => !lessonComplete(lesson, records)) || route.at(-1);
+  return (
+    route.find((lesson) => !lessonComplete(lesson, records)) || route.at(-1)
+  );
 }
 export function activity(records) {
   const days = {};
@@ -31,39 +52,71 @@ export function activity(records) {
 export function monthCells(year, month) {
   const first = new Date(year, month, 1);
   const padding = (first.getDay() + 6) % 7;
-  return [...Array(padding).fill(null), ...Array.from({ length: new Date(year, month + 1, 0).getDate() }, (_, i) => new Date(year, month, i + 1))];
+  return [
+    ...Array(padding).fill(null),
+    ...Array.from(
+      { length: new Date(year, month + 1, 0).getDate() },
+      (_, i) => new Date(year, month, i + 1),
+    ),
+  ];
 }
 export function remaining(timer, now = Date.now()) {
-  return timer.end ? Math.max(0, Math.min(timer.left ?? Infinity, Math.ceil((timer.end - now) / 1000))) : timer.left;
+  return timer.end
+    ? Math.max(
+        0,
+        Math.min(timer.left ?? Infinity, Math.ceil((timer.end - now) / 1000)),
+      )
+    : timer.left;
 }
 
 export function getWeekDays(date = new Date()) {
-  const start = new Date(date.getFullYear(),date.getMonth(),date.getDate());
-  start.setDate(start.getDate() - (start.getDay()+6)%7);
-  return Array.from({length:7},(_,index) => {const d=new Date(start);d.setDate(d.getDate()+index);return d;});
+  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, index) => {
+    const d = new Date(start);
+    d.setDate(d.getDate() + index);
+    return d;
+  });
 }
 export function weekTotal(activity, anchor = new Date()) {
-  return getWeekDays(anchor).reduce((sum,d) => sum + (activity[dateKey(d)] || 0),0);
+  return getWeekDays(anchor).reduce(
+    (sum, d) => sum + (activity[dateKey(d)] || 0),
+    0,
+  );
 }
 export function studyStreak(activity, anchor = new Date()) {
-  const date = new Date(anchor.getFullYear(),anchor.getMonth(),anchor.getDate());
-  if (!(activity[dateKey(date)] > 0)) date.setDate(date.getDate()-1);
-  let count=0;
-  while (activity[dateKey(date)] > 0 && count < 10000) {count++;date.setDate(date.getDate()-1);}
+  const date = new Date(
+    anchor.getFullYear(),
+    anchor.getMonth(),
+    anchor.getDate(),
+  );
+  if (!(activity[dateKey(date)] > 0)) date.setDate(date.getDate() - 1);
+  let count = 0;
+  while (activity[dateKey(date)] > 0 && count < 10000) {
+    count++;
+    date.setDate(date.getDate() - 1);
+  }
   return count;
 }
 
 export function advanceCalendar(anchor, expanded, delta) {
-  if (expanded) return new Date(anchor.getFullYear(), anchor.getMonth()+delta, 1);
-  const date = new Date(anchor.getFullYear(),anchor.getMonth(),anchor.getDate());
-  date.setDate(date.getDate() + delta*7);
+  if (expanded)
+    return new Date(anchor.getFullYear(), anchor.getMonth() + delta, 1);
+  const date = new Date(
+    anchor.getFullYear(),
+    anchor.getMonth(),
+    anchor.getDate(),
+  );
+  date.setDate(date.getDate() + delta * 7);
   return date;
 }
 
 /** Historical records are retained; only positive saved focus time earns a day. */
 export function streakSummary(days, anchor = new Date()) {
   const today = dateKey(anchor);
-  const keys = Object.keys(days).filter(key => key <= today && days[key] > 0).sort();
+  const keys = Object.keys(days)
+    .filter((key) => key <= today && days[key] > 0)
+    .sort();
   let best = 0;
   let run = 0;
   let previous = "";
@@ -80,9 +133,15 @@ export function streakSummary(days, anchor = new Date()) {
     best,
     activeDays: keys.length,
     todayDone: days[today] > 0,
-    week: getWeekDays(anchor).map(day => {
+    week: getWeekDays(anchor).map((day) => {
       const key = dateKey(day);
-      return { key, day, done: key <= today && days[key] > 0, today: key === today, future: key > today };
+      return {
+        key,
+        day,
+        done: key <= today && days[key] > 0,
+        today: key === today,
+        future: key > today,
+      };
     }),
   };
 }
@@ -94,10 +153,22 @@ export function focusSummary(records, anchor = new Date()) {
   let completed = 0;
   let seconds = 0;
   for (const [key, value] of Object.entries(records)) {
-    if (!key.startsWith("session:") || value?.date !== today || !Number.isFinite(value.seconds) || value.seconds <= 0 || value.duration === 300) continue;
+    if (
+      !key.startsWith("session:") ||
+      value?.date !== today ||
+      !Number.isFinite(value.seconds) ||
+      value.seconds <= 0 ||
+      value.duration === 300
+    )
+      continue;
     sessions++;
     seconds += value.seconds;
-    if (value.completed === true || (value.completed === undefined && [1500, 3000, 5400].includes(value.seconds))) completed++;
+    if (
+      value.completed === true ||
+      (value.completed === undefined &&
+        [1500, 3000, 5400].includes(value.seconds))
+    )
+      completed++;
   }
   return { sessions, completed, seconds };
 }

@@ -5,6 +5,7 @@ practice items do not replace the originals: documents expose every source line.
 Stable IDs are based on day/section and checkbox position; do not reorder old checkboxes
 after learners have started without a migration.
 """
+
 import re
 from pathlib import Path
 
@@ -112,13 +113,15 @@ def parse_lab(text: str) -> list[dict]:
         if active is not None:
             active["body"] = "\n".join(active.pop("_body")).strip()
             if not active["tasks"]:
-                active["tasks"] = [{
-                    "id": active["id"] + "-complete",
-                    "text": "Завершить практику раздела и сохранить собственный результат",
-                    "type": "practice",
-                    "optional": False,
-                    "origin": "derived",
-                }]
+                active["tasks"] = [
+                    {
+                        "id": active["id"] + "-complete",
+                        "text": "Завершить практику раздела и сохранить собственный результат",
+                        "type": "practice",
+                        "optional": False,
+                        "origin": "derived",
+                    }
+                ]
             practice.append(active)
 
     for line in strip_frontmatter(text).splitlines():
@@ -205,7 +208,7 @@ def parse_rubric(text: str) -> list[dict]:
             label = line.split("|")[1].strip()
             if not label or label == "Критерий" or set(label) <= set("-: "):
                 continue
-            result.append({"id": f"sa-rubric-{len(result)+1:02d}", "title": label, "max": 2})
+            result.append({"id": f"sa-rubric-{len(result) + 1:02d}", "title": label, "max": 2})
     if len(result) != 8:
         raise ValueError("Scorecard rubric must have eight criteria")
     return result
@@ -218,13 +221,15 @@ def build_course() -> dict:
     }
     documents = []
     for key, (filename, title) in ORIGINALS.items():
-        documents.append({
-            "id": key,
-            "title": title,
-            "body": strip_frontmatter(raw[key]),
-            "source": WIKI_ROOT + title.replace(" ", "%20") + ".md",
-            "read_only": True,
-        })
+        documents.append(
+            {
+                "id": key,
+                "title": title,
+                "body": strip_frontmatter(raw[key]),
+                "source": WIKI_ROOT + title.replace(" ", "%20") + ".md",
+                "read_only": True,
+            }
+        )
     lessons = parse_days(raw["sa-roadmap"])
     practice = parse_lab(raw["sa-practice-lab"])
     rubric = parse_rubric(raw["sa-scorecard"])
@@ -233,8 +238,13 @@ def build_course() -> dict:
         "title": "Middle System Analyst",
         "description": "30 учебных дней · оригинальный Roadmap, Practice Lab и Scorecard",
         "skills": [
-            "Requirements", "API", "SQL", "Modeling", "Integration",
-            "Architecture", "Communication",
+            "Requirements",
+            "API",
+            "SQL",
+            "Modeling",
+            "Integration",
+            "Architecture",
+            "Communication",
         ],
         "content_version": 1,
         "provenance": "Wiki; AI-assisted draft, reviewed:false in source",

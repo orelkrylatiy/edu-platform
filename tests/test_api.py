@@ -12,22 +12,37 @@ def test_auth_and_state(monkeypatch, tmp_path):
     assert client.get("/api/state").status_code == 401
     assert client.put("/api/state/task/x", auth=auth, json={"value": True}).status_code == 403
     headers = {"X-Workspace": "1"}
-    assert client.put("/api/state/task/x", auth=auth, headers=headers, json={"value": True}).status_code == 200
+    assert (
+        client.put(
+            "/api/state/task/x", auth=auth, headers=headers, json={"value": True}
+        ).status_code
+        == 200
+    )
     assert client.get("/api/state", auth=auth).json()[0]["value"] is True
-    assert client.put("/api/state/skill/x", auth=auth, headers=headers, json={"value": 5}).status_code == 422
+    assert (
+        client.put("/api/state/skill/x", auth=auth, headers=headers, json={"value": 5}).status_code
+        == 422
+    )
 
 
 def test_chat_context(monkeypatch, tmp_path):
     monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
     monkeypatch.setattr(module, "store", Store(tmp_path / "db.sqlite"))
+
     def fake(provider, messages):
         assert "Ask one question at a time" in messages[0]["content"]
         assert "Learning context" in messages[1]["content"]
         return "Question", provider
+
     monkeypatch.setattr(module, "generate", fake)
     client = TestClient(module.app)
     lesson = next(c for c in module.load_courses() if c["id"] == "system-analyst")["lessons"][0]
-    response = client.post("/api/chat", auth=("learner", "test-password"), headers={"X-Workspace": "1"}, json={"lesson_id": lesson["id"], "text": "Start", "mode": "interviewer"})
+    response = client.post(
+        "/api/chat",
+        auth=("learner", "test-password"),
+        headers={"X-Workspace": "1"},
+        json={"lesson_id": lesson["id"], "text": "Start", "mode": "interviewer"},
+    )
     assert response.status_code == 200
     assert len(response.json()["messages"]) == 2
 
@@ -39,13 +54,33 @@ def test_invalid_state_and_chat_failure(monkeypatch, tmp_path):
     auth = ("learner", "test-password")
     headers = {"X-Workspace": "1"}
     for value in [1, "true", None]:
-        assert client.put("/api/state/task/x", auth=auth, headers=headers, json={"value": value}).status_code == 422
-    assert client.put("/api/state/session/x", auth=auth, headers=headers, json={"value": {"seconds": 5, "date": "2026-02-30"}}).status_code == 422
+        assert (
+            client.put(
+                "/api/state/task/x", auth=auth, headers=headers, json={"value": value}
+            ).status_code
+            == 422
+        )
+    assert (
+        client.put(
+            "/api/state/session/x",
+            auth=auth,
+            headers=headers,
+            json={"value": {"seconds": 5, "date": "2026-02-30"}},
+        ).status_code
+        == 422
+    )
     lesson = next(c for c in module.load_courses() if c["id"] == "system-analyst")["lessons"][0]
+
     def fail(provider, messages):
         raise RuntimeError("secret must never be returned")
+
     monkeypatch.setattr(module, "generate", fail)
-    result = client.post("/api/chat", auth=auth, headers=headers, json={"lesson_id": lesson["id"], "text": "Question"})
+    result = client.post(
+        "/api/chat",
+        auth=auth,
+        headers=headers,
+        json={"lesson_id": lesson["id"], "text": "Question"},
+    )
     assert result.status_code == 503
     assert "secret" not in result.text
     assert client.get("/api/state", auth=auth).json() == []
@@ -54,9 +89,7 @@ def test_invalid_state_and_chat_failure(monkeypatch, tmp_path):
 def test_practice_chat_is_contextual_and_persistent(monkeypatch, tmp_path):
     monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
     monkeypatch.setattr(module, "store", Store(tmp_path / "db.sqlite"))
-    practice = next(
-        c["practice"][0] for c in module.load_courses() if c["id"] == "system-analyst"
-    )
+    practice = next(c["practice"][0] for c in module.load_courses() if c["id"] == "system-analyst")
     task = practice["tasks"][0]
     captured = []
 
@@ -121,22 +154,19 @@ def test_document_chat_scoped_and_history_not_truncated(monkeypatch, tmp_path):
     response = client.post("/api/chat", **kw, json=payload)
     assert response.status_code == 200
     assert len(module.store.get("chat", document["id"] + ":tutor")) == 2
-    assert client.post(
-        "/api/chat", **kw, json={**payload, "document_id": "other-doc"}
-    ).status_code == 404
-
+    assert (
+        client.post("/api/chat", **kw, json={**payload, "document_id": "other-doc"}).status_code
+        == 404
+    )
 
 
 def test_long_chat_history_is_retained(monkeypatch, tmp_path):
     monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
     monkeypatch.setattr(module, "store", Store(tmp_path / "db.sqlite"))
-    lesson = next(
-        c["lessons"][0] for c in module.load_courses() if c["id"] == "system-analyst"
-    )
+    lesson = next(c["lessons"][0] for c in module.load_courses() if c["id"] == "system-analyst")
     key = lesson["id"] + ":tutor"
     previous = [
-        {"role": "assistant", "content": f"answer {index}", "id": str(index)}
-        for index in range(44)
+        {"role": "assistant", "content": f"answer {index}", "id": str(index)} for index in range(44)
     ]
     module.store.put("chat", key, previous)
     monkeypatch.setattr(module, "generate", lambda *_: ("New answer", "mock"))
@@ -150,7 +180,6 @@ def test_long_chat_history_is_retained(monkeypatch, tmp_path):
     assert response.status_code == 200
     assert len(module.store.get("chat", key)) == 46
     assert module.store.get("chat", key)[0]["content"] == "answer 0"
-
 
 
 def test_chat_sessions_are_isolated_and_legacy_history_is_preserved(monkeypatch, tmp_path):
@@ -186,9 +215,12 @@ def test_chat_sessions_are_isolated_and_legacy_history_is_preserved(monkeypatch,
     assert len(module.store.get("chat", key)) == 2
     assert len(module.store.get("chat", key + ":" + first)) == 4
     assert len(module.store.get("chat", key + ":" + second)) == 2
-    assert client.post(
-        "/api/chat", **kw, json={**payload, "session_id": "invalid", "text": "No"}
-    ).status_code == 422
+    assert (
+        client.post(
+            "/api/chat", **kw, json={**payload, "session_id": "invalid", "text": "No"}
+        ).status_code
+        == 422
+    )
 
 
 def test_general_course_chat_and_skill_notes(monkeypatch, tmp_path):
@@ -197,9 +229,19 @@ def test_general_course_chat_and_skill_notes(monkeypatch, tmp_path):
     client = TestClient(module.app)
     kw = {"auth": ("learner", "test-password"), "headers": {"X-Workspace": "1"}}
     assert client.post("/api/enrollments/frontend", **kw).status_code == 200
-    assert client.put("/api/state/note/frontend", **kw, json={"value": "course notes"}).status_code == 200
-    assert client.put("/api/state/skill_note/frontend:React", **kw, json={"value": "Needs practice"}).status_code == 200
-    assert client.put("/api/state/skill/frontend:React", **kw, json={"value": None}).status_code == 200
+    assert (
+        client.put("/api/state/note/frontend", **kw, json={"value": "course notes"}).status_code
+        == 200
+    )
+    assert (
+        client.put(
+            "/api/state/skill_note/frontend:React", **kw, json={"value": "Needs practice"}
+        ).status_code
+        == 200
+    )
+    assert (
+        client.put("/api/state/skill/frontend:React", **kw, json={"value": None}).status_code == 200
+    )
 
     def fake(provider, messages):
         assert "Frontend Engineering" in messages[1]["content"]
@@ -207,6 +249,14 @@ def test_general_course_chat_and_skill_notes(monkeypatch, tmp_path):
         return "Reply", provider
 
     monkeypatch.setattr(module, "generate", fake)
-    assert client.post("/api/chat", **kw, json={"course_id": "frontend", "text": "Help"}).status_code == 200
+    assert (
+        client.post("/api/chat", **kw, json={"course_id": "frontend", "text": "Help"}).status_code
+        == 200
+    )
     assert len(module.store.get("chat", "frontend:tutor")) == 2
-    assert client.post("/api/chat", **kw, json={"course_id": "frontend", "lesson_id": "sa-01", "text": "Help"}).status_code == 404
+    assert (
+        client.post(
+            "/api/chat", **kw, json={"course_id": "frontend", "lesson_id": "sa-01", "text": "Help"}
+        ).status_code
+        == 404
+    )

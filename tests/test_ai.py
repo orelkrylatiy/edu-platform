@@ -4,9 +4,11 @@ from server import ai
 def test_auto_prefers_humanizer(monkeypatch):
     original = ai.generate
     called = []
-    monkeypatch.setattr(ai, "configured", lambda: {
-        "humanizer": True, "glm": True, "openai": True, "opencode": False
-    })
+    monkeypatch.setattr(
+        ai,
+        "configured",
+        lambda: {"humanizer": True, "glm": True, "openai": True, "opencode": False},
+    )
 
     def fake(provider, messages):
         called.append(provider)

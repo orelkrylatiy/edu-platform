@@ -9,17 +9,21 @@ def test_complete_course_import():
         f"sa-{day:02d}" for day in range(1, 31)
     ]
     assert sum(len(lesson_item["tasks"]) for lesson_item in course["lessons"]) == 119
-    assert sum(
-        t["origin"] == "source"
-        for activity in course["practice"]
-        for t in activity["tasks"]
-    ) == 13
+    assert (
+        sum(t["origin"] == "source" for activity in course["practice"] for t in activity["tasks"])
+        == 13
+    )
     assert len(course["rubric"]) == 8
     assert len(course["documents"]) == 3
     all_docs = "\n".join(d["body"] for d in course["documents"])
     for name, (filename, _) in ORIGINALS.items():
-        assert (SOURCES / filename).read_text(encoding="utf-8").strip().endswith(
-            next(d["body"] for d in course["documents"] if d["id"] == name).splitlines()[-1]
+        assert (
+            (SOURCES / filename)
+            .read_text(encoding="utf-8")
+            .strip()
+            .endswith(
+                next(d["body"] for d in course["documents"] if d["id"] == name).splitlines()[-1]
+            )
         )
     assert all_docs.count("https://") >= 70
     assert "[[SA Practice Lab" in all_docs
@@ -39,7 +43,6 @@ def test_no_duplicate_task_ids():
     course = build_course()
     ids = [t["id"] for item in [*course["lessons"], *course["practice"]] for t in item["tasks"]]
     assert len(ids) == len(set(ids))
-
 
 
 def test_all_wiki_document_links_are_supported():
