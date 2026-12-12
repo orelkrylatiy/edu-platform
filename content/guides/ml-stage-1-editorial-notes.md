@@ -153,3 +153,6 @@ Opened all 22 replacement source pages (11 SQLBolt, 2 PGExercises, 8 OpenStax, 1
 
 ## v6 — integrated optional study route
 Existing lesson and practice IDs and all task IDs/text preserved. Practice units use route_after references to existing lessons; order within each anchor follows practice array order. Four existing analogous LeetCode tasks suppress the respective NeetCode recommendations (reuse_task_id); no completion records copied. All six algorithms after Python 14, data mock after 16, SQL mock after 24, final mock then math after 29. Reserve intentionally catalog-only. Core progress and time estimates unchanged. No new material, no changes to stages 2/3. Runtime validation required before release.
+
+## v7 — topic-level practice placement
+Valid Palindrome anchored after lesson 6; Contains Duplicate, Valid Anagram, Two Sum after lesson 7. Valid Parentheses, Binary Search and Python mock remain after lesson 14; later blocks and pre-stage-2 math retain their anchors. Practice catalog order follows route order. All activity/task IDs, text, sources, optionality and time estimates preserved. Existing equivalent-task links unchanged. No repeated sidebar catalog for integrated courses; standalone Practice tab remains the catalog. No source changes.
