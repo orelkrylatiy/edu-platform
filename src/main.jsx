@@ -35,6 +35,9 @@ import {
   dateKey,
   lessonComplete,
   nextStudyLesson,
+  studyRoute,
+  practiceCovered,
+  routeSkipped,
   monthCells,
   progress,
   remaining,
@@ -662,10 +665,17 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   const isPractice = Boolean(
     course?.practice?.some((item) => item.id === lesson?.id),
   );
-  const lessonUnits = isPractice
-    ? course?.practice || []
-    : course?.lessons || [];
+  const route = studyRoute(course);
+  const integrated = Boolean(course?.practice?.some((unit) => unit.route_after));
+  const lessonUnits = isPractice && !lesson?.route_after
+    ? (course?.practice || []).filter((unit) => !unit.route_after)
+    : route;
   const lessonIndex = lessonUnits.indexOf(lesson);
+  const forwardUnit = lessonUnits.slice(lessonIndex + 1).find((unit) =>
+    !practiceCovered(unit, records) && !routeSkipped(unit, records),
+  );
+  const covered = practiceCovered(lesson, records);
+  const skipped = routeSkipped(lesson, records);
   const selectedDocument =
     course?.documents?.find((doc) => doc.id === docId) ||
     course?.documents?.[0];
@@ -1296,9 +1306,9 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                     <small className="muted">{stats.percent}%</small>
                     <details className="lessons collapsible" open>
                       <summary className="side-label sub-label">
-                        {t("УРОКИ / ДНИ", "LESSONS / DAYS")}
+                        {integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}
                       </summary>
-                      {course.lessons.map((l, i) => (
+                      {route.map((l) => (
                         <button
                           key={l.id}
                           className={
@@ -1310,10 +1320,10 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                           onClick={() => openLesson(course, l)}
                         >
                           <span className="mono">
-                            {String(i + 1).padStart(2, "0")}
+                            {l.route_after ? <Target size={14} /> : String(course.lessons.indexOf(l) + 1).padStart(2, "0")}
                           </span>
-                          <span>{l.title}</span>
-                          {lessonComplete(l, records) && <Check size={14} />}
+                          <span>{l.title}{l.route_after && l.tasks.every((task) => task.optional) ? " · " + t("факультатив", "optional") : ""}</span>
+                          {lessonComplete(l, records) ? <Check size={14} /> : practiceCovered(l, records) ? <span title={t("Аналог уже решён", "Equivalent solved")}>≈</span> : routeSkipped(l, records) ? <span title={t("Пропущено", "Skipped")}>—</span> : null}
                         </button>
                       ))}
                     </details>
@@ -1568,17 +1578,17 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                           <span className="card-mono">
                             {course?.title} / {next?.module}
                           </span>
-                          <h2>{next?.title}</h2>
+                          <h2>{next?.title || t("Маршрут завершён", "Route complete")}</h2>
                           <p>
-                            {t("Твой следующий урок", "Your next lesson")} ·{" "}
-                            {next?.minutes} min
+                            {next ? (next.route_after ? t("Рекомендованная практика", "Recommended practice") : t("Твой следующий урок", "Your next lesson")) + " · " + next.minutes + " min" : t("Практикум доступен для повторения", "Practice remains available for review")}
                           </p>
                         </div>
                         <button
                           className="inline-link"
+                          disabled={!next}
                           onClick={() => openLesson(course, next)}
                         >
-                          {t("Перейти к уроку", "Open lesson")}{" "}
+                          {next?.route_after ? t("Перейти к практике", "Open practice") : t("Перейти к уроку", "Open lesson")}{" "}
                           <ArrowRight size={17} />
                         </button>
                       </section>
@@ -1679,7 +1689,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                                 <button
                                   className="text-button"
                                   onClick={() =>
-                                    openLesson(c, nextStudyLesson(c, records))
+                                    openLesson(c, nextStudyLesson(c, records) || c.lessons.at(-1))
                                   }
                                 >
                                   {t("Открыть", "Open")}{" "}
@@ -1723,7 +1733,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                           ? "PRACTICE LAB"
                           : t("УРОК", "LESSON") +
                             " " +
-                            String(lessonIndex + 1).padStart(2, "0")
+                            String(course.lessons.indexOf(lesson) + 1).padStart(2, "0")
                       }
                       title={lesson.title}
                     />
@@ -1735,6 +1745,15 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                       }
                       /{lesson.tasks.length} {t("заданий", "tasks")}
                     </div>
+                    {lesson.route_after && (
+                      <p className="muted">
+                        {t("Рекомендуется после:", "Recommended after:")}{" "}
+                        {course.lessons.find((unit) => unit.id === lesson.route_after)?.title}
+                        {lesson.tasks.every((task) => task.optional) && " · " + t("Факультатив", "Optional")}
+                        {covered && " · " + t("Аналогичная задача уже отмечена; повтор не требуется", "Equivalent task already checked; no repeat needed")}
+                        {skipped && " · " + t("Пропущено (доступно в практикуме)", "Skipped (available in Practice Lab)")}
+                      </p>
+                    )}
                     <article className="prose">
                       <Md>{lesson.body}</Md>
                     </article>
@@ -1836,14 +1855,27 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                       >
                         <ChevronLeft size={16} /> {t("Назад", "Previous")}
                       </button>
+                      {lesson.route_after && lesson.tasks.every((task) => task.optional) && !lessonComplete(lesson, records) && !covered && (
+                        <button
+                          className="secondary"
+                          onClick={async () => {
+                            if (await save("settings", "route-skip:" + lesson.id, !skipped)) {
+                              if (!skipped) {
+                                if (forwardUnit) openLesson(course, forwardUnit);
+                                else setPage("home");
+                              }
+                            }
+                          }}
+                        >
+                          {skipped ? t("Вернуть в маршрут", "Restore to route") : t("Пропустить факультатив", "Skip optional practice")}
+                        </button>
+                      )}
                       <button
                         className="primary"
-                        disabled={lessonIndex >= lessonUnits.length - 1}
-                        onClick={() =>
-                          openLesson(course, lessonUnits[lessonIndex + 1])
-                        }
+                        disabled={!forwardUnit}
+                        onClick={() => openLesson(course, forwardUnit)}
                       >
-                        {isPractice
+                        {forwardUnit?.route_after || (isPractice && !lesson.route_after)
                           ? t("Следующая практика", "Next practice")
                           : t("Следующий урок", "Next lesson")}{" "}
                         <ArrowRight size={16} />
@@ -1888,13 +1920,21 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                               <div className="section-head">
                                 <span className="eyebrow">
                                   {String(index + 1).padStart(2, "0")} /{" "}
-                                  {unit.group}
+                                  {unit.group || unit.module}
                                 </span>
                                 {lessonComplete(unit, records) && (
                                   <Check size={16} />
                                 )}
                               </div>
                               <h2>{unit.title}</h2>
+                              {unit.route_after && (
+                                <p className="muted">
+                                  {t("После:", "After:")}{" "}
+                                  {course.lessons.find((l) => l.id === unit.route_after)?.title}
+                                  {practiceCovered(unit, records) && " · " + t("Аналог уже решён", "Equivalent solved")}
+                                  {routeSkipped(unit, records) && " · " + t("Пропущено", "Skipped")}
+                                </p>
+                              )}
                               <p>
                                 {unit.tasks.length} {t("заданий", "tasks")} ·{" "}
                                 {unit.minutes} min

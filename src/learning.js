@@ -29,12 +29,34 @@ export function lessonComplete(lesson, records) {
     tracked.every((task) => records["task:" + task.id] === true)
   );
 }
-// Optional-only review lessons must not block the recommended study route.
+// Unanchored practice stays in the catalog; legacy courses retain their route.
+export function studyRoute(course) {
+  const practice = course?.practice || [];
+  return (course?.lessons || []).flatMap((lesson) => [
+    lesson,
+    ...practice.filter((unit) => unit.route_after === lesson.id),
+  ]);
+}
+export function practiceCovered(unit, records) {
+  return Boolean(unit?.reuse_task_id && records["task:" + unit.reuse_task_id] === true);
+}
+export function routeSkipped(unit, records) {
+  return Boolean(unit?.route_after && unit.tasks.every((task) => task.optional) &&
+    records["settings:route-skip:" + unit.id] === true);
+}
 export function nextStudyLesson(course, records) {
   const lessons = course?.lessons || [];
   const required = lessons.filter((lesson) =>
     lesson.tasks.some((task) => !task.optional),
   );
+  if (course?.practice?.some((unit) => unit.route_after)) {
+    return studyRoute(course).find((unit) =>
+      (unit.route_after || required.includes(unit) || !required.length) &&
+      !lessonComplete(unit, records) &&
+      !practiceCovered(unit, records) &&
+      !routeSkipped(unit, records),
+    );
+  }
   const route = required.length ? required : lessons;
   return (
     route.find((lesson) => !lessonComplete(lesson, records)) || route.at(-1)
