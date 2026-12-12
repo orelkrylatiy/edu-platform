@@ -110,3 +110,14 @@ test("recommended route skips optional-only review lessons", () => {
   assert.equal(nextStudyLesson({lessons: [optional]}, {}).id, "review");
   assert.equal(nextStudyLesson(undefined, {}), undefined);
 });
+
+
+test("optional-only activities can be completed without affecting core progress", () => {
+  const practice = { id: "elective", tasks: [{ id: "a", optional: true }, { id: "b", optional: true }] };
+  const course = { lessons: [{ tasks: [{ id: "required" }] }, practice] };
+  assert.equal(lessonComplete(practice, {}), false);
+  assert.equal(lessonComplete(practice, {"task:a": true}), false);
+  assert.equal(lessonComplete(practice, {"task:a": true, "task:b": true}), true);
+  assert.equal(progress(course, {"task:a": true, "task:b": true}).done, 0);
+  assert.equal(lessonComplete({tasks: []}, {}), false);
+});
