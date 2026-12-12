@@ -122,3 +122,28 @@ Additional removed task IDs:
 - https://www.hackerrank.com/challenges/zipped/problem — original task statement verified
 
 - Additional source: https://ubogoeva.github.io/R4Analytics/posts/review_of_statistics_course.html — opened via Stepik's own course notice. The first-part correction covers actual errors in variance, CLT and confidence intervals. Only that section is recommended; no new assignment. Total retained source URLs: 53 (52 plus this correction).
+
+## v5 — replacement of inaccessible Karpov sources (2026-12-12)
+Owner explicitly requested replacement because the website does not load. Scope: seven SQL lessons and six optional math activities; remaining content unchanged. SQLBolt teaches portable read queries with in-page exercises (browser SQL dialect, not a claim of PostgreSQL execution); existing DataLemur and selected PGExercises use PostgreSQL. SQLBolt's subquery page has no built-in exercise; use PGExercises' original correlated subquery problem with the source's schema and expected output. The HAVING exercise supplements lesson 11, which explains HAVING but does not require it in every task. SQLBolt's introductory page has no exercise, so remove the redundant practice checkbox. No additional SQL topics, no CTE/window functions, no extra projects. OpenStax selected numbered problems and a narrow original norms exercise E3 from Computational Optimization for AI replace Karpov math; no invented questions. Math stays optional. Public pages and exact exercise prompts inspected; no browser JS execution or authenticated submission tested. Old time budgets unchanged and remain estimates, not measured durations. Existing activity IDs unchanged; changed task IDs retired rather than mapping old completion to new assignments. All other tasks unchanged.
+
+Retired task IDs:
+- ml-foundations-sql-intro-read
+- ml-foundations-sql-intro-solve
+- ml-foundations-sql-select-read
+- ml-foundations-sql-select-solve
+- ml-foundations-sql-filter-read
+- ml-foundations-sql-filter-solve
+- ml-foundations-sql-agg-read
+- ml-foundations-sql-agg-solve
+- ml-foundations-sql-group-read
+- ml-foundations-sql-group-solve
+- ml-foundations-sql-subquery-read
+- ml-foundations-sql-subquery-solve
+- ml-foundations-sql-join-read
+- ml-foundations-sql-join-solve
+- ml-foundations-math-vectors-v4-original
+- ml-foundations-math-norms-v4-original
+- ml-foundations-math-derivative-v4-original
+- ml-foundations-math-optimization-v4-original
+- ml-foundations-math-multivariable-v4-original
+- ml-foundations-math-gradient-v4-original
