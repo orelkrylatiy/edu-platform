@@ -32,6 +32,30 @@ test("study route skips equivalents and persists reversible deferrals", async ({
     });
     expect(saved.ok()).toBe(true);
   };
+  await page.goto("/#/" + id + "/home");
+  await expect(page.locator(".next-card h2")).toContainText("Урок 7.");
+  const sidebar = page.locator(".sidebar");
+  const route = sidebar.locator(".lessons .lesson-link");
+  await expect(route).toHaveCount(course.lessons.length + 16);
+  for (const title of [
+    "Valid Palindrome",
+    "Contains Duplicate",
+    "Valid Anagram",
+    "Two Sum",
+    "Valid Parentheses",
+    "Binary Search",
+  ]) {
+    await expect(
+      sidebar.locator(".lesson-link").filter({ hasText: title }),
+    ).toHaveCount(1);
+  }
+  const routeTitles = await route.allTextContents();
+  expect(routeTitles[6]).toContain("Valid Palindrome");
+  expect(routeTitles[7]).toContain("Урок 7.");
+  expect(routeTitles[8]).toContain("Contains Duplicate");
+  expect(routeTitles[9]).toContain("Valid Anagram");
+  expect(routeTitles[10]).toContain("Two Sum");
+  expect(routeTitles[11]).toContain("Урок 8.");
   for (const lesson of course.lessons.slice(0, endPython + 1)) {
     for (const task of lesson.tasks.filter(
       (t) => !t.optional || t.id === prefix + "py-31-v3-exercise-1",
@@ -56,6 +80,10 @@ test("study route skips equivalents and persists reversible deferrals", async ({
   await page.locator(".nav-item").filter({ hasText: "Обзор" }).click();
   await expect(page.locator(".next-card h2")).toHaveText("Binary Search");
   await page.locator(".nav-item").filter({ hasText: "Практикум" }).click();
+  await expect(page.locator(".practice-card")).toHaveCount(17);
+  await expect(
+    page.locator(".practice-card").filter({ hasText: "Резерв: повторная проверка" }),
+  ).toHaveCount(1);
   const card = page.locator(".practice-card").filter({
     has: page.getByRole("heading", { name: "Valid Parentheses", exact: true }),
   });
