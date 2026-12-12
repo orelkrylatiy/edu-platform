@@ -15,6 +15,6 @@ def test_ml_foundations_reviewed_route():
         body = activity["body"] + " ".join(task["text"] for task in activity["tasks"])
         assert not any(term in body.lower() for term in banned)
     assert all(task["optional"] for unit in course["practice"] for task in unit["tasks"])
-    eda = next(l for l in course["lessons"] if l["id"] == "ml-foundations-adult-eda")
+    eda = next(lesson for lesson in course["lessons"] if lesson["id"] == "ml-foundations-adult-eda")
     assert "assignment01_pandas_uci_adult.html" in eda["body"]
     assert len(eda["tasks"]) == 11
