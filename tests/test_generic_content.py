@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from server import content
 
 
@@ -36,3 +38,17 @@ def test_unrelated_course_needs_no_application_changes(tmp_path, monkeypatch):
     (folder / "music.json").write_text(json.dumps(course), encoding="utf-8")
     monkeypatch.setattr(content, "ROOT", tmp_path)
     assert content.load_courses() == [course]
+
+
+
+def test_practice_route_validation():
+    lesson = {"id": "l", "title": "Lesson", "tasks": [{"id": "t", "text": "Task", "optional": False}]}
+    unit = {"id": "p", "title": "Practice", "route_after": "l", "reuse_task_id": "t", "tasks": [{"id": "pt", "text": "Practice", "optional": True}]}
+    course = {"id": "course", "title": "Course", "skills": [], "lessons": [lesson], "practice": [unit]}
+    content.validate_course(course, set())
+    with pytest.raises(ValueError, match="route_after"):
+        content.validate_course({**course, "practice": [{**unit, "route_after": "missing"}]}, set())
+    with pytest.raises(ValueError, match="reuse_task_id"):
+        content.validate_course({**course, "practice": [{**unit, "reuse_task_id": "missing"}]}, set())
+    with pytest.raises(ValueError, match="must be optional"):
+        content.validate_course({**course, "practice": [{**unit, "tasks": [{**unit["tasks"][0], "optional": False}]}]}, set())
