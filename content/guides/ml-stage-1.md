@@ -85,15 +85,15 @@
 
 ### Урок 18. Базовые запросы — 90 мин
 - Изучить [SQLBolt 1: SELECT queries 101](https://sqlbolt.com/lesson/select_queries_introduction): SELECT, FROM и выбор столбцов.
-- Выполнить все 5 задач Exercise 1 на [странице урока 1](https://sqlbolt.com/lesson/select_queries_introduction). Результат — все задания пройдены в SQLBolt; для PostgreSQL Exercises результат совпадает с Expected Results.
+- Выполнить все 5 задач Exercise 1 на [странице урока 1](https://sqlbolt.com/lesson/select_queries_introduction). Результат — все задания пройдены в SQLBolt.
 
 ### Урок 19. Фильтрация данных — 120 мин
 - Изучить SQLBolt [2: Queries with constraints (1)](https://sqlbolt.com/lesson/select_queries_with_constraints), [3: Queries with constraints (2)](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4: Filtering and sorting](https://sqlbolt.com/lesson/filtering_sorting_query_results): WHERE, BETWEEN, IN, LIKE, DISTINCT, ORDER BY, LIMIT/OFFSET.
-- Выполнить все задания Exercise 2, 3 и 4 на страницах уроков [2](https://sqlbolt.com/lesson/select_queries_with_constraints), [3](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4](https://sqlbolt.com/lesson/filtering_sorting_query_results). Результат — все задания пройдены в SQLBolt; для PostgreSQL Exercises результат совпадает с Expected Results.
+- Выполнить все задания Exercise 2, 3 и 4 на страницах уроков [2](https://sqlbolt.com/lesson/select_queries_with_constraints), [3](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4](https://sqlbolt.com/lesson/filtering_sorting_query_results). Результат — все задания пройдены в SQLBolt.
 
 ### Урок 20. Агрегация данных — 120 мин
 - Изучить [SQLBolt 10: Queries with aggregates (1)](https://sqlbolt.com/lesson/select_queries_with_aggregates): COUNT, MIN, MAX, AVG, SUM и GROUP BY.
-- Выполнить все 3 задания Exercise 10 на [странице урока 10](https://sqlbolt.com/lesson/select_queries_with_aggregates). Результат — все задания пройдены в SQLBolt; для PostgreSQL Exercises результат совпадает с Expected Results.
+- Выполнить все 3 задания Exercise 10 на [странице урока 10](https://sqlbolt.com/lesson/select_queries_with_aggregates). Результат — все задания пройдены в SQLBolt.
 
 ### Урок 21. Группировка данных — 120 мин
 - Изучить [SQLBolt 11: Queries with aggregates (2)](https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2): GROUP BY, HAVING и отличие от WHERE.
@@ -105,7 +105,7 @@
 
 ### Урок 23. Объединение таблиц — 120 мин
 - Изучить SQLBolt [6: Multi-table queries with JOINs](https://sqlbolt.com/lesson/select_queries_with_joins), [7: OUTER JOINs](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8: A short note on NULLs](https://sqlbolt.com/lesson/select_queries_with_nulls): INNER JOIN, LEFT JOIN, отсутствующие строки и NULL.
-- Выполнить все задания Exercise 6, 7 и 8 на страницах уроков [6](https://sqlbolt.com/lesson/select_queries_with_joins), [7](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8](https://sqlbolt.com/lesson/select_queries_with_nulls). Результат — все задания пройдены в SQLBolt; для PostgreSQL Exercises результат совпадает с Expected Results.
+- Выполнить все задания Exercise 6, 7 и 8 на страницах уроков [6](https://sqlbolt.com/lesson/select_queries_with_joins), [7](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8](https://sqlbolt.com/lesson/select_queries_with_nulls). Результат — все задания пройдены в SQLBolt.
 
 ### Урок 24. Закрепление SQL: три задачи DataLemur — 120 мин
 - Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL: отбор кандидатов по набору навыков.
