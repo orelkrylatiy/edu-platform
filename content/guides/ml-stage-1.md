@@ -4,7 +4,7 @@
 
 ## Как проходить
 
-Открывай указанный материал, затем решай задания по прямым ссылкам. На Stepik и Karpov проходи указанные уроки и встроенные задания. Критерий для задач с автопроверкой — принятые тесты. Знакомые темы и факультативы можно пропустить. Если аналогичная задача уже принята на другой площадке, повторять её не нужно; отметку можно поставить вручную. Задачи HackerRank и LeetCode — уже выбранные в предыдущей редакции альтернативы задачам Яндекса, а не буквенные задачи Яндекс Контеста.
+Открывай указанный материал, затем решай задания по прямым ссылкам. На Stepik и SQLBolt проходи указанные уроки и встроенные задания. В PostgreSQL Exercises сравнивай результат с Expected Results. В математике решай только указанные оригинальные упражнения. Критерий для задач с автопроверкой — принятые тесты. Знакомые темы и факультативы можно пропустить. Если аналогичная задача уже принята на другой площадке, повторять её не нужно; отметку можно поставить вручную. Задачи HackerRank и LeetCode — уже выбранные в предыдущей редакции альтернативы задачам Яндекса, а не буквенные задачи Яндекс Контеста.
 
 ## Статистика
 
@@ -80,33 +80,34 @@
 - Решить [Select Data](https://leetcode.com/problems/select-data/) на Pandas: выбор строки и столбцов.
 - Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Pandas: группировка по дате и агрегация уникальных товаров. Дополнительная практика, если базовые группировки уже понятны. (необязательно)
 
-### Урок 17. Знакомство с продуктом — 30 мин
-- Изучить урок «Знакомство с продуктом» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).
-- Завершить вводные шаги урока в симуляторе.
+### Урок 17. Введение в SQL — 30 мин
+- Прочитать [SQLBolt: Introduction to SQL](https://sqlbolt.com/lesson/introduction): таблицы, строки, столбцы и назначение SQL.
 
 ### Урок 18. Базовые запросы — 90 мин
-- Изучить урок «Базовые запросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).
-- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.
+- Изучить [SQLBolt 1: SELECT queries 101](https://sqlbolt.com/lesson/select_queries_introduction): SELECT, FROM и выбор столбцов.
+- Выполнить все 5 задач Exercise 1 на [странице урока 1](https://sqlbolt.com/lesson/select_queries_introduction). Результат — все задания пройдены в SQLBolt.
 
 ### Урок 19. Фильтрация данных — 120 мин
-- Изучить урок «Фильтрация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).
-- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.
+- Изучить SQLBolt [2: Queries with constraints (1)](https://sqlbolt.com/lesson/select_queries_with_constraints), [3: Queries with constraints (2)](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4: Filtering and sorting](https://sqlbolt.com/lesson/filtering_sorting_query_results): WHERE, BETWEEN, IN, LIKE, DISTINCT, ORDER BY, LIMIT/OFFSET.
+- Выполнить все задания Exercise 2, 3 и 4 на страницах уроков [2](https://sqlbolt.com/lesson/select_queries_with_constraints), [3](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4](https://sqlbolt.com/lesson/filtering_sorting_query_results). Результат — все задания пройдены в SQLBolt.
+
+В PostgreSQL LIKE обычно чувствителен к регистру; для поиска без учёта регистра используй ILIKE. См. [официальную документацию PostgreSQL, раздел LIKE](https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE).
 
 ### Урок 20. Агрегация данных — 120 мин
-- Изучить урок «Агрегация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).
-- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.
+- Изучить [SQLBolt 10: Queries with aggregates (1)](https://sqlbolt.com/lesson/select_queries_with_aggregates): COUNT, MIN, MAX, AVG, SUM и GROUP BY.
+- Выполнить все 3 задания Exercise 10 на [странице урока 10](https://sqlbolt.com/lesson/select_queries_with_aggregates). Результат — все задания пройдены в SQLBolt.
 
 ### Урок 21. Группировка данных — 120 мин
-- Изучить урок «Группировка данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).
-- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.
+- Изучить [SQLBolt 11: Queries with aggregates (2)](https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2): GROUP BY, HAVING и отличие от WHERE.
+- Выполнить все 3 задания Exercise 11 на [странице урока 11](https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2) и [List facilities with more than 1000 slots booked](https://pgexercises.com/questions/aggregates/fachours1a.html) на PostgreSQL Exercises. Результат — все задания пройдены в SQLBolt; для PostgreSQL Exercises результат совпадает с Expected Results.
 
 ### Урок 22. Подзапросы — 120 мин
-- Изучить урок «Подзапросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).
-- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.
+- Прочитать [SQLBolt: Subqueries](https://sqlbolt.com/topic/subqueries): вложенный SELECT и коррелированные подзапросы.
+- Решить [List members with their recommender, without joins](https://pgexercises.com/questions/joins/sub.html) на PostgreSQL Exercises. В условии требуется подзапрос, без JOIN; для объединения имени и фамилии используется оператор PostgreSQL ||. Результат должен совпасть с Expected Results.
 
 ### Урок 23. Объединение таблиц — 120 мин
-- Изучить урок «Объединение таблиц» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).
-- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.
+- Изучить SQLBolt [6: Multi-table queries with JOINs](https://sqlbolt.com/lesson/select_queries_with_joins), [7: OUTER JOINs](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8: A short note on NULLs](https://sqlbolt.com/lesson/select_queries_with_nulls): INNER JOIN, LEFT JOIN, отсутствующие строки и NULL.
+- Выполнить все задания Exercise 6, 7 и 8 на страницах уроков [6](https://sqlbolt.com/lesson/select_queries_with_joins), [7](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8](https://sqlbolt.com/lesson/select_queries_with_nulls). Результат — все задания пройдены в SQLBolt.
 
 ### Урок 24. Закрепление SQL: три задачи DataLemur — 120 мин
 - Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL: отбор кандидатов по набору навыков.
@@ -145,22 +146,28 @@
 ## Факультативы
 
 ### Матрицы и векторы — 90 мин
-- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы и векторы. Выполнить упражнения соответствующей части урока.
+- Изучить [OpenStax College Algebra 2e, §7.5](https://openstax.org/books/college-algebra-2e/pages/7-5-matrices-and-matrix-operations): размеры матриц и Matrix Multiplication; [Calculus 3, §2.3](https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product): только определение скалярного произведения.
+- Решить оригинальные упражнения §7.5 №19 (произведение матриц) и §2.3 №123 и 125 (скалярное произведение); сверить с ответами по номерам на страницах учебника.
 
 ### Нормы — 60 мин
-- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — только нормы векторов. Выполнить упражнения соответствующей части урока.
+- Изучить [Computational Optimization for AI, глава 1](https://akyrillidis.github.io/books/comp282/read/chapter-1.html): только §1.5.1–1.5.4 (нормы L1, L2, L∞).
+- Решить оригинальное упражнение E3 (Norm Calculation) в конце главы 1. Сверить численные значения по определениям норм; при желании проверить в NumPy.
 
 ### Производные — 90 мин
-- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 3 — производная и дифференцируемость. Выполнить упражнения соответствующей части урока.
+- Изучить [OpenStax Calculus 1, §3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative): смысл производной; [§3.3 Differentiation Rules](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules): правила константы, степени, суммы и умножения на константу.
+- Решить §3.3 №107 и 109; сверить с ответами учебника по номерам.
 
 ### Оптимизация одной переменной — 90 мин
-- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Выполнить упражнения соответствующей части урока.
+- Изучить [OpenStax Calculus 1, §4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima): локальные и абсолютные экстремумы, критические точки, метод замкнутого интервала.
+- Решить §4.3 №129: найти экстремумы квадратичной функции; сверить с ответом учебника.
 
 ### Функции нескольких переменных — 60 мин
-- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Выполнить упражнения соответствующей части урока.
+- Изучить [OpenStax Calculus 3, §4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables): Functions of Two Variables; [§4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives): только первые частные производные по x и y.
+- Решить §4.1 №1 и первую часть Example 4.15 в §4.3: найти обе частные производные многочлена, считая вторую переменную константой. Сначала решить самостоятельно, затем сверить с ответом №1 и разбором Example 4.15. Не переходить к производным высших порядков.
 
 ### Градиент — 90 мин
-- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент, без матрицы Гессе. Выполнить упражнения соответствующей части урока.
+- Изучить [OpenStax Calculus 3, §4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient): определение градиента и смысл направления наибольшего роста. Не читать доказательства, касательные к линиям уровня и трёхмерные обобщения.
+- Решить оригинальное упражнение §4.6 №280: градиент функции двух переменных и его значение в точке; сверить с формулой частных производных.
 
 ### Contains Duplicate — 60 мин
 - Решить [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question) на Python.

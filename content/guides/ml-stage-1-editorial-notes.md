@@ -122,3 +122,31 @@ Additional removed task IDs:
 - https://www.hackerrank.com/challenges/zipped/problem — original task statement verified
 
 - Additional source: https://ubogoeva.github.io/R4Analytics/posts/review_of_statistics_course.html — opened via Stepik's own course notice. The first-part correction covers actual errors in variance, CLT and confidence intervals. Only that section is recommended; no new assignment. Total retained source URLs: 53 (52 plus this correction).
+
+## v5 — replacement of inaccessible Karpov sources (2026-12-12)
+Owner explicitly requested replacement because the website does not load. Scope: seven SQL lessons and six optional math activities; remaining content unchanged. SQLBolt teaches portable read queries with in-page exercises (browser SQL dialect, not a claim of PostgreSQL execution); existing DataLemur and selected PGExercises use PostgreSQL. SQLBolt's subquery page has no built-in exercise; use PGExercises' original correlated subquery problem with the source's schema and expected output. The HAVING exercise supplements lesson 11, which explains HAVING but does not require it in every task. SQLBolt's introductory page has no exercise, so remove the redundant practice checkbox. No additional SQL topics, no CTE/window functions, no extra projects. OpenStax selected numbered problems and a narrow original norms exercise E3 from Computational Optimization for AI replace Karpov math; no invented questions. Math stays optional. Public pages and exact exercise prompts inspected; no browser JS execution or authenticated submission tested. Old time budgets unchanged and remain estimates, not measured durations. Existing activity IDs unchanged; changed task IDs retired rather than mapping old completion to new assignments. All other tasks unchanged.
+
+Retired task IDs:
+- ml-foundations-sql-intro-read
+- ml-foundations-sql-intro-solve
+- ml-foundations-sql-select-read
+- ml-foundations-sql-select-solve
+- ml-foundations-sql-filter-read
+- ml-foundations-sql-filter-solve
+- ml-foundations-sql-agg-read
+- ml-foundations-sql-agg-solve
+- ml-foundations-sql-group-read
+- ml-foundations-sql-group-solve
+- ml-foundations-sql-subquery-read
+- ml-foundations-sql-subquery-solve
+- ml-foundations-sql-join-read
+- ml-foundations-sql-join-solve
+- ml-foundations-math-vectors-v4-original
+- ml-foundations-math-norms-v4-original
+- ml-foundations-math-derivative-v4-original
+- ml-foundations-math-optimization-v4-original
+- ml-foundations-math-multivariable-v4-original
+- ml-foundations-math-gradient-v4-original
+
+## Repeat verification of v5
+Opened all 22 replacement source pages (11 SQLBolt, 2 PGExercises, 8 OpenStax, 1 norms chapter). Verified SQLBolt exercise counts for lessons 1, 10, 11 and named tasks; PGExercises statements and expected results; OpenStax §7.5 no.19 is BC matrix multiplication, §2.3 nos.123/125 are dot products, §3.3 nos.107/109 are polynomial derivatives, §4.3 no.129 is quadratic extrema, §4.1 no.1 is evaluation, §4.6 no.280 is a two-variable gradient, and norms E3 exists. Replaced Calculus 3 §4.3 no.113 (limit definition required) with original Example 4.15(1), independently solve before reading solution. Added PostgreSQL LIKE/ILIKE clarification, based on the official documentation. SQLBolt interactive JavaScript and PGExercises query runner were not executed; public statements accessible. No claim of access from learner's network. No changes outside the requested source blocks and guide.

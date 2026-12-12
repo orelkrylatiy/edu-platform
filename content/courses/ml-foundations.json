@@ -12,8 +12,8 @@
     "Git",
     "Алгоритмы"
   ],
-  "content_version": 4,
-  "provenance": "AI-assisted editorial revision 2026-12-10. Original references: Yandex Python, Karpov SQL, Stepik 76, mlcourse.ai; concrete external tasks HackerRank, LeetCode, NeetCode, DataLemur; math sources OpenStax/3Blue1Brown. Local checks and mock scenarios are editorial exercises, not mentor assignments. Full human review and runtime validation pending. | Revision 4: editorial cleanup of existing plan; primary Yandex links updated to official Contest track; original Karpov mathematics syllabus restored; synthetic exercises removed. No new exercise statements. Reviewed:false. | Second/third editorial pass: opened retained public source pages; verified task statements and alignment, not authenticated submissions. Removed off-topic exercises and secondary math reading; retained original course sequence and existing estimates. Stepik public landing page confirmed; chapter titles cross-checked against third-party syllabus. Raw CSV file page and original loading cell confirmed; raw download not tested.",
+  "content_version": 5,
+  "provenance": "AI-assisted editorial revision 2026-12-10. Original references: Yandex Python, Karpov SQL, Stepik 76, mlcourse.ai; concrete external tasks HackerRank, LeetCode, NeetCode, DataLemur; math sources OpenStax/3Blue1Brown. Local checks and mock scenarios are editorial exercises, not mentor assignments. Full human review and runtime validation pending. | Revision 4: editorial cleanup of existing plan; primary Yandex links updated to official Contest track; original Karpov mathematics syllabus restored; synthetic exercises removed. No new exercise statements. Reviewed:false. | Second/third editorial pass: opened retained public source pages; verified task statements and alignment, not authenticated submissions. Removed off-topic exercises and secondary math reading; retained original course sequence and existing estimates. Stepik public landing page confirmed; chapter titles cross-checked against third-party syllabus. Raw CSV file page and original loading cell confirmed; raw download not tested. | v5: owner requested replacement of inaccessible Karpov sources. SQLBolt + PostgreSQL Exercises, OpenStax + Computational Optimization for AI. Public lesson and exercise statements inspected; interactive execution not tested. No new topics or original exercises. reviewed:false.",
   "reviewed": false,
   "overview": "**Основной маршрут: ориентир 49 ч 30 мин.** Знакомые базовые темы можно пропустить. Практика — по конкретным заданиям и оригинальным курсам. [[Как проходить курс]].",
   "lessons": [
@@ -395,22 +395,16 @@
     },
     {
       "id": "ml-foundations-sql-intro",
-      "title": "Урок 17. Знакомство с продуктом",
+      "title": "Урок 17. Введение в SQL",
       "module": "SQL",
       "kind": "day",
       "minutes": 30,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Знакомство с продуктом».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
+      "body": "## Материал\nПрочитать [SQLBolt: Introduction to SQL](https://sqlbolt.com/lesson/introduction): таблицы, строки, столбцы и назначение SQL.\n\nВ этом вводном уроке практического задания нет.",
       "tasks": [
         {
-          "id": "ml-foundations-sql-intro-read",
+          "id": "ml-foundations-sql-intro-v5-read",
           "type": "theory",
-          "text": "Изучить урок «Знакомство с продуктом» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
-          "optional": false
-        },
-        {
-          "id": "ml-foundations-sql-intro-solve",
-          "type": "practice",
-          "text": "Завершить вводные шаги урока в симуляторе.",
+          "text": "Прочитать [SQLBolt: Introduction to SQL](https://sqlbolt.com/lesson/introduction): таблицы, строки, столбцы и назначение SQL.",
           "optional": false
         }
       ]
@@ -421,18 +415,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 90,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Базовые запросы».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
+      "body": "## Материал\nИзучить [SQLBolt 1: SELECT queries 101](https://sqlbolt.com/lesson/select_queries_introduction): SELECT, FROM и выбор столбцов.\n\n## Практика\nВыполнить все 5 задач Exercise 1 на [странице урока 1](https://sqlbolt.com/lesson/select_queries_introduction). Результат — все задания пройдены в SQLBolt.",
       "tasks": [
         {
-          "id": "ml-foundations-sql-select-read",
+          "id": "ml-foundations-sql-select-v5-read",
           "type": "theory",
-          "text": "Изучить урок «Базовые запросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить [SQLBolt 1: SELECT queries 101](https://sqlbolt.com/lesson/select_queries_introduction): SELECT, FROM и выбор столбцов.",
           "optional": false
         },
         {
-          "id": "ml-foundations-sql-select-solve",
+          "id": "ml-foundations-sql-select-v5-solve",
           "type": "practice",
-          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
+          "text": "Выполнить все 5 задач Exercise 1 на [странице урока 1](https://sqlbolt.com/lesson/select_queries_introduction). Результат — все задания пройдены в SQLBolt.",
           "optional": false
         }
       ]
@@ -443,18 +437,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Фильтрация данных».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
+      "body": "## Материал\nИзучить SQLBolt [2: Queries with constraints (1)](https://sqlbolt.com/lesson/select_queries_with_constraints), [3: Queries with constraints (2)](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4: Filtering and sorting](https://sqlbolt.com/lesson/filtering_sorting_query_results): WHERE, BETWEEN, IN, LIKE, DISTINCT, ORDER BY, LIMIT/OFFSET.\n\n## Практика\nВыполнить все задания Exercise 2, 3 и 4 на страницах уроков [2](https://sqlbolt.com/lesson/select_queries_with_constraints), [3](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4](https://sqlbolt.com/lesson/filtering_sorting_query_results). Результат — все задания пройдены в SQLBolt.\n\nВ PostgreSQL LIKE обычно чувствителен к регистру; для поиска без учёта регистра используй ILIKE. См. [официальную документацию PostgreSQL, раздел LIKE](https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE).",
       "tasks": [
         {
-          "id": "ml-foundations-sql-filter-read",
+          "id": "ml-foundations-sql-filter-v5-read",
           "type": "theory",
-          "text": "Изучить урок «Фильтрация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить SQLBolt [2: Queries with constraints (1)](https://sqlbolt.com/lesson/select_queries_with_constraints), [3: Queries with constraints (2)](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4: Filtering and sorting](https://sqlbolt.com/lesson/filtering_sorting_query_results): WHERE, BETWEEN, IN, LIKE, DISTINCT, ORDER BY, LIMIT/OFFSET.",
           "optional": false
         },
         {
-          "id": "ml-foundations-sql-filter-solve",
+          "id": "ml-foundations-sql-filter-v5-solve",
           "type": "practice",
-          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
+          "text": "Выполнить все задания Exercise 2, 3 и 4 на страницах уроков [2](https://sqlbolt.com/lesson/select_queries_with_constraints), [3](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4](https://sqlbolt.com/lesson/filtering_sorting_query_results). Результат — все задания пройдены в SQLBolt.",
           "optional": false
         }
       ]
@@ -465,18 +459,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Агрегация данных».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
+      "body": "## Материал\nИзучить [SQLBolt 10: Queries with aggregates (1)](https://sqlbolt.com/lesson/select_queries_with_aggregates): COUNT, MIN, MAX, AVG, SUM и GROUP BY.\n\n## Практика\nВыполнить все 3 задания Exercise 10 на [странице урока 10](https://sqlbolt.com/lesson/select_queries_with_aggregates). Результат — все задания пройдены в SQLBolt.",
       "tasks": [
         {
-          "id": "ml-foundations-sql-agg-read",
+          "id": "ml-foundations-sql-agg-v5-read",
           "type": "theory",
-          "text": "Изучить урок «Агрегация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить [SQLBolt 10: Queries with aggregates (1)](https://sqlbolt.com/lesson/select_queries_with_aggregates): COUNT, MIN, MAX, AVG, SUM и GROUP BY.",
           "optional": false
         },
         {
-          "id": "ml-foundations-sql-agg-solve",
+          "id": "ml-foundations-sql-agg-v5-solve",
           "type": "practice",
-          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
+          "text": "Выполнить все 3 задания Exercise 10 на [странице урока 10](https://sqlbolt.com/lesson/select_queries_with_aggregates). Результат — все задания пройдены в SQLBolt.",
           "optional": false
         }
       ]
@@ -487,18 +481,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Группировка данных».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
+      "body": "## Материал\nИзучить [SQLBolt 11: Queries with aggregates (2)](https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2): GROUP BY, HAVING и отличие от WHERE.\n\n## Практика\nВыполнить все 3 задания Exercise 11 на [странице урока 11](https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2) и [List facilities with more than 1000 slots booked](https://pgexercises.com/questions/aggregates/fachours1a.html) на PostgreSQL Exercises. Результат — все задания пройдены в SQLBolt; для PostgreSQL Exercises результат совпадает с Expected Results.",
       "tasks": [
         {
-          "id": "ml-foundations-sql-group-read",
+          "id": "ml-foundations-sql-group-v5-read",
           "type": "theory",
-          "text": "Изучить урок «Группировка данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить [SQLBolt 11: Queries with aggregates (2)](https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2): GROUP BY, HAVING и отличие от WHERE.",
           "optional": false
         },
         {
-          "id": "ml-foundations-sql-group-solve",
+          "id": "ml-foundations-sql-group-v5-solve",
           "type": "practice",
-          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
+          "text": "Выполнить все 3 задания Exercise 11 на [странице урока 11](https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2) и [List facilities with more than 1000 slots booked](https://pgexercises.com/questions/aggregates/fachours1a.html) на PostgreSQL Exercises. Результат — все задания пройдены в SQLBolt; для PostgreSQL Exercises результат совпадает с Expected Results.",
           "optional": false
         }
       ]
@@ -509,18 +503,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Подзапросы».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
+      "body": "## Материал\nПрочитать [SQLBolt: Subqueries](https://sqlbolt.com/topic/subqueries): вложенный SELECT и коррелированные подзапросы.\n\n## Практика\nРешить [List members with their recommender, without joins](https://pgexercises.com/questions/joins/sub.html) на PostgreSQL Exercises. В условии требуется подзапрос, без JOIN; для объединения имени и фамилии используется оператор PostgreSQL ||. Результат должен совпасть с Expected Results.",
       "tasks": [
         {
-          "id": "ml-foundations-sql-subquery-read",
+          "id": "ml-foundations-sql-subquery-v5-read",
           "type": "theory",
-          "text": "Изучить урок «Подзапросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Прочитать [SQLBolt: Subqueries](https://sqlbolt.com/topic/subqueries): вложенный SELECT и коррелированные подзапросы.",
           "optional": false
         },
         {
-          "id": "ml-foundations-sql-subquery-solve",
+          "id": "ml-foundations-sql-subquery-v5-solve",
           "type": "practice",
-          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
+          "text": "Решить [List members with their recommender, without joins](https://pgexercises.com/questions/joins/sub.html) на PostgreSQL Exercises. В условии требуется подзапрос, без JOIN; для объединения имени и фамилии используется оператор PostgreSQL ||. Результат должен совпасть с Expected Results.",
           "optional": false
         }
       ]
@@ -531,18 +525,18 @@
       "module": "SQL",
       "kind": "day",
       "minutes": 120,
-      "body": "## Источник\n[Симулятор SQL Karpov Courses](https://karpov.courses/simulator-sql) → «Изучаем основы SQL» → «Объединение таблиц».\n\nПройди материал и встроенные задания этого урока. Для доступа нужен аккаунт.",
+      "body": "## Материал\nИзучить SQLBolt [6: Multi-table queries with JOINs](https://sqlbolt.com/lesson/select_queries_with_joins), [7: OUTER JOINs](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8: A short note on NULLs](https://sqlbolt.com/lesson/select_queries_with_nulls): INNER JOIN, LEFT JOIN, отсутствующие строки и NULL.\n\n## Практика\nВыполнить все задания Exercise 6, 7 и 8 на страницах уроков [6](https://sqlbolt.com/lesson/select_queries_with_joins), [7](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8](https://sqlbolt.com/lesson/select_queries_with_nulls). Результат — все задания пройдены в SQLBolt.",
       "tasks": [
         {
-          "id": "ml-foundations-sql-join-read",
+          "id": "ml-foundations-sql-join-v5-read",
           "type": "theory",
-          "text": "Изучить урок «Объединение таблиц» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).",
+          "text": "Изучить SQLBolt [6: Multi-table queries with JOINs](https://sqlbolt.com/lesson/select_queries_with_joins), [7: OUTER JOINs](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8: A short note on NULLs](https://sqlbolt.com/lesson/select_queries_with_nulls): INNER JOIN, LEFT JOIN, отсутствующие строки и NULL.",
           "optional": false
         },
         {
-          "id": "ml-foundations-sql-join-solve",
+          "id": "ml-foundations-sql-join-v5-solve",
           "type": "practice",
-          "text": "Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.",
+          "text": "Выполнить все задания Exercise 6, 7 и 8 на страницах уроков [6](https://sqlbolt.com/lesson/select_queries_with_joins), [7](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8](https://sqlbolt.com/lesson/select_queries_with_nulls). Результат — все задания пройдены в SQLBolt.",
           "optional": false
         }
       ]
@@ -743,12 +737,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы и векторы. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
+      "body": "## Материал\nИзучить [OpenStax College Algebra 2e, §7.5](https://openstax.org/books/college-algebra-2e/pages/7-5-matrices-and-matrix-operations): размеры матриц и Matrix Multiplication; [Calculus 3, §2.3](https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product): только определение скалярного произведения.\n\n## Практика\nРешить оригинальные упражнения §7.5 №19 (произведение матриц) и §2.3 №123 и 125 (скалярное произведение); сверить с ответами по номерам на страницах учебника.",
       "tasks": [
         {
-          "id": "ml-foundations-math-vectors-v4-original",
+          "id": "ml-foundations-math-vectors-v5-read",
           "type": "theory",
-          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы и векторы. Выполнить упражнения соответствующей части урока.",
+          "text": "Изучить [OpenStax College Algebra 2e, §7.5](https://openstax.org/books/college-algebra-2e/pages/7-5-matrices-and-matrix-operations): размеры матриц и Matrix Multiplication; [Calculus 3, §2.3](https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product): только определение скалярного произведения.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-math-vectors-v5-solve",
+          "type": "practice",
+          "text": "Решить оригинальные упражнения §7.5 №19 (произведение матриц) и §2.3 №123 и 125 (скалярное произведение); сверить с ответами по номерам на страницах учебника.",
           "optional": true
         }
       ]
@@ -759,12 +759,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 60,
-      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — только нормы векторов. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
+      "body": "## Материал\nИзучить [Computational Optimization for AI, глава 1](https://akyrillidis.github.io/books/comp282/read/chapter-1.html): только §1.5.1–1.5.4 (нормы L1, L2, L∞).\n\n## Практика\nРешить оригинальное упражнение E3 (Norm Calculation) в конце главы 1. Сверить численные значения по определениям норм; при желании проверить в NumPy.",
       "tasks": [
         {
-          "id": "ml-foundations-math-norms-v4-original",
+          "id": "ml-foundations-math-norms-v5-read",
           "type": "theory",
-          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — только нормы векторов. Выполнить упражнения соответствующей части урока.",
+          "text": "Изучить [Computational Optimization for AI, глава 1](https://akyrillidis.github.io/books/comp282/read/chapter-1.html): только §1.5.1–1.5.4 (нормы L1, L2, L∞).",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-math-norms-v5-solve",
+          "type": "practice",
+          "text": "Решить оригинальное упражнение E3 (Norm Calculation) в конце главы 1. Сверить численные значения по определениям норм; при желании проверить в NumPy.",
           "optional": true
         }
       ]
@@ -775,12 +781,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 3 — производная и дифференцируемость. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
+      "body": "## Материал\nИзучить [OpenStax Calculus 1, §3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative): смысл производной; [§3.3 Differentiation Rules](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules): правила константы, степени, суммы и умножения на константу.\n\n## Практика\nРешить §3.3 №107 и 109; сверить с ответами учебника по номерам.",
       "tasks": [
         {
-          "id": "ml-foundations-math-derivative-v4-original",
+          "id": "ml-foundations-math-derivative-v5-read",
           "type": "theory",
-          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 3 — производная и дифференцируемость. Выполнить упражнения соответствующей части урока.",
+          "text": "Изучить [OpenStax Calculus 1, §3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative): смысл производной; [§3.3 Differentiation Rules](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules): правила константы, степени, суммы и умножения на константу.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-math-derivative-v5-solve",
+          "type": "practice",
+          "text": "Решить §3.3 №107 и 109; сверить с ответами учебника по номерам.",
           "optional": true
         }
       ]
@@ -791,12 +803,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
+      "body": "## Материал\nИзучить [OpenStax Calculus 1, §4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima): локальные и абсолютные экстремумы, критические точки, метод замкнутого интервала.\n\n## Практика\nРешить §4.3 №129: найти экстремумы квадратичной функции; сверить с ответом учебника.",
       "tasks": [
         {
-          "id": "ml-foundations-math-optimization-v4-original",
+          "id": "ml-foundations-math-optimization-v5-read",
           "type": "theory",
-          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Выполнить упражнения соответствующей части урока.",
+          "text": "Изучить [OpenStax Calculus 1, §4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima): локальные и абсолютные экстремумы, критические точки, метод замкнутого интервала.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-math-optimization-v5-solve",
+          "type": "practice",
+          "text": "Решить §4.3 №129: найти экстремумы квадратичной функции; сверить с ответом учебника.",
           "optional": true
         }
       ]
@@ -807,12 +825,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 60,
-      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
+      "body": "## Материал\nИзучить [OpenStax Calculus 3, §4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables): Functions of Two Variables; [§4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives): только первые частные производные по x и y.\n\n## Практика\nРешить §4.1 №1 и первую часть Example 4.15 в §4.3: найти обе частные производные многочлена, считая вторую переменную константой. Сначала решить самостоятельно, затем сверить с ответом №1 и разбором Example 4.15. Не переходить к производным высших порядков.",
       "tasks": [
         {
-          "id": "ml-foundations-math-multivariable-v4-original",
+          "id": "ml-foundations-math-multivariable-v5-read",
           "type": "theory",
-          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Выполнить упражнения соответствующей части урока.",
+          "text": "Изучить [OpenStax Calculus 3, §4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables): Functions of Two Variables; [§4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives): только первые частные производные по x и y.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-math-multivariable-v5-solve",
+          "type": "practice",
+          "text": "Решить §4.1 №1 и первую часть Example 4.15 в §4.3: найти обе частные производные многочлена, считая вторую переменную константой. Сначала решить самостоятельно, затем сверить с ответом №1 и разбором Example 4.15. Не переходить к производным высших порядков.",
           "optional": true
         }
       ]
@@ -823,12 +847,18 @@
       "module": "Факультатив — математика (перед этапом 2)",
       "kind": "day",
       "minutes": 90,
-      "body": "## Источник\nИзучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент, без матрицы Гессе. Выполнить упражнения соответствующей части урока.\n\nФакультатив перед этапом 2.",
+      "body": "## Материал\nИзучить [OpenStax Calculus 3, §4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient): определение градиента и смысл направления наибольшего роста. Не читать доказательства, касательные к линиям уровня и трёхмерные обобщения.\n\n## Практика\nРешить оригинальное упражнение §4.6 №280: градиент функции двух переменных и его значение в точке; сверить с формулой частных производных.",
       "tasks": [
         {
-          "id": "ml-foundations-math-gradient-v4-original",
+          "id": "ml-foundations-math-gradient-v5-read",
           "type": "theory",
-          "text": "Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент, без матрицы Гессе. Выполнить упражнения соответствующей части урока.",
+          "text": "Изучить [OpenStax Calculus 3, §4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient): определение градиента и смысл направления наибольшего роста. Не читать доказательства, касательные к линиям уровня и трёхмерные обобщения.",
+          "optional": true
+        },
+        {
+          "id": "ml-foundations-math-gradient-v5-solve",
+          "type": "practice",
+          "text": "Решить оригинальное упражнение §4.6 №280: градиент функции двух переменных и его значение в точке; сверить с формулой частных производных.",
           "optional": true
         }
       ]
@@ -1021,12 +1051,12 @@
       "group": "mock"
     }
   ],
-  "practice_description": "Математика по Karpov Courses, шесть задач NeetCode и устная проверка уже выполненных работ. Повторно решать принятую задачу не нужно.",
+  "practice_description": "Математика по открытым англоязычным учебникам, шесть задач NeetCode и устная проверка уже выполненных работ. Повторно решать принятую задачу не нужно.",
   "documents": [
     {
       "id": "ml-foundations-guide",
       "title": "Как проходить курс",
-      "body": "# Этап 1 — База Data\n\n**Ориентир:** 49 ч 30 мин основной маршрут, 51 ч 35 мин с повторением. Факультативы — до 18 ч до вычета повторных задач. Время — прежний плановый бюджет, не обязательная норма.\n\n## Как проходить\n\nОткрывай указанный материал, затем решай задания по прямым ссылкам. На Stepik и Karpov проходи указанные уроки и встроенные задания. Критерий для задач с автопроверкой — принятые тесты. Знакомые темы и факультативы можно пропустить. Если аналогичная задача уже принята на другой площадке, повторять её не нужно; отметку можно поставить вручную. Задачи HackerRank и LeetCode — уже выбранные в предыдущей редакции альтернативы задачам Яндекса, а не буквенные задачи Яндекс Контеста.\n\n## Статистика\n\nПри изучении статистики прочитай только [уточнения к первой части курса](https://ubogoeva.github.io/R4Analytics/posts/review_of_statistics_course.html), на которые ссылается сам Stepik: дисперсия, ЦПТ и доверительные интервалы.\n\n## Маршрут\n\n### Урок 1. Ввод, вывод, числа и строки — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.1](https://contest.yandex.ru/tracks/python/basic-python-constructs/input-output-numbers-strings-formatting): Ввод и вывод, числовые операции, преобразование типов, f-строки.\n- Решить [Python: Division](https://www.hackerrank.com/challenges/python-division/problem) на Python 3: обычное и целочисленное деление.\n\n### Урок 2. Условный оператор — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.2](https://contest.yandex.ru/tracks/python/basic-python-constructs/conditional-statements): if/elif/else, сравнения, логические операторы.\n- Решить [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem) на Python 3: условия и чётность.\n\n### Урок 3. Циклы — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.3](https://contest.yandex.ru/tracks/python/basic-python-constructs/loops): for, while, range, накопление результата.\n- Решить [Loops](https://www.hackerrank.com/challenges/python-loops/problem) на Python 3: квадраты чисел в цикле.\n\n### Урок 4. Вложенные циклы — 20 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.4](https://contest.yandex.ru/tracks/python/basic-python-constructs/nested-loops): Внешний и внутренний циклы, перебор сочетаний.\n\n### Урок 5. Чему вы научились — 10 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.5](https://contest.yandex.ru/tracks/python/basic-python-constructs/what-you-learned): Повторение базовых конструкций.\n\n### Урок 6. Строки, кортежи, списки — 20 мин (по необходимости)\n- Изучить [Яндекс Хендбук §3.1](https://contest.yandex.ru/tracks/python/collections-and-memory/strings-tuples-lists): Индексы, срезы, методы строк и списков, кортежи.\n- Решить [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) на Python 3: проверка палиндрома после нормализации строки.\n\n### Урок 7. Множества и словари — 45 мин\n- Изучить [Яндекс Хендбук §3.2](https://contest.yandex.ru/tracks/python/collections-and-memory/sets-and-dictionaries): set, dict, проверка принадлежности, частоты.\n- Решить [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) на Python 3: поиск повторов.\n- Решить [Valid Anagram](https://leetcode.com/problems/valid-anagram/) на Python 3: сравнение частот символов.\n- Решить [Two Sum](https://leetcode.com/problems/two-sum/) на Python 3: поиск пары элементов с заданной суммой.\n\n### Урок 8. Списочные выражения и память — 60 мин\n- Изучить [Яндекс Хендбук §3.3](https://contest.yandex.ru/tracks/python/collections-and-memory/list-comprehensions-and-python-memory-model): List comprehensions, изменяемость, ссылки и копирование.\n- Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3: перебор координат через списочное выражение.\n\n### Урок 9. Встроенные операции с коллекциями — 60 мин\n- Изучить [Яндекс Хендбук §3.4](https://contest.yandex.ru/tracks/python/collections-and-memory/built-in-collection-tools): zip, enumerate, итераторы, itertools.\n- Решить [Zipped!](https://www.hackerrank.com/challenges/zipped/problem) на Python 3: объединение последовательностей через zip и средние баллы.\n- Решить [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem) на Python 3: декартово произведение.\n- Решить [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem) на Python 3: перебор сочетаний.\n\n### Урок 10. Функции и область видимости — 30 мин (по необходимости)\n- Изучить [Яндекс Хендбук §4.1](https://contest.yandex.ru/tracks/python/functions-in-python/functions-scopes-and-parameters): def, return, аргументы, области видимости.\n- Решить [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem) на Python 3: функция проверки високосного года.\n\n### Урок 11. Аргументы и лямбда-функции — 60 мин\n- Изучить [Яндекс Хендбук §4.2](https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions): Позиционные и именованные аргументы, значения по умолчанию, `*args`, `**kwargs`, lambda, функции высшего порядка.\n- Решить [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem) на Python 3: преобразование чисел Фибоначчи с помощью map и lambda.\n\n### Урок 12. Классы и методы — 60 мин\n- Изучить [Яндекс Хендбук §5.1](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-object-model-classes-fields-methods): Классы, экземпляры, конструктор, методы.\n\n### Урок 13. Наследование и переопределение — 30 мин\n- Изучить [Яндекс Хендбук §5.2](https://contest.yandex.ru/tracks/python/object-oriented-programming/magic-methods-overriding-and-inheritance): Волшебные методы, наследование, переопределение.\n- Решить [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem) на Python 3: наследование класса и вычисление итоговой оценки.\n\n### Урок 14. Исключения и модули — 45 мин\n- Изучить [Яндекс Хендбук §5.3](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-exceptions-and-modules): Исключения, try/except/else/finally, модули.\n- Решить [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem) на Python 3: обработка ошибок преобразования и деления.\n\n### Урок 15. NumPy — 240 мин\n- Изучить [Яндекс Хендбук §6.1](https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy): создание массивов, форма, индексация, операции и транспонирование.\n- Решить [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem) на Python 3: изменение формы массива.\n- Решить [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem) на Python 3: транспонирование и преобразование массива в одномерный.\n- Решить [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem) на Python 3: сумма и произведение по осям.\n\n### Урок 16. pandas — 300 мин\n- Изучить [Яндекс Хендбук §6.2](https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas): Series, DataFrame, CSV, фильтрация, сортировка, группировка и агрегация.\n- Решить [Select Data](https://leetcode.com/problems/select-data/) на Pandas: выбор строки и столбцов.\n- Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Pandas: группировка по дате и агрегация уникальных товаров. Дополнительная практика, если базовые группировки уже понятны. (необязательно)\n\n### Урок 17. Знакомство с продуктом — 30 мин\n- Изучить урок «Знакомство с продуктом» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Завершить вводные шаги урока в симуляторе.\n\n### Урок 18. Базовые запросы — 90 мин\n- Изучить урок «Базовые запросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 19. Фильтрация данных — 120 мин\n- Изучить урок «Фильтрация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 20. Агрегация данных — 120 мин\n- Изучить урок «Агрегация данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 21. Группировка данных — 120 мин\n- Изучить урок «Группировка данных» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 22. Подзапросы — 120 мин\n- Изучить урок «Подзапросы» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 23. Объединение таблиц — 120 мин\n- Изучить урок «Объединение таблиц» в первой части [Симулятора SQL Karpov Courses](https://karpov.courses/simulator-sql).\n- Выполнить встроенные обязательные задания этого урока; результат — зачёт на платформе.\n\n### Урок 24. Закрепление SQL: три задачи DataLemur — 120 мин\n- Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL: отбор кандидатов по набору навыков.\n- Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) на PostgreSQL: страницы без лайков.\n- Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) на PostgreSQL: распределение числа твитов по пользователям.\n\n### Урок 25. Выборка и меры центральной тенденции — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.1–1.5: введение, выборка, типы переменных, меры центра и разброса.\n- Решить встроенные задания уроков 1.1–1.5 на Stepik.\n\n### Урок 26. Разброс, квартили, нормальное распределение и ЦПТ — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.6–1.8: квартили и boxplot, нормальное распределение, ЦПТ.\n- Решить встроенные задания уроков 1.6–1.8 на Stepik.\n\n### Урок 27. Доверительные интервалы и идея статистического вывода — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.9–1.10: доверительные интервалы для среднего, статистический вывод и p-value.\n- Решить встроенные задания уроков 1.9–1.10 на Stepik.\n\n### Урок 28. Git: репозиторий и подготовка EDA-проекта — 30 мин\n- Подготовить репозиторий для Adult Dataset: README, .gitignore и папка notebooks/; сделать commit. Если всё уже есть, переходить к проекту.\n- [Pro Git](https://git-scm.com/book/ru/v2), §2.1–2.2 — по необходимости.\n\n### Урок 29. Итоговый EDA-проект: Adult Dataset (mlcourse.ai) — 600 мин\n- Открыть [оригинальное ДЗ №1](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) и [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html) — выбор данных, описательная статистика, группировка и сводные таблицы. В Jupyter/Colab выполнить исходную ячейку загрузки CSV и проверить столбцы.\n- №1. Количество мужчин и женщин в датасете.\n- №2. Средний возраст женщин.\n- №3. Доля записей с `native-country = Germany` в процентах.\n- №4–5. Среднее и стандартное отклонение возраста для групп `salary >50K` и `salary <=50K`.\n- №6. Проверить, все ли люди с доходом >50K относятся к категориям образования из вопроса 6 оригинального ДЗ.\n- №7. Получить статистики возраста по расе и полу через groupby и describe; найти максимальный возраст мужчин группы Amer-Indian-Eskimo.\n- №8. Сравнить доли дохода >50K среди женатых и остальных мужчин. Женатые — значения `marital-status`, начинающиеся с `Married`.\n- №9. Максимальное значение `hours-per-week`, число людей с этим значением и доля дохода >50K среди них.\n- №10. Среднее рабочее время по странам и группам дохода; отдельно результаты для Японии.\n- Запустить ноутбук целиком с чистого ядра. Сохранить ответы на все 10 вопросов, README с источником и запуском; сделать commit.\n\n## Факультативы\n\n### Матрицы и векторы — 90 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 1 — матрицы и векторы. Выполнить упражнения соответствующей части урока.\n\n### Нормы — 60 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Линейная алгебра, урок 3 — только нормы векторов. Выполнить упражнения соответствующей части урока.\n\n### Производные — 90 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 3 — производная и дифференцируемость. Выполнить упражнения соответствующей части урока.\n\n### Оптимизация одной переменной — 90 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ I, урок 4 — оптимизация функций одной переменной. Выполнить упражнения соответствующей части урока.\n\n### Функции нескольких переменных — 60 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 1 — функции нескольких переменных. Выполнить упражнения соответствующей части урока.\n\n### Градиент — 90 мин\n- Изучить [Математика для анализа данных — Karpov Courses](https://karpov.courses/mathsds): Математический анализ II, урок 2 — вектор-градиент, без матрицы Гессе. Выполнить упражнения соответствующей части урока.\n\n### Contains Duplicate — 60 мин\n- Решить [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question) на Python.\n\n### Valid Anagram — 60 мин\n- Решить [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram/question) на Python.\n\n### Two Sum — 60 мин\n- Решить [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum/question) на Python.\n\n### Valid Palindrome — 60 мин\n- Решить [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome/question) на Python.\n\n### Valid Parentheses — 60 мин\n- Решить [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses/question) на Python.\n\n### Binary Search — 60 мин\n- Решить [NeetCode: Binary Search](https://neetcode.io/problems/binary-search/question) на Python.\n\n### Mock №1: Python и алгоритмы — 30 мин\n- Разобрать свои решения [Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question), [Valid Anagram](https://neetcode.io/problems/is-anagram/question) и [Two Sum](https://neetcode.io/problems/two-integer-sum/question): подход, сложность, граничные случаи.\n\n### Mock №2: SQL — 30 мин\n- Разобрать свои решения [Data Science Skills](https://datalemur.com/questions/matching-skills), [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) и [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets).\n\n### Mock №3: работа с данными — 30 мин\n- Разобрать свои решения NumPy и pandas из уроков 15–16: индексация, форма массива, фильтрация и группировка.\n\n### Mock №4: итоговая защита — 60 мин\n- Защитить собственный [ноутбук Adult Dataset](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html): объяснить ответы на вопросы 4–5, 8 и 9, запустить все ячейки.\n\n### Резерв: повторная проверка — 90 мин\n- Повторная защита только тех решений, в которых были ошибки.\n\n## Результат этапа\n\nПринятые обязательные упражнения Python и SQL, завершённые уроки 1.1–1.10 Stepik, один воспроизводимый ноутбук Adult Dataset с ответами на все 10 вопросов.\n",
+      "body": "# Этап 1 — База Data\n\n**Ориентир:** 49 ч 30 мин основной маршрут, 51 ч 35 мин с повторением. Факультативы — до 18 ч до вычета повторных задач. Время — прежний плановый бюджет, не обязательная норма.\n\n## Как проходить\n\nОткрывай указанный материал, затем решай задания по прямым ссылкам. На Stepik и SQLBolt проходи указанные уроки и встроенные задания. В PostgreSQL Exercises сравнивай результат с Expected Results. В математике решай только указанные оригинальные упражнения. Критерий для задач с автопроверкой — принятые тесты. Знакомые темы и факультативы можно пропустить. Если аналогичная задача уже принята на другой площадке, повторять её не нужно; отметку можно поставить вручную. Задачи HackerRank и LeetCode — уже выбранные в предыдущей редакции альтернативы задачам Яндекса, а не буквенные задачи Яндекс Контеста.\n\n## Статистика\n\nПри изучении статистики прочитай только [уточнения к первой части курса](https://ubogoeva.github.io/R4Analytics/posts/review_of_statistics_course.html), на которые ссылается сам Stepik: дисперсия, ЦПТ и доверительные интервалы.\n\n## Маршрут\n\n### Урок 1. Ввод, вывод, числа и строки — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.1](https://contest.yandex.ru/tracks/python/basic-python-constructs/input-output-numbers-strings-formatting): Ввод и вывод, числовые операции, преобразование типов, f-строки.\n- Решить [Python: Division](https://www.hackerrank.com/challenges/python-division/problem) на Python 3: обычное и целочисленное деление.\n\n### Урок 2. Условный оператор — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.2](https://contest.yandex.ru/tracks/python/basic-python-constructs/conditional-statements): if/elif/else, сравнения, логические операторы.\n- Решить [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem) на Python 3: условия и чётность.\n\n### Урок 3. Циклы — 15 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.3](https://contest.yandex.ru/tracks/python/basic-python-constructs/loops): for, while, range, накопление результата.\n- Решить [Loops](https://www.hackerrank.com/challenges/python-loops/problem) на Python 3: квадраты чисел в цикле.\n\n### Урок 4. Вложенные циклы — 20 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.4](https://contest.yandex.ru/tracks/python/basic-python-constructs/nested-loops): Внешний и внутренний циклы, перебор сочетаний.\n\n### Урок 5. Чему вы научились — 10 мин (по необходимости)\n- Изучить [Яндекс Хендбук §2.5](https://contest.yandex.ru/tracks/python/basic-python-constructs/what-you-learned): Повторение базовых конструкций.\n\n### Урок 6. Строки, кортежи, списки — 20 мин (по необходимости)\n- Изучить [Яндекс Хендбук §3.1](https://contest.yandex.ru/tracks/python/collections-and-memory/strings-tuples-lists): Индексы, срезы, методы строк и списков, кортежи.\n- Решить [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) на Python 3: проверка палиндрома после нормализации строки.\n\n### Урок 7. Множества и словари — 45 мин\n- Изучить [Яндекс Хендбук §3.2](https://contest.yandex.ru/tracks/python/collections-and-memory/sets-and-dictionaries): set, dict, проверка принадлежности, частоты.\n- Решить [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) на Python 3: поиск повторов.\n- Решить [Valid Anagram](https://leetcode.com/problems/valid-anagram/) на Python 3: сравнение частот символов.\n- Решить [Two Sum](https://leetcode.com/problems/two-sum/) на Python 3: поиск пары элементов с заданной суммой.\n\n### Урок 8. Списочные выражения и память — 60 мин\n- Изучить [Яндекс Хендбук §3.3](https://contest.yandex.ru/tracks/python/collections-and-memory/list-comprehensions-and-python-memory-model): List comprehensions, изменяемость, ссылки и копирование.\n- Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3: перебор координат через списочное выражение.\n\n### Урок 9. Встроенные операции с коллекциями — 60 мин\n- Изучить [Яндекс Хендбук §3.4](https://contest.yandex.ru/tracks/python/collections-and-memory/built-in-collection-tools): zip, enumerate, итераторы, itertools.\n- Решить [Zipped!](https://www.hackerrank.com/challenges/zipped/problem) на Python 3: объединение последовательностей через zip и средние баллы.\n- Решить [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem) на Python 3: декартово произведение.\n- Решить [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem) на Python 3: перебор сочетаний.\n\n### Урок 10. Функции и область видимости — 30 мин (по необходимости)\n- Изучить [Яндекс Хендбук §4.1](https://contest.yandex.ru/tracks/python/functions-in-python/functions-scopes-and-parameters): def, return, аргументы, области видимости.\n- Решить [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem) на Python 3: функция проверки високосного года.\n\n### Урок 11. Аргументы и лямбда-функции — 60 мин\n- Изучить [Яндекс Хендбук §4.2](https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions): Позиционные и именованные аргументы, значения по умолчанию, `*args`, `**kwargs`, lambda, функции высшего порядка.\n- Решить [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem) на Python 3: преобразование чисел Фибоначчи с помощью map и lambda.\n\n### Урок 12. Классы и методы — 60 мин\n- Изучить [Яндекс Хендбук §5.1](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-object-model-classes-fields-methods): Классы, экземпляры, конструктор, методы.\n\n### Урок 13. Наследование и переопределение — 30 мин\n- Изучить [Яндекс Хендбук §5.2](https://contest.yandex.ru/tracks/python/object-oriented-programming/magic-methods-overriding-and-inheritance): Волшебные методы, наследование, переопределение.\n- Решить [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem) на Python 3: наследование класса и вычисление итоговой оценки.\n\n### Урок 14. Исключения и модули — 45 мин\n- Изучить [Яндекс Хендбук §5.3](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-exceptions-and-modules): Исключения, try/except/else/finally, модули.\n- Решить [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem) на Python 3: обработка ошибок преобразования и деления.\n\n### Урок 15. NumPy — 240 мин\n- Изучить [Яндекс Хендбук §6.1](https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy): создание массивов, форма, индексация, операции и транспонирование.\n- Решить [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem) на Python 3: изменение формы массива.\n- Решить [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem) на Python 3: транспонирование и преобразование массива в одномерный.\n- Решить [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem) на Python 3: сумма и произведение по осям.\n\n### Урок 16. pandas — 300 мин\n- Изучить [Яндекс Хендбук §6.2](https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas): Series, DataFrame, CSV, фильтрация, сортировка, группировка и агрегация.\n- Решить [Select Data](https://leetcode.com/problems/select-data/) на Pandas: выбор строки и столбцов.\n- Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Pandas: группировка по дате и агрегация уникальных товаров. Дополнительная практика, если базовые группировки уже понятны. (необязательно)\n\n### Урок 17. Введение в SQL — 30 мин\n- Прочитать [SQLBolt: Introduction to SQL](https://sqlbolt.com/lesson/introduction): таблицы, строки, столбцы и назначение SQL.\n\n### Урок 18. Базовые запросы — 90 мин\n- Изучить [SQLBolt 1: SELECT queries 101](https://sqlbolt.com/lesson/select_queries_introduction): SELECT, FROM и выбор столбцов.\n- Выполнить все 5 задач Exercise 1 на [странице урока 1](https://sqlbolt.com/lesson/select_queries_introduction). Результат — все задания пройдены в SQLBolt.\n\n### Урок 19. Фильтрация данных — 120 мин\n- Изучить SQLBolt [2: Queries with constraints (1)](https://sqlbolt.com/lesson/select_queries_with_constraints), [3: Queries with constraints (2)](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4: Filtering and sorting](https://sqlbolt.com/lesson/filtering_sorting_query_results): WHERE, BETWEEN, IN, LIKE, DISTINCT, ORDER BY, LIMIT/OFFSET.\n- Выполнить все задания Exercise 2, 3 и 4 на страницах уроков [2](https://sqlbolt.com/lesson/select_queries_with_constraints), [3](https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2) и [4](https://sqlbolt.com/lesson/filtering_sorting_query_results). Результат — все задания пройдены в SQLBolt.\n\nВ PostgreSQL LIKE обычно чувствителен к регистру; для поиска без учёта регистра используй ILIKE. См. [официальную документацию PostgreSQL, раздел LIKE](https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE).\n\n### Урок 20. Агрегация данных — 120 мин\n- Изучить [SQLBolt 10: Queries with aggregates (1)](https://sqlbolt.com/lesson/select_queries_with_aggregates): COUNT, MIN, MAX, AVG, SUM и GROUP BY.\n- Выполнить все 3 задания Exercise 10 на [странице урока 10](https://sqlbolt.com/lesson/select_queries_with_aggregates). Результат — все задания пройдены в SQLBolt.\n\n### Урок 21. Группировка данных — 120 мин\n- Изучить [SQLBolt 11: Queries with aggregates (2)](https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2): GROUP BY, HAVING и отличие от WHERE.\n- Выполнить все 3 задания Exercise 11 на [странице урока 11](https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2) и [List facilities with more than 1000 slots booked](https://pgexercises.com/questions/aggregates/fachours1a.html) на PostgreSQL Exercises. Результат — все задания пройдены в SQLBolt; для PostgreSQL Exercises результат совпадает с Expected Results.\n\n### Урок 22. Подзапросы — 120 мин\n- Прочитать [SQLBolt: Subqueries](https://sqlbolt.com/topic/subqueries): вложенный SELECT и коррелированные подзапросы.\n- Решить [List members with their recommender, without joins](https://pgexercises.com/questions/joins/sub.html) на PostgreSQL Exercises. В условии требуется подзапрос, без JOIN; для объединения имени и фамилии используется оператор PostgreSQL ||. Результат должен совпасть с Expected Results.\n\n### Урок 23. Объединение таблиц — 120 мин\n- Изучить SQLBolt [6: Multi-table queries with JOINs](https://sqlbolt.com/lesson/select_queries_with_joins), [7: OUTER JOINs](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8: A short note on NULLs](https://sqlbolt.com/lesson/select_queries_with_nulls): INNER JOIN, LEFT JOIN, отсутствующие строки и NULL.\n- Выполнить все задания Exercise 6, 7 и 8 на страницах уроков [6](https://sqlbolt.com/lesson/select_queries_with_joins), [7](https://sqlbolt.com/lesson/select_queries_with_outer_joins) и [8](https://sqlbolt.com/lesson/select_queries_with_nulls). Результат — все задания пройдены в SQLBolt.\n\n### Урок 24. Закрепление SQL: три задачи DataLemur — 120 мин\n- Решить [Data Science Skills](https://datalemur.com/questions/matching-skills) на PostgreSQL: отбор кандидатов по набору навыков.\n- Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) на PostgreSQL: страницы без лайков.\n- Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) на PostgreSQL: распределение числа твитов по пользователям.\n\n### Урок 25. Выборка и меры центральной тенденции — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.1–1.5: введение, выборка, типы переменных, меры центра и разброса.\n- Решить встроенные задания уроков 1.1–1.5 на Stepik.\n\n### Урок 26. Разброс, квартили, нормальное распределение и ЦПТ — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.6–1.8: квартили и boxplot, нормальное распределение, ЦПТ.\n- Решить встроенные задания уроков 1.6–1.8 на Stepik.\n\n### Урок 27. Доверительные интервалы и идея статистического вывода — 200 мин\n- Пройти [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.9–1.10: доверительные интервалы для среднего, статистический вывод и p-value.\n- Решить встроенные задания уроков 1.9–1.10 на Stepik.\n\n### Урок 28. Git: репозиторий и подготовка EDA-проекта — 30 мин\n- Подготовить репозиторий для Adult Dataset: README, .gitignore и папка notebooks/; сделать commit. Если всё уже есть, переходить к проекту.\n- [Pro Git](https://git-scm.com/book/ru/v2), §2.1–2.2 — по необходимости.\n\n### Урок 29. Итоговый EDA-проект: Adult Dataset (mlcourse.ai) — 600 мин\n- Открыть [оригинальное ДЗ №1](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) и [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html) — выбор данных, описательная статистика, группировка и сводные таблицы. В Jupyter/Colab выполнить исходную ячейку загрузки CSV и проверить столбцы.\n- №1. Количество мужчин и женщин в датасете.\n- №2. Средний возраст женщин.\n- №3. Доля записей с `native-country = Germany` в процентах.\n- №4–5. Среднее и стандартное отклонение возраста для групп `salary >50K` и `salary <=50K`.\n- №6. Проверить, все ли люди с доходом >50K относятся к категориям образования из вопроса 6 оригинального ДЗ.\n- №7. Получить статистики возраста по расе и полу через groupby и describe; найти максимальный возраст мужчин группы Amer-Indian-Eskimo.\n- №8. Сравнить доли дохода >50K среди женатых и остальных мужчин. Женатые — значения `marital-status`, начинающиеся с `Married`.\n- №9. Максимальное значение `hours-per-week`, число людей с этим значением и доля дохода >50K среди них.\n- №10. Среднее рабочее время по странам и группам дохода; отдельно результаты для Японии.\n- Запустить ноутбук целиком с чистого ядра. Сохранить ответы на все 10 вопросов, README с источником и запуском; сделать commit.\n\n## Факультативы\n\n### Матрицы и векторы — 90 мин\n- Изучить [OpenStax College Algebra 2e, §7.5](https://openstax.org/books/college-algebra-2e/pages/7-5-matrices-and-matrix-operations): размеры матриц и Matrix Multiplication; [Calculus 3, §2.3](https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product): только определение скалярного произведения.\n- Решить оригинальные упражнения §7.5 №19 (произведение матриц) и §2.3 №123 и 125 (скалярное произведение); сверить с ответами по номерам на страницах учебника.\n\n### Нормы — 60 мин\n- Изучить [Computational Optimization for AI, глава 1](https://akyrillidis.github.io/books/comp282/read/chapter-1.html): только §1.5.1–1.5.4 (нормы L1, L2, L∞).\n- Решить оригинальное упражнение E3 (Norm Calculation) в конце главы 1. Сверить численные значения по определениям норм; при желании проверить в NumPy.\n\n### Производные — 90 мин\n- Изучить [OpenStax Calculus 1, §3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative): смысл производной; [§3.3 Differentiation Rules](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules): правила константы, степени, суммы и умножения на константу.\n- Решить §3.3 №107 и 109; сверить с ответами учебника по номерам.\n\n### Оптимизация одной переменной — 90 мин\n- Изучить [OpenStax Calculus 1, §4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima): локальные и абсолютные экстремумы, критические точки, метод замкнутого интервала.\n- Решить §4.3 №129: найти экстремумы квадратичной функции; сверить с ответом учебника.\n\n### Функции нескольких переменных — 60 мин\n- Изучить [OpenStax Calculus 3, §4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables): Functions of Two Variables; [§4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives): только первые частные производные по x и y.\n- Решить §4.1 №1 и первую часть Example 4.15 в §4.3: найти обе частные производные многочлена, считая вторую переменную константой. Сначала решить самостоятельно, затем сверить с ответом №1 и разбором Example 4.15. Не переходить к производным высших порядков.\n\n### Градиент — 90 мин\n- Изучить [OpenStax Calculus 3, §4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient): определение градиента и смысл направления наибольшего роста. Не читать доказательства, касательные к линиям уровня и трёхмерные обобщения.\n- Решить оригинальное упражнение §4.6 №280: градиент функции двух переменных и его значение в точке; сверить с формулой частных производных.\n\n### Contains Duplicate — 60 мин\n- Решить [NeetCode: Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question) на Python.\n\n### Valid Anagram — 60 мин\n- Решить [NeetCode: Valid Anagram](https://neetcode.io/problems/is-anagram/question) на Python.\n\n### Two Sum — 60 мин\n- Решить [NeetCode: Two Sum](https://neetcode.io/problems/two-integer-sum/question) на Python.\n\n### Valid Palindrome — 60 мин\n- Решить [NeetCode: Valid Palindrome](https://neetcode.io/problems/is-palindrome/question) на Python.\n\n### Valid Parentheses — 60 мин\n- Решить [NeetCode: Valid Parentheses](https://neetcode.io/problems/validate-parentheses/question) на Python.\n\n### Binary Search — 60 мин\n- Решить [NeetCode: Binary Search](https://neetcode.io/problems/binary-search/question) на Python.\n\n### Mock №1: Python и алгоритмы — 30 мин\n- Разобрать свои решения [Contains Duplicate](https://neetcode.io/problems/duplicate-integer/question), [Valid Anagram](https://neetcode.io/problems/is-anagram/question) и [Two Sum](https://neetcode.io/problems/two-integer-sum/question): подход, сложность, граничные случаи.\n\n### Mock №2: SQL — 30 мин\n- Разобрать свои решения [Data Science Skills](https://datalemur.com/questions/matching-skills), [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) и [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets).\n\n### Mock №3: работа с данными — 30 мин\n- Разобрать свои решения NumPy и pandas из уроков 15–16: индексация, форма массива, фильтрация и группировка.\n\n### Mock №4: итоговая защита — 60 мин\n- Защитить собственный [ноутбук Adult Dataset](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html): объяснить ответы на вопросы 4–5, 8 и 9, запустить все ячейки.\n\n### Резерв: повторная проверка — 90 мин\n- Повторная защита только тех решений, в которых были ошибки.\n\n## Результат этапа\n\nПринятые обязательные упражнения Python и SQL, завершённые уроки 1.1–1.10 Stepik, один воспроизводимый ноутбук Adult Dataset с ответами на все 10 вопросов.\n",
       "read_only": true,
       "source": "content/guides/ml-stage-1.md"
     }
