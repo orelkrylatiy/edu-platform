@@ -214,3 +214,31 @@ test("optional-only activities can be completed without affecting core progress"
   assert.equal(progress(course, { "task:a": true, "task:b": true }).done, 0);
   assert.equal(lessonComplete({ tasks: [] }, {}), false);
 });
+
+
+import { studyRoute, practiceCovered, routeSkipped } from "./learning.js";
+
+test("integrated practice follows prerequisites, skips equivalents and supports undo", () => {
+  const first = { id: "first", tasks: [{ id: "a" }] };
+  const last = { id: "last", tasks: [{ id: "b" }] };
+  const equivalent = { id: "equivalent", route_after: "first", reuse_task_id: "a", tasks: [{ id: "c", optional: true }] };
+  const lab = { id: "lab", route_after: "first", tasks: [{ id: "d", optional: true }] };
+  const final = { id: "final", route_after: "last", tasks: [{ id: "e", optional: true }] };
+  const reserve = { id: "reserve", tasks: [{ id: "f", optional: true }] };
+  const course = { lessons: [first, last], practice: [equivalent, lab, final, reserve] };
+  assert.deepEqual(studyRoute(course).map((u) => u.id), ["first", "equivalent", "lab", "last", "final"]);
+  assert.equal(nextStudyLesson(course, {}).id, "first");
+  const done = { "task:a": true };
+  assert.equal(practiceCovered(equivalent, done), true);
+  assert.equal(lessonComplete(equivalent, done), false);
+  assert.equal(nextStudyLesson(course, done).id, "lab");
+  const skipped = { ...done, "settings:route-skip:lab": true };
+  assert.equal(routeSkipped(lab, skipped), true);
+  assert.equal(nextStudyLesson(course, skipped).id, "last");
+  assert.equal(nextStudyLesson(course, { ...skipped, "settings:route-skip:lab": false }).id, "lab");
+  assert.equal(nextStudyLesson(course, { ...skipped, "task:b": true }).id, "final");
+  assert.equal(nextStudyLesson(course, { ...skipped, "task:b": true, "task:e": true }), undefined);
+  assert.equal(progress(course, { ...skipped, "task:b": true }).percent, 100);
+  assert.equal(lessonComplete(lab, skipped), false);
+  assert.deepEqual(studyRoute({ lessons: [first], practice: [reserve] }), [first]);
+});

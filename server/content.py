@@ -35,6 +35,31 @@ def validate_course(course: dict, seen: set[str]) -> None:
             if not isinstance(task.get("optional"), bool):
                 raise ValueError("Task optional must be boolean")
             seen.add(task["id"])
+    lesson_positions = {lesson["id"]: index for index, lesson in enumerate(course["lessons"])}
+    lesson_tasks = {
+        task["id"]: index
+        for index, lesson in enumerate(course["lessons"])
+        for task in lesson["tasks"]
+    }
+    for unit in course.get("practice", []):
+        anchor = unit.get("route_after")
+        if "route_after" in unit and (
+            not isinstance(anchor, str) or anchor not in lesson_positions
+        ):
+            raise ValueError("Invalid practice route_after: " + unit["id"])
+        # Core progress is defined by lessons. Embedded practice is elective.
+        if anchor and any(not task["optional"] for task in unit["tasks"]):
+            raise ValueError("Integrated practice must be optional: " + unit["id"])
+        if "reuse_task_id" in unit:
+            reuse = unit["reuse_task_id"]
+            if (
+                not anchor
+                or len(unit["tasks"]) != 1
+                or not isinstance(reuse, str)
+                or reuse not in lesson_tasks
+                or lesson_tasks[reuse] > lesson_positions[anchor]
+            ):
+                raise ValueError("Invalid practice reuse_task_id: " + unit["id"])
     for criterion in course.get("rubric", []):
         if not criterion.get("id") or criterion["id"] in seen or criterion.get("max") != 2:
             raise ValueError("Invalid or duplicated rubric criterion")
