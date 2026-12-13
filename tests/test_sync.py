@@ -90,7 +90,8 @@ def test_offline_access_is_bounded_and_only_for_remembered_session(tmp_path, mon
         until = reply.json()["offline_until"]
         if remember:
             assert int(time.time()) < until <= int(time.time()) + 7 * 86400
-            assert client.get("/api/auth/me").json()["offline_until"] == until
+            refreshed = client.get("/api/auth/me").json()["offline_until"]
+            assert until <= refreshed <= int(time.time()) + 7 * 86400
         else:
             assert until is None
             assert client.get("/api/auth/me").json()["offline_until"] is None

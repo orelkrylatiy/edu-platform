@@ -20,7 +20,7 @@ export default defineConfig({
       const template = readFileSync(new URL("./src/features/sync/sw-template.js", import.meta.url), "utf8");
       hash.update(template);
       const source = template.replace('"__CACHE_NAME__"', JSON.stringify(prefix + hash.digest("hex").slice(0,16)))
-        .replace('"__CACHE_PREFIX__"', JSON.stringify(prefix)).replace("__ASSET_LIST__", JSON.stringify(assets));
+        .replace('"__CACHE_PREFIX__"', JSON.stringify(prefix)).replace("const ASSETS = __ASSET_LIST__;", "const ASSETS = " + JSON.stringify(assets) + ";");
       this.emitFile({ type:"asset", fileName:"sw.js", source });
     },
   }],

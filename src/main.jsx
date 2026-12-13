@@ -241,7 +241,7 @@ const readLocal = (key, fallback) => {
 async function api(path, options = {}) {
   const response = await fetch(import.meta.env.BASE_URL + "api/" + path, {
     credentials: "same-origin",
-    signal: AbortSignal.timeout(12000),
+    ...(!options.method || path === "auth/logout" ? { signal: AbortSignal.timeout(12000) } : {}),
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -396,9 +396,11 @@ function App() {
     invite_required: false,
   });
   const [authError, setAuthError] = useState("");
+  const activeUser = useRef(null);
   useEffect(() => {
     let active = true;
     const lock = () => {
+      activeUser.current = null;
       clearTicket();
       if (active) setSession({ checking: false, user: null, enrollments: [] });
     };
@@ -407,8 +409,10 @@ function App() {
       if (event.key === OFFLINE_KEY && event.oldValue) {
         const previous = JSON.parse(event.oldValue);
         const next = event.newValue ? JSON.parse(event.newValue) : null;
-        if (!next || next.user?.id !== previous.user?.id || next.user?.username !== previous.user?.username)
-          setSession(current => current.user && current.user.id === previous.user?.id ? { checking:false, user:null,enrollments:[] } : current);
+        if ((!next || next.user?.id !== previous.user?.id || next.user?.username !== previous.user?.username) && activeUser.current?.id === previous.user?.id) {
+          activeUser.current = null;
+          setSession({ checking:false,user:null,enrollments:[] });
+        }
       }
     };
     window.addEventListener("workspace:session-expired", lock);
@@ -419,6 +423,8 @@ function App() {
         const result = await api("auth/me");
         if (!active) return;
         if (result.user) migrateLegacyLocal(result.user);
+        if (pendingSignout()) return;
+        activeUser.current = result.user;
         const ticket = rememberSession(result);
         setAuthError("");
         setSession({ checking:false, user:result.user, enrollments:result.enrollments, offlineUntil:ticket?.until || null, offline:false });
@@ -430,6 +436,7 @@ function App() {
           if (!active) return;
           const current = offlineSession(localTicket());
           if (workspace && current?.user.id === cached.user.id && current.user.username === cached.user.username && !pendingSignout()) {
+            activeUser.current = cached.user;
             setSession({ checking:false, ...cached, enrollments:workspace.enrollments });
             return;
           }
@@ -458,7 +465,8 @@ function App() {
   useEffect(() => {
     if (!session.user || !session.offlineUntil) return;
     const check = () => {
-      if (Date.now() >= session.offlineUntil && !navigator.onLine) {
+      if (Date.now() >= session.offlineUntil) {
+        activeUser.current = null;
         clearTicket();
         setSession({ checking:false,user:null,enrollments:[] });
       }
@@ -472,6 +480,7 @@ function App() {
       method:"POST", body:JSON.stringify(form),
     });
     migrateLegacyLocal(result.user);
+    activeUser.current = result.user;
     const ticket = rememberSession(result);
     setAuthError("");
     setSession({ checking:false,user:result.user,enrollments:result.enrollments,offlineUntil:ticket?.until || null,offline:false });
@@ -479,12 +488,15 @@ function App() {
   async function signOut() {
     // Lock immediately even offline. The cookie is revoked when connectivity returns.
     beginSignout(session.user);
+    activeUser.current = null;
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
     setSession({ checking:false,user:null,enrollments:[] });
     try { await finishSignout(api); } catch { /* Logout intent is durable and retried on reconnect. */ }
   }
   function revalidated(result) {
+    if (!activeUser.current || activeUser.current.id !== session.user?.id || activeUser.current.username !== session.user?.username || pendingSignout()) return false;
     if (!result.user || result.user.id !== session.user?.id || result.user.username !== session.user?.username) {
+      activeUser.current = null;
       clearTicket();
       setSession({ checking:false,user:null,enrollments:[] });
       return false;

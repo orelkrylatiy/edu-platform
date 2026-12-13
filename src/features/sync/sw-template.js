@@ -1,4 +1,4 @@
-/* global self, caches, __ASSET_LIST__ */
+/* global __ASSET_LIST__ */
 /* Generated build substitutes exact app asset paths and a content hash.
  * Never cache API responses, credentials or arbitrary fetched documents here. */
 const CACHE = "__CACHE_NAME__";
