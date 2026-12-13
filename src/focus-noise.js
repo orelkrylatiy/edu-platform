@@ -1,6 +1,7 @@
-const kinds = new Set(["off", "white", "pink", "brown", "grey"]);
+const kinds = new Set(["off", "grey", "rain", "ocean", "forest", "clock"]);
 
 export function noiseKind(value) {
+  if (["white", "pink", "brown"].includes(value)) return "grey";
   return kinds.has(value) ? value : "off";
 }
 
@@ -12,7 +13,10 @@ export function noiseLevel(value) {
 
 // Pink noise uses a parallel IIR approximation; brown uses a leaky integrator.
 // Grey starts from white and is shaped by filters in the audio graph.
-export function fillNoise(samples, kind, random = Math.random) {
+export function fillNoise(samples, kind, random = Math.random, rate = 44100) {
+  const duration = samples.length / rate;
+  let smooth = 0;
+  let previous = 0;
   let b0 = 0,
     b1 = 0,
     b2 = 0,
@@ -37,20 +41,39 @@ export function fillNoise(samples, kind, random = Math.random) {
       brown = (brown + 0.02 * white) / 1.02;
       sample = brown * 3.5;
     }
-    samples[i] = kind === "off" ? 0 : Math.max(-1, Math.min(1, sample));
+    const t = i / rate;
+    smooth += 0.045 * (white - smooth);
+    if (kind === "rain") sample = 0.55 * (white - previous) + 0.25 * smooth;
+    if (kind === "ocean") {
+      const swell = 0.2 + 0.75 * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / duration * 3));
+      sample = smooth * 3 * swell + white * 0.06;
+    }
+    if (kind === "forest") {
+      const phase = t % 3;
+      const chirp = phase > 0.6 && phase < 0.85 ? Math.sin(Math.PI * (phase - 0.6) / 0.25) * Math.sin(2 * Math.PI * (1450 * phase + 450 * phase * phase)) : 0;
+      sample = smooth * 1.4 + chirp * 0.18;
+    }
+    if (kind === "clock") {
+      const phase = t % 1;
+      sample = phase < 0.06 ? Math.exp(-phase * 95) * (0.7 * Math.sin(2 * Math.PI * 1200 * phase) + 0.3 * white) : 0;
+    }
+    previous = white;
+    const edge = Math.min(1, i / 128, (samples.length - 1 - i) / 128);
+    samples[i] = kind === "off" ? 0 : Math.max(-1, Math.min(1, sample * edge));
   }
   return samples;
 }
 
 export function createFocusNoise(kind) {
-  if (noiseKind(kind) === "off") return null;
+  kind = noiseKind(kind);
+  if (kind === "off") return null;
   let ctx;
   try {
     const Context = window.AudioContext || window.webkitAudioContext;
     if (!Context) return null;
     ctx = new Context();
-    const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
-    fillNoise(buffer.getChannelData(0), kind);
+    const buffer = ctx.createBuffer(1, ctx.sampleRate * (kind === "grey" ? 4 : 12), ctx.sampleRate);
+    fillNoise(buffer.getChannelData(0), kind, Math.random, ctx.sampleRate);
     const source = ctx.createBufferSource();
     source.buffer = buffer;
     source.loop = true;

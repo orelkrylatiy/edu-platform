@@ -81,7 +81,7 @@ test("daily streak, completed Pomodoro and timer audio", async ({ page }) => {
   await page.getByRole("checkbox", { name: "Звуки таймера" }).uncheck();
   await expect(
     page.getByRole("button", { name: "Проверить звук" }),
-  ).toBeDisabled();
+  ).toHaveCount(0);
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Pause", exact: true }),

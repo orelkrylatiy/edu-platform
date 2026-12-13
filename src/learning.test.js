@@ -153,7 +153,7 @@ test("focus noise settings reject invalid values and clamp volume", () => {
 });
 
 test("noise buffers are finite, bounded, and silent when off", () => {
-  for (const kind of ["white", "pink", "brown", "grey", "off"]) {
+  for (const kind of ["grey", "rain", "ocean", "forest", "clock", "off"]) {
     let state = 12345;
     const samples = fillNoise(new Float32Array(4096), kind, () => {
       state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
@@ -243,6 +243,38 @@ test("integrated practice follows prerequisites, skips equivalents and supports 
   assert.deepEqual(studyRoute({ lessons: [first], practice: [reserve] }), [first]);
 });
 
+test("old noise preferences migrate to the single grey option", () => {
+  for (const kind of ["white", "pink", "brown"]) assert.equal(noiseKind(kind), "grey");
+});
+
+import { collectMetrics, courseForecast } from "./features/analytics/metrics.js";
+test("statistics exclude breaks, future data and undated legacy task marks", () => {
+  const course = {id:"c", skills:[], lessons:[{id:"l",minutes:60,tasks:[{id:"a"},{id:"b"}]}]};
+  const records = {"task:a":true,"task:b":true,"task-date:a":"2026-12-13T12:00:00Z",
+    "session:one":{course:"c",date:"2026-12-13",seconds:1500},
+    "session:break":{course:"c",date:"2026-12-13",seconds:300,duration:300},
+    "session:future":{course:"c",date:"2026-12-14",seconds:1500}};
+  const m = collectMetrics(records, course, new Date(2026,11,13,12), 1);
+  assert.equal(m.seconds,1500); assert.equal(m.tasks,1);
+  assert.equal(courseForecast(course,records,new Date(2026,11,13)).eta,null);
+});
+
+test("optional practice with unfinished optional anchor cannot block required work", () => {
+  const optional = { id:"intro", tasks:[{id:"intro-task", optional:true}] };
+  const core = { id:"core", tasks:[{id:"core-task"}] };
+  const practice = { id:"lab", route_after:"intro", tasks:[{id:"lab-task", optional:true}] };
+  const course = { lessons:[optional,core], practice:[practice] };
+  assert.equal(nextStudyLesson(course, {}).id,"core");
+  assert.equal(nextStudyLesson(course, {"task:intro-task":true}).id,"lab");
+});
+
+import { preparationDate } from "./features/analytics/metrics.js";
+test("preparation scenario is conditional on observed pace and core estimate", () => {
+  const anchor = new Date(2026, 11, 13);
+  assert.equal(preparationDate({focusDays:2,minutesPerWeek:140,done:1,total:1},20,anchor),null);
+  assert.equal(preparationDate({focusDays:5,minutesPerWeek:420,done:1,total:1},7,anchor),"2026-12-20");
+  assert.equal(preparationDate({focusDays:5,minutesPerWeek:420,done:1,total:2,eta:"2026-12-20",estimate:7},7,anchor),"2026-12-27");
+});
 
 test("practice after an optional review does not delay the core route", () => {
   const review = { id: "review", tasks: [{ id: "r", optional: true }] };

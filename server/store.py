@@ -12,6 +12,7 @@ import sqlite3
 import threading
 import time
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 
 from argon2 import PasswordHasher
@@ -54,6 +55,11 @@ class Store:
                         user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
                         kind TEXT NOT NULL, id TEXT NOT NULL, value TEXT NOT NULL,
                         PRIMARY KEY(user_id,kind,id)
+                    );
+                    CREATE TABLE IF NOT EXISTS task_dates (
+                        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                        task_id TEXT NOT NULL, completed_at TEXT NOT NULL,
+                        PRIMARY KEY(user_id,task_id)
                     );
                     CREATE TABLE IF NOT EXISTS sessions (
                         token_hash TEXT PRIMARY KEY,
@@ -248,7 +254,15 @@ class Store:
                     "SELECT kind,id,value FROM user_records WHERE user_id=?",
                     (user_id,),
                 ).fetchall()
-        return [{"kind": kind, "id": key, "value": json.loads(value)} for kind, key, value in rows]
+            dates = dict(db.execute(
+                "SELECT task_id,completed_at FROM task_dates WHERE user_id=?", (user_id,)
+            ).fetchall()) if user_id is not None else {}
+        return [
+            {"kind": kind, "id": key, "value": json.loads(value), **(
+                {"completed_at": dates[key]} if kind == "task" and key in dates else {}
+            )}
+            for kind, key, value in rows
+        ]
 
     def put(self, kind: str, key: str, value, user_id: int | None = None):
         with self.connect() as db:
@@ -263,11 +277,32 @@ class Store:
                     (kind, key, serialized),
                 )
             else:
+                completed_at = None
+                if kind == "task":
+                    db.execute("BEGIN IMMEDIATE")
+                    previous = db.execute(
+                        "SELECT value FROM user_records WHERE user_id=? AND kind='task' AND id=?",
+                        (user_id, key),
+                    ).fetchone()
+                    if value is True and (not previous or json.loads(previous[0]) is not True):
+                        db.execute(
+                            "INSERT INTO task_dates VALUES(?,?,?) ON CONFLICT(user_id,task_id) "
+                            "DO UPDATE SET completed_at=excluded.completed_at",
+                            (user_id, key, datetime.now(timezone.utc).isoformat()),
+                        )
+                    elif value is False:
+                        db.execute("DELETE FROM task_dates WHERE user_id=? AND task_id=?", (user_id, key))
+                    row = db.execute(
+                        "SELECT completed_at FROM task_dates WHERE user_id=? AND task_id=?",
+                        (user_id, key),
+                    ).fetchone()
+                    completed_at = row[0] if row else None
                 db.execute(
                     "INSERT INTO user_records VALUES(?,?,?,?) ON CONFLICT(user_id,kind,id) "
                     "DO UPDATE SET value=excluded.value",
                     (user_id, kind, key, serialized),
                 )
+                return completed_at
 
     def get(self, kind: str, key: str, default=None, user_id: int | None = None):
         with self.connect() as db:
@@ -289,6 +324,7 @@ class Store:
         """Return False once a key exceeds the allowed number of requests."""
         now = int(time.time())
         with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
             row = db.execute(
                 "SELECT attempts,window_start FROM auth_throttle WHERE key=?", (key,)
             ).fetchone()
@@ -308,11 +344,15 @@ class Store:
         with self.connect() as db:
             db.execute("DELETE FROM auth_throttle WHERE key=?", (key,))
 
-    def charge_ai(self, user_id: int, daily_limit: int) -> bool:
-        if daily_limit <= 0:
+    def charge_ai(self, user_id: int, daily_limit: int, global_limit: int = 200) -> bool:
+        if daily_limit <= 0 or global_limit <= 0:
             return False
         today = time.strftime("%Y-%m-%d", time.gmtime())
         with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            total = db.execute("SELECT COALESCE(SUM(requests),0) FROM ai_usage WHERE day=?", (today,)).fetchone()[0]
+            if total >= global_limit:
+                return False
             db.execute(
                 "INSERT OR IGNORE INTO ai_usage(user_id,day,requests) VALUES(?,?,0)",
                 (user_id, today),

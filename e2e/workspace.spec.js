@@ -224,8 +224,8 @@ test("focus noise controls persist independently of timer alerts", async ({
   );
   expect((await page.request.get("/favicon.svg")).ok()).toBe(true);
   await page.getByRole("button", { name: "Фокус", exact: true }).click();
-  const noise = page.getByLabel("Фоновый шум");
-  const volume = page.getByLabel("Громкость шума");
+  const noise = page.getByLabel("Фоновые звуки");
+  const volume = page.getByLabel("Громкость фона");
   await expect(noise).toHaveValue("off");
   await expect(volume).toBeDisabled();
   await noise.selectOption("grey");
