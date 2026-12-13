@@ -616,7 +616,13 @@ function Workspace({ user, initialEnrollments, onLogout }) {
       onChange: setRecords, onStatus: setSyncStatus,
     });
     syncRef.current = controller;
-    const refresh = () => { if (document.visibilityState !== "hidden") void controller.sync().catch(() => {}); };
+    const refresh = () => {
+      if (document.visibilityState === "hidden") return;
+      void controller.sync().catch(() => {});
+      if (navigator.onLine) void accountApi("enrollments").then(result => {
+        if (alive) setEnrollments(result);
+      }).catch(() => {});
+    };
     const offline = () => setSyncStatus(old => ({ ...old, state: "offline" }));
     const interval = setInterval(refresh, 20000);
     window.addEventListener("online", refresh);
@@ -920,8 +926,10 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     const operation = previous.then(async () => {
       try {
         const ok = await syncRef.current.save(kind, id, value, baseValue);
-        if (ok && ["note", "answer", "skill_note"].includes(kind) && stored("draft:" + key, null) === value)
+        if (ok && ["note", "answer", "skill_note"].includes(kind) && stored("draft:" + key, null) === value) {
           localStorage.removeItem(accountPrefix + "draft:" + key);
+          localStorage.removeItem(accountPrefix + "draft-base:" + key);
+        }
         return ok;
       } catch (e) {
         setError(e.message);
@@ -2502,8 +2510,9 @@ function PageTitle({ eyebrow, title }) {
 }
 function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
   const draftStorageKey = namespace + "draft:" + draftKey;
+  const draftBaseKey = namespace + "draft-base:" + draftKey;
   const [value, setValue] = useState(() => readLocal(draftStorageKey, initial));
-  const [saved, setSaved] = useState(initial);
+  const [saved, setSaved] = useState(() => readLocal(draftStorageKey, null) !== null ? readLocal(draftBaseKey, initial) : initial);
   const [pending, setPending] = useState(false);
   const inFlight = useRef(false);
   const [preview, setPreview] = useState(false);
@@ -2529,6 +2538,7 @@ function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
   useEffect(() => {
     if (value === saved || pending) return;
     localStorage.setItem(draftStorageKey, JSON.stringify(value));
+    localStorage.setItem(draftBaseKey, JSON.stringify(saved));
     const id = setTimeout(() => {
       void persist(value);
     }, 1200);
@@ -2558,6 +2568,7 @@ function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
           onChange={(e) => {
             const next = e.target.value;
             localStorage.setItem(draftStorageKey, JSON.stringify(next));
+            localStorage.setItem(draftBaseKey, JSON.stringify(saved));
             setValue(next);
           }}
           rows={4}

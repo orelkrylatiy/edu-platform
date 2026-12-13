@@ -9,7 +9,7 @@
     "lint": "eslint src vite.config.js",
     "format": "prettier --write src vite.config.js index.html playwright.config.js e2e",
     "format:check": "prettier --check src vite.config.js index.html playwright.config.js e2e",
-    "test": "node --test src/learning.test.js",
+    "test": "node --test src/learning.test.js src/features/sync/state-sync.test.js",
     "e2e": "playwright test"
   },
   "dependencies": {

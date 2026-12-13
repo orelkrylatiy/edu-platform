@@ -44,8 +44,10 @@ export function stageChange(snapshot, change, baseValue) {
 export function acknowledge(snapshot, change, response) {
   const key = recordKey(change.kind, change.id);
   const revision = response.revision ?? change.baseRevision + 1;
-  snapshot.rows[key] = { kind: change.kind, id: change.id, value: change.value, revision,
-    ...(response.completed_at ? { completed_at: response.completed_at } : {}) };
+  if ((snapshot.rows[key]?.revision ?? 0) <= revision) {
+    snapshot.rows[key] = { kind: change.kind, id: change.id, value: change.value, revision,
+      ...(response.completed_at ? { completed_at: response.completed_at } : {}) };
+  }
   const latest = snapshot.pending[key];
   if (latest?.mutation === change.mutation) {
     delete snapshot.pending[key];
@@ -126,7 +128,7 @@ export function createStateSync({ account, api, onChange, onStatus }) {
             }, "syncing");
             continue;
           }
-          if ([400, 413, 422].includes(error.status)) {
+          if ([400, 403, 404, 413, 422].includes(error.status)) {
             await update(current => {
               if (current.pending[key]?.mutation === change.mutation) current.conflicts[key] = { type: "rejected", message: error.message };
             }, "syncing");
@@ -156,13 +158,15 @@ export function createStateSync({ account, api, onChange, onStatus }) {
       durable = false;
       storage.close();
     }
+    let connected = navigator.onLine;
     try { await sync(true); }
     catch (error) {
+      connected = false;
       if (!(await read()).initialized || error.status === 401) throw error;
     }
     const snapshot = await read();
     if (!snapshot.initialized) throw new Error("Unable to load account state");
-    publish(snapshot, navigator.onLine ? "idle" : "offline");
+    publish(snapshot, connected ? "idle" : "offline");
   }
   async function save(kind, id, value, baseValue) {
     if (stopped) return false;

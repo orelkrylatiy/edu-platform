@@ -50,3 +50,26 @@ def test_sync_api_conflict_and_account_guard(tmp_path, monkeypatch):
     assert client.put(url, headers=wrong, json={"value": True}).status_code == 401
     assert client.post("/api/auth/logout", headers=wrong).status_code == 401
     assert client.get("/api/state", headers=headers).status_code == 200
+
+
+def test_concurrent_compare_and_set_has_one_winner(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
+    store = Store(tmp_path / "concurrent.sqlite")
+    owner = store.owner()["id"]
+    store.put("note", "shared", "initial", user_id=owner)
+    barrier = Barrier(2)
+
+    def update(value):
+        barrier.wait()
+        try:
+            return store.put("note", "shared", value, user_id=owner, expected_revision=1, include_revision=True)["revision"]
+        except RevisionConflict:
+            return "conflict"
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(update, ["device A", "device B"]))
+    assert results.count(2) == 1
+    assert results.count("conflict") == 1
