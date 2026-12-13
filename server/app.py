@@ -17,7 +17,7 @@ from starlette.responses import JSONResponse
 
 from .ai import configured, generate
 from .content import ROOT, load_courses
-from .store import Store
+from .store import Store, RevisionConflict
 
 app = FastAPI(title="Learning Workspace", docs_url=None, redoc_url=None, openapi_url=None)
 security = HTTPBasic(auto_error=False)
@@ -56,9 +56,16 @@ def optional_user(request: Request, credentials: HTTPBasicCredentials | None = D
     return None
 
 
-def auth(user: dict | None = Depends(optional_user)):
+def verify_account(request: Request, user: dict | None):
+    expected = request.headers.get("X-Workspace-Account")
+    if expected is not None and (user is None or expected != str(user["id"])):
+        raise HTTPException(401, "Account changed; sign in again")
+
+
+def auth(request: Request, user: dict | None = Depends(optional_user)):
     if user is None:
         raise HTTPException(401, "Authentication required", headers={"WWW-Authenticate": "Basic"})
+    verify_account(request, user)
     ensure_default_enrollment(user)
     return user
 
@@ -94,9 +101,12 @@ def ensure_default_enrollment(user: dict):
             store.enroll(user["id"], default["id"])
 
 
-def auth_payload(user: dict):
+def auth_payload(user: dict, token: str | None = None):
     ensure_default_enrollment(user)
-    return {"user": user_view(user), "enrollments": store.enrollments(user["id"])}
+    return {
+        "user": user_view(user), "enrollments": store.enrollments(user["id"]),
+        "offline_until": store.offline_until(token, user["id"]),
+    }
 
 
 class Credentials(BaseModel):
@@ -127,14 +137,15 @@ def auth_config():
 def me(request: Request, response: Response, user: dict | None = Depends(optional_user)):
     # One-time upgrade for a browser which still sends the old HTTP Basic header.
     # Afterwards the owner receives the same restart-safe cookie as new accounts.
+    token = request.cookies.get(COOKIE)
     if (
         user
-        and not request.cookies.get(COOKIE)
+        and not token
         and request.headers.get("authorization", "").lower().startswith("basic ")
     ):
         token, lifetime = store.new_session(user["id"], True)
         set_session_cookie(response, token, lifetime, True)
-    return auth_payload(user) if user else {"user": None, "enrollments": []}
+    return auth_payload(user, token) if user else {"user": None, "enrollments": [], "offline_until": None}
 
 
 @app.post("/api/auth/login")
@@ -148,7 +159,7 @@ def login(credentials: Credentials, response: Response, request: Request):
     store.clear_throttle(key)
     token, lifetime = store.new_session(user["id"], credentials.remember)
     set_session_cookie(response, token, lifetime, credentials.remember)
-    return auth_payload(user)
+    return auth_payload(user, token)
 
 
 @app.post("/api/auth/register", status_code=201)
@@ -173,11 +184,12 @@ def register(details: Registration, response: Response, request: Request):
         raise HTTPException(503, "Platform owner account is not configured") from None
     token, lifetime = store.new_session(user["id"], details.remember)
     set_session_cookie(response, token, lifetime, details.remember)
-    return auth_payload(user)
+    return auth_payload(user, token)
 
 
 @app.post("/api/auth/logout")
-def logout(request: Request, response: Response):
+def logout(request: Request, response: Response, user: dict | None = Depends(optional_user)):
+    verify_account(request, user)
     store.revoke_session(request.cookies.get(COOKIE))
     response.delete_cookie(
         COOKIE, path="/", samesite="lax", secure=os.getenv("WORKSPACE_COOKIE_SECURE", "1") == "1"
@@ -287,6 +299,7 @@ def providers():
 
 class Record(BaseModel):
     value: StrictStr | StrictBool | StrictInt | dict | list | None
+    expected_revision: StrictInt | None = Field(default=None, ge=0)
 
 
 @app.put("/api/state/{kind}/{key}", dependencies=[Depends(auth)])
@@ -317,8 +330,12 @@ def save(kind: str, key: str, record: Record, user: dict = Depends(auth)):
             date.fromisoformat(value["date"])
         except ValueError:
             raise HTTPException(422, "Invalid session date") from None
-    completed_at = store.put(kind, key, value, user_id=user["id"])
-    return {"saved": True, **({"completed_at": completed_at} if completed_at else {})}
+    try:
+        result = store.put(kind, key, value, user_id=user["id"],
+                           expected_revision=record.expected_revision, include_revision=True)
+    except RevisionConflict as exc:
+        raise HTTPException(409, {"code": "revision_conflict", "record": exc.record}) from None
+    return {"saved": True, **result}
 
 
 class ChatRequest(BaseModel):

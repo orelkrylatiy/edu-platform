@@ -416,8 +416,8 @@ export function Landing({ catalog, config, onAuth, loading = false }) {
                   onChange={(e) => setRemember(e.target.checked)}
                 />
                 {t(
-                  "Keep me signed in for 30 days",
-                  "Оставаться в системе 30 дней",
+                  "Keep me signed in for 30 days (offline access on this device)",
+                  "Оставаться в системе 30 дней (офлайн-доступ на этом устройстве)",
                 )}
               </label>
               {error && (

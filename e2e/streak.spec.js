@@ -19,7 +19,9 @@ test("daily streak, completed Pomodoro and timer audio", async ({ page }) => {
   let saved;
   await page.route("**/api/state/session/*", async (route) => {
     saved = route.request().postDataJSON().value;
-    await route.fulfill({ json: { saved: true } });
+    const id = decodeURIComponent(new URL(route.request().url()).pathname.split("/").at(-1));
+    history.push({ kind: "session", id, value: saved, revision: 1 });
+    await route.fulfill({ json: { saved: true, revision: 1 } });
   });
   await page.addInitScript(() => {
     window.testTones = [];

@@ -42,6 +42,10 @@ import {
 } from "./learning.js";
 import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
 import "./style.css";
+import { createStateSync } from "./features/sync/state-sync.js";
+import { offlineSession, localTicket, rememberSession, clearTicket, beginSignout, finishSignout, pendingSignout, isUnavailable, cachedWorkspace, cacheWorkspace, registerOfflineShell, OFFLINE_KEY, SIGNOUT_KEY } from "./features/sync/offline.js";
+import { SyncStatus } from "./features/sync/SyncStatus.jsx";
+import "./sync.css";
 import "./analytics.css";
 import { FocusPage } from "./features/focus/FocusPage.jsx";
 import { Calendar } from "./components/Calendar.jsx";
@@ -237,6 +241,7 @@ const readLocal = (key, fallback) => {
 async function api(path, options = {}) {
   const response = await fetch(import.meta.env.BASE_URL + "api/" + path, {
     credentials: "same-origin",
+    ...(!options.method || path === "auth/logout" ? { signal: AbortSignal.timeout(12000) } : {}),
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -251,9 +256,10 @@ async function api(path, options = {}) {
       !["auth/login", "auth/register"].includes(path)
     )
       window.dispatchEvent(new Event("workspace:session-expired"));
-    throw new Error(
-      typeof body.detail === "string" ? body.detail : "HTTP " + response.status,
-    );
+    const error = new Error(typeof body.detail === "string" ? body.detail : "HTTP " + response.status);
+    error.status = response.status;
+    error.detail = body.detail;
+    throw error;
   }
   return response.json();
 }
@@ -390,56 +396,115 @@ function App() {
     invite_required: false,
   });
   const [authError, setAuthError] = useState("");
+  const activeUser = useRef(null);
   useEffect(() => {
     let active = true;
-    Promise.allSettled([
-      api("auth/me"),
-      api("catalog"),
-      api("auth/config"),
-    ]).then(([account, list, settings]) => {
+    const lock = () => {
+      activeUser.current = null;
+      clearTicket();
+      if (active) setSession({ checking: false, user: null, enrollments: [] });
+    };
+    const storageChanged = event => {
+      if (event.key === SIGNOUT_KEY && event.newValue) lock();
+      if (event.key === OFFLINE_KEY && event.oldValue) {
+        const previous = JSON.parse(event.oldValue);
+        const next = event.newValue ? JSON.parse(event.newValue) : null;
+        if ((!next || next.user?.id !== previous.user?.id || next.user?.username !== previous.user?.username) && activeUser.current?.id === previous.user?.id) {
+          activeUser.current = null;
+          setSession({ checking:false,user:null,enrollments:[] });
+        }
+      }
+    };
+    window.addEventListener("workspace:session-expired", lock);
+    window.addEventListener("storage", storageChanged);
+    const bootstrap = async () => {
+      try {
+        if (pendingSignout()) await finishSignout(api);
+        const result = await api("auth/me");
+        if (!active) return;
+        if (result.user) migrateLegacyLocal(result.user);
+        if (pendingSignout()) return;
+        activeUser.current = result.user;
+        const ticket = rememberSession(result);
+        setAuthError("");
+        setSession({ checking:false, user:result.user, enrollments:result.enrollments, offlineUntil:ticket?.until || null, offline:false });
+      } catch (error) {
+        if (!active) return;
+        const cached = !pendingSignout() && isUnavailable(error) ? offlineSession(localTicket()) : null;
+        if (cached) {
+          const workspace = await cachedWorkspace(cached.user).catch(() => null);
+          if (!active) return;
+          const current = offlineSession(localTicket());
+          if (workspace && current?.user.id === cached.user.id && current.user.username === cached.user.username && !pendingSignout()) {
+            activeUser.current = cached.user;
+            setSession({ checking:false, ...cached, enrollments:workspace.enrollments });
+            return;
+          }
+        }
+        if (!active) return;
+        setAuthError(error.message || "Connection failed");
+        setSession({ checking:false,user:null,enrollments:[] });
+      }
+    };
+    void bootstrap();
+    Promise.allSettled([api("catalog"), api("auth/config")]).then(([list, settings]) => {
       if (!active) return;
-      if (account.status === "fulfilled" && account.value.user)
-        migrateLegacyLocal(account.value.user);
       if (list.status === "fulfilled") setCatalog(list.value);
       if (settings.status === "fulfilled") setConfig(settings.value);
-      if (account.status === "rejected")
-        setAuthError(account.reason?.message || "Connection failed");
-      setSession({
-        checking: false,
-        user: account.status === "fulfilled" ? account.value.user : null,
-        enrollments:
-          account.status === "fulfilled" ? account.value.enrollments : [],
-      });
     });
-    const expired = () =>
-      setSession({ checking: false, user: null, enrollments: [] });
-    window.addEventListener("workspace:session-expired", expired);
+    const retryLogout = () => { if (pendingSignout()) void finishSignout(api).catch(() => {}); };
+    window.addEventListener("online", retryLogout);
     return () => {
       active = false;
-      window.removeEventListener("workspace:session-expired", expired);
+      window.removeEventListener("workspace:session-expired", lock);
+      window.removeEventListener("storage", storageChanged);
+      window.removeEventListener("online", retryLogout);
     };
   }, []);
+  // Expired offline access cannot be extended by a local reload.
+  useEffect(() => {
+    if (!session.user || !session.offlineUntil) return;
+    const check = () => {
+      if (Date.now() >= session.offlineUntil) {
+        activeUser.current = null;
+        clearTicket();
+        setSession({ checking:false,user:null,enrollments:[] });
+      }
+    };
+    const interval = setInterval(check, 1000);
+    return () => clearInterval(interval);
+  }, [session.user, session.offlineUntil]);
   async function signIn(mode, form) {
-    const result = await api(
-      "auth/" + (mode === "register" ? "register" : "login"),
-      { method: "POST", body: JSON.stringify(form) },
-    );
-    migrateLegacyLocal(result.user);
-    setAuthError("");
-    setSession({
-      checking: false,
-      user: result.user,
-      enrollments: result.enrollments,
+    if (pendingSignout()) await finishSignout(api);
+    const result = await api("auth/" + (mode === "register" ? "register" : "login"), {
+      method:"POST", body:JSON.stringify(form),
     });
+    migrateLegacyLocal(result.user);
+    activeUser.current = result.user;
+    const ticket = rememberSession(result);
+    setAuthError("");
+    setSession({ checking:false,user:result.user,enrollments:result.enrollments,offlineUntil:ticket?.until || null,offline:false });
   }
   async function signOut() {
-    await api("auth/logout", { method: "POST" });
-    window.history.replaceState(
-      null,
-      "",
-      window.location.pathname + window.location.search,
-    );
-    setSession({ checking: false, user: null, enrollments: [] });
+    // Lock immediately even offline. The cookie is revoked when connectivity returns.
+    beginSignout(session.user);
+    activeUser.current = null;
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setSession({ checking:false,user:null,enrollments:[] });
+    try { await finishSignout(api); } catch { /* Logout intent is durable and retried on reconnect. */ }
+  }
+  function revalidated(result) {
+    if (!activeUser.current || activeUser.current.id !== session.user?.id || activeUser.current.username !== session.user?.username || pendingSignout()) return false;
+    if (!result.user || result.user.id !== session.user?.id || result.user.username !== session.user?.username) {
+      activeUser.current = null;
+      clearTicket();
+      setSession({ checking:false,user:null,enrollments:[] });
+      return false;
+    }
+    if (pendingSignout()) return false;
+    const ticket = rememberSession(result);
+    setSession(current => current.user?.id === result.user.id ? { ...current, offline:false,offlineUntil:ticket?.until || null } : current);
+    return true;
   }
   if (session.checking)
     return (
@@ -470,17 +535,41 @@ function App() {
       key={session.user.id}
       user={session.user}
       initialEnrollments={session.enrollments}
+      offline={session.offline}
+      offlineUntil={session.offlineUntil}
+      onRevalidated={revalidated}
       onLogout={signOut}
     />
   );
 }
 
-function Workspace({ user, initialEnrollments, onLogout }) {
+function Workspace({ user, initialEnrollments, offline: initialOffline, offlineUntil, onRevalidated, onLogout }) {
   const accountPrefix = "account:" + user.id + ":";
   const stored = (key, fallback) => readLocal(accountPrefix + key, fallback);
   const [enrollments, setEnrollments] = useState(initialEnrollments);
   const [courses, setCourses] = useState([]);
+  const offlineRef = useRef(Boolean(initialOffline));
+  const revalidatedRef = useRef(onRevalidated);
+  revalidatedRef.current = onRevalidated;
+  const coursesRef = useRef([]);
+  const leaseRef = useRef(offlineUntil);
+  leaseRef.current = offlineUntil;
   const [records, setRecords] = useState({});
+  const syncRef = useRef(null);
+  const [syncStatus, setSyncStatus] = useState({ state: "syncing", durable: true, pending: 0, conflicts: [] });
+  const accountApi = async (path, options = {}) => {
+    if (pendingSignout()) throw new Error("Signed out locally");
+    if (offlineRef.current && path !== "auth/me") {
+      const result = await api("auth/me", { signal:options.signal || AbortSignal.timeout(10000) });
+      if (!revalidatedRef.current(result)) {
+        const error = new Error("Account changed; sign in again");
+        error.status = 401;
+        throw error;
+      }
+      offlineRef.current = false;
+    }
+    return api(path, { ...options, headers: { ...options.headers, "X-Workspace-Account": String(user.id) } });
+  };
   const [pendingTasks, setPendingTasks] = useState({});
   const writes = useRef(new Map());
   const [providers, setProviders] = useState({});
@@ -603,16 +692,89 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   }, [page, docId, docAnchor]);
 
   useEffect(() => {
-    Promise.all([api("content"), api("state"), api("providers")])
-      .then(([c, rows, p]) => {
+    let alive = true;
+    let refreshing = false;
+    const controller = createStateSync({
+      account: accountPrefix + user.username, api: accountApi,
+      onChange: setRecords, onStatus: setSyncStatus,
+    });
+    syncRef.current = controller;
+    const cache = async (c, e) => {
+      if (leaseRef.current || localTicket()?.user?.id === user.id) await cacheWorkspace(user, c, e).catch(() => {});
+    };
+    const refresh = async () => {
+      if (!alive || refreshing || document.visibilityState === "hidden" || !navigator.onLine) return;
+      refreshing = true;
+      try {
+        const result = await accountApi("auth/me");
+        if (!alive || !revalidatedRef.current(result)) return;
+        offlineRef.current = false;
+        const [c, p] = await Promise.all([accountApi("content"),accountApi("providers"),controller.sync()]);
+        if (!alive) return;
+        coursesRef.current = c;
         setCourses(c);
-        setRecords(
-          Object.fromEntries(rows.flatMap((r) => [[r.kind + ":" + r.id, r.value], ...(r.completed_at ? [["task-date:" + r.id, r.completed_at]] : [])])),
-        );
         setProviders(p);
-        setReady(true);
-      })
-      .catch((e) => setError(e.message));
+        setEnrollments(result.enrollments);
+        await cache(c, result.enrollments);
+      } catch { /* Keep the last complete local workspace and queued edits. */ }
+      finally { refreshing = false; }
+    };
+    const trigger = () => void refresh();
+    const offline = () => { offlineRef.current = true; setSyncStatus(old => ({ ...old,state:"offline" })); };
+    const interval = setInterval(trigger, 20000);
+    window.addEventListener("online", trigger);
+    window.addEventListener("focus", trigger);
+    window.addEventListener("offline", offline);
+    document.addEventListener("visibilitychange", trigger);
+    const load = async () => {
+      try {
+        if (initialOffline) {
+          const cached = await cachedWorkspace(user);
+          if (!cached) throw new Error("Offline course cache unavailable");
+          await controller.init({ localOnly:true });
+          if (!alive) return;
+          coursesRef.current = cached.courses;
+          setCourses(cached.courses);
+          setEnrollments(cached.enrollments);
+          setProviders({});
+          setReady(true);
+          return;
+        }
+        const [c, , p] = await Promise.all([accountApi("content"),controller.init(),accountApi("providers")]);
+        if (!alive) return;
+        coursesRef.current = c;
+        setCourses(c);
+        setProviders(p);
+        await cache(c, initialEnrollments);
+        if (alive) setReady(true);
+      } catch (error) {
+        if (!alive) return;
+        if (isUnavailable(error) && offlineSession(localTicket())?.user.id === user.id) {
+          const cached = await cachedWorkspace(user).catch(() => null);
+          if (cached && alive) {
+            offlineRef.current = true;
+            await controller.init({ localOnly:true });
+            if (!alive) return;
+            coursesRef.current = cached.courses;
+            setCourses(cached.courses);
+            setEnrollments(cached.enrollments);
+            setReady(true);
+            return;
+          }
+        }
+        if (alive) setError(error.message);
+      }
+    };
+    void load().catch(error => { if (alive) setError(error.message); });
+    return () => {
+      alive = false;
+      clearInterval(interval);
+      window.removeEventListener("online",trigger);
+      window.removeEventListener("focus",trigger);
+      window.removeEventListener("offline",offline);
+      document.removeEventListener("visibilitychange",trigger);
+      controller.close();
+    };
   }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -887,28 +1049,17 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   const setDraft = (value) =>
     setDrafts((old) => ({ ...old, [chatKey]: value }));
 
-  async function save(kind, id, value) {
+  async function save(kind, id, value, baseValue) {
     const key = kind + ":" + id;
     const previous = writes.current.get(key) || Promise.resolve();
     const operation = previous.then(async () => {
       try {
-        const saved = await api("state/" + kind + "/" + encodeURIComponent(id), {
-          method: "PUT",
-          body: JSON.stringify({ value }),
-        });
-        setRecords((old) => {
-          const next = { ...old, [key]: value };
-          if (kind === "task") {
-            if (saved.completed_at) next["task-date:" + id] = saved.completed_at;
-            else delete next["task-date:" + id];
-          }
-          return next;
-        });
-        if (kind === "note" || kind === "answer" || kind === "skill_note") {
-          if (stored("draft:" + key, null) === value)
-            localStorage.removeItem(accountPrefix + "draft:" + key);
+        const ok = await syncRef.current.save(kind, id, value, baseValue);
+        if (ok && ["note", "answer", "skill_note"].includes(kind) && stored("draft:" + key, null) === value) {
+          localStorage.removeItem(accountPrefix + "draft:" + key);
+          localStorage.removeItem(accountPrefix + "draft-base:" + key);
         }
-        return true;
+        return ok;
       } catch (e) {
         setError(e.message);
         return false;
@@ -1003,10 +1154,11 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   }
   async function enrollCourse(c) {
     try {
-      const result = await api("enrollments/" + encodeURIComponent(c.id), {
+      const result = await accountApi("enrollments/" + encodeURIComponent(c.id), {
         method: "POST",
       });
       setEnrollments(result.enrollments);
+      if (localTicket()?.user.id === user.id) await cacheWorkspace(user, coursesRef.current, result.enrollments).catch(() => {});
       setCourseId(c.id);
       setLessonId(c.lessons[0].id);
       setPage("home");
@@ -1058,7 +1210,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     setBusyKey(key);
     setDraft("");
     try {
-      const result = await api("chat", {
+      const result = await accountApi("chat", {
         method: "POST",
         body: JSON.stringify({
           course_id: course.id,
@@ -1072,7 +1224,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
           language,
         }),
       });
-      setRecords((old) => ({ ...old, ["chat:" + key]: result.messages }));
+      await syncRef.current.remember("chat", key, result.messages);
     } catch (e) {
       setError(e.message);
       setDrafts((old) => ({ ...old, [key]: old[key] || text }));
@@ -1208,6 +1360,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
             </button>
           </div>
         </header>
+        <SyncStatus status={syncStatus} t={t} retry={() => void syncRef.current?.sync().catch(() => {})} resolve={(key, local) => void syncRef.current?.resolve(key, local).catch(e => setError(e.message))} />
         {error && (
           <div className="error" role="alert">
             {error}
@@ -1393,7 +1546,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
             ) : (
               <>
                 {page === "home" && course && (
-                  <OverviewPage {...{ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, provider, api, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }} onAnalysis={(result) => setRecords((old) => ({...old, ["insight:" + course.id]: result}))} />
+                  <OverviewPage {...{ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, provider, api: accountApi, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }} onAnalysis={(result) => void syncRef.current.remember("insight", course.id, result).catch(e => setError(e.message))} />
                 )}
                 {page === "statistics" && <StatisticsPage key={course?.id} course={course} records={records} courses={enrolledCourses} language={language} day={localDay} />}
                 {page === "courses" && (
@@ -1568,7 +1721,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                               "My answer / artifact",
                             )}
                             initial={records["answer:" + task.id] || ""}
-                            onSave={(value) => save("answer", task.id, value)}
+                            onSave={(value, baseValue) => save("answer", task.id, value, baseValue)}
                             t={t}
                             namespace={accountPrefix}
                           />
@@ -1585,7 +1738,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                           "Thoughts, takeaways, questions",
                         )}
                         initial={records["note:" + lesson.id] || ""}
-                        onSave={(value) => save("note", lesson.id, value)}
+                        onSave={(value, baseValue) => save("note", lesson.id, value, baseValue)}
                         t={t}
                         namespace={accountPrefix}
                       />
@@ -1848,7 +2001,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                         draftKey={"note:" + course.id}
                         label={t("Общие заметки", "General notes")}
                         initial={records["note:" + course.id] || ""}
-                        onSave={(value) => save("note", course.id, value)}
+                        onSave={(value, baseValue) => save("note", course.id, value, baseValue)}
                         t={t}
                         namespace={accountPrefix}
                       />
@@ -2051,8 +2204,8 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                                 records["skill_note:" + c.id + ":" + skill] ||
                                 ""
                               }
-                              onSave={(value) =>
-                                save("skill_note", c.id + ":" + skill, value)
+                              onSave={(value, baseValue) =>
+                                save("skill_note", c.id + ":" + skill, value, baseValue)
                               }
                               t={t}
                               namespace={accountPrefix}
@@ -2487,8 +2640,9 @@ function PageTitle({ eyebrow, title }) {
 }
 function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
   const draftStorageKey = namespace + "draft:" + draftKey;
+  const draftBaseKey = namespace + "draft-base:" + draftKey;
   const [value, setValue] = useState(() => readLocal(draftStorageKey, initial));
-  const [saved, setSaved] = useState(initial);
+  const [saved, setSaved] = useState(() => readLocal(draftStorageKey, null) !== null ? readLocal(draftBaseKey, initial) : initial);
   const [pending, setPending] = useState(false);
   const inFlight = useRef(false);
   const [preview, setPreview] = useState(false);
@@ -2499,15 +2653,22 @@ function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
     inFlight.current = true;
     setPending(true);
     try {
-      if (await saveRef.current(snapshot)) setSaved(snapshot);
+      if (await saveRef.current(snapshot, saved)) setSaved(snapshot);
     } finally {
       inFlight.current = false;
       setPending(false);
     }
   }
   useEffect(() => {
+    if (!pending && value === saved && initial !== saved) {
+      setSaved(initial);
+      setValue(initial);
+    }
+  }, [initial, pending, value, saved]);
+  useEffect(() => {
     if (value === saved || pending) return;
     localStorage.setItem(draftStorageKey, JSON.stringify(value));
+    localStorage.setItem(draftBaseKey, JSON.stringify(saved));
     const id = setTimeout(() => {
       void persist(value);
     }, 1200);
@@ -2537,6 +2698,7 @@ function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
           onChange={(e) => {
             const next = e.target.value;
             localStorage.setItem(draftStorageKey, JSON.stringify(next));
+            localStorage.setItem(draftBaseKey, JSON.stringify(saved));
             setValue(next);
           }}
           rows={4}
@@ -2563,4 +2725,5 @@ function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
     </div>
   );
 }
+registerOfflineShell();
 createRoot(document.getElementById("root")).render(<App />);
