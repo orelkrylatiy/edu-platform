@@ -73,3 +73,26 @@ def test_concurrent_compare_and_set_has_one_winner(tmp_path, monkeypatch):
         results = list(pool.map(update, ["device A", "device B"]))
     assert results.count(2) == 1
     assert results.count("conflict") == 1
+
+
+def test_offline_access_is_bounded_and_only_for_remembered_session(tmp_path, monkeypatch):
+    import time
+
+    monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
+    monkeypatch.setenv("WORKSPACE_USER", "learner")
+    monkeypatch.setenv("WORKSPACE_COOKIE_SECURE", "0")
+    monkeypatch.setattr(module, "store", Store(tmp_path / "offline.sqlite"))
+    client = TestClient(module.app)
+    headers = {"X-Workspace": "1"}
+    for remember in (False, True):
+        reply = client.post("/api/auth/login", headers=headers, json={"username": "learner", "password": "test-password", "remember": remember})
+        assert reply.status_code == 200
+        until = reply.json()["offline_until"]
+        if remember:
+            assert int(time.time()) < until <= int(time.time()) + 7 * 86400
+            assert client.get("/api/auth/me").json()["offline_until"] == until
+        else:
+            assert until is None
+            assert client.get("/api/auth/me").json()["offline_until"] is None
+    assert client.post("/api/auth/logout", headers=headers).status_code == 200
+    assert client.get("/api/auth/me").json()["offline_until"] is None

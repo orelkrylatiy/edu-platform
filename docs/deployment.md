@@ -48,3 +48,5 @@ Do not run Docker and systemd on port 8000 simultaneously. OpenCode is optional:
 Account recovery is performed by an administrator using a maintenance procedure; **there is no public password-reset-by-email workflow**. Do not enable public registration without an abuse-management and email-verification plan. No multi-user roles beyond owner/member, no subscription billing, and no real-time push sync between multiple tabs are provided. Study data and course content update on reload or requests.
 
 Always test the first deployment against a staging domain before publishing. A green CI run is not proof that the target VPS domain, TLS, DNS or live AI keys are configured.
+
+Offline reopening requires HTTPS (or localhost), a successful remembered sign-in, a complete initial load and successful service-worker installation. No API responses are stored in Cache Storage. Test offline reload on the deployed origin; sign out on shared devices. A cached offline session is local access only and expires no later than seven days after server verification or the server session expiry.

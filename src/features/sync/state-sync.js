@@ -151,12 +151,18 @@ export function createStateSync({ account, api, onChange, onStatus }) {
       .finally(() => { active = null; });
     return active;
   }
-  async function init() {
+  async function init({ localOnly = false } = {}) {
     try { await read(); }
     catch {
       // Private browsing or quota restrictions: online-only, never promise offline durability.
       durable = false;
       storage.close();
+    }
+    if (localOnly) {
+      const snapshot = await read();
+      if (!durable || !snapshot.initialized) throw new Error("Offline state unavailable");
+      publish(snapshot,"offline");
+      return;
     }
     let connected = navigator.onLine;
     try { await sync(true); }

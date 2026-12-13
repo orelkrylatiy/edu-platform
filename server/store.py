@@ -209,6 +209,21 @@ class Store:
             )
         return token, lifetime
 
+    def offline_until(self, token: str | None, user_id: int):
+        """Only persistent, unexpired sessions can enable local offline reopening."""
+        if not token or len(token) > 300:
+            return None
+        now = int(time.time())
+        with self.connect() as db:
+            row = db.execute(
+                "SELECT expires_at,created_at FROM sessions "
+                "WHERE token_hash=? AND user_id=? AND expires_at>?",
+                (hash_token(token), user_id, now),
+            ).fetchone()
+        if not row or row[0] - row[1] <= 12 * 3600:
+            return None
+        return min(row[0], now + 7 * 86400)
+
     def resolve_session(self, token: str | None):
         if not token or len(token) > 300:
             return None

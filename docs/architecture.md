@@ -20,7 +20,8 @@ FastAPI + Uvicorn (per-account state, session login and course enrollment)
     |   `- OpenCode CLI (optional, isolated service account)
     `- /health: unauthenticated liveness
 SQLite: users/argon2id, hashed session tokens, enrollments, per-user records, AI quotas
-Browser IndexedDB: per-account server snapshot, pending mutations and conflicts
+Browser IndexedDB: per-account server snapshot, enrolled courses, pending mutations and conflicts
+Service worker: versioned public application shell; bounded offline reopening
 Browser localStorage: user-id-namespaced drafts, UI preferences and timer deadline
 ```
 

@@ -43,6 +43,7 @@ import {
 import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
 import "./style.css";
 import { createStateSync } from "./features/sync/state-sync.js";
+import { offlineSession, localTicket, rememberSession, clearTicket, beginSignout, finishSignout, pendingSignout, isUnavailable, cachedWorkspace, cacheWorkspace, registerOfflineShell, OFFLINE_KEY, SIGNOUT_KEY } from "./features/sync/offline.js";
 import { SyncStatus } from "./features/sync/SyncStatus.jsx";
 import "./sync.css";
 import "./analytics.css";
@@ -240,6 +241,7 @@ const readLocal = (key, fallback) => {
 async function api(path, options = {}) {
   const response = await fetch(import.meta.env.BASE_URL + "api/" + path, {
     credentials: "same-origin",
+    signal: AbortSignal.timeout(12000),
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -396,54 +398,101 @@ function App() {
   const [authError, setAuthError] = useState("");
   useEffect(() => {
     let active = true;
-    Promise.allSettled([
-      api("auth/me"),
-      api("catalog"),
-      api("auth/config"),
-    ]).then(([account, list, settings]) => {
+    const lock = () => {
+      clearTicket();
+      if (active) setSession({ checking: false, user: null, enrollments: [] });
+    };
+    const storageChanged = event => {
+      if (event.key === SIGNOUT_KEY && event.newValue) lock();
+      if (event.key === OFFLINE_KEY && event.oldValue) {
+        const previous = JSON.parse(event.oldValue);
+        const next = event.newValue ? JSON.parse(event.newValue) : null;
+        if (!next || next.user?.id !== previous.user?.id || next.user?.username !== previous.user?.username)
+          setSession(current => current.user && current.user.id === previous.user?.id ? { checking:false, user:null,enrollments:[] } : current);
+      }
+    };
+    window.addEventListener("workspace:session-expired", lock);
+    window.addEventListener("storage", storageChanged);
+    const bootstrap = async () => {
+      try {
+        if (pendingSignout()) await finishSignout(api);
+        const result = await api("auth/me");
+        if (!active) return;
+        if (result.user) migrateLegacyLocal(result.user);
+        const ticket = rememberSession(result);
+        setAuthError("");
+        setSession({ checking:false, user:result.user, enrollments:result.enrollments, offlineUntil:ticket?.until || null, offline:false });
+      } catch (error) {
+        if (!active) return;
+        const cached = !pendingSignout() && isUnavailable(error) ? offlineSession(localTicket()) : null;
+        if (cached) {
+          const workspace = await cachedWorkspace(cached.user).catch(() => null);
+          if (!active) return;
+          const current = offlineSession(localTicket());
+          if (workspace && current?.user.id === cached.user.id && current.user.username === cached.user.username && !pendingSignout()) {
+            setSession({ checking:false, ...cached, enrollments:workspace.enrollments });
+            return;
+          }
+        }
+        if (!active) return;
+        setAuthError(error.message || "Connection failed");
+        setSession({ checking:false,user:null,enrollments:[] });
+      }
+    };
+    void bootstrap();
+    Promise.allSettled([api("catalog"), api("auth/config")]).then(([list, settings]) => {
       if (!active) return;
-      if (account.status === "fulfilled" && account.value.user)
-        migrateLegacyLocal(account.value.user);
       if (list.status === "fulfilled") setCatalog(list.value);
       if (settings.status === "fulfilled") setConfig(settings.value);
-      if (account.status === "rejected")
-        setAuthError(account.reason?.message || "Connection failed");
-      setSession({
-        checking: false,
-        user: account.status === "fulfilled" ? account.value.user : null,
-        enrollments:
-          account.status === "fulfilled" ? account.value.enrollments : [],
-      });
     });
-    const expired = () =>
-      setSession({ checking: false, user: null, enrollments: [] });
-    window.addEventListener("workspace:session-expired", expired);
+    const retryLogout = () => { if (pendingSignout()) void finishSignout(api).catch(() => {}); };
+    window.addEventListener("online", retryLogout);
     return () => {
       active = false;
-      window.removeEventListener("workspace:session-expired", expired);
+      window.removeEventListener("workspace:session-expired", lock);
+      window.removeEventListener("storage", storageChanged);
+      window.removeEventListener("online", retryLogout);
     };
   }, []);
+  // Expired offline access cannot be extended by a local reload.
+  useEffect(() => {
+    if (!session.user || !session.offlineUntil) return;
+    const check = () => {
+      if (Date.now() >= session.offlineUntil && !navigator.onLine) {
+        clearTicket();
+        setSession({ checking:false,user:null,enrollments:[] });
+      }
+    };
+    const interval = setInterval(check, 1000);
+    return () => clearInterval(interval);
+  }, [session.user, session.offlineUntil]);
   async function signIn(mode, form) {
-    const result = await api(
-      "auth/" + (mode === "register" ? "register" : "login"),
-      { method: "POST", body: JSON.stringify(form) },
-    );
-    migrateLegacyLocal(result.user);
-    setAuthError("");
-    setSession({
-      checking: false,
-      user: result.user,
-      enrollments: result.enrollments,
+    if (pendingSignout()) await finishSignout(api);
+    const result = await api("auth/" + (mode === "register" ? "register" : "login"), {
+      method:"POST", body:JSON.stringify(form),
     });
+    migrateLegacyLocal(result.user);
+    const ticket = rememberSession(result);
+    setAuthError("");
+    setSession({ checking:false,user:result.user,enrollments:result.enrollments,offlineUntil:ticket?.until || null,offline:false });
   }
   async function signOut() {
-    await api("auth/logout", { method: "POST", headers: { "X-Workspace-Account": String(session.user.id) } });
-    window.history.replaceState(
-      null,
-      "",
-      window.location.pathname + window.location.search,
-    );
-    setSession({ checking: false, user: null, enrollments: [] });
+    // Lock immediately even offline. The cookie is revoked when connectivity returns.
+    beginSignout(session.user);
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setSession({ checking:false,user:null,enrollments:[] });
+    try { await finishSignout(api); } catch { /* Logout intent is durable and retried on reconnect. */ }
+  }
+  function revalidated(result) {
+    if (!result.user || result.user.id !== session.user?.id || result.user.username !== session.user?.username) {
+      clearTicket();
+      setSession({ checking:false,user:null,enrollments:[] });
+      return false;
+    }
+    if (pendingSignout()) return false;
+    const ticket = rememberSession(result);
+    setSession(current => current.user?.id === result.user.id ? { ...current, offline:false,offlineUntil:ticket?.until || null } : current);
+    return true;
   }
   if (session.checking)
     return (
@@ -474,20 +523,41 @@ function App() {
       key={session.user.id}
       user={session.user}
       initialEnrollments={session.enrollments}
+      offline={session.offline}
+      offlineUntil={session.offlineUntil}
+      onRevalidated={revalidated}
       onLogout={signOut}
     />
   );
 }
 
-function Workspace({ user, initialEnrollments, onLogout }) {
+function Workspace({ user, initialEnrollments, offline: initialOffline, offlineUntil, onRevalidated, onLogout }) {
   const accountPrefix = "account:" + user.id + ":";
   const stored = (key, fallback) => readLocal(accountPrefix + key, fallback);
   const [enrollments, setEnrollments] = useState(initialEnrollments);
   const [courses, setCourses] = useState([]);
+  const offlineRef = useRef(Boolean(initialOffline));
+  const revalidatedRef = useRef(onRevalidated);
+  revalidatedRef.current = onRevalidated;
+  const coursesRef = useRef([]);
+  const leaseRef = useRef(offlineUntil);
+  leaseRef.current = offlineUntil;
   const [records, setRecords] = useState({});
   const syncRef = useRef(null);
   const [syncStatus, setSyncStatus] = useState({ state: "syncing", durable: true, pending: 0, conflicts: [] });
-  const accountApi = (path, options = {}) => api(path, { ...options, headers: { ...options.headers, "X-Workspace-Account": String(user.id) } });
+  const accountApi = async (path, options = {}) => {
+    if (pendingSignout()) throw new Error("Signed out locally");
+    if (offlineRef.current && path !== "auth/me") {
+      const result = await api("auth/me", { signal:options.signal || AbortSignal.timeout(10000) });
+      if (!revalidatedRef.current(result)) {
+        const error = new Error("Account changed; sign in again");
+        error.status = 401;
+        throw error;
+      }
+      offlineRef.current = false;
+    }
+    return api(path, { ...options, headers: { ...options.headers, "X-Workspace-Account": String(user.id) } });
+  };
   const [pendingTasks, setPendingTasks] = useState({});
   const writes = useRef(new Map());
   const [providers, setProviders] = useState({});
@@ -611,39 +681,86 @@ function Workspace({ user, initialEnrollments, onLogout }) {
 
   useEffect(() => {
     let alive = true;
+    let refreshing = false;
     const controller = createStateSync({
       account: accountPrefix + user.username, api: accountApi,
       onChange: setRecords, onStatus: setSyncStatus,
     });
     syncRef.current = controller;
-    const refresh = () => {
-      if (document.visibilityState === "hidden") return;
-      void controller.sync().catch(() => {});
-      if (navigator.onLine) void accountApi("enrollments").then(result => {
-        if (alive) setEnrollments(result);
-      }).catch(() => {});
+    const cache = async (c, e) => {
+      if (leaseRef.current || localTicket()?.user?.id === user.id) await cacheWorkspace(user, c, e).catch(() => {});
     };
-    const offline = () => setSyncStatus(old => ({ ...old, state: "offline" }));
-    const interval = setInterval(refresh, 20000);
-    window.addEventListener("online", refresh);
-    window.addEventListener("focus", refresh);
-    window.addEventListener("offline", offline);
-    document.addEventListener("visibilitychange", refresh);
-    Promise.all([accountApi("content"), controller.init(), accountApi("providers")])
-      .then(([c, , p]) => {
+    const refresh = async () => {
+      if (!alive || refreshing || document.visibilityState === "hidden" || !navigator.onLine) return;
+      refreshing = true;
+      try {
+        const result = await accountApi("auth/me");
+        if (!alive || !revalidatedRef.current(result)) return;
+        offlineRef.current = false;
+        const [c, p] = await Promise.all([accountApi("content"),accountApi("providers"),controller.sync()]);
         if (!alive) return;
+        coursesRef.current = c;
         setCourses(c);
         setProviders(p);
-        setReady(true);
-      })
-      .catch(e => { if (alive) setError(e.message); });
+        setEnrollments(result.enrollments);
+        await cache(c, result.enrollments);
+      } catch { /* Keep the last complete local workspace and queued edits. */ }
+      finally { refreshing = false; }
+    };
+    const trigger = () => void refresh();
+    const offline = () => { offlineRef.current = true; setSyncStatus(old => ({ ...old,state:"offline" })); };
+    const interval = setInterval(trigger, 20000);
+    window.addEventListener("online", trigger);
+    window.addEventListener("focus", trigger);
+    window.addEventListener("offline", offline);
+    document.addEventListener("visibilitychange", trigger);
+    const load = async () => {
+      try {
+        if (initialOffline) {
+          const cached = await cachedWorkspace(user);
+          if (!cached) throw new Error("Offline course cache unavailable");
+          await controller.init({ localOnly:true });
+          if (!alive) return;
+          coursesRef.current = cached.courses;
+          setCourses(cached.courses);
+          setEnrollments(cached.enrollments);
+          setProviders({});
+          setReady(true);
+          return;
+        }
+        const [c, , p] = await Promise.all([accountApi("content"),controller.init(),accountApi("providers")]);
+        if (!alive) return;
+        coursesRef.current = c;
+        setCourses(c);
+        setProviders(p);
+        await cache(c, initialEnrollments);
+        if (alive) setReady(true);
+      } catch (error) {
+        if (!alive) return;
+        if (isUnavailable(error) && offlineSession(localTicket())?.user.id === user.id) {
+          const cached = await cachedWorkspace(user).catch(() => null);
+          if (cached && alive) {
+            offlineRef.current = true;
+            await controller.init({ localOnly:true });
+            if (!alive) return;
+            coursesRef.current = cached.courses;
+            setCourses(cached.courses);
+            setEnrollments(cached.enrollments);
+            setReady(true);
+            return;
+          }
+        }
+        if (alive) setError(error.message);
+      }
+    };
+    void load().catch(error => { if (alive) setError(error.message); });
     return () => {
       alive = false;
       clearInterval(interval);
-      window.removeEventListener("online", refresh);
-      window.removeEventListener("focus", refresh);
-      window.removeEventListener("offline", offline);
-      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("online",trigger);
+      window.removeEventListener("focus",trigger);
+      window.removeEventListener("offline",offline);
+      document.removeEventListener("visibilitychange",trigger);
       controller.close();
     };
   }, []);
@@ -1029,6 +1146,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
         method: "POST",
       });
       setEnrollments(result.enrollments);
+      if (localTicket()?.user.id === user.id) await cacheWorkspace(user, coursesRef.current, result.enrollments).catch(() => {});
       setCourseId(c.id);
       setLessonId(c.lessons[0].id);
       setPage("home");
@@ -2595,4 +2713,5 @@ function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
     </div>
   );
 }
+registerOfflineShell();
 createRoot(document.getElementById("root")).render(<App />);
