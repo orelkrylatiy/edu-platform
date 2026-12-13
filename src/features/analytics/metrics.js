@@ -1,4 +1,4 @@
-import { dateKey, progress, lessonComplete, streakSummary } from "../../learning.js";
+import { dateKey, progress, lessonComplete, streakSummary, rubricScore } from "../../learning.js";
 
 function daysBack(anchor, count) {
   return Array.from({ length: count }, (_, i) => {
@@ -73,7 +73,7 @@ export function courseForecast(course, records, anchor = new Date()) {
     map[module] = group;
     return map;
   }, Object.create(null))).map(([name, value]) => ({ name, ...value }));
-  const rubric = (course.rubric || []).map((item) => ({ title: item.title, max: item.max ?? 2, score: records["rubric:" + item.id] })).filter((item) => Number.isInteger(item.score));
+  const rubric = (course.rubric || []).map((item) => ({ title: item.title, max: item.max ?? 2, score: rubricScore(course, item, records) })).filter((item) => Number.isInteger(item.score));
   return { ...stats, modules, rubric, remaining: Math.round(remaining), tasksPerWeek, minutesPerWeek, focusDays, datedRequired, eta, estimate, method: daysByTasks !== null ? "tasks" : "time", skillRatings, completedLessons };
 }
 

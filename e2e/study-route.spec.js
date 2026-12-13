@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("study route skips equivalents and persists reversible deferrals", async ({
+test("streamlined route has unique practice and persists reversible deferrals", async ({
   page,
 }) => {
   test.setTimeout(60000);
@@ -23,7 +23,7 @@ test("study route skips equivalents and persists reversible deferrals", async ({
   const response = await page.request.get("/api/content");
   expect(response.ok()).toBe(true);
   const course = (await response.json()).find((c) => c.id === id);
-  const endPython = course.lessons.findIndex((l) => l.id === prefix + "py-53");
+  const endPython = course.lessons.findIndex((l) => l.id === prefix + "py-34");
   expect(endPython).toBeGreaterThan(0);
   const mark = async (task) => {
     const saved = await page.request.put("/api/state/task/" + task.id, {
@@ -33,41 +33,23 @@ test("study route skips equivalents and persists reversible deferrals", async ({
     expect(saved.ok()).toBe(true);
   };
   await page.goto("/#/" + id + "/home");
-  await expect(page.locator(".next-card h2")).toContainText("Урок 7.");
+  await expect(page.locator(".next-card h2")).toContainText("Урок 6.");
   const sidebar = page.locator(".sidebar");
   const route = sidebar.locator(".lessons .lesson-link");
-  await expect(route).toHaveCount(course.lessons.length + 16);
-  for (const title of [
-    "Valid Palindrome",
-    "Contains Duplicate",
-    "Valid Anagram",
-    "Two Sum",
-    "Valid Parentheses",
-    "Binary Search",
-  ]) {
-    await expect(
-      sidebar.locator(".lesson-link").filter({ hasText: title }),
-    ).toHaveCount(1);
+  await expect(route).toHaveCount(course.lessons.length + 8);
+  for (const title of ["Valid Palindrome", "Contains Duplicate", "Valid Anagram", "Two Sum", "Mock №", "Резерв: повторная проверка"]) {
+    await expect(sidebar.locator(".lesson-link").filter({hasText:title})).toHaveCount(0);
+  }
+  for (const title of ["Valid Parentheses","Binary Search"]) {
+    await expect(sidebar.locator(".lesson-link").filter({hasText:title})).toHaveCount(1);
   }
   const routeTitles = await route.allTextContents();
-  expect(routeTitles[6]).toContain("Valid Palindrome");
-  expect(routeTitles[7]).toContain("Урок 7.");
-  expect(routeTitles[8]).toContain("Contains Duplicate");
-  expect(routeTitles[9]).toContain("Valid Anagram");
-  expect(routeTitles[10]).toContain("Two Sum");
-  expect(routeTitles[11]).toContain("Урок 8.");
+  expect(routeTitles[7]).toContain("Урок 8.");
+  expect(routeTitles[8]).toContain("Valid Parentheses");
+  expect(routeTitles[9]).toContain("Binary Search");
+  expect(routeTitles[10]).toContain("Урок 9.");
   for (const lesson of course.lessons.slice(0, endPython + 1)) {
-    for (const task of lesson.tasks.filter(
-      (t) => !t.optional || t.id === prefix + "py-31-v3-exercise-1",
-    )) {
-      await mark(task);
-    }
-  }
-  // This scenario isolates the two electives anchored to lesson 14.
-  // Earlier electives are now distributed across earlier topics in the content.
-  const earlierLessons = new Set(course.lessons.slice(0, endPython).map((l) => l.id));
-  for (const unit of course.practice.filter((p) => earlierLessons.has(p.route_after))) {
-    for (const task of unit.tasks) await mark(task);
+    for (const task of lesson.tasks.filter(t => !t.optional)) await mark(task);
   }
   // API writes do not automatically refresh the mounted SPA at the same hash.
   await page.reload();
@@ -75,7 +57,7 @@ test("study route skips equivalents and persists reversible deferrals", async ({
   await expect(page.locator(".lessons")).toContainText("МАРШРУТ");
   await page
     .locator(".lessons .lesson-link")
-    .filter({ hasText: "Урок 14." })
+    .filter({ hasText: "Урок 8." })
     .click();
   await page
     .getByRole("button", { name: "Следующая практика", exact: true })
@@ -87,10 +69,10 @@ test("study route skips equivalents and persists reversible deferrals", async ({
   await page.locator(".nav-item").filter({ hasText: "Обзор" }).click();
   await expect(page.locator(".next-card h2")).toHaveText("Binary Search");
   await page.locator(".nav-item").filter({ hasText: "Практикум" }).click();
-  await expect(page.locator(".practice-card")).toHaveCount(17);
+  await expect(page.locator(".practice-card")).toHaveCount(8);
   await expect(
     page.locator(".practice-card").filter({ hasText: "Резерв: повторная проверка" }),
-  ).toHaveCount(1);
+  ).toHaveCount(0);
   const card = page.locator(".practice-card").filter({
     has: page.getByRole("heading", { name: "Valid Parentheses", exact: true }),
   });
@@ -103,4 +85,29 @@ test("study route skips equivalents and persists reversible deferrals", async ({
   ).toBeVisible();
   await page.locator(".nav-item").filter({ hasText: "Обзор" }).click();
   await expect(page.locator(".next-card h2")).toHaveText("Valid Parentheses");
+});
+
+
+test("ML evidence rubric shows concrete criteria and saved ratings in statistics", async ({page}) => {
+  const headers = {"X-Workspace":"1"};
+  const id = "ml-foundations";
+  const registration = await page.request.post("/api/auth/register",{headers,data:{username:"rubric_"+Date.now(),password:"e2e-rubric-test-only-123!",invite_code:"e2e-test-invite"}});
+  expect(registration.status()).toBe(201);
+  expect((await page.request.post("/api/enrollments/"+id,{headers})).ok()).toBe(true);
+  await page.goto("/#/"+id+"/home");
+  await expect(page.locator(".hero")).toBeVisible();
+  await page.getByRole("button",{name:"Аккаунт"}).click();
+  await page.getByRole("button",{name:"Навыки",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Результаты этапа 1"})).toBeVisible();
+  const entry=page.locator(".rubric-entry").filter({hasText:"Python: решения с автопроверкой"});
+  await entry.getByText("Критерии 0–2",{exact:true}).click();
+  await expect(entry).toContainText("Все обязательные упражнения Python приняты");
+  await entry.getByRole("button",{name:"Python: решения с автопроверкой 2",exact:true}).click();
+  await expect(entry.getByRole("button",{name:"Python: решения с автопроверкой 2",exact:true})).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByTestId("sync-status")).toHaveText("Синхронизировано");
+  await page.getByRole("button",{name:"Close dialog"}).click();
+  await page.locator(".nav-item").filter({hasText:"Статистика"}).click();
+  await expect(page.getByText("Python: решения с автопроверкой",{exact:true})).toBeVisible();
+  const rows=await (await page.request.get("/api/state")).json();
+  expect(rows.find(r=>r.kind==="rubric"&&r.id===id+":"+id+"-rubric-v8-python").value).toBe(2);
 });

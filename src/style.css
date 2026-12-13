@@ -2476,3 +2476,9 @@ select:hover {
   flex-basis: 100%;
   text-align: center;
 }
+
+.rubric-entry { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.rubric-levels { color: var(--muted); font-size: 13px; margin: 8px 0; line-height: 1.5; }
+.rubric-levels summary { cursor: pointer; }
+.rubric-levels ol { padding-left: 24px; }
+.rubric-levels li { padding: 3px 0; }
