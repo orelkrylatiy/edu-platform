@@ -162,6 +162,11 @@ function timerSound(audio, ending = false) {
     /* Audio availability must not affect focus sessions. */
   }
 }
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const panelWidth = (value, fallback, min, max) =>
+  Number.isFinite(value) ? clamp(value, min, max) : fallback;
+
+
 function PanelResize({ side, value, onChange, t }) {
   const isNav = side === "nav";
   const min = isNav ? 176 : 280;

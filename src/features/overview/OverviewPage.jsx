@@ -24,11 +24,6 @@ function PixelArt() {
     </div>
   );
 }
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-const panelWidth = (value, fallback, min, max) =>
-  Number.isFinite(value) ? clamp(value, min, max) : fallback;
-
-
 export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, provider, api, onAnalysis, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }) {
   return (
     <>
