@@ -2236,8 +2236,8 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                             </div>
                             <p className="muted">
                               {t(
-                                "0 — не выполнено, 1 — частично, 2 — выполнено по критериям. Это самооценка существующей работы, не новое задание.",
-                                "0 = missing, 1 = partial, 2 = meets criteria. Rate existing work; this is not a new task.",
+                                c.rubric_title ? "0 — не выполнено, 1 — частично, 2 — выполнено по критериям. Это самооценка существующей работы, не новое задание." : "0 — не выполнено, 1 — частично, 2 — самостоятельно и корректно. Оцени только после своей попытки.",
+                                c.rubric_title ? "0 = missing, 1 = partial, 2 = meets criteria. Rate existing work; this is not a new task." : "0 = missing, 1 = partial, 2 = independent and correct. Rate after your own attempt.",
                               )}
                             </p>
                             {c.rubric.map((item) => (

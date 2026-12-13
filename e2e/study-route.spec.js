@@ -85,17 +85,8 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   ).toBeVisible();
   await page.locator(".nav-item").filter({ hasText: "Обзор" }).click();
   await expect(page.locator(".next-card h2")).toHaveText("Valid Parentheses");
-});
 
-
-test("ML evidence rubric shows concrete criteria and saved ratings in statistics", async ({page}) => {
-  const headers = {"X-Workspace":"1"};
-  const id = "ml-foundations";
-  const registration = await page.request.post("/api/auth/register",{headers,data:{username:"rubric_"+Date.now(),password:"e2e-rubric-test-only-123!",invite_code:"e2e-test-invite"}});
-  expect(registration.status()).toBe(201);
-  expect((await page.request.post("/api/enrollments/"+id,{headers})).ok()).toBe(true);
-  await page.goto("/#/"+id+"/home");
-  await expect(page.locator(".hero")).toBeVisible();
+  // Validate rubric in the same registered account; the suite deliberately keeps the real registration throttle.
   await page.getByRole("button",{name:"Аккаунт"}).click();
   await page.getByRole("button",{name:"Навыки",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Результаты этапа 1"})).toBeVisible();
