@@ -1327,7 +1327,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                         </button>
                       ))}
                     </details>
-                    {Boolean(course.practice?.length) && (
+                    {!integrated && Boolean(course.practice?.length) && (
                       <details className="side-group collapsible" open>
                         <summary className="side-label sub-label">
                           {t("ПРАКТИКУМ", "PRACTICE")}

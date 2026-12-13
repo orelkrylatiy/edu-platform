@@ -242,3 +242,22 @@ test("integrated practice follows prerequisites, skips equivalents and supports 
   assert.equal(lessonComplete(lab, skipped), false);
   assert.deepEqual(studyRoute({ lessons: [first], practice: [reserve] }), [first]);
 });
+
+
+test("practice after an optional review does not delay the core route", () => {
+  const review = { id: "review", tasks: [{ id: "r", optional: true }] };
+  const core = { id: "core", tasks: [{ id: "c" }] };
+  const exercise = {
+    id: "exercise",
+    route_after: "review",
+    tasks: [{ id: "e", optional: true }],
+  };
+  const course = { lessons: [review, core], practice: [exercise] };
+  assert.deepEqual(studyRoute(course), [review, exercise, core]);
+  assert.equal(nextStudyLesson(course, {}).id, "core");
+  assert.equal(nextStudyLesson(course, { "task:r": true }).id, "exercise");
+  assert.equal(
+    nextStudyLesson(course, { "task:r": true, "task:e": true }).id,
+    "core",
+  );
+});

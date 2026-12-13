@@ -41,11 +41,15 @@ def test_ml_foundations_replacement_sources():
 
 def test_ml_foundations_route_anchors():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    assert course["content_version"] >= 6
+    assert course["content_version"] >= 7
     units = {unit["id"]: unit for unit in course["practice"]}
     prefix = "ml-foundations-"
     assert len([unit for unit in units.values() if unit.get("route_after")]) == 16
-    assert units[prefix + "mock-python"]["route_after"] == prefix + "py-53"
+    assert units[prefix + "algo-palindrome"]["route_after"] == prefix + "py-31"
+    for suffix in ("algo-duplicate", "algo-anagram", "algo-two-sum"):
+        assert units[prefix + suffix]["route_after"] == prefix + "py-32"
+    for suffix in ("algo-parentheses", "algo-binary", "mock-python"):
+        assert units[prefix + suffix]["route_after"] == prefix + "py-53"
     assert units[prefix + "mock-pandas"]["route_after"] == prefix + "py-62"
     assert units[prefix + "mock-sql"]["route_after"] == prefix + "sql-consolidate"
     assert units[prefix + "mock-final"]["route_after"] == prefix + "adult-eda"
