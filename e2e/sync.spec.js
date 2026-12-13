@@ -1,0 +1,37 @@
+import { test, expect } from "@playwright/test";
+
+test("IndexedDB outbox survives reload, syncs and resolves device conflicts", async ({ page }) => {
+  const headers = { "X-Workspace": "1" };
+  const username = "sync_" + Date.now();
+  const registered = await page.request.post("/api/auth/register", { headers, data: { username, password: "sync-test-only-password", invite_code: "e2e-test-invite" } });
+  expect(registered.status()).toBe(201);
+  expect((await page.request.post("/api/enrollments/system-analyst", {headers})).ok()).toBe(true);
+  await page.goto("/#/system-analyst/lesson/sa-01");
+  const note = page.getByRole("textbox", { name: "Мысли, выводы, вопросы" });
+  await expect(note).toBeVisible();
+  const blockWrites = route => route.abort("internetdisconnected");
+  await page.route("**/api/state/note/*", blockWrites);
+  await note.fill("Offline draft");
+  await expect(page.getByTestId("sync-status")).toContainText("к отправке: 1");
+  await expect(page.locator(".note-card").getByText("Сохранено", {exact:true})).toBeVisible();
+  await page.reload();
+  await expect(note).toHaveValue("Offline draft");
+  await page.unroute("**/api/state/note/*", blockWrites);
+  await page.getByRole("button", {name:"Синхронизировать",exact:true}).click();
+  await expect(page.getByTestId("sync-status")).toHaveText("Синхронизировано");
+  const data = await page.request.get("/api/state");
+  expect((await data.json()).find(r => r.kind === "note" && r.id === "sa-01").value).toBe("Offline draft");
+  await page.route("**/api/state/note/*", blockWrites);
+  await note.fill("Local edit");
+  await expect(page.getByTestId("sync-status")).toContainText("к отправке: 1");
+  await expect(page.locator(".note-card").getByText("Сохранено", {exact:true})).toBeVisible();
+  expect((await page.request.put("/api/state/note/sa-01", {headers,data:{value:"Other device"}})).ok()).toBe(true);
+  await page.unroute("**/api/state/note/*", blockWrites);
+  await page.getByRole("button", {name:"Синхронизировать",exact:true}).click();
+  await expect(page.locator(".sync-conflict")).toContainText("Other device");
+  await expect(page.locator(".sync-conflict")).toContainText("Local edit");
+  await page.getByRole("button", {name:"Оставить мою версию"}).click();
+  await expect(page.getByTestId("sync-status")).toHaveText("Синхронизировано");
+  const final = await page.request.get("/api/state");
+  expect((await final.json()).find(r => r.kind === "note" && r.id === "sa-01").value).toBe("Local edit");
+});

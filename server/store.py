@@ -26,6 +26,12 @@ def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
+class RevisionConflict(Exception):
+    def __init__(self, record):
+        self.record = record
+        super().__init__("Record changed on another device")
+
+
 class Store:
     def __init__(self, path: Path):
         self.path = path
@@ -54,6 +60,11 @@ class Store:
                     CREATE TABLE IF NOT EXISTS user_records (
                         user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
                         kind TEXT NOT NULL, id TEXT NOT NULL, value TEXT NOT NULL,
+                        PRIMARY KEY(user_id,kind,id)
+                    );
+                    CREATE TABLE IF NOT EXISTS record_versions (
+                        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                        kind TEXT NOT NULL, id TEXT NOT NULL, revision INTEGER NOT NULL,
                         PRIMARY KEY(user_id,kind,id)
                     );
                     CREATE TABLE IF NOT EXISTS task_dates (
@@ -248,23 +259,24 @@ class Store:
                 owner = db.execute("SELECT id FROM users WHERE role='owner' LIMIT 1").fetchone()
                 user_id = owner[0] if owner else None
             if user_id is None:
-                rows = db.execute("SELECT kind,id,value FROM records").fetchall()
+                rows = db.execute("SELECT kind,id,value,1,NULL FROM records").fetchall()
             else:
                 rows = db.execute(
-                    "SELECT kind,id,value FROM user_records WHERE user_id=?",
+                    "SELECT r.kind,r.id,r.value,COALESCE(v.revision,1),d.completed_at "
+                    "FROM user_records r LEFT JOIN record_versions v "
+                    "ON v.user_id=r.user_id AND v.kind=r.kind AND v.id=r.id "
+                    "LEFT JOIN task_dates d ON r.kind='task' AND d.user_id=r.user_id "
+                    "AND d.task_id=r.id WHERE r.user_id=?",
                     (user_id,),
                 ).fetchall()
-            dates = dict(db.execute(
-                "SELECT task_id,completed_at FROM task_dates WHERE user_id=?", (user_id,)
-            ).fetchall()) if user_id is not None else {}
         return [
-            {"kind": kind, "id": key, "value": json.loads(value), **(
-                {"completed_at": dates[key]} if kind == "task" and key in dates else {}
-            )}
-            for kind, key, value in rows
+            {"kind": kind, "id": key, "value": json.loads(value), "revision": revision,
+             **({"completed_at": completed_at} if completed_at else {})}
+            for kind, key, value, revision, completed_at in rows
         ]
 
-    def put(self, kind: str, key: str, value, user_id: int | None = None):
+    def put(self, kind: str, key: str, value, user_id: int | None = None,
+            *, expected_revision: int | None = None, include_revision: bool = False):
         with self.connect() as db:
             if user_id is None:
                 owner = db.execute("SELECT id FROM users WHERE role='owner' LIMIT 1").fetchone()
@@ -276,33 +288,51 @@ class Store:
                     "DO UPDATE SET value=excluded.value",
                     (kind, key, serialized),
                 )
-            else:
-                completed_at = None
+                return None
+            # Serialize the compare-and-set with the write, including task dates.
+            db.execute("BEGIN IMMEDIATE")
+            previous = db.execute(
+                "SELECT r.value,COALESCE(v.revision,1),d.completed_at FROM user_records r "
+                "LEFT JOIN record_versions v ON v.user_id=r.user_id AND v.kind=r.kind AND v.id=r.id "
+                "LEFT JOIN task_dates d ON r.kind='task' AND d.user_id=r.user_id AND d.task_id=r.id "
+                "WHERE r.user_id=? AND r.kind=? AND r.id=?",
+                (user_id, kind, key),
+            ).fetchone()
+            revision = previous[1] if previous else 0
+            completed_at = previous[2] if previous else None
+            # Identical writes are idempotent, including retries after a lost response.
+            same = previous is not None and json.dumps(json.loads(previous[0]), sort_keys=True) == json.dumps(value, sort_keys=True)
+            if expected_revision is not None and expected_revision != revision and not same:
+                raise RevisionConflict({
+                    "kind": kind, "id": key, "value": json.loads(previous[0]) if previous else None,
+                    "revision": revision, **({"completed_at": completed_at} if completed_at else {}),
+                })
+            if not same:
+                revision += 1
                 if kind == "task":
-                    db.execute("BEGIN IMMEDIATE")
-                    previous = db.execute(
-                        "SELECT value FROM user_records WHERE user_id=? AND kind='task' AND id=?",
-                        (user_id, key),
-                    ).fetchone()
-                    if value is True and (not previous or json.loads(previous[0]) is not True):
+                    if value is True:
+                        completed_at = datetime.now(timezone.utc).isoformat()
                         db.execute(
                             "INSERT INTO task_dates VALUES(?,?,?) ON CONFLICT(user_id,task_id) "
                             "DO UPDATE SET completed_at=excluded.completed_at",
-                            (user_id, key, datetime.now(timezone.utc).isoformat()),
+                            (user_id, key, completed_at),
                         )
                     elif value is False:
+                        completed_at = None
                         db.execute("DELETE FROM task_dates WHERE user_id=? AND task_id=?", (user_id, key))
-                    row = db.execute(
-                        "SELECT completed_at FROM task_dates WHERE user_id=? AND task_id=?",
-                        (user_id, key),
-                    ).fetchone()
-                    completed_at = row[0] if row else None
                 db.execute(
                     "INSERT INTO user_records VALUES(?,?,?,?) ON CONFLICT(user_id,kind,id) "
                     "DO UPDATE SET value=excluded.value",
                     (user_id, kind, key, serialized),
                 )
-                return completed_at
+                db.execute(
+                    "INSERT INTO record_versions VALUES(?,?,?,?) ON CONFLICT(user_id,kind,id) "
+                    "DO UPDATE SET revision=excluded.revision",
+                    (user_id, kind, key, revision),
+                )
+            if include_revision:
+                return {"revision": revision, **({"completed_at": completed_at} if completed_at else {})}
+            return completed_at
 
     def get(self, kind: str, key: str, default=None, user_id: int | None = None):
         with self.connect() as db:

@@ -20,6 +20,7 @@ FastAPI + Uvicorn (per-account state, session login and course enrollment)
     |   `- OpenCode CLI (optional, isolated service account)
     `- /health: unauthenticated liveness
 SQLite: users/argon2id, hashed session tokens, enrollments, per-user records, AI quotas
+Browser IndexedDB: per-account server snapshot, pending mutations and conflicts
 Browser localStorage: user-id-namespaced drafts, UI preferences and timer deadline
 ```
 
@@ -47,9 +48,7 @@ for non-destructive migration. Run the online backup via `python scripts/backup.
 and periodically perform a restore drill. Do not back up a single live WAL
 database file by naive copying while writes are in progress.
 
-The SPA uses debounced text saves and per-account browser-local draft recovery. Mobile
-view uses the same API, so data syncs across browsers after reload.
-Simultaneous device edits currently use last-write-wins. Each user owns disjoint
+The SPA uses IndexedDB for a per-account server snapshot and transactional outbox. It refreshes on reconnect, tab focus and every 20 seconds while visible. Versioned writes detect conflicts instead of silently overwriting another device. See [sync contract](sync.md). Each user owns disjoint
 `user_records` rows and `enrollments` records; legacy rows are copied to the
 bootstrap owner.
 

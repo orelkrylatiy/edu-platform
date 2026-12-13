@@ -42,6 +42,9 @@ import {
 } from "./learning.js";
 import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
 import "./style.css";
+import { createStateSync } from "./features/sync/state-sync.js";
+import { SyncStatus } from "./features/sync/SyncStatus.jsx";
+import "./sync.css";
 import "./analytics.css";
 import { FocusPage } from "./features/focus/FocusPage.jsx";
 import { Calendar } from "./components/Calendar.jsx";
@@ -251,9 +254,10 @@ async function api(path, options = {}) {
       !["auth/login", "auth/register"].includes(path)
     )
       window.dispatchEvent(new Event("workspace:session-expired"));
-    throw new Error(
-      typeof body.detail === "string" ? body.detail : "HTTP " + response.status,
-    );
+    const error = new Error(typeof body.detail === "string" ? body.detail : "HTTP " + response.status);
+    error.status = response.status;
+    error.detail = body.detail;
+    throw error;
   }
   return response.json();
 }
@@ -433,7 +437,7 @@ function App() {
     });
   }
   async function signOut() {
-    await api("auth/logout", { method: "POST" });
+    await api("auth/logout", { method: "POST", headers: { "X-Workspace-Account": String(session.user.id) } });
     window.history.replaceState(
       null,
       "",
@@ -481,6 +485,9 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   const [enrollments, setEnrollments] = useState(initialEnrollments);
   const [courses, setCourses] = useState([]);
   const [records, setRecords] = useState({});
+  const syncRef = useRef(null);
+  const [syncStatus, setSyncStatus] = useState({ state: "syncing", durable: true, pending: 0, conflicts: [] });
+  const accountApi = (path, options = {}) => api(path, { ...options, headers: { ...options.headers, "X-Workspace-Account": String(user.id) } });
   const [pendingTasks, setPendingTasks] = useState({});
   const writes = useRef(new Map());
   const [providers, setProviders] = useState({});
@@ -603,16 +610,36 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   }, [page, docId, docAnchor]);
 
   useEffect(() => {
-    Promise.all([api("content"), api("state"), api("providers")])
-      .then(([c, rows, p]) => {
+    let alive = true;
+    const controller = createStateSync({
+      account: accountPrefix + user.username, api: accountApi,
+      onChange: setRecords, onStatus: setSyncStatus,
+    });
+    syncRef.current = controller;
+    const refresh = () => { if (document.visibilityState !== "hidden") void controller.sync().catch(() => {}); };
+    const offline = () => setSyncStatus(old => ({ ...old, state: "offline" }));
+    const interval = setInterval(refresh, 20000);
+    window.addEventListener("online", refresh);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("offline", offline);
+    document.addEventListener("visibilitychange", refresh);
+    Promise.all([accountApi("content"), controller.init(), accountApi("providers")])
+      .then(([c, , p]) => {
+        if (!alive) return;
         setCourses(c);
-        setRecords(
-          Object.fromEntries(rows.flatMap((r) => [[r.kind + ":" + r.id, r.value], ...(r.completed_at ? [["task-date:" + r.id, r.completed_at]] : [])])),
-        );
         setProviders(p);
         setReady(true);
       })
-      .catch((e) => setError(e.message));
+      .catch(e => { if (alive) setError(e.message); });
+    return () => {
+      alive = false;
+      clearInterval(interval);
+      window.removeEventListener("online", refresh);
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("offline", offline);
+      document.removeEventListener("visibilitychange", refresh);
+      controller.close();
+    };
   }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -887,28 +914,15 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   const setDraft = (value) =>
     setDrafts((old) => ({ ...old, [chatKey]: value }));
 
-  async function save(kind, id, value) {
+  async function save(kind, id, value, baseValue) {
     const key = kind + ":" + id;
     const previous = writes.current.get(key) || Promise.resolve();
     const operation = previous.then(async () => {
       try {
-        const saved = await api("state/" + kind + "/" + encodeURIComponent(id), {
-          method: "PUT",
-          body: JSON.stringify({ value }),
-        });
-        setRecords((old) => {
-          const next = { ...old, [key]: value };
-          if (kind === "task") {
-            if (saved.completed_at) next["task-date:" + id] = saved.completed_at;
-            else delete next["task-date:" + id];
-          }
-          return next;
-        });
-        if (kind === "note" || kind === "answer" || kind === "skill_note") {
-          if (stored("draft:" + key, null) === value)
-            localStorage.removeItem(accountPrefix + "draft:" + key);
-        }
-        return true;
+        const ok = await syncRef.current.save(kind, id, value, baseValue);
+        if (ok && ["note", "answer", "skill_note"].includes(kind) && stored("draft:" + key, null) === value)
+          localStorage.removeItem(accountPrefix + "draft:" + key);
+        return ok;
       } catch (e) {
         setError(e.message);
         return false;
@@ -1003,7 +1017,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   }
   async function enrollCourse(c) {
     try {
-      const result = await api("enrollments/" + encodeURIComponent(c.id), {
+      const result = await accountApi("enrollments/" + encodeURIComponent(c.id), {
         method: "POST",
       });
       setEnrollments(result.enrollments);
@@ -1058,7 +1072,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     setBusyKey(key);
     setDraft("");
     try {
-      const result = await api("chat", {
+      const result = await accountApi("chat", {
         method: "POST",
         body: JSON.stringify({
           course_id: course.id,
@@ -1072,7 +1086,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
           language,
         }),
       });
-      setRecords((old) => ({ ...old, ["chat:" + key]: result.messages }));
+      await syncRef.current.remember("chat", key, result.messages);
     } catch (e) {
       setError(e.message);
       setDrafts((old) => ({ ...old, [key]: old[key] || text }));
@@ -1208,6 +1222,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
             </button>
           </div>
         </header>
+        <SyncStatus status={syncStatus} t={t} retry={() => void syncRef.current?.sync().catch(() => {})} resolve={(key, local) => void syncRef.current?.resolve(key, local).catch(e => setError(e.message))} />
         {error && (
           <div className="error" role="alert">
             {error}
@@ -1393,7 +1408,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
             ) : (
               <>
                 {page === "home" && course && (
-                  <OverviewPage {...{ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, provider, api, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }} onAnalysis={(result) => setRecords((old) => ({...old, ["insight:" + course.id]: result}))} />
+                  <OverviewPage {...{ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, provider, api: accountApi, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }} onAnalysis={(result) => void syncRef.current.remember("insight", course.id, result).catch(e => setError(e.message))} />
                 )}
                 {page === "statistics" && <StatisticsPage key={course?.id} course={course} records={records} courses={enrolledCourses} language={language} day={localDay} />}
                 {page === "courses" && (
@@ -1568,7 +1583,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                               "My answer / artifact",
                             )}
                             initial={records["answer:" + task.id] || ""}
-                            onSave={(value) => save("answer", task.id, value)}
+                            onSave={(value, baseValue) => save("answer", task.id, value, baseValue)}
                             t={t}
                             namespace={accountPrefix}
                           />
@@ -1585,7 +1600,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                           "Thoughts, takeaways, questions",
                         )}
                         initial={records["note:" + lesson.id] || ""}
-                        onSave={(value) => save("note", lesson.id, value)}
+                        onSave={(value, baseValue) => save("note", lesson.id, value, baseValue)}
                         t={t}
                         namespace={accountPrefix}
                       />
@@ -1848,7 +1863,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                         draftKey={"note:" + course.id}
                         label={t("Общие заметки", "General notes")}
                         initial={records["note:" + course.id] || ""}
-                        onSave={(value) => save("note", course.id, value)}
+                        onSave={(value, baseValue) => save("note", course.id, value, baseValue)}
                         t={t}
                         namespace={accountPrefix}
                       />
@@ -2051,8 +2066,8 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                                 records["skill_note:" + c.id + ":" + skill] ||
                                 ""
                               }
-                              onSave={(value) =>
-                                save("skill_note", c.id + ":" + skill, value)
+                              onSave={(value, baseValue) =>
+                                save("skill_note", c.id + ":" + skill, value, baseValue)
                               }
                               t={t}
                               namespace={accountPrefix}
@@ -2499,12 +2514,18 @@ function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
     inFlight.current = true;
     setPending(true);
     try {
-      if (await saveRef.current(snapshot)) setSaved(snapshot);
+      if (await saveRef.current(snapshot, saved)) setSaved(snapshot);
     } finally {
       inFlight.current = false;
       setPending(false);
     }
   }
+  useEffect(() => {
+    if (!pending && value === saved && initial !== saved) {
+      setSaved(initial);
+      setValue(initial);
+    }
+  }, [initial, pending, value, saved]);
   useEffect(() => {
     if (value === saved || pending) return;
     localStorage.setItem(draftStorageKey, JSON.stringify(value));
