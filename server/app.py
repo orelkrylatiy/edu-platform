@@ -515,9 +515,9 @@ def learning_insights(req: InsightRequest, user: dict = Depends(auth)):
         try:
             rows = store.all(user_id=user["id"])
             values = {(r["kind"], r["id"]): r["value"] for r in rows}
-            tasks = [t for l in course["lessons"] for t in l["tasks"] if not t.get("optional")]
+            tasks = [t for lesson in course["lessons"] for t in lesson["tasks"] if not t.get("optional")]
             ids = {t["id"] for t in tasks}
-            lesson_ids = {l["id"] for l in course["lessons"] + course.get("practice", [])}
+            lesson_ids = {lesson["id"] for lesson in course["lessons"] + course.get("practice", [])}
             dated = [r["completed_at"] for r in rows if r["kind"] == "task" and r["id"] in ids
                      and r["value"] is True and r.get("completed_at")]
             sessions = [r["value"] for r in rows if r["kind"] == "session" and isinstance(r["value"], dict)
@@ -530,9 +530,9 @@ def learning_insights(req: InsightRequest, user: dict = Depends(auth)):
                 "dated_current_completions": sorted(dated)[-250:],
                 "focus_sessions": [{"date": s.get("date"), "seconds": s.get("seconds")} for s in
                                    sorted(sessions, key=lambda s: str(s.get("date", "")))[-180:]],
-                "modules": [{"title": l["title"], "minutes": l.get("minutes", 0),
-                             "remaining_required": sum(not t.get("optional") and values.get(("task", t["id"])) is not True for t in l["tasks"])}
-                            for l in course["lessons"]][:120],
+                "modules": [{"title": lesson["title"], "minutes": lesson.get("minutes", 0),
+                             "remaining_required": sum(not t.get("optional") and values.get(("task", t["id"])) is not True for t in lesson["tasks"])}
+                            for lesson in course["lessons"]][:120],
                 "self_ratings": {skill: values.get(("skill", course["id"] + ":" + skill)) for skill in course["skills"]},
                 "rubric": [{"title": r["title"], "score": values.get(("rubric", r["id"])), "max": r.get("max", 2)}
                            for r in course.get("rubric", [])],

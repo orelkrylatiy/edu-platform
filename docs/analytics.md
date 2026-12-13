@@ -9,3 +9,5 @@ AI analysis is opt-in and shares existing daily per-user and global request limi
 Ambient soundscapes are synthesized locally with Web Audio (not recordings of nature); legacy white/pink/brown preferences migrate to grey. The background stops with the focus timer and during breaks. No remote audio downloads. Animation respects reduced-motion preference.
 
 The global limit defaults to 200 AI requests per UTC day (WORKSPACE_AI_GLOBAL_DAILY_LIMIT). It is a request limit, not a financial or token budget. Legacy Basic remains compatible by default for migration; disable it with WORKSPACE_ENABLE_LEGACY_BASIC=0 after clients have switched to cookies.
+
+The statistics view includes module progress, course comparisons, self-rated skills and manual rubric criteria. It never treats these as a verified job-readiness probability.

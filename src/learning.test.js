@@ -258,3 +258,12 @@ test("statistics exclude breaks, future data and undated legacy task marks", () 
   assert.equal(m.seconds,1500); assert.equal(m.tasks,1);
   assert.equal(courseForecast(course,records,new Date(2026,11,13)).eta,null);
 });
+
+test("optional practice with unfinished optional anchor cannot block required work", () => {
+  const optional = { id:"intro", tasks:[{id:"intro-task", optional:true}] };
+  const core = { id:"core", tasks:[{id:"core-task"}] };
+  const practice = { id:"lab", route_after:"intro", tasks:[{id:"lab-task", optional:true}] };
+  const course = { lessons:[optional,core], practice:[practice] };
+  assert.equal(nextStudyLesson(course, {}).id,"core");
+  assert.equal(nextStudyLesson(course, {"task:intro-task":true}).id,"lab");
+});

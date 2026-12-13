@@ -69,7 +69,8 @@ export function StatisticsPage({ course, records, courses, language }) {
     const date = new Date(); date.setDate(date.getDate() - period);
     return collectMetrics(records, selected, date, period);
   }, [records, selected, period]);
-  const forecast = useMemo(() => courseForecast(course, records), [course, records]);
+  const forecastCourse = selected || course;
+  const forecast = useMemo(() => courseForecast(forecastCourse, records), [forecastCourse, records]);
   const max = Math.max(1, ...metrics.days.map((day) => day.seconds));
   const diff = Math.round((metrics.seconds - prior.seconds) / 60);
   return <div className="learning-analytics statistics-page">
@@ -90,6 +91,14 @@ export function StatisticsPage({ course, records, courses, language }) {
       <section className="card"><span className="eyebrow">{t("ИНСАЙТ", "INSIGHT")}</span><h2>{metrics.seconds ? t("Самый продуктивный день", "Highest focus day") : t("Начни с одной сессии", "Start with one session")}</h2><p>{metrics.seconds ? formatDate(metrics.best.key,language) + " · " + duration(metrics.best.seconds,t) : t("Нет сохранённых фокус-сессий в этом периоде.", "No saved focus sessions in this period.")}</p><p>{t("Задачи без исторической даты не включены в период. Фокус старых сессий без курса учитывается только в общей статистике.", "Undated historical tasks are excluded from periods. Older sessions without course attribution count only in overall totals.")}</p></section>
     </div>
     <section className="card analytics-courses"><h2>{t("Прогресс по курсам", "Course progress")}</h2>{courses.map((item) => {const p = courseForecast(item,records); return <div key={item.id}><div className="section-head"><strong>{item.title}</strong><span>{p.done}/{p.total} · {p.percent}%</span></div><div className="forecast-bar"><i style={{width:p.percent+"%"}}/></div></div>;})}</section>
-    <Forecast course={course} forecast={forecast} language={language}/>
+    {forecast && <section className="card analytics-courses">
+      <h2>{t("Разбор по темам", "Module breakdown")} · {forecastCourse.title}</h2>
+      {forecast.modules.map((module) => <div key={module.name}><div className="section-head"><strong>{module.name}</strong><span>{module.done}/{module.total}</span></div><div className="forecast-bar"><i style={{width: (module.total ? module.done / module.total * 100 : 0) + "%"}}/></div></div>)}
+      <h2>{t("Самооценка компетенций", "Skill self-assessment")}</h2>
+      {forecast.skillRatings.length ? forecast.skillRatings.map((item) => <div className="section-head" key={item.skill}><span>{item.skill}</span><strong>{item.score}/4</strong></div>) : <p>{t("Пока нет оценок. Заполни компетенции в настройках курса.", "No ratings yet. Fill in competencies in course settings.")}</p>}
+      <h2>{t("Критерии оценки", "Assessment criteria")}</h2>
+      {forecast.rubric.length ? forecast.rubric.map((item) => <div className="section-head" key={item.title}><span>{item.title}</span><strong>{item.score}/{item.max}</strong></div>) : <p>{t("Нет сохранённых оценок по критериям.", "No saved rubric ratings.")}</p>}
+    </section>}
+    <Forecast course={forecastCourse} forecast={forecast} language={language}/>
   </div>;
 }

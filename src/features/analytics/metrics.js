@@ -63,5 +63,16 @@ export function courseForecast(course, records, anchor = new Date()) {
   const eta = estimate !== null && estimate <= 3650 ? dateKey(new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + estimate)) : null;
   const skillRatings = course.skills.map((skill) => ({ skill, score: records["skill:" + course.id + ":" + skill] })).filter((item) => Number.isInteger(item.score));
   const completedLessons = course.lessons.filter((lesson) => lessonComplete(lesson, records)).length;
-  return { ...stats, remaining: Math.round(remaining), tasksPerWeek, minutesPerWeek, focusDays, datedRequired, eta, estimate, method: daysByTasks !== null ? "tasks" : "time", skillRatings, completedLessons };
+  const modules = Object.entries(course.lessons.reduce((map, lesson) => {
+    const module = lesson.module || "—";
+    const group = map[module] || { total: 0, done: 0 };
+    for (const task of lesson.tasks.filter((item) => !item.optional)) {
+      group.total++;
+      if (records["task:" + task.id] === true) group.done++;
+    }
+    map[module] = group;
+    return map;
+  }, Object.create(null))).map(([name, value]) => ({ name, ...value }));
+  const rubric = (course.rubric || []).map((item) => ({ title: item.title, max: item.max ?? 2, score: records["rubric:" + item.id] })).filter((item) => Number.isInteger(item.score));
+  return { ...stats, modules, rubric, remaining: Math.round(remaining), tasksPerWeek, minutesPerWeek, focusDays, datedRequired, eta, estimate, method: daysByTasks !== null ? "tasks" : "time", skillRatings, completedLessons };
 }
