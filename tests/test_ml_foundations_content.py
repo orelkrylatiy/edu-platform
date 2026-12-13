@@ -29,7 +29,7 @@ def test_ml_foundations_replacement_sources():
     sql = [lesson for lesson in course["lessons"] if lesson["module"] == "SQL"]
     assert len(sql) == 8
     assert "sqlbolt.com/lesson/introduction" in sql[0]["body"]
-    assert "pgexercises.com/questions/joins/sub.html" in next(l for l in sql if l["id"].endswith("sql-subquery"))["body"]
+    assert "pgexercises.com/questions/joins/sub.html" in next(lesson for lesson in sql if lesson["id"].endswith("sql-subquery"))["body"]
     math = [unit for unit in course["practice"] if "-math-" in unit["id"]]
     assert len(math) == 6
     assert all(len(unit["tasks"]) == 2 for unit in math)
@@ -46,20 +46,20 @@ def test_ml_foundations_route_anchors():
     prefix = "ml-foundations-"
     assert len(course["lessons"]) == 28
     assert len(units) == 8
-    assert sum(len(l["tasks"]) for l in course["lessons"] + course["practice"]) == 83
-    assert sum(not t["optional"] for l in course["lessons"] for t in l["tasks"]) == 57
+    assert sum(len(lesson["tasks"]) for lesson in course["lessons"] + course["practice"]) == 83
+    assert sum(not t["optional"] for lesson in course["lessons"] for t in lesson["tasks"]) == 57
     assert not any("-mock-" in key for key in units)
     assert not any(unit.get("reuse_task_id") for unit in units.values())
     assert set(units) == {prefix + s for s in ("algo-parentheses", "algo-binary", "math-vectors", "math-norms", "math-derivative", "math-optimization", "math-multivariable", "math-gradient")}
     for suffix in ("algo-parentheses", "algo-binary"):
         assert units[prefix + suffix]["route_after"] == prefix + "py-34"
     assert all(unit["route_after"] == prefix + "adult-eda" for unit in units.values() if "-math-" in unit["id"])
-    positions = {l["id"]: i for i, l in enumerate(course["lessons"])}
+    positions = {lesson["id"]: i for i, lesson in enumerate(course["lessons"])}
     assert positions[prefix + "sql-join"] < positions[prefix + "sql-agg"] < positions[prefix + "sql-group"] < positions[prefix + "sql-subquery"]
-    assert list(dict.fromkeys(l["module"] for l in course["lessons"])) == ["Python", "NumPy и pandas", "SQL", "Статистика", "Git", "EDA"]
+    assert list(dict.fromkeys(lesson["module"] for lesson in course["lessons"])) == ["Python", "NumPy и pandas", "SQL", "Статистика", "Git", "EDA"]
     assert len(course["rubric"]) == 5
     assert all("-rubric-v8-" in r["id"] and len(r["levels"]) == 3 for r in course["rubric"])
     assert len(course["skill_scale"]) == 5
     assert all(t["type"] != "assessment" for u in units.values() for t in u["tasks"])
     assert sum(u["minutes"] for u in units.values()) == 600
-    assert sum(l["minutes"] for l in course["lessons"] if any(not t["optional"] for t in l["tasks"])) == 2970
+    assert sum(lesson["minutes"] for lesson in course["lessons"] if any(not t["optional"] for t in lesson["tasks"])) == 2970
