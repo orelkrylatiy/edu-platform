@@ -443,6 +443,25 @@ def run_chat(req: ChatRequest, user: dict, resolved=None):
         for task_item in activity["tasks"]
         if get_saved("answer", task_item["id"])
     ][:8]
+    current_task_ids = {t["id"] for a in course["lessons"] + course.get("practice", []) for t in a["tasks"]}
+    current_rubric_ids = {r["id"] for r in course.get("rubric", [])}
+    current_rubric_ids |= {course["id"] + ":" + key for key in current_rubric_ids}
+    current_skill_ids = {course["id"] + ":" + skill for skill in course["skills"]}
+    current_activity_ids = {a["id"] for a in course["lessons"] + course.get("practice", [])}
+
+    def relevant_progress(row):
+        kind, key = row["kind"], row["id"]
+        if kind == "task":
+            return key in current_task_ids
+        if kind == "rubric":
+            return key in current_rubric_ids
+        if kind == "skill":
+            return key in current_skill_ids
+        if kind == "session" and isinstance(row["value"], dict):
+            value = row["value"]
+            return value.get("course") == course["id"] or (not value.get("course") and value.get("lesson") in current_activity_ids)
+        return False
+
     context = {
         "course": course["title"],
         "course_description": course.get("description", ""),
@@ -465,7 +484,7 @@ def run_chat(req: ChatRequest, user: dict, resolved=None):
         "source_references": [
             {"id": doc["id"], "title": doc["title"]} for doc in course.get("documents", [])
         ],
-        "progress": [r for r in all_records if r["kind"] in {"skill", "task", "session", "rubric"}][
+        "progress": [r for r in all_records if relevant_progress(r)][
             -150:
         ]
         if req.mode == "planner"
@@ -551,7 +570,7 @@ def learning_insights(req: InsightRequest, user: dict = Depends(auth)):
                              "remaining_required": sum(not t.get("optional") and values.get(("task", t["id"])) is not True for t in lesson["tasks"])}
                             for lesson in course["lessons"]][:120],
                 "self_ratings": {skill: values.get(("skill", course["id"] + ":" + skill)) for skill in course["skills"]},
-                "rubric": [{"title": r["title"], "score": values.get(("rubric", r["id"])), "max": r.get("max", 2)}
+                "rubric": [{"title": r["title"], "score": values.get(("rubric", course["id"] + ":" + r["id"]), values.get(("rubric", r["id"]))), "max": r.get("max", 2)}
                            for r in course.get("rubric", [])],
             }
             language = "Russian" if req.language == "ru" else "English"

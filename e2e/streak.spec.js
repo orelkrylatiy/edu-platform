@@ -72,7 +72,7 @@ test("daily streak, completed Pomodoro and timer audio", async ({ page }) => {
     .toEqual([659.25, 880]);
   await page.clock.fastForward(1501000);
   await expect(page.getByTestId("today-pomodoros")).toHaveText("1");
-  expect(saved).toMatchObject({
+  await expect.poll(() => saved).toMatchObject({
     seconds: 1500,
     duration: 1500,
     completed: true,

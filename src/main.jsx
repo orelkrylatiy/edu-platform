@@ -39,6 +39,7 @@ import {
   weekTotal,
   streakSummary,
   focusSummary,
+  rubricScore,
 } from "./learning.js";
 import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
 import "./style.css";
@@ -2158,6 +2159,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                     {(course ? [course] : []).map((c) => (
                       <section className="card skill-card" key={c.id}>
                         <h2>{c.title}</h2>
+                        {c.skill_scale && <details className="rubric-levels"><summary>{t("Что означают баллы 0–4", "Skill score definitions")}</summary><ol start={0}>{c.skill_scale.map((level, index) => <li key={index}>{level}</li>)}</ol></details>}
                         {c.skills.map((skill) => (
                           <div className="skill-entry" key={skill}>
                             <div className="skill-row">
@@ -2216,42 +2218,41 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                           <div className="rubric-block">
                             <div className="section-head">
                               <h3>
-                                {t("Рубрика комплексного кейса", "Case rubric")}
+                                {c.rubric_title || t("Рубрика комплексного кейса", "Case rubric")}
                               </h3>
                               <span className="eyebrow">
                                 {c.rubric.reduce(
                                   (sum, item) =>
                                     sum +
-                                    (records[
-                                      "rubric:" + c.id + ":" + item.id
-                                    ] || 0),
+                                    (rubricScore(c, item, records) ?? 0),
                                   0,
                                 )}
                                 /
                                 {c.rubric.reduce(
                                   (sum, item) => sum + item.max,
                                   0,
-                                )}
+                                )} · {c.rubric.filter(item => rubricScore(c, item, records) !== undefined).length}/{c.rubric.length} {t("оценено", "rated")}
                               </span>
                             </div>
                             <p className="muted">
                               {t(
-                                "0 — не выполнено, 1 — частично, 2 — самостоятельно и корректно. Оцени только после своей попытки.",
-                                "0 = missing, 1 = partial, 2 = independent and correct. Rate after your own attempt.",
+                                c.rubric_title ? "0 — не выполнено, 1 — частично, 2 — выполнено по критериям. Это самооценка существующей работы, не новое задание." : "0 — не выполнено, 1 — частично, 2 — самостоятельно и корректно. Оцени только после своей попытки.",
+                                c.rubric_title ? "0 = missing, 1 = partial, 2 = meets criteria. Rate existing work; this is not a new task." : "0 = missing, 1 = partial, 2 = independent and correct. Rate after your own attempt.",
                               )}
                             </p>
                             {c.rubric.map((item) => (
-                              <div className="skill-row" key={item.id}>
+                              <div className="rubric-entry" key={item.id}>
+                              <div className="skill-row">
                                 <span>{item.title}</span>
                                 <div className="skill-options">
                                   {[0, 1, 2].map((n) => (
                                     <button
                                       key={n}
                                       aria-label={item.title + " " + n}
+                                      aria-pressed={rubricScore(c, item, records) === n}
+                                      title={item.levels?.[n]}
                                       className={
-                                        records[
-                                          "rubric:" + c.id + ":" + item.id
-                                        ] === n
+                                        rubricScore(c, item, records) === n
                                           ? "chosen"
                                           : ""
                                       }
@@ -2264,11 +2265,12 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                                   ))}
                                 </div>
                                 <small className="muted">
-                                  {records["rubric:" + c.id + ":" + item.id] ===
-                                  undefined
+                                  {rubricScore(c, item, records) === undefined
                                     ? t("Не оценено", "Unrated")
                                     : t("Оценено", "Rated")}
                                 </small>
+                              </div>
+                              {item.levels && <details className="rubric-levels"><summary>{t("Критерии 0–2", "Score criteria")}</summary><ol start={0}>{item.levels.map((level, index) => <li key={index}>{level}</li>)}</ol></details>}
                               </div>
                             ))}
                           </div>

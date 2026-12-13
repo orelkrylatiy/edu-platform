@@ -293,3 +293,15 @@ test("practice after an optional review does not delay the core route", () => {
     "core",
   );
 });
+
+
+import { rubricScore } from "./learning.js";
+test("course scoped rubric ratings take precedence, including zero", () => {
+  const item = {id:"r",title:"Evidence",max:2};
+  const course = {id:"c",skills:[],rubric:[item],lessons:[{id:"l",minutes:60,tasks:[{id:"t"}]}]};
+  const records = {"rubric:r":2,"rubric:c:r":0};
+  assert.equal(rubricScore(course,item,records),0);
+  assert.equal(rubricScore(course,item,{"rubric:r":2}),2);
+  assert.equal(rubricScore(course,item,{}),undefined);
+  assert.equal(courseForecast(course,records).rubric[0].score,0);
+});

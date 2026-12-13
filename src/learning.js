@@ -197,3 +197,11 @@ export function focusSummary(records, anchor = new Date()) {
   }
   return { sessions, completed, seconds };
 }
+
+// The workspace writes course-scoped rubric keys. Read old unscoped keys only
+// when the scoped value has never been saved; a real zero is not missing.
+export function rubricScore(course, item, records) {
+  const key = "rubric:" + course.id + ":" + item.id;
+  const value = Object.hasOwn(records, key) ? records[key] : records["rubric:" + item.id];
+  return Number.isInteger(value) && value >= 0 && value <= item.max ? value : undefined;
+}

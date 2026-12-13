@@ -8,3 +8,5 @@ For every course change follow the source-first editorial gate in content/AGENTS
 For new or revised courses, read `docs/course-authoring.md` and the content branch editorial gate. Design the route around prerequisites and original source exercises; optional anchored practice uses `route_after`, not duplicate lessons. Do not copy completion records or make optional activities block core progress.
 
 Place topic-specific practice immediately after the relevant lesson rather than collecting unrelated exercises at block end. Do not render the same practice activity twice in the course sidebar; the separate Practice tab remains the catalog. Keep block-level mocks and prerequisite-based cumulative work together. Ensure recommendation respects prerequisites and equivalent completed tasks.
+
+Do not require duplicate submissions or formal defenses of already accepted exercises; use concrete existing evidence for rubric levels. Do not invent replacements to pad a route. Keep retired completion and rating records isolated; do not transfer scores to new criteria.

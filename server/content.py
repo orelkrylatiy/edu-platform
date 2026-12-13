@@ -60,9 +60,19 @@ def validate_course(course: dict, seen: set[str]) -> None:
                 or lesson_tasks[reuse] > lesson_positions[anchor]
             ):
                 raise ValueError("Invalid practice reuse_task_id: " + unit["id"])
+    def validate_scale(values, size, label):
+        if not isinstance(values, list) or len(values) != size or any(not isinstance(value, str) or not value.strip() for value in values):
+            raise ValueError("Invalid " + label)
+
+    if "skill_scale" in course:
+        validate_scale(course["skill_scale"], 5, "skill_scale")
+    if "rubric_title" in course and (not isinstance(course["rubric_title"], str) or not course["rubric_title"].strip()):
+        raise ValueError("Invalid rubric_title")
     for criterion in course.get("rubric", []):
         if not criterion.get("id") or criterion["id"] in seen or criterion.get("max") != 2:
             raise ValueError("Invalid or duplicated rubric criterion")
+        if "levels" in criterion:
+            validate_scale(criterion["levels"], 3, "rubric levels")
         seen.add(criterion["id"])
     for doc in documents:
         if not isinstance(doc.get("body"), str):

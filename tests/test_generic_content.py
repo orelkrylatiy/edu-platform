@@ -52,3 +52,15 @@ def test_practice_route_validation():
         content.validate_course({**course, "practice": [{**unit, "reuse_task_id": "missing"}]}, set())
     with pytest.raises(ValueError, match="must be optional"):
         content.validate_course({**course, "practice": [{**unit, "tasks": [{**unit["tasks"][0], "optional": False}]}]}, set())
+
+
+def test_optional_rubric_and_skill_scale_validation():
+    lesson = {"id": "l", "title": "Lesson", "tasks": [{"id": "t", "text": "Task", "optional": False}]}
+    course = {"id": "course", "title": "Course", "skills": [], "lessons": [lesson],
+              "skill_scale": ["0", "1", "2", "3", "4"],
+              "rubric": [{"id": "r", "title": "Evidence", "max": 2, "levels": ["none", "partial", "complete"]}]}
+    content.validate_course(course, set())
+    with pytest.raises(ValueError, match="skill_scale"):
+        content.validate_course({**course, "skill_scale": ["only one"]}, set())
+    with pytest.raises(ValueError, match="rubric levels"):
+        content.validate_course({**course, "rubric": [{**course["rubric"][0], "levels": ["", "partial", "complete"]}]}, set())
