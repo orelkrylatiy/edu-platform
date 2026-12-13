@@ -156,3 +156,28 @@ Existing lesson and practice IDs and all task IDs/text preserved. Practice units
 
 ## v7 — topic-level practice placement
 Valid Palindrome anchored after lesson 6; Contains Duplicate, Valid Anagram, Two Sum after lesson 7. Valid Parentheses, Binary Search and Python mock remain after lesson 14; later blocks and pre-stage-2 math retain their anchors. Practice catalog order follows route order. All activity/task IDs, text, sources, optionality and time estimates preserved. Existing equivalent-task links unchanged. No repeated sidebar catalog for integrated courses; standalone Practice tab remains the catalog. No source changes.
+
+## v8 — remove repetitive checks and align the evidence rubric (2026-12-13)
+Owner explicitly requested removing duplicate solved exercises and vague oral checks, comprehensive review and publication. Scope: ML Foundations stage 1 only. Removed nine elective activities (four LeetCode/NeetCode analogues and five mock/reserve reviews), and converted Yandex §2.5 summary to an ungraded optional reference in the preceding lesson. No replacements merely to fill a card. Remaining 28 lessons retain activity and task IDs, 57 required tasks unchanged; 8 elective activities, 83 total visible task records. Renumbered display titles; grouped NumPy/pandas, Git, EDA separately; moved joins before aggregation/subqueries and two unique algorithm exercises after collection prerequisites. Core budget 2970 min; all lesson budget 3085 min; remaining electives 600 min. No change to source exercises or optionality. Clarified Two Sum indices, pandas filtering/group output, Fibonacci cubes, DataLemur output, Stepik material vs exercises, exact Pro Git chapters, EDA columns and education categories, norms/gradient validation. No new exercise or solution. New rubric measures observable existing work; old general rubric IDs retired, no transfer of scores. Existing stored task/notes/chat/rubric data is not deleted or reassigned.
+
+Source pass: all retained public sources opened in review, including Yandex §4.2 via official chapter navigation, HackerRank, LeetCode, SQLBolt, PGExercises, DataLemur, NeetCode, OpenStax numbered exercises, norms E3, Pro Git sections, original mlcourse.ai ten questions and CSV file page. Stepik public page returned no readable syllabus in direct fetch; course notice and exact chapter numbers cross-checked from indexed official page and Class Central. No authenticated exercise submission, interactive SQL runner, raw CSV download, or notebook execution verified. Source constraints retained; no claim that third-party pages work from every learner network. New criteria concern existing outputs only. Human review flag remains false.
+
+Retired task IDs:
+- ml-foundations-py-25-read
+- ml-foundations-algo-palindrome-solve
+- ml-foundations-algo-duplicate-solve
+- ml-foundations-algo-anagram-solve
+- ml-foundations-algo-two-sum-solve
+- ml-foundations-mock-python-v4-review
+- ml-foundations-mock-pandas-v4-review
+- ml-foundations-mock-sql-v4-review
+- ml-foundations-mock-final-v4-review
+- ml-foundations-mock-reserve-v4-review
+
+Retired rubric IDs:
+- ml-foundations-rubric-correct
+- ml-foundations-rubric-independent
+- ml-foundations-rubric-understanding
+- ml-foundations-rubric-review
+
+Exact revision requires main CI before publication.
