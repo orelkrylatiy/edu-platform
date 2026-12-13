@@ -275,3 +275,21 @@ test("preparation scenario is conditional on observed pace and core estimate", (
   assert.equal(preparationDate({focusDays:5,minutesPerWeek:420,done:1,total:1},7,anchor),"2026-12-20");
   assert.equal(preparationDate({focusDays:5,minutesPerWeek:420,done:1,total:2,eta:"2026-12-20",estimate:7},7,anchor),"2026-12-27");
 });
+
+test("practice after an optional review does not delay the core route", () => {
+  const review = { id: "review", tasks: [{ id: "r", optional: true }] };
+  const core = { id: "core", tasks: [{ id: "c" }] };
+  const exercise = {
+    id: "exercise",
+    route_after: "review",
+    tasks: [{ id: "e", optional: true }],
+  };
+  const course = { lessons: [review, core], practice: [exercise] };
+  assert.deepEqual(studyRoute(course), [review, exercise, core]);
+  assert.equal(nextStudyLesson(course, {}).id, "core");
+  assert.equal(nextStudyLesson(course, { "task:r": true }).id, "exercise");
+  assert.equal(
+    nextStudyLesson(course, { "task:r": true, "task:e": true }).id,
+    "core",
+  );
+});

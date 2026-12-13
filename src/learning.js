@@ -52,7 +52,9 @@ export function nextStudyLesson(course, records) {
   if (course?.practice?.some((unit) => unit.route_after)) {
     return studyRoute(course).find((unit) =>
       (unit.route_after || required.includes(unit) || !required.length) &&
-      (!unit.route_after || lessons.some((lesson) => lesson.id === unit.route_after && lessonComplete(lesson, records))) &&
+      (!unit.route_after || lessons.some((lesson) =>
+        lesson.id === unit.route_after && lessonComplete(lesson, records),
+      )) &&
       !lessonComplete(unit, records) &&
       !practiceCovered(unit, records) &&
       !routeSkipped(unit, records),
