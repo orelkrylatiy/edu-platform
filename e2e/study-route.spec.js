@@ -63,7 +63,14 @@ test("study route skips equivalents and persists reversible deferrals", async ({
       await mark(task);
     }
   }
-  await page.goto("/#/" + id + "/home");
+  // This scenario isolates the two electives anchored to lesson 14.
+  // Earlier electives are now distributed across earlier topics in the content.
+  const earlierLessons = new Set(course.lessons.slice(0, endPython).map((l) => l.id));
+  for (const unit of course.practice.filter((p) => earlierLessons.has(p.route_after))) {
+    for (const task of unit.tasks) await mark(task);
+  }
+  // API writes do not automatically refresh the mounted SPA at the same hash.
+  await page.reload();
   await expect(page.locator(".next-card h2")).toHaveText("Valid Parentheses");
   await expect(page.locator(".lessons")).toContainText("МАРШРУТ");
   await page
