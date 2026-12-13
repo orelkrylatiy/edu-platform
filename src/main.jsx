@@ -38,23 +38,26 @@ import {
   studyRoute,
   practiceCovered,
   routeSkipped,
-  monthCells,
   progress,
   remaining,
   getWeekDays,
   weekTotal,
   streakSummary,
   focusSummary,
-  advanceCalendar,
 } from "./learning.js";
 import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
 import "./style.css";
+import "./analytics.css";
+import { Calendar } from "./components/Calendar.jsx";
+import { StreakCard } from "./components/StreakCard.jsx";
+import { LearningOverview, StatisticsPage } from "./features/analytics/Analytics.jsx";
 import { Landing, CatalogView } from "./auth.jsx";
 
 const nav = [
   ["home", "Обзор", "Overview"],
   ["practice", "Практикум", "Practice"],
   ["calendar", "Активность", "Activity"],
+  ["statistics", "Статистика", "Statistics"],
   ["focus", "Фокус", "Focus"],
   ["artifacts", "Материалы", "Materials"],
 ];
@@ -62,6 +65,7 @@ const navIcons = {
   home: ScanLine,
   practice: Target,
   calendar: CalendarDays,
+  statistics: ChartNoAxesColumn,
   focus: Clock,
   artifacts: NotebookPen,
 };
@@ -72,6 +76,7 @@ const routePages = new Set([
   "practice",
   "knowledge",
   "calendar",
+  "statistics",
   "focus",
   "artifacts",
   "review",
@@ -626,7 +631,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
       .then(([c, rows, p]) => {
         setCourses(c);
         setRecords(
-          Object.fromEntries(rows.map((r) => [r.kind + ":" + r.id, r.value])),
+          Object.fromEntries(rows.flatMap((r) => [[r.kind + ":" + r.id, r.value], ...(r.completed_at ? [["task-date:" + r.id, r.completed_at]] : [])])),
         );
         setProviders(p);
         setReady(true);
@@ -761,6 +766,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     Boolean(timer.end) &&
     seconds > 0 &&
     !savingTimer &&
+    timer.length !== 300 &&
     noise !== "off";
   useEffect(() => {
     try {
@@ -910,11 +916,18 @@ function Workspace({ user, initialEnrollments, onLogout }) {
     const previous = writes.current.get(key) || Promise.resolve();
     const operation = previous.then(async () => {
       try {
-        await api("state/" + kind + "/" + encodeURIComponent(id), {
+        const saved = await api("state/" + kind + "/" + encodeURIComponent(id), {
           method: "PUT",
           body: JSON.stringify({ value }),
         });
-        setRecords((old) => ({ ...old, [key]: value }));
+        setRecords((old) => {
+          const next = { ...old, [key]: value };
+          if (kind === "task") {
+            if (saved.completed_at) next["task-date:" + id] = saved.completed_at;
+            else delete next["task-date:" + id];
+          }
+          return next;
+        });
         if (kind === "note" || kind === "answer" || kind === "skill_note") {
           if (stored("draft:" + key, null) === value)
             localStorage.removeItem(accountPrefix + "draft:" + key);
@@ -964,6 +977,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
         seconds: elapsed,
         date: dateKey(new Date(finishedAt)),
         lesson: current.lesson,
+        course: current.course,
         duration: current.length,
         completed: elapsed >= current.length,
       }));
@@ -998,6 +1012,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
         id: old.id || crypto.randomUUID(),
         started: old.started || started,
         lesson: old.lesson || lesson?.id,
+        course: old.course || course?.id,
       }));
   }
   function discardTimer() {
@@ -1566,6 +1581,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                         </p>
                       </div>
                     </section>
+                    <LearningOverview key={course?.id} course={course} records={records} language={language} provider={provider} api={api} onStatistics={() => setPage("statistics")} />
                     <div className="two-col">
                       <section className="card next-card">
                         <div className="section-head">
@@ -1651,6 +1667,7 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                     />
                   </>
                 )}
+                {page === "statistics" && <StatisticsPage key={course?.id} course={course} records={records} courses={enrolledCourses} language={language} />}
                 {page === "courses" && (
                   <>
                     <PageTitle
@@ -2172,13 +2189,6 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                         </select>
                       </div>
                       <div className="focus-sound">
-                        <button
-                          className="text-button"
-                          disabled={!sound}
-                          onClick={() => timerSound(audio, true)}
-                        >
-                          {t("Проверить звук", "Test sound")}
-                        </button>
                         <label>
                           <input
                             type="checkbox"
@@ -2190,24 +2200,21 @@ function Workspace({ user, initialEnrollments, onLogout }) {
                       </div>
                       <div className="focus-sound focus-noise">
                         <label>
-                          {t("Фоновый шум", "Background noise")}{" "}
+                          {t("Фоновые звуки", "Ambient sounds")}{" "}
                           <select
                             value={noise}
                             onChange={(event) => setNoise(event.target.value)}
                           >
                             <option value="off">{t("Выключен", "Off")}</option>
-                            <option value="white">{t("Белый", "White")}</option>
-                            <option value="pink">{t("Розовый", "Pink")}</option>
-                            <option value="brown">
-                              {t("Коричневый", "Brown")}
-                            </option>
-                            <option value="grey">
-                              {t("Серый (прибл.)", "Grey (approx.)")}
-                            </option>
+                            <option value="grey">{t("Серый шум", "Grey noise")}</option>
+                            <option value="rain">{t("Дождь", "Rain")}</option>
+                            <option value="ocean">{t("Океан", "Ocean")}</option>
+                            <option value="forest">{t("Лес и птицы", "Forest and birds")}</option>
+                            <option value="clock">{t("Тиканье часов", "Clock ticking")}</option>
                           </select>
                         </label>
                         <label>
-                          {t("Громкость шума", "Noise volume")}{" "}
+                          {t("Громкость фона", "Ambient volume")}{" "}
                           <input
                             type="range"
                             min="0"
@@ -2922,113 +2929,6 @@ function Workspace({ user, initialEnrollments, onLogout }) {
   );
 }
 
-function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) {
-  const formatter = new Intl.DateTimeFormat(language, { weekday: "short" });
-  const milestone =
-    [3, 7, 14, 30, 60, 100, 365].find((value) => value > rhythm.current) ||
-    (Math.floor(rhythm.current / 100) + 1) * 100;
-  return (
-    <section
-      className="card streak-card"
-      aria-label={t("Учебная серия", "Study streak")}
-    >
-      <div className="streak-heading">
-        <div className="streak-flame">
-          <Flame size={32} aria-hidden="true" />
-        </div>
-        <div>
-          <span className="eyebrow">{t("ДНИ ПОДРЯД", "CONSECUTIVE DAYS")}</span>
-          <h2 data-testid="current-streak">
-            {rhythm.current} <small>{t("дн.", "days")}</small>
-          </h2>
-        </div>
-        <span className={"streak-status " + (rhythm.todayDone ? "done" : "")}>
-          {rhythm.todayDone
-            ? t("✓ Сегодня выполнено", "✓ Today complete")
-            : t("Сегодня ещё впереди", "Today is still ahead")}
-        </span>
-      </div>
-      <div className="streak-week">
-        {rhythm.week.map((day) => (
-          <div
-            key={day.key}
-            className={
-              "streak-day" +
-              (day.done ? " done" : "") +
-              (day.today ? " current" : "")
-            }
-            aria-label={
-              day.key +
-              " — " +
-              (day.done
-                ? t("выполнено", "complete")
-                : day.future
-                  ? t("впереди", "upcoming")
-                  : t("нет сессии", "no session"))
-            }
-          >
-            <span>{formatter.format(day.day)}</span>
-            <i>{day.done ? <Check size={17} /> : day.day.getDate()}</i>
-          </div>
-        ))}
-      </div>
-      <div className="streak-numbers">
-        <div>
-          <span>{t("Лучшая серия", "Best streak")}</span>
-          <strong>
-            {rhythm.best} {t("дн.", "days")}
-          </strong>
-        </div>
-        <div>
-          <span>{t("Всего активных дней", "Total active days")}</span>
-          <strong>{rhythm.activeDays}</strong>
-        </div>
-        <div>
-          <span>{t("Pomodoro сегодня", "Pomodoros today")}</span>
-          <strong>{focusToday.completed}</strong>
-        </div>
-        <div>
-          <span>{t("Задачи курса", "Course tasks")}</span>
-          <strong>
-            {stats.done}/{stats.total}
-          </strong>
-        </div>
-      </div>
-      <div className="section-head">
-        <span className="muted">
-          {t("Следующая отметка", "Next milestone")}: {milestone}{" "}
-          {t("дн.", "days")}
-        </span>
-        <span className="eyebrow">
-          {rhythm.current}/{milestone}
-        </span>
-      </div>
-      <div
-        className="bar"
-        role="progressbar"
-        aria-label={t("До следующей отметки", "Next milestone progress")}
-        aria-valuenow={rhythm.current}
-        aria-valuemax={milestone}
-        aria-valuemin={0}
-      >
-        <i style={{ width: (rhythm.current / milestone) * 100 + "%" }} />
-      </div>
-      <p>
-        {t(
-          "Серия растёт после сохранённой фокус-сессии. Перерывы не учитываются; незавершённый сегодняшний день не обнуляет вчерашнюю серию.",
-          "A saved focus session extends your streak. Breaks do not count; an unfinished today does not erase yesterday's streak.",
-        )}
-      </p>
-      {!rhythm.todayDone && (
-        <button className="secondary" onClick={onFocus}>
-          <Play size={15} />
-          {t("Продолжить серию", "Keep the streak going")}
-        </button>
-      )}
-    </section>
-  );
-}
-
 function PageTitle({ eyebrow, title }) {
   return (
     <div className="page-title">
@@ -3115,175 +3015,4 @@ function Editor({ label, initial, onSave, t, draftKey, namespace = "" }) {
     </div>
   );
 }
-function Calendar({ month, setMonth, days, t, language, records = {} }) {
-  const [expanded, setExpanded] = useState(false);
-  const [selected, setSelected] = useState(dateKey());
-  const anchor = new Date(
-    month.getFullYear(),
-    month.getMonth(),
-    month.getDate(),
-  );
-  const currentWeek = getWeekDays(anchor);
-  const cells = expanded
-    ? monthCells(month.getFullYear(), month.getMonth())
-    : currentWeek;
-  const labels =
-    language === "ru"
-      ? ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"]
-      : ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
-  const formatter = new Intl.DateTimeFormat(language, {
-    day: "numeric",
-    month: "long",
-  });
-  const from = currentWeek[0],
-    to = currentWeek[6];
-  const label = expanded
-    ? new Intl.DateTimeFormat(language, {
-        month: "long",
-        year: "numeric",
-      }).format(anchor)
-    : formatter.format(from) + " — " + formatter.format(to);
-  const selectedSessions = Object.entries(records)
-    .filter(
-      ([key, value]) => key.startsWith("session:") && value?.date === selected,
-    )
-    .map(([, value]) => value);
-  const dayTime = days[selected] || 0;
-  function move(delta) {
-    const d = advanceCalendar(anchor, expanded, delta);
-    setMonth(d);
-    setSelected(dateKey(d));
-  }
-  function choose(d) {
-    setSelected(dateKey(d));
-  }
-  return (
-    <section className="card calendar">
-      <div className="calendar-toolbar">
-        <div>
-          <span className="eyebrow">WEEKLY / {t("КАЛЕНДАРЬ", "CALENDAR")}</span>
-          <h2>{label}</h2>
-        </div>
-        <div className="calendar-controls">
-          <div className="segmented">
-            <button
-              className={!expanded ? "active" : ""}
-              onClick={() => setExpanded(false)}
-            >
-              {t("Неделя", "Week")}
-            </button>
-            <button
-              className={expanded ? "active" : ""}
-              onClick={() => setExpanded(true)}
-            >
-              {t("Месяц", "Month")}
-            </button>
-          </div>
-          <button
-            className="calendar-today"
-            onClick={() => {
-              const today = new Date();
-              setMonth(today);
-              setSelected(dateKey(today));
-            }}
-          >
-            {t("Сегодня", "Today")}
-          </button>
-          <button
-            className="icon"
-            aria-label={t("Предыдущая неделя или месяц", "Previous period")}
-            onClick={() => move(-1)}
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <button
-            className="icon"
-            aria-label={t("Следующая неделя или месяц", "Next period")}
-            onClick={() => move(1)}
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
-      </div>
-      <div className={"calendar-grid " + (expanded ? "monthly" : "weekly")}>
-        {labels.map((l) => (
-          <span className="weekday" key={l}>
-            {l}
-          </span>
-        ))}
-        {cells.map((d, i) =>
-          d ? (
-            <button
-              key={dateKey(d)}
-              title={Math.floor((days[dateKey(d)] || 0) / 60) + " min"}
-              className={
-                "day " +
-                (days[dateKey(d)] ? "active-day " : "") +
-                (dateKey(d) === selected ? "day-selected " : "") +
-                (dateKey(d) === dateKey() ? "today " : "")
-              }
-              onClick={() => choose(d)}
-            >
-              <span className="day-number">
-                {String(d.getDate()).padStart(2, "0")}
-              </span>
-              <span className="day-minutes">
-                {days[dateKey(d)]
-                  ? Math.floor(days[dateKey(d)] / 60) + "m"
-                  : "—"}
-              </span>
-              <span className="day-track">
-                <i
-                  style={{
-                    width:
-                      Math.min(
-                        100,
-                        Math.round(((days[dateKey(d)] || 0) / 5400) * 100),
-                      ) + "%",
-                  }}
-                />
-              </span>
-            </button>
-          ) : (
-            <span className="empty-day" key={"empty" + i} />
-          ),
-        )}
-      </div>
-      <div className="calendar-detail">
-        <div>
-          <span className="eyebrow">{t("ВЫБРАННЫЙ ДЕНЬ", "SELECTED DAY")}</span>
-          <strong>
-            {new Intl.DateTimeFormat(language, {
-              weekday: "long",
-              day: "numeric",
-              month: "long",
-            }).format(new Date(selected + "T12:00:00"))}
-          </strong>
-        </div>
-        <div className="day-summary">
-          <strong>
-            {Math.floor(dayTime / 60)} <small>min</small>
-          </strong>
-          <span>
-            {selectedSessions.length} {t("сессий", "sessions")}
-          </span>
-        </div>
-      </div>
-      {selectedSessions.length > 0 && (
-        <div className="session-list">
-          {selectedSessions.map((session, i) => (
-            <div key={i}>
-              <Clock size={14} />
-              <span>
-                {t("Фокус-сессия", "Focus session")} {i + 1}
-              </span>
-              <strong>{Math.floor(session.seconds / 60)} min</strong>
-            </div>
-          ))}
-        </div>
-      )}
-    </section>
-  );
-}
-
 createRoot(document.getElementById("root")).render(<App />);

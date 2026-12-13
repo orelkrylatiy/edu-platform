@@ -1,0 +1,11 @@
+# Learning analytics
+
+Statistics use the browser's local day and rolling 1/7/30-day windows. Focus is saved timer time (not time spent reading outside the timer). Course attribution uses the saved course or legacy lesson ID. Old checked tasks remain completed but have no fabricated completion date. New task completion timestamps are written by the server, preserved on retries, removed when unchecked. Period task counts are currently completed tasks with a known completion date, not an immutable event ledger.
+
+Forecasts estimate completion of the core route, not employability. The last 28 calendar days include rest days; fewer than three focus days means no estimate. The task-based estimate takes priority after at least three dated completions; otherwise estimated remaining curriculum minutes are divided by observed focus time. Actual learning outside the timer is not measured.
+
+AI analysis is opt-in and shares existing daily per-user and global request limits. The analysis sends aggregated course data, ratings, completion dates and focus durations, not raw notes or answers, to the selected provider. It does not change grades. AI output is not proof of readiness; validated artifacts, independent assessment and mock interviews remain necessary.
+
+Ambient soundscapes are synthesized locally with Web Audio (not recordings of nature); legacy white/pink/brown preferences migrate to grey. The background stops with the focus timer and during breaks. No remote audio downloads. Animation respects reduced-motion preference.
+
+The global limit defaults to 200 AI requests per UTC day (WORKSPACE_AI_GLOBAL_DAILY_LIMIT). It is a request limit, not a financial or token budget. Legacy Basic remains compatible by default for migration; disable it with WORKSPACE_ENABLE_LEGACY_BASIC=0 after clients have switched to cookies.
