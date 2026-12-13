@@ -3,7 +3,7 @@ from collections import defaultdict
 import json
 import os
 import secrets
-from datetime import date
+from datetime import date, datetime, timezone
 from threading import Lock
 from pathlib import Path
 import re
@@ -545,7 +545,9 @@ def learning_insights(req: InsightRequest, user: dict = Depends(auth)):
             ])
             if not isinstance(answer, str) or not answer.strip():
                 raise RuntimeError("Empty insight")
-            return {"analysis": answer[:6000], "provider": provider}
+            result = {"analysis": answer[:6000], "provider": provider, "generated_at": datetime.now(timezone.utc).isoformat()}
+            store.put("insight", course["id"], result, user_id=user["id"])
+            return result
         except Exception:
             store.refund_ai(user["id"])
             raise HTTPException(503, "AI analysis unavailable") from None

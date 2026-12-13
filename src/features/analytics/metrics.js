@@ -76,3 +76,13 @@ export function courseForecast(course, records, anchor = new Date()) {
   const rubric = (course.rubric || []).map((item) => ({ title: item.title, max: item.max ?? 2, score: records["rubric:" + item.id] })).filter((item) => Number.isInteger(item.score));
   return { ...stats, modules, rubric, remaining: Math.round(remaining), tasksPerWeek, minutesPerWeek, focusDays, datedRequired, eta, estimate, method: daysByTasks !== null ? "tasks" : "time", skillRatings, completedLessons };
 }
+
+/** A scenario for finishing additional preparation, not a hiring prediction. */
+export function preparationDate(forecast, hours, anchor = new Date()) {
+  if (!forecast || !Number.isFinite(hours) || hours < 0 || forecast.focusDays < 3 || forecast.minutesPerWeek <= 0) return null;
+  const coreDone = forecast.total > 0 && forecast.done === forecast.total;
+  if (!coreDone && !forecast.eta) return null;
+  const days = (coreDone ? 0 : forecast.estimate) + Math.ceil(hours * 60 / (forecast.minutesPerWeek / 7));
+  if (days > 3650) return null;
+  return dateKey(new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + days));
+}

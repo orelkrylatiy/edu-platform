@@ -11,3 +11,5 @@ Ambient soundscapes are synthesized locally with Web Audio (not recordings of na
 The global limit defaults to 200 AI requests per UTC day (WORKSPACE_AI_GLOBAL_DAILY_LIMIT). It is a request limit, not a financial or token budget. Legacy Basic remains compatible by default for migration; disable it with WORKSPACE_ENABLE_LEGACY_BASIC=0 after clients have switched to cookies.
 
 The statistics view includes module progress, course comparisons, self-rated skills and manual rubric criteria. It never treats these as a verified job-readiness probability.
+
+The latest successful AI analysis is saved per course/account with its generation timestamp. The readiness preparation scenario adds user-selected practice hours to the core completion forecast at the observed focus pace; it is not a prediction of readiness or hiring. Statistics can switch between focus time and dated completed tasks.

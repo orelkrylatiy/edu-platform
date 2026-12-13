@@ -267,3 +267,11 @@ test("optional practice with unfinished optional anchor cannot block required wo
   assert.equal(nextStudyLesson(course, {}).id,"core");
   assert.equal(nextStudyLesson(course, {"task:intro-task":true}).id,"lab");
 });
+
+import { preparationDate } from "./features/analytics/metrics.js";
+test("preparation scenario is conditional on observed pace and core estimate", () => {
+  const anchor = new Date(2026, 11, 13);
+  assert.equal(preparationDate({focusDays:2,minutesPerWeek:140,done:1,total:1},20,anchor),null);
+  assert.equal(preparationDate({focusDays:5,minutesPerWeek:420,done:1,total:1},7,anchor),"2026-12-20");
+  assert.equal(preparationDate({focusDays:5,minutesPerWeek:420,done:1,total:2,eta:"2026-12-20",estimate:7},7,anchor),"2026-12-27");
+});

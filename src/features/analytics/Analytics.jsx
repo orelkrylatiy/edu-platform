@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { ArrowUpRight, Sparkles, Clock, Target, Flame, TrendingUp } from "lucide-react";
-import { collectMetrics, courseForecast } from "./metrics.js";
+import { collectMetrics, courseForecast, preparationDate } from "./metrics.js";
 
 const duration = (seconds, t) => {
   const minutes = Math.round(seconds / 60);
@@ -8,9 +8,11 @@ const duration = (seconds, t) => {
 };
 const formatDate = (key, language) => key ? new Intl.DateTimeFormat(language, { day: "numeric", month: "long", year: "numeric" }).format(new Date(key + "T12:00:00")) : "—";
 
-function Forecast({ course, forecast, language }) {
+function Forecast({ course, forecast, language, day }) {
   const t = (ru, en) => language === "ru" ? ru : en;
+  const [hours, setHours] = useState(20);
   if (!forecast) return null;
+  const scenario = preparationDate(forecast, hours, new Date(day + "T12:00:00"));
   return (
     <section className="card analytics-forecast">
       <div className="section-head"><span className="eyebrow">{t("ПРОГНОЗ ОБУЧЕНИЯ", "LEARNING FORECAST")}</span><TrendingUp size={21}/></div>
@@ -28,50 +30,52 @@ function Forecast({ course, forecast, language }) {
           <div><span>{t("Контрольные задания", "Checkpoints")}</span><strong>{forecast.passed}/{forecast.gates}</strong></div>
         </div>
       </div>
+      <div className="readiness-plan"><div><span className="eyebrow">{t("СЦЕНАРИЙ ПОДГОТОВКИ К РАБОТЕ", "JOB PREPARATION SCENARIO")}</span><h2>{scenario ? formatDate(scenario, language) : "—"}</h2><p>{t("После основного маршрута — дополнительная практика, портфолио и пробные интервью. Это плановая дата при сохранении темпа, а не оценка трудоустройства. Для неполных профессиональных треков нужно пройти следующие этапы.", "After the core route: extra practice, portfolio and mock interviews. A planning date at current pace, not an employment prediction. Incomplete career tracks also require later stages.")}</p></div><label>{t("Дополнительная подготовка", "Extra preparation")}<select value={hours} onChange={(e) => setHours(Number(e.target.value))}>{[10,20,40,60,100].map((n) => <option key={n} value={n}>{n} {t("ч", "h")}</option>)}</select></label></div>
       <div className="readiness-note"><Target size={19}/><div><strong>{t("Готовность к работе — отдельная цель", "Job readiness is a separate goal")}</strong><p>{t("Пройти курс недостаточно: решай новые задачи без подсказок, собери портфолио, пройди пробное собеседование. Самооценка и галочки не подтверждают компетентность.", "Completion is not mastery: solve unfamiliar tasks independently, build a portfolio, and pass mock interviews. Self-ratings and checkmarks are not proof.")} {forecast.skillRatings.length}/{course.skills.length} {t("компетенций оценено.", "skills self-rated.")}</p></div></div>
     </section>
   );
 }
 
-export function LearningOverview({ course, records, language, provider, api, onStatistics }) {
+export function LearningOverview({ course, records, language, provider, api, onStatistics, onAnalysis, day }) {
   const t = (ru, en) => language === "ru" ? ru : en;
-  const [result, setResult] = useState(null);
+  const result = records["insight:" + course?.id] || null;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const forecast = useMemo(() => courseForecast(course, records), [course, records]);
+  const forecast = useMemo(() => courseForecast(course, records, new Date(day + "T12:00:00")), [course, records, day]);
   async function analyze() {
     setBusy(true); setError("");
-    try { setResult(await api("insights", { method: "POST", body: JSON.stringify({ course_id: course.id, provider, language }) })); }
+    try { onAnalysis(await api("insights", { method: "POST", body: JSON.stringify({ course_id: course.id, provider, language }) })); }
     catch (e) { setError(e.message); }
     finally { setBusy(false); }
   }
   if (!course) return null;
   return <div className="learning-analytics">
-    <Forecast course={course} forecast={forecast} language={language}/>
+    <Forecast course={course} forecast={forecast} language={language} day={day}/>
     <section className="card ai-insight">
       <div className="section-head"><span className="eyebrow"><Sparkles size={16}/> {t("AI · ЛИЧНЫЙ АНАЛИЗ", "AI · PERSONAL ANALYSIS")}</span><button className="inline-link" onClick={onStatistics}>{t("Вся статистика", "All statistics")} <ArrowUpRight size={16}/></button></div>
       <h2>{t("Как движется твоё обучение?", "How is your learning going?")}</h2>
       <p>{t("Наставник анализирует прогресс, фокус, контрольные задания и самооценки. Запрос отправляет агрегированные показатели провайдеру AI и расходует один запрос лимита.", "The mentor analyzes progress, focus, checkpoints and self-ratings. This sends aggregate metrics to the AI provider and uses one request from your quota.")}</p>
       <button className="secondary" disabled={busy} onClick={analyze}><Sparkles size={16}/>{busy ? t("Анализируем…", "Analyzing…") : result ? t("Обновить анализ", "Refresh analysis") : t("Получить AI-анализ", "Get AI analysis")}</button>
       {error && <p role="alert">{error}</p>}
-      {result && <div className="analysis-result" aria-live="polite"><small>{result.provider} · {t("На момент запроса", "As of request")}</small><div>{result.analysis}</div></div>}
+      {result && <div className="analysis-result" aria-live="polite"><small>{result.provider} · {result.generated_at ? new Date(result.generated_at).toLocaleString(language) : t("На момент запроса", "As of request")}</small><div>{result.analysis}</div></div>}
     </section>
   </div>;
 }
 
-export function StatisticsPage({ course, records, courses, language }) {
+export function StatisticsPage({ course, records, courses, language, day }) {
   const t = (ru, en) => language === "ru" ? ru : en;
   const [period, setPeriod] = useState(7);
   const [scope, setScope] = useState("all");
+  const [series, setSeries] = useState("seconds");
   const selected = scope === "all" ? undefined : courses.find((item) => item.id === scope);
-  const metrics = useMemo(() => collectMetrics(records, selected, new Date(), period), [records, selected, period]);
+  const metrics = useMemo(() => collectMetrics(records, selected, new Date(day + "T12:00:00"), period), [records, selected, period, day]);
   const prior = useMemo(() => {
-    const date = new Date(); date.setDate(date.getDate() - period);
+    const date = new Date(day + "T12:00:00"); date.setDate(date.getDate() - period);
     return collectMetrics(records, selected, date, period);
-  }, [records, selected, period]);
+  }, [records, selected, period, day]);
   const forecastCourse = selected || course;
-  const forecast = useMemo(() => courseForecast(forecastCourse, records), [forecastCourse, records]);
-  const max = Math.max(1, ...metrics.days.map((day) => day.seconds));
+  const forecast = useMemo(() => courseForecast(forecastCourse, records, new Date(day + "T12:00:00")), [forecastCourse, records, day]);
+  const max = Math.max(1, ...metrics.days.map((day) => day[series]));
   const diff = Math.round((metrics.seconds - prior.seconds) / 60);
   return <div className="learning-analytics statistics-page">
     <header className="page-title"><span className="eyebrow">LEARNING / ANALYTICS</span><h1>{t("Статистика обучения", "Learning statistics")}</h1><p>{t("Ритм, усилия и результаты — на основе сохранённых данных.", "Rhythm, effort and results based on saved data.")}</p></header>
@@ -82,8 +86,9 @@ export function StatisticsPage({ course, records, courses, language }) {
     <div className="analytics-kpis">
       {[[Clock,t("Фокус", "Focus"),duration(metrics.seconds,t)],[Target,t("Отмечено задач", "Tasks checked"),metrics.tasks],[Flame,t("Активных дней", "Active days"),metrics.active + "/" + period],[TrendingUp,t("Сессий", "Sessions"),metrics.sessions]].map(([Icon,label,value]) => <section key={label} className="card analytics-kpi"><Icon size={20}/><span>{label}</span><strong>{value}</strong></section>)}
     </div>
-    <section className="card activity-chart"><div className="section-head"><h2>{t("Динамика фокуса", "Focus trend")}</h2><span className="eyebrow">{diff >= 0 ? "+" : ""}{diff} {t("мин к предыдущему периоду", "min vs previous period")}</span></div>
-      <div className="analytics-bars" role="list" aria-label={t("Фокус по дням", "Daily focus")}>{metrics.days.map((day) => <div key={day.key} role="listitem" className="analytics-day" title={day.key + " · " + duration(day.seconds,t)}><span className="sr-only">{day.key}: {duration(day.seconds,t)}, {day.tasks} {t("задач", "tasks")}</span><i style={{height: (day.seconds / max * 100) + "%"}}/><small>{day.key.slice(8)}</small></div>)}</div>
+    <section className="card activity-chart"><div className="section-head"><h2>{series === "seconds" ? t("Динамика фокуса", "Focus trend") : t("Динамика задач", "Task trend")}</h2><span className="eyebrow">{series === "seconds" ? (diff >= 0 ? "+" : "") + diff + " " + t("мин к предыдущему периоду", "min vs previous period") : (metrics.tasks - prior.tasks >= 0 ? "+" : "") + (metrics.tasks - prior.tasks) + " " + t("задач к предыдущему периоду", "tasks vs previous period")}</span></div>
+      <div className="analytics-period" role="group" aria-label={t("Показатель графика", "Chart metric")}><button aria-pressed={series === "seconds"} className={series === "seconds" ? "selected" : ""} onClick={() => setSeries("seconds")}>{t("Время", "Time")}</button><button aria-pressed={series === "tasks"} className={series === "tasks" ? "selected" : ""} onClick={() => setSeries("tasks")}>{t("Задания", "Tasks")}</button></div>
+      <div className="analytics-bars" role="list" aria-label={series === "seconds" ? t("Фокус по дням", "Daily focus") : t("Задания по дням", "Daily tasks")}>{metrics.days.map((day) => <div key={day.key} role="listitem" className="analytics-day" title={day.key + " · " + (series === "seconds" ? duration(day.seconds,t) : day.tasks + " " + t("задач", "tasks"))}><span className="sr-only">{day.key}: {duration(day.seconds,t)}, {day.tasks} {t("задач", "tasks")}</span><i style={{height: (day[series] / max * 100) + "%"}}/><small>{day.key.slice(8)}</small></div>)}</div>
       <div className="analytics-chart-footer"><span>{metrics.days[0].key}</span><span>{metrics.days.at(-1).key}</span></div>
     </section>
     <div className="analytics-insights">
@@ -99,6 +104,6 @@ export function StatisticsPage({ course, records, courses, language }) {
       <h2>{t("Критерии оценки", "Assessment criteria")}</h2>
       {forecast.rubric.length ? forecast.rubric.map((item) => <div className="section-head" key={item.title}><span>{item.title}</span><strong>{item.score}/{item.max}</strong></div>) : <p>{t("Нет сохранённых оценок по критериям.", "No saved rubric ratings.")}</p>}
     </section>}
-    <Forecast course={forecastCourse} forecast={forecast} language={language}/>
+    <Forecast course={forecastCourse} forecast={forecast} language={language} day={day}/>
   </div>;
 }
