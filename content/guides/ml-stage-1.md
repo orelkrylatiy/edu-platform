@@ -1,18 +1,18 @@
 # Этап 1 — База Data
 
-**Ориентир:** 49 ч 30 мин основной маршрут, 51 ч 25 мин с повторением. Факультативы — 10 ч. Это плановый бюджет, не обязательная норма.
+**Ориентир:** 60 ч 30 мин основной маршрут, 62 ч 25 мин с повторением. Факультативы — 10 ч. Это плановый бюджет, не обязательная норма.
 
 ## Как проходить
 
-Открывай точный материал, затем решай задания по прямым ссылкам. На HackerRank, LeetCode, NeetCode и DataLemur критерий — Accepted. В SQLBolt выполняй встроенные задания; в PostgreSQL Exercises сравнивай вывод с Expected Results. В Stepik изучай материал и проходи встроенные задания указанных уроков. В математике выполняй только указанные оригинальные упражнения. Не нужно повторно решать принятую задачу, писать отчёт о решении или проходить формальную защиту. Знакомые необязательные темы можно пропустить. AI Mentor — только по желанию для разбора ошибки или непонятного места.
+Открывай точный материал, затем решай задания по прямым ссылкам. На HackerRank, LeetCode, NeetCode и DataLemur критерий — Accepted. Для 100 NumPy Exercises проверяй свойства результата и сверяйся с оригинальными решениями после попытки. В SQLBolt выполняй встроенные задания; в PostgreSQL Exercises сравнивай вывод с Expected Results. В Stepik изучай материал и проходи встроенные задания указанных уроков. В математике выполняй только указанные оригинальные упражнения. Не нужно повторно решать принятую задачу, писать отчёт о решении или проходить формальную защиту. Знакомые необязательные темы можно пропустить. AI Mentor — только по желанию для разбора ошибки или непонятного места.
 
 ## Порядок блоков
 
-Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегации, подзапросы) → статистика → Git → Adult EDA. Две отдельные алгоритмические задачи после коллекций и шесть тем математики после EDA факультативны. Они не влияют на обязательный процент.
+Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегации, подзапросы, CTE и окна) → статистика → Git → Adult EDA → визуальный анализ. Две отдельные алгоритмические задачи после коллекций и шесть тем математики после EDA факультативны. Они не влияют на обязательный процент.
 
 ## Результат этапа
 
-Принятые обязательные упражнения Python, NumPy, pandas и SQL; завершённые уроки 1.1–1.10 Stepik; один воспроизводимый ноутбук Adult Dataset с ответами на все 10 вопросов. Этап 1 не является полной подготовкой к работе ML Engineer.
+Принятые обязательные упражнения Python, NumPy, pandas и SQL; завершённые уроки 1.1–1.10 Stepik; воспроизводимый ноутбук Adult Dataset с ответами на все 10 вопросов и три выбранные задачи визуального анализа с двумя графиками. Этап 1 не является полной подготовкой к работе ML Engineer.
 
 ## Самооценка
 
@@ -26,24 +26,24 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 - 2 — Все обязательные упражнения Python приняты; знакомые необязательные темы не учитываются.
 
 ### NumPy и pandas: операции с данными
-- 0 — Нет принятых обязательных упражнений NumPy/pandas.
-- 1 — Принята часть обязательных задач на форму массивов, оси и выбор данных.
-- 2 — Приняты Shape and Reshape, Transpose and Flatten, Sum and Prod и Select Data.
+- 0 — Нет выполненных обязательных упражнений NumPy/pandas.
+- 1 — Часть обязательных упражнений выполнена, включая автопроверки или локальные задачи.
+- 2 — Приняты обязательные задачи HackerRank и LeetCode на NumPy/pandas; все пять упражнений 100 NumPy Exercises удовлетворяют своим критериям.
 
 ### SQL: запросы и результаты
 - 0 — Нет пройденных упражнений SQL.
 - 1 — Часть SQLBolt, PostgreSQL Exercises или DataLemur пройдена.
-- 2 — Все указанные SQLBolt пройдены, оба результата PostgreSQL Exercises совпадают с Expected Results, три задачи DataLemur приняты.
+- 2 — Все указанные SQLBolt пройдены, четыре результата PostgreSQL Exercises совпадают с Expected Results, четыре задачи DataLemur приняты, включая Highest-Grossing Items.
 
 ### Статистика: материал и встроенные задания
 - 0 — Не начаты указанные уроки Stepik.
 - 1 — Пройдена часть уроков 1.1–1.10 или их заданий.
 - 2 — Пройдены материал и встроенные задания 1.1–1.10; прочитаны три указанных уточнения.
 
-### Git и EDA: воспроизводимый ноутбук
+### Git и EDA: воспроизводимые ноутбуки
 - 0 — Нет запускаемого ноутбука с ответами.
-- 1 — Часть ответов вычислена, но не все десять или запуск/коммит не завершены.
-- 2 — Все десять ответов вычислены, ноутбук запускается с чистого ядра; README описывает источник и запуск, результат сохранён коммитом.
+- 1 — Часть задач Adult Dataset или визуального анализа выполнена; есть незавершённые результаты.
+- 2 — Adult Dataset: все десять ответов, чистый запуск, README и коммит; Demo Assignment 2: три выбранных задания, два графика и чистый запуск.
 
 ## Маршрут
 
@@ -51,87 +51,117 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 
 #### Урок 1. Ввод, вывод, числа и строки — 15 мин (по необходимости)
 
-- Изучить [Яндекс Хендбук §2.1](https://contest.yandex.ru/tracks/python/basic-python-constructs/input-output-numbers-strings-formatting): Ввод и вывод, числовые операции, преобразование типов, f-строки. (необязательно)
+- Изучить [Яндекс Хендбук §2.1](https://education.yandex.ru/handbook/python/article/vvod-i-vyvod-dannykh-operatsii-s-chislami-strokami-formatirovaniye): Ввод и вывод, числовые операции, преобразование типов, f-строки. (необязательно)
 - Решить [Python: Division](https://www.hackerrank.com/challenges/python-division/problem) на Python 3: обычное и целочисленное деление. (необязательно)
 
 #### Урок 2. Условный оператор — 15 мин (по необходимости)
 
-- Изучить [Яндекс Хендбук §2.2](https://contest.yandex.ru/tracks/python/basic-python-constructs/conditional-statements): if/elif/else, сравнения, логические операторы. (необязательно)
+- Изучить [Яндекс Хендбук §2.2](https://education.yandex.ru/handbook/python/article/uslovnyy-operator): if/elif/else, сравнения, логические операторы. (необязательно)
 - Решить [Python If-Else](https://www.hackerrank.com/challenges/py-if-else/problem) на Python 3: условия и чётность. (необязательно)
 
 #### Урок 3. Циклы — 15 мин (по необходимости)
 
-- Изучить [Яндекс Хендбук §2.3](https://contest.yandex.ru/tracks/python/basic-python-constructs/loops): for, while, range, накопление результата. (необязательно)
+- Изучить [Яндекс Хендбук §2.3](https://education.yandex.ru/handbook/python/article/cikly): for, while, range, накопление результата. (необязательно)
 - Решить [Loops](https://www.hackerrank.com/challenges/python-loops/problem) на Python 3: квадраты чисел в цикле. (необязательно)
 
 #### Урок 4. Вложенные циклы — 20 мин (по необходимости)
 
-- Изучить [Яндекс Хендбук §2.4](https://contest.yandex.ru/tracks/python/basic-python-constructs/nested-loops): Внешний и внутренний циклы, перебор сочетаний. (необязательно)
+- Изучить [Яндекс Хендбук §2.4](https://education.yandex.ru/handbook/python/article/vlozhennye-cikly): Внешний и внутренний циклы, перебор сочетаний. (необязательно)
 
-При необходимости: [резюме §2.5](https://contest.yandex.ru/tracks/python/basic-python-constructs/what-you-learned).
+При необходимости: [резюме §2.5](https://education.yandex.ru/handbook/python/article/2.5.chemu-vi-nauchilis).
 
 #### Урок 5. Строки, кортежи, списки — 20 мин (по необходимости)
 
-- Изучить [Яндекс Хендбук §3.1](https://contest.yandex.ru/tracks/python/collections-and-memory/strings-tuples-lists): Индексы, срезы, методы строк и списков, кортежи. (необязательно)
+- Изучить [Яндекс Хендбук §3.1](https://education.yandex.ru/handbook/python/article/stroki-kortezhi-spiski): Индексы, срезы, методы строк и списков, кортежи. (необязательно)
 - Решить [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) на Python 3: проверка палиндрома после нормализации строки. (необязательно)
 
 #### Урок 6. Множества и словари — 45 мин
 
-- Изучить [Яндекс Хендбук §3.2](https://contest.yandex.ru/tracks/python/collections-and-memory/sets-and-dictionaries): set, dict, проверка принадлежности, частоты.
+- Изучить [Яндекс Хендбук §3.2](https://education.yandex.ru/handbook/python/article/mnozhestva-slovari): set, dict, проверка принадлежности, частоты.
 - Решить [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) на Python 3: поиск повторов.
 - Решить [Valid Anagram](https://leetcode.com/problems/valid-anagram/) на Python 3: сравнение частот символов.
 - Решить [Two Sum](https://leetcode.com/problems/two-sum/) на Python 3: вернуть два разных индекса элементов с заданной суммой.
 
 #### Урок 7. Списочные выражения и память — 60 мин
 
-- Изучить [Яндекс Хендбук §3.3](https://contest.yandex.ru/tracks/python/collections-and-memory/list-comprehensions-and-python-memory-model): List comprehensions, изменяемость, ссылки и копирование.
+- Изучить [Яндекс Хендбук §3.3](https://education.yandex.ru/handbook/python/article/spisochnye-vyrazheniya-model-pamyati-dlya-tipov-yazyka-python): List comprehensions, изменяемость, ссылки и копирование.
 - Решить [List Comprehensions](https://www.hackerrank.com/challenges/list-comprehensions/problem) на Python 3: перебор координат через списочное выражение.
 
 #### Урок 8. Встроенные операции с коллекциями — 60 мин
 
-- Изучить [Яндекс Хендбук §3.4](https://contest.yandex.ru/tracks/python/collections-and-memory/built-in-collection-tools): zip, enumerate, итераторы, itertools.
+- Изучить [Яндекс Хендбук §3.4](https://education.yandex.ru/handbook/python/article/vstroennye-vozmozhnosti-po-rabote-s-kollekciyami): zip, enumerate, итераторы, itertools.
 - Решить [Zipped!](https://www.hackerrank.com/challenges/zipped/problem) на Python 3: объединение последовательностей через zip и средние баллы.
 - Решить [itertools.product()](https://www.hackerrank.com/challenges/itertools-product/problem) на Python 3: декартово произведение.
 - Решить [itertools.combinations()](https://www.hackerrank.com/challenges/itertools-combinations/problem) на Python 3: перебор сочетаний.
 
 #### Урок 9. Функции и область видимости — 30 мин (по необходимости)
 
-- Изучить [Яндекс Хендбук §4.1](https://contest.yandex.ru/tracks/python/functions-in-python/functions-scopes-and-parameters): def, return, аргументы, области видимости. (необязательно)
+- Изучить [Яндекс Хендбук §4.1](https://education.yandex.ru/handbook/python/article/funkcii-oblasti-vidimosti-peredacha-parametrov-v-funkcii): def, return, аргументы, области видимости. (необязательно)
 - Решить [Write a function](https://www.hackerrank.com/challenges/write-a-function/problem) на Python 3: функция проверки високосного года. (необязательно)
 
 #### Урок 10. Аргументы и лямбда-функции — 60 мин
 
-- Изучить [Яндекс Хендбук §4.2](https://contest.yandex.ru/tracks/python/functions-in-python/positional-keyword-higher-order-and-lambda-functions): Позиционные и именованные аргументы, значения по умолчанию, `*args`, `**kwargs`, lambda, функции высшего порядка.
+- Изучить [Яндекс Хендбук §4.2](https://education.yandex.ru/handbook/python/article/pozicionnye-i-imenovannye-argumenty-funkcii-vysshih-poryadkov-lyambda-funkcii): Позиционные и именованные аргументы, значения по умолчанию, `*args`, `**kwargs`, lambda, функции высшего порядка.
 - Решить [Map and Lambda Function](https://www.hackerrank.com/challenges/map-and-lambda-expression/problem) на Python 3: вывести кубы первых n чисел Фибоначчи с помощью `map` и `lambda`.
 
 #### Урок 11. Классы и методы — 60 мин
 
-- Изучить [Яндекс Хендбук §5.1](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-object-model-classes-fields-methods): Классы, экземпляры, конструктор, методы.
+- Изучить [Яндекс Хендбук §5.1](https://education.yandex.ru/handbook/python/article/obuektnaya-model-python-klassy-polya-i-metody): Классы, экземпляры, конструктор, методы.
 
 #### Урок 12. Наследование и переопределение — 30 мин
 
-- Изучить [Яндекс Хендбук §5.2](https://contest.yandex.ru/tracks/python/object-oriented-programming/magic-methods-overriding-and-inheritance): Волшебные методы, наследование, переопределение.
+- Изучить [Яндекс Хендбук §5.2](https://education.yandex.ru/handbook/python/article/volshebnye-metody-pereopredelenie-metodov-nasledovanie): Волшебные методы, наследование, переопределение.
 - Решить [Day 12: Inheritance](https://www.hackerrank.com/challenges/30-inheritance/problem) на Python 3: наследование класса и вычисление итоговой оценки.
 
 #### Урок 13. Исключения и модули — 45 мин
 
-- Изучить [Яндекс Хендбук §5.3](https://contest.yandex.ru/tracks/python/object-oriented-programming/python-exceptions-and-modules): Исключения, try/except/else/finally, модули.
+- Изучить [Яндекс Хендбук §5.3](https://education.yandex.ru/handbook/python/article/model-isklyuchenij-python-try-except-else-finally-moduli): Исключения, try/except/else/finally, модули.
 - Решить [Exceptions](https://www.hackerrank.com/challenges/exceptions/problem) на Python 3: обработка ошибок преобразования и деления.
 
 ### NumPy и pandas
 
-#### Урок 14. NumPy — 240 мин
+#### Урок 14. NumPy — 360 мин
 
-- Изучить [Яндекс Хендбук §6.1](https://contest.yandex.ru/tracks/python/data-processing-libraries/math-and-numpy): только раздел о NumPy: создание массивов, форма, индексация, операции и транспонирование.
+**Материал**
+[Яндекс Хендбук §6.1](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy) — массивы, индексация, форма, операции над массивами и транспонирование.
+
+Сначала выполни три задачи HackerRank, затем пять выбранных упражнений 100 NumPy Exercises. Для преобразования в одномерный массив и агрегирования по осям используй короткую справку из самих условий.
+
+Критерий для задач: принятые автотесты на указанной площадке. Дополнительный отчёт не нужен.
+
+**Прикладная практика**
+[Broadcasting — документация NumPy](https://numpy.org/doc/stable/user/basics.broadcasting.html): прочитай вводную и General broadcasting rules, если незнакомо. [100 NumPy Exercises](https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.md) — решай только №25, 24, 22, 58, 52 в этом порядке. Можно работать в одном ноутбуке, без дополнительного отчёта. Для задач без автотестов критерии указаны ниже; после попытки можно свериться с [оригинальными решениями](https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises_with_solutions.md).
+
+- Изучить [Яндекс Хендбук §6.1](https://education.yandex.ru/handbook/python/article/moduli-math-i-numpy): только раздел о NumPy: создание массивов, форма, индексация, операции и транспонирование.
 - Решить [Shape and Reshape](https://www.hackerrank.com/challenges/np-shape-reshape/problem) на Python 3: изменение формы массива.
 - Решить [Transpose and Flatten](https://www.hackerrank.com/challenges/np-transpose-and-flatten/problem) на Python 3: транспонирование и преобразование массива в одномерный.
 - Решить [Sum and Prod](https://www.hackerrank.com/challenges/np-sum-and-prod/problem) на Python 3: сумма и произведение по осям.
+- [100 NumPy Exercises №25](https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.md): изменить знак элементов одномерного массива строго между 3 и 8 на месте. Проверить, что остальные элементы, включая границы, не изменились.
+- [100 NumPy Exercises №24](https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.md): вычислить матричное произведение массивов 5×3 и 3×2. Критерий — форма 5×2 и совпадение с обычным матричным произведением.
+- [100 NumPy Exercises №22](https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.md): стандартизировать случайную матрицу 5×5 по среднему и стандартному отклонению всей матрицы. Критерий — прежняя форма, среднее близко к 0, стандартное отклонение близко к 1.
+- [100 NumPy Exercises №58](https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.md): вычесть из каждой строки матрицы её среднее без циклов, с broadcasting. Критерий — форма не изменилась, среднее каждой строки близко к 0.
+- [100 NumPy Exercises №52](https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.md): для 100 двумерных точек вычислить матрицу попарных евклидовых расстояний средствами NumPy. Критерий — 100×100, симметричность, нулевая диагональ; отдельные значения совпадают с прямым расчётом.
 
-#### Урок 15. pandas — 300 мин
+#### Урок 15. pandas — 480 мин
 
-- Изучить [Яндекс Хендбук §6.2](https://contest.yandex.ru/tracks/python/data-processing-libraries/pandas): Series, DataFrame, CSV, фильтрация, сортировка, группировка и агрегация.
+**Материал**
+[Яндекс Хендбук §6.2](https://education.yandex.ru/handbook/python/article/modul-pandas) — Series, DataFrame, CSV, выбор строк и столбцов, сортировка, группировка и агрегация.
+
+В задачах LeetCode выбрать Pandas. Основная практика анализа данных — итоговое ДЗ Adult Dataset.
+
+Критерий для задач: принятые автотесты на указанной площадке. Дополнительный отчёт не нужен.
+
+**Подготовка данных и объединение таблиц**
+Для merge используй [официальный урок pandas — How to combine data from multiple tables](https://pandas.pydata.org/docs/getting_started/intro_tutorials/08_combine_dataframes.html), подраздел о merge. Новые задачи решай на Pandas, не на SQL. Последняя задача объединяет таблицы с временными интервалами и взвешенную агрегацию. Если застрял, изучи пример и вернись к условию. Критерий — Accepted.
+
+- Изучить [Яндекс Хендбук §6.2](https://education.yandex.ru/handbook/python/article/modul-pandas): Series, DataFrame, CSV, фильтрация, сортировка, группировка и агрегация.
 - Решить [Select Data](https://leetcode.com/problems/select-data/) на Pandas: вернуть имя и возраст для `student_id = 101`. Критерий — Accepted.
 - Решить [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) на Pandas: для каждой даты вернуть число уникальных товаров и список их названий в алфавитном порядке. Критерий — Accepted. Факультатив. (необязательно)
+- Решить [Fill Missing Data](https://leetcode.com/problems/fill-missing-data/) на Pandas: заменить пропуски в quantity на 0, остальные столбцы сохранить. Критерий — Accepted.
+- Решить [Drop Duplicate Rows](https://leetcode.com/problems/drop-duplicate-rows/) на Pandas: убрать повторения по email, оставив первую запись. Критерий — Accepted.
+- Решить [Change Data Type](https://leetcode.com/problems/change-data-type/) на Pandas: преобразовать grade из float в int. Критерий — Accepted.
+- Решить [Replace Employee ID With The Unique Identifier](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) на Pandas: объединить Employees и EmployeeUNI, вернуть unique_id и name, сохранить сотрудников без соответствующего ID. Критерий — Accepted.
+- Решить [Average Selling Price](https://leetcode.com/problems/average-selling-price/) на Pandas: сопоставить продажи с периодами действия цен, вычислить средневзвешенную по числу проданных единиц цену каждого товара, округлить до двух знаков; для товаров без продаж вернуть 0. Критерий — Accepted.
 
 ### SQL
 
@@ -177,23 +207,37 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 - Решить [Page With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) на PostgreSQL: вернуть ID страниц без лайков по возрастанию.
 - Решить [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) на PostgreSQL: за 2022 год вернуть число твитов на пользователя и количество пользователей в каждой такой группе.
 
+#### Урок 24. CTE и оконные функции — 210 мин
+
+**Материал**
+[CTE vs. Subquery](https://datalemur.com/sql-tutorial/sql-cte-subquery) — WITH и переиспользование промежуточных результатов. [SQL Aggregate Window Functions](https://datalemur.com/sql-tutorial/sql-aggregate-window-functions) — OVER, PARTITION BY, ORDER BY; [Ranking with Window Functions](https://datalemur.com/sql-tutorial/sql-rank-dense_rank-row_number-window-function) — ROW_NUMBER, RANK, DENSE_RANK и равные значения. Не нужно выполнять все упражнения из учебника.
+
+**Практика**
+Сначала CTE, затем ранжирование и совмещённая задача Medium. В PostgreSQL Exercises сравни результат с Expected Results; в DataLemur — Accepted. Решения открывай после собственной попытки.
+
+- Изучить [CTE vs. Subquery](https://datalemur.com/sql-tutorial/sql-cte-subquery): обычные CTE с WITH, без рекурсии.
+- Решить [Output the facility id that has the highest number of slots booked](https://pgexercises.com/questions/aggregates/fachours2.html) с CTE, без LIMIT. Вернуть facid и общее число слотов; при равенстве максимумов сохранить все соответствующие объекты. Критерий — совпадение с Expected Results.
+- Изучить [SQL Aggregate Window Functions](https://datalemur.com/sql-tutorial/sql-aggregate-window-functions) (OVER, PARTITION BY, ORDER BY) и [Ranking with Window Functions](https://datalemur.com/sql-tutorial/sql-rank-dense_rank-row_number-window-function) (ROW_NUMBER, RANK, DENSE_RANK).
+- Решить [Rank members by (rounded) hours used](https://pgexercises.com/questions/aggregates/rankmembers.html): включить гостей, округлить забронированные часы до десятков, ранжировать с учётом равных значений; вывести имя, фамилию, часы и ранг в порядке оригинала. Критерий — Expected Results.
+- Решить [Highest-Grossing Items](https://datalemur.com/questions/sql-highest-grossing) (Medium): для 2022 года вернуть по два товара с максимальными суммарными расходами в каждой категории, используя CTE и ранжирование внутри категории. Критерий — Accepted.
+
 ### Статистика
 
-#### Урок 24. Выборка и меры центральной тенденции — 200 мин
+#### Урок 25. Выборка и меры центральной тенденции — 200 мин
 
 - Изучить материал [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.1–1.5: введение, выборка, типы переменных, меры центра и разброса.
 - Решить встроенные задания уроков 1.1–1.5 на Stepik.
 
 В [разборе курса](https://ubogoeva.github.io/R4Analytics/posts/review_of_statistics_course.html) прочитай подраздел «Описательные статистики: смещенные и несмещенные оценки».
 
-#### Урок 25. Разброс, квартили, нормальное распределение и ЦПТ — 200 мин
+#### Урок 26. Разброс, квартили, нормальное распределение и ЦПТ — 200 мин
 
 - Изучить материал [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.6–1.8: квартили и boxplot, нормальное распределение, ЦПТ.
 - Решить встроенные задания уроков 1.6–1.8 на Stepik.
 
 В [разборе курса](https://ubogoeva.github.io/R4Analytics/posts/review_of_statistics_course.html) прочитай подраздел «Баг про центральную предельную теорему».
 
-#### Урок 26. Доверительные интервалы и идея статистического вывода — 200 мин
+#### Урок 27. Доверительные интервалы и идея статистического вывода — 200 мин
 
 - Изучить материал [Основы статистики, Stepik 76](https://stepik.org/course/76/promo), глава 1, уроки 1.9–1.10: доверительные интервалы для среднего, статистический вывод и p-value.
 - Решить встроенные задания уроков 1.9–1.10 на Stepik.
@@ -202,7 +246,7 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 
 ### Git
 
-#### Урок 27. Git: репозиторий и подготовка EDA-проекта — 30 мин
+#### Урок 28. Git: репозиторий и подготовка EDA-проекта — 30 мин
 
 - Подготовить репозиторий для Adult Dataset: README, .gitignore и папка notebooks/; сделать commit. Если всё уже есть, переходить к проекту.
 
@@ -210,7 +254,7 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 
 ### EDA
 
-#### Урок 28. Итоговый EDA-проект: Adult Dataset (mlcourse.ai) — 600 мин
+#### Урок 29. Итоговый EDA-проект: Adult Dataset (mlcourse.ai) — 600 мин
 
 - Открыть [оригинальное ДЗ №1](https://mlcourse.ai/book/topic01/assignment01_pandas_uci_adult.html) и [Topic 1](https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html) — выбор данных, описательная статистика, группировка и сводные таблицы. В Jupyter/Colab выполнить исходную ячейку загрузки CSV и убедиться, что таблица содержит 15 столбцов, включая `age`, `education`, `race`, `sex`, `marital-status`, `hours-per-week`, `native-country`, `salary`.
 - №1. Количество мужчин и женщин в датасете.
@@ -230,6 +274,17 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 Выполни десять вопросов оригинала в одном Jupyter/Colab notebook. Для загрузки данных используй исходную ячейку с DATA_URL из задания. Итог — ноутбук, который запускается с чистого ядра.
 
 Критерий: все десять ответов вычислены кодом, ноутбук запускается с чистого ядра. Сверить результаты можно после самостоятельного решения с оригинальным разбором mlcourse.ai (Demo Assignment 1 Solution в меню источника). Отдельная защита не требуется.
+
+#### Урок 30. Визуальный анализ данных — 150 мин
+
+**Оригинальная практика**
+[mlcourse.ai Demo Assignment 2](https://mlcourse.ai/book/topic02/assignment02_analyzing_cardiovascular_desease_data.html) — только выбранные части §1.4, §2.1, §2.4. Начни с ячеек импорта и загрузки `mlbootcamp5_train.csv` (раздел до Part 1; разделитель ;). Если URL из ноутбука не открывается, скачай [тот же CSV](https://github.com/Yorko/mlcourse.ai/blob/main/data/mlbootcamp5_train.csv) из репозитория и прочитай локально. Не нужно решать остальные вопросы Part 1 или строить медицинскую модель.
+
+Для графиков см. [heatmap](https://seaborn.pydata.org/generated/seaborn.heatmap.html), [countplot](https://seaborn.pydata.org/generated/seaborn.countplot.html). Для фильтрации — [Series.quantile](https://pandas.pydata.org/docs/reference/api/pandas.Series.quantile.html). Возраст в годах подготовь по уточнению §1.2 (округление до ближайшего целого); остальную задачу §1.2 пропусти. После собственной попытки сверяйся с [оригинальным разбором](https://mlcourse.ai/book/topic02/assignment02_analyzing_cardiovascular_desease_data_solution.html). Один запускаемый ноутбук, без отдельного отчёта. Это учебный анализ датасета, не медицинские выводы.
+
+- [Demo Assignment 2, §1.4, вопрос 1.7](https://mlcourse.ai/book/topic02/assignment02_analyzing_cardiovascular_desease_data.html): загрузить исходный CSV, отфильтровать записи по правилам оригинала (давление, границы 2,5/97,5 процентилей роста и веса). Вычислить процент удалённых записей; дальше использовать очищенную таблицу. Сверить ответ с оригинальным разбором.
+- [Demo Assignment 2, §2.1, вопрос 2.1](https://mlcourse.ai/book/topic02/assignment02_analyzing_cardiovascular_desease_data.html): построить heatmap корреляций Пирсона по числовым признакам очищенной таблицы, определить пару признаков из вариантов оригинала, наиболее сильно связанных с gender. Критерий — график и вычисленный ответ совпадают с разбором.
+- [Demo Assignment 2, §2.4, вопрос 2.4](https://mlcourse.ai/book/topic02/assignment02_analyzing_cardiovascular_desease_data.html): округлить возраст до целых лет по уточнению §1.2, построить countplot возраста с разделением по cardio. Найти минимальный возраст из условия, в котором записей с cardio=1 больше, чем с cardio=0. Критерий — график и ответ совпадают с разбором; ноутбук с этими тремя задачами запускается с чистого ядра.
 
 ## Факультативы
 
@@ -251,42 +306,42 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 
 ### Матрицы и векторы — 90 мин
 
-После: Урок 28. Итоговый EDA-проект: Adult Dataset (mlcourse.ai).
+После: Урок 30. Визуальный анализ данных.
 
 - Изучить [OpenStax College Algebra 2e, §7.5](https://openstax.org/books/college-algebra-2e/pages/7-5-matrices-and-matrix-operations): размеры матриц и Matrix Multiplication; [Calculus 3, §2.3](https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product): только определение скалярного произведения.
 - Решить оригинальные упражнения §7.5 №19 (произведение матриц) и §2.3 №123 и 125 (скалярное произведение); сверить с ответами по номерам на страницах учебника.
 
 ### Нормы — 60 мин
 
-После: Урок 28. Итоговый EDA-проект: Adult Dataset (mlcourse.ai).
+После: Урок 30. Визуальный анализ данных.
 
 - Изучить [Computational Optimization for AI, глава 1](https://akyrillidis.github.io/books/comp282/read/chapter-1.html): только §1.5.1–1.5.4 (нормы L1, L2, L∞).
 - Решить оригинальное упражнение E3 (Norm Calculation) в конце главы 1: найти L1, L2 и L∞. Сверить по определениям из §1.5.2–1.5.4; при желании проверить через `numpy.linalg.norm` с `ord=1`, `ord=2` и `ord=np.inf`.
 
 ### Производные — 90 мин
 
-После: Урок 28. Итоговый EDA-проект: Adult Dataset (mlcourse.ai).
+После: Урок 30. Визуальный анализ данных.
 
 - Изучить [OpenStax Calculus 1, §3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative): смысл производной; [§3.3 Differentiation Rules](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules): правила константы, степени, суммы и умножения на константу.
 - Решить §3.3 №107 и 109; сверить с ответами учебника по номерам.
 
 ### Оптимизация одной переменной — 90 мин
 
-После: Урок 28. Итоговый EDA-проект: Adult Dataset (mlcourse.ai).
+После: Урок 30. Визуальный анализ данных.
 
 - Изучить [OpenStax Calculus 1, §4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima): локальные и абсолютные экстремумы, критические точки, метод замкнутого интервала.
 - Решить §4.3 №129: найти экстремумы квадратичной функции; сверить с ответом учебника.
 
 ### Функции нескольких переменных — 60 мин
 
-После: Урок 28. Итоговый EDA-проект: Adult Dataset (mlcourse.ai).
+После: Урок 30. Визуальный анализ данных.
 
 - Изучить [OpenStax Calculus 3, §4.1 Functions of Several Variables](https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables): Functions of Two Variables; [§4.3 Partial Derivatives](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives): только первые частные производные по x и y.
 - Решить §4.1 №1 и первую часть Example 4.15 в §4.3: найти обе частные производные многочлена, считая вторую переменную константой. Сначала решить самостоятельно, затем сверить с ответом №1 и разбором Example 4.15. Не переходить к производным высших порядков.
 
 ### Градиент — 90 мин
 
-После: Урок 28. Итоговый EDA-проект: Adult Dataset (mlcourse.ai).
+После: Урок 30. Визуальный анализ данных.
 
 - Изучить [OpenStax Calculus 3, §4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient): определение градиента и смысл направления наибольшего роста. Не читать доказательства, касательные к линиям уровня и трёхмерные обобщения.
 - Решить оригинальное упражнение §4.6 №280: получить обе компоненты градиента и вычислить их в точке P(1, 2). Проверить подстановкой координат в полученные частные производные.

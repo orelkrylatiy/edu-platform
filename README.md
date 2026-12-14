@@ -37,3 +37,5 @@ git worktree add ../edu-materials content
 See `AGENTS.md` and the application branch's `docs/course-authoring.md` / `docs/content.md` for course design, route anchors (`route_after`), optionality, documented reuse (`reuse_task_id`), and publication checks.
 
 Уже принятые задачи не назначаются повторно ради устной защиты или галочки. Рубрика оценивает существующие результаты, а не создаёт новые обязательные задания; критерии 0–2 конкретны.
+
+Проверяй покрытие важных навыков конкретной практикой и бюджет времени; не расширяй курс ради количества. Сложные темы закрепляй в проекте или следующем этапе, где они нужны.
