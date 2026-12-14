@@ -16,3 +16,6 @@ Read README.md and main/docs/content.md before editing. Keep only educational co
 ## Avoid redundant review work
 - Do not require a separate oral defense, self-review, repeated submission on an alternate platform, or reserve activity for already accepted tasks. Keep original recap as reference without a checkbox when it adds no new work. Only introduce interview drills when explicitly part of the stage and based on a concrete new task; do not pad the route.
 - Rubrics must describe evidence from existing work, with specific 0/1/2 anchors. Keep optional topics outside required mastery criteria. Never transfer an old score to a changed criterion; preserve historical records. Group modules by actual skills and sequence prerequisites before application.
+
+## Coverage and time budget
+- Audit skill coverage, not task count. Add original exercises only for identified gaps: at least one representative application of important operations and a cumulative source task where appropriate. Avoid a chain of near-identical easy exercises; move deeper practice to the project or later stage that needs it. Budget the actual learning time and state what is optional. Verify prerequisites and current library APIs, including source data and runnable environment, rather than relying on titles alone. Keep task IDs stable; new rubric IDs when evidence scope changes.
