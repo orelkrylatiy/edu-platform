@@ -5,7 +5,7 @@ from server.content import load_courses
 
 def test_ml_foundations_reviewed_route():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    assert course["content_version"] >= 8
+    assert course["content_version"] >= 9
     guide = next(d["body"] for d in course["documents"] if d["id"] == "ml-foundations-guide")
     activities = course["lessons"] + course["practice"]
     banned = ("мини-проверка", "мини-задача", "буквенные диапазоны", "исключить t", "рапорт")
@@ -27,7 +27,7 @@ def test_ml_foundations_replacement_sources():
     guide = next(d["body"] for d in course["documents"] if d["id"] == "ml-foundations-guide")
     assert "karpov.courses" not in guide.lower()
     sql = [lesson for lesson in course["lessons"] if lesson["module"] == "SQL"]
-    assert len(sql) == 8
+    assert len(sql) == 9
     assert "sqlbolt.com/lesson/introduction" in sql[0]["body"]
     assert "pgexercises.com/questions/joins/sub.html" in next(lesson for lesson in sql if lesson["id"].endswith("sql-subquery"))["body"]
     math = [unit for unit in course["practice"] if "-math-" in unit["id"]]
@@ -41,25 +41,50 @@ def test_ml_foundations_replacement_sources():
 
 def test_ml_foundations_route_anchors():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    assert course["content_version"] == 8
+    assert course["content_version"] == 9
     units = {unit["id"]: unit for unit in course["practice"]}
     prefix = "ml-foundations-"
-    assert len(course["lessons"]) == 28
+    assert len(course["lessons"]) == 30
     assert len(units) == 8
-    assert sum(len(lesson["tasks"]) for lesson in course["lessons"] + course["practice"]) == 83
-    assert sum(not t["optional"] for lesson in course["lessons"] for t in lesson["tasks"]) == 57
+    assert sum(len(lesson["tasks"]) for lesson in course["lessons"] + course["practice"]) == 101
+    assert sum(not t["optional"] for lesson in course["lessons"] for t in lesson["tasks"]) == 75
     assert not any("-mock-" in key for key in units)
     assert not any(unit.get("reuse_task_id") for unit in units.values())
     assert set(units) == {prefix + s for s in ("algo-parentheses", "algo-binary", "math-vectors", "math-norms", "math-derivative", "math-optimization", "math-multivariable", "math-gradient")}
     for suffix in ("algo-parentheses", "algo-binary"):
         assert units[prefix + suffix]["route_after"] == prefix + "py-34"
-    assert all(unit["route_after"] == prefix + "adult-eda" for unit in units.values() if "-math-" in unit["id"])
+    assert all(unit["route_after"] == prefix + "eda-visual" for unit in units.values() if "-math-" in unit["id"])
     positions = {lesson["id"]: i for i, lesson in enumerate(course["lessons"])}
     assert positions[prefix + "sql-join"] < positions[prefix + "sql-agg"] < positions[prefix + "sql-group"] < positions[prefix + "sql-subquery"]
     assert list(dict.fromkeys(lesson["module"] for lesson in course["lessons"])) == ["Python", "NumPy и pandas", "SQL", "Статистика", "Git", "EDA"]
     assert len(course["rubric"]) == 5
-    assert all("-rubric-v8-" in r["id"] and len(r["levels"]) == 3 for r in course["rubric"])
+    assert {r["id"] for r in course["rubric"]} == {prefix + "rubric-" + suffix for suffix in ("v8-python", "v9-data", "v9-sql", "v8-statistics", "v9-eda")}
+    assert all(len(r["levels"]) == 3 for r in course["rubric"])
     assert len(course["skill_scale"]) == 5
     assert all(t["type"] != "assessment" for u in units.values() for t in u["tasks"])
     assert sum(u["minutes"] for u in units.values()) == 600
-    assert sum(lesson["minutes"] for lesson in course["lessons"] if any(not t["optional"] for t in lesson["tasks"])) == 2970
+    assert sum(lesson["minutes"] for lesson in course["lessons"] if any(not t["optional"] for t in lesson["tasks"])) == 3630
+
+
+def test_ml_foundations_applied_practice_coverage():
+    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
+    lessons = {lesson["id"].removeprefix("ml-foundations-"): lesson for lesson in course["lessons"]}
+    prefix = "ml-foundations-v9-"
+    expected = {
+        "py-61": ("numpy-mask", "numpy-matmul", "numpy-standardize", "numpy-center", "numpy-distances"),
+        "py-62": ("pandas-missing", "pandas-duplicates", "pandas-dtype", "pandas-merge", "pandas-weighted-merge"),
+        "sql-cte-window": ("sql-cte-read", "sql-cte-max", "sql-window-read", "sql-window-rank", "sql-top2"),
+        "eda-visual": ("viz-clean", "viz-heatmap", "viz-countplot"),
+    }
+    for name, suffixes in expected.items():
+        tasks = [task for task in lessons[name]["tasks"] if task["id"].startswith(prefix)]
+        assert [task["id"] for task in tasks] == [prefix + suffix for suffix in suffixes]
+        assert all(not task["optional"] and "https://" in task["text"] for task in tasks)
+    assert "100_Numpy_exercises.md" in lessons["py-61"]["body"]
+    assert "average-selling-price" in lessons["py-62"]["tasks"][-1]["text"]
+    assert "sql-highest-grossing" in lessons["sql-cte-window"]["tasks"][-1]["text"]
+    assert "mlbootcamp5_train.csv" in lessons["eda-visual"]["body"]
+    assert "countplot" in lessons["eda-visual"]["tasks"][-1]["text"]
+    assert list(lessons).index("sql-consolidate") < list(lessons).index("sql-cte-window") < list(lessons).index("stat-sample")
+    assert list(lessons)[-2:] == ["adult-eda", "eda-visual"]
+    assert "contest.yandex.ru/tracks/python" not in str(course)

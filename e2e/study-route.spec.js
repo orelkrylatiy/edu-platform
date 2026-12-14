@@ -23,6 +23,8 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   const response = await page.request.get("/api/content");
   expect(response.ok()).toBe(true);
   const course = (await response.json()).find((c) => c.id === id);
+  expect(course.content_version).toBe(9);
+  expect(course.lessons).toHaveLength(30);
   const endPython = course.lessons.findIndex((l) => l.id === prefix + "py-34");
   expect(endPython).toBeGreaterThan(0);
   const mark = async (task) => {
@@ -43,6 +45,8 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   for (const title of ["Valid Parentheses","Binary Search"]) {
     await expect(sidebar.locator(".lesson-link").filter({hasText:title})).toHaveCount(1);
   }
+  await expect(route.filter({hasText:"Урок 24. CTE и оконные функции"})).toHaveCount(1);
+  await expect(route.filter({hasText:"Урок 30. Визуальный анализ данных"})).toHaveCount(1);
   const routeTitles = await route.allTextContents();
   expect(routeTitles[7]).toContain("Урок 8.");
   expect(routeTitles[8]).toContain("Valid Parentheses");
@@ -85,6 +89,17 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   ).toBeVisible();
   await page.locator(".nav-item").filter({ hasText: "Обзор" }).click();
   await expect(page.locator(".next-card h2")).toHaveText("Valid Parentheses");
+
+  // New core tasks appear in their original lessons; old completion is not duplicated.
+  await route.filter({hasText:"Урок 14. NumPy"}).click();
+  await expect(page.getByRole("link", {name:"100 NumPy Exercises №52",exact:true}).first()).toHaveAttribute("href", "https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.md");
+  await route.filter({hasText:"Урок 15. pandas"}).click();
+  await expect(page.getByRole("link", {name:"Average Selling Price",exact:true}).first()).toHaveAttribute("href", "https://leetcode.com/problems/average-selling-price/");
+  await route.filter({hasText:"Урок 24. CTE и оконные функции"}).click();
+  await expect(page.getByRole("link", {name:"Highest-Grossing Items",exact:true}).first()).toHaveAttribute("href", "https://datalemur.com/questions/sql-highest-grossing");
+  await route.filter({hasText:"Урок 30. Визуальный анализ данных"}).click();
+  await expect(page.getByText("Demo Assignment 2, §2.4, вопрос 2.4",{exact:true}).first()).toBeVisible();
+  await page.locator(".nav-item").filter({hasText:"Обзор"}).click();
 
   // Validate rubric in the same registered account; the suite deliberately keeps the real registration throttle.
   await page.getByRole("button",{name:"Аккаунт"}).click();
