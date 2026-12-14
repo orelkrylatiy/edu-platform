@@ -10,3 +10,5 @@ For new or revised courses, read `docs/course-authoring.md` and the content bran
 Place topic-specific practice immediately after the relevant lesson rather than collecting unrelated exercises at block end. Do not render the same practice activity twice in the course sidebar; the separate Practice tab remains the catalog. Keep block-level mocks and prerequisite-based cumulative work together. Ensure recommendation respects prerequisites and equivalent completed tasks.
 
 Do not require duplicate submissions or formal defenses of already accepted exercises; use concrete existing evidence for rubric levels. Do not invent replacements to pad a route. Keep retired completion and rating records isolated; do not transfer scores to new criteria.
+
+Audit practical coverage and time budget, not quantity. Use representative original exercises for identified gaps and cumulative source tasks; defer depth to projects and later stages. Verify current APIs and prerequisites.
