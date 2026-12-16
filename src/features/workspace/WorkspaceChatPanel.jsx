@@ -4,7 +4,7 @@ import { PanelResize } from "../../components/WorkspacePrimitives.jsx";
 import { useWorkspaceContext } from "./WorkspaceContext.js";
 
 export function WorkspaceChatPanel() {
-  const { chatOpen, chatPanel,
+  const { chatOpen, setChatOpen, chatPanel,
     chatWidth,
     setChatWidth,
     historyOpen,
