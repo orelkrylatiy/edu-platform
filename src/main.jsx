@@ -940,6 +940,11 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
   const currentInsight = course ? records["insight:" + course.id] : null;
   useEffect(() => {
     if (!ready || !course || initialOffline) return;
+    const generatedAt = Date.parse(currentInsight?.generated_at || "");
+    if (currentInsight?.analysis_version === 2 && Number.isFinite(generatedAt) && Date.now() - generatedAt < 7 * 86400000) {
+      setInsightStatus("current");
+      return;
+    }
     if (!navigator.onLine) {
       setInsightStatus("offline");
       return;
@@ -949,11 +954,6 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
       : Boolean(providers[provider]);
     if (!available) {
       setInsightStatus("unavailable");
-      return;
-    }
-    const generatedAt = Date.parse(currentInsight?.generated_at || "");
-    if (currentInsight?.analysis_version === 2 && Number.isFinite(generatedAt) && Date.now() - generatedAt < 7 * 86400000) {
-      setInsightStatus("current");
       return;
     }
     const attemptKey = accountPrefix + "insight-attempt:" + course.id;
