@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { api, migrateLegacyLocal } from "./app/runtime.js";
 import {
   beginSignout, clearTicket, finishSignout, isUnavailable, localTicket,
-  offlineSession, pendingSignout, rememberSession, OFFLINE_KEY, SIGNOUT_KEY,
+  offlineSession, pendingSignout, rememberSession, cachedWorkspace, OFFLINE_KEY, SIGNOUT_KEY,
 } from "./features/sync/offline.js";
 import { Landing } from "./auth.jsx";
 import { Workspace } from "./Workspace.jsx";

@@ -4,7 +4,7 @@ import { PanelResize } from "../../components/WorkspacePrimitives.jsx";
 import { useWorkspaceContext } from "./WorkspaceContext.js";
 
 export function WorkspaceChatPanel() {
-  const { chatPanel,
+  const { chatOpen, chatPanel,
     chatWidth,
     setChatWidth,
     historyOpen,
@@ -31,6 +31,7 @@ export function WorkspaceChatPanel() {
     setDraft,
     send } = useWorkspaceContext();
   return (
+    <>
           {chatOpen && course && (
             <aside className="chat" id="mentor-panel" ref={chatPanel}>
               <PanelResize
@@ -214,5 +215,6 @@ export function WorkspaceChatPanel() {
               )}
             </aside>
           )}
+    </>
   );
 }

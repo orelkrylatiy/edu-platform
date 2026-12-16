@@ -29,6 +29,7 @@ test("local storage reads JSON and safely falls back on invalid data", () => {
   assert.deepEqual(readLocal("good", null, storage), { value:2 });
   assert.equal(readLocal("missing", "fallback", storage), "fallback");
   assert.equal(readLocal("broken", "fallback", storage), "fallback");
+  assert.equal(readLocal("blocked", "safe", { getItem() { throw new Error("blocked"); } }), "safe");
 });
 
 test("legacy owner preferences and drafts migrate into account scope", () => {

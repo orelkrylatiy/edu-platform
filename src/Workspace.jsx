@@ -4,8 +4,9 @@ import { activity, streakActivity, dateKey, lessonComplete, nextStudyLesson, stu
 import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
 import { api, panelWidth, readLocal, readRoute, routeHref, timerSound } from "./app/runtime.js";
 import { CourseContext } from "./components/Markdown.jsx";
+import { headingSlug } from "./app/markdown.js";
 import { createStateSync } from "./features/sync/state-sync.js";
-import { cacheWorkspace, cachedWorkspace, pendingSignout } from "./features/sync/offline.js";
+import { cacheWorkspace, cachedWorkspace, pendingSignout, isUnavailable, localTicket, offlineSession } from "./features/sync/offline.js";
 import { SyncStatus } from "./features/sync/SyncStatus.jsx";
 import { WorkspaceContext } from "./features/workspace/WorkspaceContext.js";
 import { WorkspaceMain } from "./features/workspace/WorkspaceMain.jsx";
@@ -971,6 +972,7 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
     activeWeek,
     insightTitle,
     insightBody,
+    onLogout,
     user,
     sidebar,
     setSidebar,

@@ -7,10 +7,11 @@ import { FocusPage } from "../focus/FocusPage.jsx";
 import { OverviewPage } from "../overview/OverviewPage.jsx";
 import { StatisticsPage } from "../analytics/Analytics.jsx";
 import { lessonComplete, nextStudyLesson, practiceCovered, routeSkipped, progress, rubricScore } from "../../learning.js";
+import { routeHref } from "../../app/runtime.js";
 import { useWorkspaceContext } from "./WorkspaceContext.js";
 
 export function WorkspaceMain() {
-  const { accountPrefix, enrollments, courses, records, pendingTasks, providers, error, setError, ready, page, setPage, modal, setModal, sound, setSound, noise, setNoise, noiseVolume, setNoiseVolume, dailyPrompt, setDailyPrompt, insightStatus, courseId, setCourseId, setLessonId, theme, setTheme, language, setLanguage, chatOpen, setChatOpen, setTaskId, provider, setProvider, busy, month, setMonth, timer, setTimer, savingTimer, t, enrolledCourses, course, lesson, isPractice, route, customNotes, lessonUnits, lessonIndex, forwardUnit, covered, skipped, selectedDocument, stats, days, localDay, rhythm, focusToday, seconds, next, save, toggleTask, addCourseNote, deleteCourseNote, finishTimer, toggleTimer, discardTimer, enrollCourse, openCourse, openLesson, openDocument, openChat, exportData, totalSeconds, today, fmt, weekSeconds, lastWeekSeconds, weeklyDelta, streak, activeWeek, insightTitle, insightBody, user } = useWorkspaceContext();
+  const { accountPrefix, enrollments, courses, records, pendingTasks, providers, error, setError, ready, page, setPage, modal, setModal, sound, setSound, noise, setNoise, noiseVolume, setNoiseVolume, dailyPrompt, setDailyPrompt, insightStatus, courseId, setCourseId, setLessonId, theme, setTheme, language, setLanguage, setChatOpen, setTaskId, provider, setProvider, month, setMonth, timer, setTimer, savingTimer, t, enrolledCourses, course, lesson, isPractice, customNotes, lessonUnits, lessonIndex, forwardUnit, covered, skipped, selectedDocument, stats, days, localDay, rhythm, focusToday, seconds, next, save, toggleTask, addCourseNote, deleteCourseNote, finishTimer, toggleTimer, discardTimer, enrollCourse, openCourse, openLesson, openDocument, openChat, exportData, totalSeconds, today, fmt, weekSeconds, lastWeekSeconds, weeklyDelta, streak, activeWeek, insightTitle, insightBody, onLogout, user } = useWorkspaceContext();
   return (
           <main className="main">
             {!ready ? (

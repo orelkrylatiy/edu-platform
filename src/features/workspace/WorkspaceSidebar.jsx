@@ -18,6 +18,7 @@ const navIcons = {
 export function WorkspaceSidebar() {
   const { page, setPage, sidebar, setSidebar, navWidth, setNavWidth, t, enrolledCourses, course, lesson, route, moduleGroups, groupedNavigation, renderRouteItem, integrated, stats, openCourse, openLesson } = useWorkspaceContext();
   return (
+    <>
           {sidebar && (
             <aside className="sidebar">
               <div className="sidebar-content">
@@ -145,5 +146,6 @@ export function WorkspaceSidebar() {
               />
             </aside>
           )}
+    </>
   );
 }

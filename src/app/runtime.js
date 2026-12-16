@@ -72,9 +72,10 @@ export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 export const panelWidth = (value, fallback, min, max) =>
   Number.isFinite(value) ? clamp(value, min, max) : fallback;
 
-export const readLocal = (key, fallback, storage = globalThis.localStorage) => {
+export const readLocal = (key, fallback, storage) => {
   try {
-    return JSON.parse(storage?.getItem(key)) ?? fallback;
+    const source = storage ?? globalThis.localStorage;
+    return JSON.parse(source.getItem(key)) ?? fallback;
   } catch {
     return fallback;
   }
