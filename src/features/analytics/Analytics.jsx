@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { ArrowUpRight, Sparkles, Clock, Target, Flame, TrendingUp } from "lucide-react";
 import { collectMetrics } from "./metrics.js";
+import { progress, rubricScore } from "../../learning.js";
 
 const duration = (seconds, t) => {
   const minutes = Math.round(seconds / 60);
@@ -35,6 +36,11 @@ export function StatisticsPage({ course, records, courses, language, day }) {
     return collectMetrics(records, selected, date, period);
   }, [records, selected, period, day]);
   const max = Math.max(1, ...metrics.days.map((day) => day[series]));
+  const breakdownCourse=selected||course;
+  const courseStats=breakdownCourse?progress(breakdownCourse,records):{done:0,total:0,percent:0};
+  const modules=breakdownCourse?Object.entries(breakdownCourse.lessons.reduce((groups,lesson)=>{const name=lesson.module||"—";const row=groups[name]||{done:0,total:0};for(const task of lesson.tasks.filter(x=>!x.optional)){row.total++;if(records["task:"+task.id]===true)row.done++;}groups[name]=row;return groups},{})).map(([name,row])=>({name,...row})):[];
+  const skillRatings=(breakdownCourse?.skills||[]).map(skill=>({skill,score:records["skill:"+breakdownCourse.id+":"+skill]})).filter(x=>Number.isInteger(x.score));
+  const rubric=(breakdownCourse?.rubric||[]).map(item=>({title:item.title,max:item.max??2,score:rubricScore(breakdownCourse,item,records)})).filter(x=>Number.isInteger(x.score));
   const diff = Math.round((metrics.seconds - prior.seconds) / 60);
   return <div className="learning-analytics statistics-page">
     <header className="page-title"><span className="eyebrow">LEARNING / ANALYTICS</span><h1>{t("Статистика обучения", "Learning statistics")}</h1><p>{t("Ритм, усилия и результаты — на основе сохранённых данных.", "Rhythm, effort and results based on saved data.")}</p></header>
@@ -54,15 +60,7 @@ export function StatisticsPage({ course, records, courses, language, day }) {
       <section className="card"><span className="eyebrow">{t("РИТМ", "RHYTHM")}</span><h2>{metrics.streak.current} {t("дней подряд", "days in a row")}</h2><p>{t("Лучшая серия", "Best streak")}: {metrics.streak.best} · {t("Средняя сессия", "Average session")}: {duration(metrics.sessions ? metrics.seconds / metrics.sessions : 0,t)}</p></section>
       <section className="card"><span className="eyebrow">{t("ИНСАЙТ", "INSIGHT")}</span><h2>{metrics.seconds ? t("Самый продуктивный день", "Highest focus day") : t("Начни с одной сессии", "Start with one session")}</h2><p>{metrics.seconds ? formatDate(metrics.best.key,language) + " · " + duration(metrics.best.seconds,t) : t("Нет сохранённых фокус-сессий в этом периоде.", "No saved focus sessions in this period.")}</p><p>{t("Задачи без исторической даты не включены в период. Фокус старых сессий без курса учитывается только в общей статистике.", "Undated historical tasks are excluded from periods. Older sessions without course attribution count only in overall totals.")}</p></section>
     </div>
-    <section className="card analytics-courses"><h2>{t("Прогресс по курсам", "Course progress")}</h2>{courses.map((item) => {const p = courseForecast(item,records); return <div key={item.id}><div className="section-head"><strong>{item.title}</strong><span>{p.done}/{p.total} · {p.percent}%</span></div><div className="forecast-bar"><i style={{width:p.percent+"%"}}/></div></div>;})}</section>
-    {forecast && <section className="card analytics-courses">
-      <h2>{t("Разбор по темам", "Module breakdown")} · {forecastCourse.title}</h2>
-      {forecast.modules.map((module) => <div key={module.name}><div className="section-head"><strong>{module.name}</strong><span>{module.done}/{module.total}</span></div><div className="forecast-bar"><i style={{width: (module.total ? module.done / module.total * 100 : 0) + "%"}}/></div></div>)}
-      <h2>{t("Самооценка компетенций", "Skill self-assessment")}</h2>
-      {forecast.skillRatings.length ? forecast.skillRatings.map((item) => <div className="section-head" key={item.skill}><span>{item.skill}</span><strong>{item.score}/4</strong></div>) : <p>{t("Пока нет оценок. Заполни компетенции в настройках курса.", "No ratings yet. Fill in competencies in course settings.")}</p>}
-      <h2>{t("Критерии оценки", "Assessment criteria")}</h2>
-      {forecast.rubric.length ? forecast.rubric.map((item) => <div className="section-head" key={item.title}><span>{item.title}</span><strong>{item.score}/{item.max}</strong></div>) : <p>{t("Нет сохранённых оценок по критериям.", "No saved rubric ratings.")}</p>}
-    </section>}
-    <Forecast course={forecastCourse} forecast={forecast} language={language} day={day}/>
+    <section className="card analytics-courses"><h2>{t("Завершённость курсов с активностью","Completion for active courses")}</h2>{courses.filter(item=>item.id===course?.id||collectMetrics(records,item,new Date(day+"T12:00:00"),30).seconds>0||collectMetrics(records,item,new Date(day+"T12:00:00"),30).tasks>0).map(item=>{const p=progress(item,records);return <div key={item.id}><div className="section-head"><strong>{item.title}</strong><span>{p.done}/{p.total} · {p.percent}%</span></div><div className="forecast-bar"><i style={{width:p.percent+"%"}}/></div></div>;})}</section>
+    <section className="card analytics-courses"><h2>{t("Разбор по темам","Module breakdown")} · {breakdownCourse?.title}</h2>{modules.map(module=><div key={module.name}><div className="section-head"><strong>{module.name}</strong><span>{module.done}/{module.total}</span></div><div className="forecast-bar"><i style={{width:(module.total?module.done/module.total*100:0)+"%"}}/></div></div>)}<h2>{t("Самооценка компетенций","Skill self-assessment")}</h2>{skillRatings.length?skillRatings.map(item=><div className="section-head" key={item.skill}><span>{item.skill}</span><strong>{item.score}/4</strong></div>):<p>{t("Пока нет оценок.","No ratings yet.")}</p>}<h2>{t("Критерии оценки","Assessment criteria")}</h2>{rubric.length?rubric.map(item=><div className="section-head" key={item.title}><span>{item.title}</span><strong>{item.score}/{item.max}</strong></div>):<p>{t("Нет сохранённых оценок.","No saved rubric ratings.")}</p>}</section>
   </div>;
 }
