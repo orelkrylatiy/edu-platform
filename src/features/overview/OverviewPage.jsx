@@ -50,8 +50,8 @@ export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, strea
         <strong>
           {rhythm.todayDone
             ? t(
-                "Сегодняшний шаг уже сделан!",
-                "Today's step is complete!",
+                "Сегодняшняя отметка уже есть!",
+                "Today's check-in is recorded!",
               )
             : streak
               ? t(
@@ -68,12 +68,12 @@ export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, strea
         <p>
           {rhythm.todayDone
             ? t(
-                "Отличная работа. Продолжай в своём темпе.",
-                "Great work. Keep going at your own pace.",
+                "Здорово, что заглянул. Фокус и задачи считаются отдельно.",
+                "Good to see you. Focus time and tasks are tracked separately.",
               )
             : t(
-                "Одна сохранённая фокус-сессия — ещё один день в серии.",
-                "One saved focus session adds another day to your streak.",
+                "Ежедневное посещение добавляет день к серии. Фокус и задачи учитываются отдельно.",
+                "A daily visit adds a day to your streak. Focus and tasks are tracked separately.",
               )}
         </p>
       </div>
@@ -140,7 +140,7 @@ export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, strea
           <i className="tiny-led" /> SYSTEM / ACTIVE
         </span>
         <span>
-          PROGRESS: {String(stats.percent).padStart(2, "0")}%
+          {stats.done > 0 ? "PROGRESS: " + String(stats.percent).padStart(2, "0") + "%" : ""}
         </span>
       </div>
     </div>
@@ -166,16 +166,11 @@ export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, strea
         {activeWeek} / 7 {t("активных дней", "active days")}
       </p>
     </div>
-    <div>
+    {stats.done > 0 && <div>
       <span>{t("КУРС ПРОЙДЕН", "COURSE COMPLETION")}</span>
-      <strong>
-        {stats.percent}
-        <small>%</small>
-      </strong>
-      <p>
-        {stats.done} / {stats.total} {t("задач", "tasks")}
-      </p>
-    </div>
+      <strong>{stats.percent}<small>%</small></strong>
+      <p>{stats.done} / {stats.total} {t("задач", "tasks")}</p>
+    </div>}
     <div>
       <span>{t("СЕРИЯ", "STUDY STREAK")}</span>
       <strong>

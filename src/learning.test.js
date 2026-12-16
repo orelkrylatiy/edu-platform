@@ -7,7 +7,9 @@ import {
   monthCells,
   progress,
   remaining,
-} from "./learning.js";
+  streakActivity,
+  streakSummary,
+}
 const course = {
   lessons: [
     {
@@ -304,4 +306,20 @@ test("course scoped rubric ratings take precedence, including zero", () => {
   assert.equal(rubricScore(course,item,{"rubric:r":2}),2);
   assert.equal(rubricScore(course,item,{}),undefined);
   assert.equal(courseForecast(course,records).rubric[0].score,0);
+});
+
+
+test("daily workspace visits extend the streak without inventing focus time", () => {
+  const records = {
+    "session:yesterday": { date: "2026-12-15", seconds: 1500 },
+    "settings:checkin:2026-12-16": true,
+  };
+  const focusDays = activity(records);
+  const streakDays = streakActivity(records);
+  assert.equal(focusDays["2026-12-16"], undefined);
+  assert.equal(streakDays["2026-12-16"], 1);
+  assert.equal(
+    streakSummary(streakDays, new Date(2026, 11, 16, 12)).current,
+    2,
+  );
 });

@@ -38,6 +38,7 @@ import {
   getWeekDays,
   weekTotal,
   streakSummary,
+  streakActivity,
   focusSummary,
   rubricScore,
 } from "./learning.js";
@@ -592,6 +593,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
   const soundedSession = useRef(null);
   const [dailyPrompt, setDailyPrompt] = useState("");
   const dailyShown = useRef("");
+  const checkinSaved = useRef("");
   const routeInitialized = useRef(false);
   const [docId, setDocId] = useState(() =>
     readRoute().page === "knowledge" ? readRoute().item : "",
@@ -881,8 +883,14 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
     : { done: 0, total: 0, percent: 0, passed: 0, gates: 0 };
   const days = activity(records);
   const localDay = dateKey(new Date(now));
-  const rhythm = streakSummary(days, new Date(now));
+  const rhythm = streakSummary(streakActivity(records), new Date(now));
   const focusToday = focusSummary(records, new Date(now));
+  useEffect(() => {
+    if (!ready || !course || checkinSaved.current === localDay) return;
+    checkinSaved.current = localDay;
+    const id = "checkin:" + localDay;
+    if (records["settings:" + id] !== true) void save("settings", id, true);
+  }, [ready, course?.id, localDay, records]);
   useEffect(() => {
     if (!ready || !course || page !== "home" || dailyShown.current === localDay)
       return;
@@ -1439,10 +1447,10 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                         {enrolledCourses.filter(c=>c.id===courseId||progress(c,records).done>0).map(c=><option key={c.id} value={c.id}>{c.title}</option>)}
                       </select>
                     }
-                    <div className="bar">
-                      <i style={{ width: stats.percent + "%" }} />
-                    </div>
-                    <small className="muted">{stats.percent}%</small>
+                    {stats.done > 0 && <>
+                      <div className="bar"><i style={{ width: stats.percent + "%" }} /></div>
+                      <small className="muted">{stats.percent}%</small>
+                    </>}
                     <details className="lessons collapsible" open>
                       <summary className="side-label sub-label">
                         {integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}
@@ -1982,10 +1990,10 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                     <section className="card note-card"><h2>{t("Новая заметка","New note")}</h2>
                       <label className="note-field">{t("Заголовок","Title")}<input value={newNoteTitle} onChange={e=>setNewNoteTitle(e.target.value)} placeholder="Pandas — merge / groupby"/></label>
                       <label className="note-field">{t("Содержание","Content")}<textarea rows={4} value={newNoteBody} onChange={e=>setNewNoteBody(e.target.value)} placeholder={t("Формулы, примеры кода, вопросы…","Formulas, code examples, questions…")}/></label>
-                      <button className="primary" disabled={!newNoteTitle.trim()||!newNoteBody.trim()} onClick={()=>{const id=course.id+":custom:"+crypto.randomUUID();void save("note",id,{title:newNoteTitle.trim(),body:newNoteBody.trim()});setNewNoteTitle("");setNewNoteBody("")}}>{t("Добавить заметку","Add note")}</button>
+                      <button className="primary" disabled={!newNoteTitle.trim()||!newNoteBody.trim()} onClick={async()=>{const id=course.id+":custom:"+crypto.randomUUID();const value=JSON.stringify({title:newNoteTitle.trim(),body:newNoteBody.trim()});if(await save("note",id,value)){setNewNoteTitle("");setNewNoteBody("")}}}>{t("Добавить заметку","Add note")}</button>
                     </section>
                     <h2 className="heading">{t("Мои заметки","My notes")}</h2>
-                    {Object.entries(records).filter(([key,value])=>key.startsWith("note:"+course.id+":custom:")&&value&&typeof value==="object").map(([key,value])=><article className="card custom-note" key={key}><div className="section-head"><h3>{value.title}</h3><button className="text-button danger" onClick={()=>void save("note",key.slice(5),"")}>{t("Удалить","Delete")}</button></div><div className="prose"><Md>{value.body}</Md></div></article>)}
+                    {Object.entries(records).filter(([key,value])=>key.startsWith("note:"+course.id+":custom:")&&typeof value==="string"&&value).map(([key,value])=>{const note=parseCustomNote(value);return <article className="card custom-note" key={key}><div className="section-head"><h3>{note.title}</h3><button className="text-button danger" onClick={()=>void save("note",key.slice(5),"")}>{t("Удалить","Delete")}</button></div><div className="prose"><Md>{note.body}</Md></div></article>})}
                     <h2 className="heading">{t("Конспект курса и заметки к урокам","Course and lesson notes")}</h2>
                     <section className="card note-card"><h3>{t("Общий конспект курса","General course notes")}</h3><Editor key={course.id} draftKey={"note:"+course.id} label={t("Общие заметки","General notes")} initial={records["note:"+course.id]||""} onSave={(value,baseValue)=>save("note",course.id,value,baseValue)} t={t} namespace={accountPrefix}/></section>
                     {[...course.lessons,...(course.practice||[])].filter(l=>records["note:"+l.id]).map(l=><section className="card artifact compact-note" key={l.id}><div className="section-head"><a href={routeHref(course.id,"lesson",l.id)} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openLesson(course,l)}}}>{l.title} <ArrowUpRight size={14}/></a><small className="muted">{l.module}</small></div><div className="prose"><Md>{records["note:"+l.id]}</Md></div></section>)}
@@ -2562,6 +2570,16 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
       </div>
     </CourseContext.Provider>
   );
+}
+
+function parseCustomNote(value) {
+  try {
+    const parsed = JSON.parse(value);
+    if (parsed && typeof parsed.title === "string" && typeof parsed.body === "string") return parsed;
+  } catch {
+    // Older free-form notes remain readable as plain text.
+  }
+  return { title: "Заметка", body: value };
 }
 
 function PageTitle({ eyebrow, title }) {

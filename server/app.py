@@ -573,14 +573,24 @@ def learning_insights(req: InsightRequest, user: dict = Depends(auth)):
                 "rubric": [{"title": r["title"], "score": values.get(("rubric", course["id"] + ":" + r["id"]), values.get(("rubric", r["id"]))), "max": r.get("max", 2)}
                            for r in course.get("rubric", [])],
             }
-            data["learner_notes"] = [
-                {"title": value.get("title", "Note"), "text": value.get("body", "")[:3000]}
-                if isinstance(value, dict) else {"title": "Course note", "text": value[:3000]}
-                for (kind, note_id), value in values.items()
-                if kind == "note" and isinstance(value, (str, dict))
-                and (note_id == course["id"] or note_id.startswith(course["id"] + ":"))
-                and (value if isinstance(value, str) else value.get("body", ""))
-            ][:20]
+            learner_notes = []
+            for (kind, note_id), value in values.items():
+                if kind != "note" or not isinstance(value, str) or not value.strip():
+                    continue
+                if note_id != course["id"] and note_id not in lesson_ids and not note_id.startswith(course["id"] + ":"):
+                    continue
+                title, body = "Course note", value
+                try:
+                    parsed = json.loads(value)
+                except json.JSONDecodeError:
+                    parsed = None
+                if isinstance(parsed, dict) and isinstance(parsed.get("body"), str):
+                    body = parsed["body"]
+                    if isinstance(parsed.get("title"), str) and parsed["title"].strip():
+                        title = parsed["title"][:200]
+                if body.strip():
+                    learner_notes.append({"title": title, "text": body[:3000]})
+            data["learner_notes"] = learner_notes[:20]
             language = "Russian" if req.language == "ru" else "English"
             answer, provider = generate(req.provider, [
                 {"role": "system", "content": "You are a learning coach. Respond in " + language +

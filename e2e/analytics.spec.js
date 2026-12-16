@@ -8,7 +8,7 @@ test("statistics periods, ambient sounds and AI analysis", async ({ page }) => {
     await route.fulfill({ json: { analysis: "План: закрепить навыки.", provider: "mock" } });
   });
   await page.goto("/#/system-analyst/home");
-  await expect(page.getByText("ЗАВЕРШЁННОСТЬ КУРСА")).toBeVisible();
+  await expect(page.getByText("ЗАВЕРШЁННОСТЬ КУРСА")).toHaveCount(0);
   await expect(page.getByText("ПРОГНОЗ ОБУЧЕНИЯ")).toHaveCount(0);
   await expect(page.getByText("СЦЕНАРИЙ ПОДГОТОВКИ К РАБОТЕ")).toHaveCount(0);
   await expect(page.getByText("План: закрепить навыки.")).toBeVisible();
@@ -22,6 +22,21 @@ test("statistics periods, ambient sounds and AI analysis", async ({ page }) => {
   }
   await page.reload();
   await expect(page.getByRole("heading", { name: "Статистика обучения" })).toBeVisible();
+  const timerButton = page.getByRole("button", { name: "Управление таймером" });
+  await timerButton.click();
+  await expect(page.getByRole("group", { name: "Управление таймером" })).toBeVisible();
+  await page.getByLabel("Длительность").selectOption("3000");
+  await expect(timerButton).toContainText("50:00");
+  await page.getByRole("button", { name: "Открыть фокус" }).click();
+  await page.locator(".nav-item").filter({ hasText: "Материалы" }).click();
+  const noteTitle = "Проверка заметки " + Date.now();
+  await page.getByLabel("Заголовок").fill(noteTitle);
+  await page.getByLabel("Содержание").fill("Короткая заметка для проверки сохранения.");
+  await page.getByRole("button", { name: "Добавить заметку" }).click();
+  const noteCard = page.locator(".custom-note").filter({ hasText: noteTitle });
+  await expect(noteCard).toBeVisible();
+  await noteCard.getByRole("button", { name: "Удалить" }).click();
+  await expect(noteCard).toHaveCount(0);
   await page.locator(".nav-item").filter({ hasText: "Фокус" }).click();
   await expect(page.getByRole("button", { name: "Проверить звук" })).toHaveCount(0);
   const sounds = page.getByLabel("Фоновые звуки");

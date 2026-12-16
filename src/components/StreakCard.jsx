@@ -22,7 +22,7 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
         </div>
         <span className={"streak-status " + (rhythm.todayDone ? "done" : "")}>
           {rhythm.todayDone
-            ? t("✓ Сегодня выполнено", "✓ Today complete")
+            ? t("✓ Сегодня отмечено", "✓ Checked in today")
             : t("Сегодня ещё впереди", "Today is still ahead")}
         </span>
       </div>
@@ -39,10 +39,10 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
               day.key +
               " — " +
               (day.done
-                ? t("выполнено", "complete")
+                ? t("отмечено", "checked in")
                 : day.future
                   ? t("впереди", "upcoming")
-                  : t("нет сессии", "no session"))
+                  : t("не отмечено", "not checked in"))
             }
           >
             <span>{formatter.format(day.day)}</span>
@@ -58,7 +58,7 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
           </strong>
         </div>
         <div>
-          <span>{t("Всего активных дней", "Total active days")}</span>
+          <span>{t("Всего дней отмечено", "Total check-in days")}</span>
           <strong>{rhythm.activeDays}</strong>
         </div>
         <div>
@@ -93,8 +93,8 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
       </div>
       <p>
         {t(
-          "Серия растёт после сохранённой фокус-сессии. Перерывы не учитываются; незавершённый сегодняшний день не обнуляет вчерашнюю серию.",
-          "A saved focus session extends your streak. Breaks do not count; an unfinished today does not erase yesterday's streak.",
+          "Серия растёт после ежедневного посещения. Фокус-сессии и задачи считаются отдельно; пропуск дня прерывает серию.",
+          "A daily workspace visit extends your streak. Focus sessions and tasks are tracked separately; a missed day breaks the streak.",
         )}
       </p>
       {!rhythm.todayDone && (
