@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import {
   activity,
+  streakActivity,
   dateKey,
   lessonComplete,
   nextStudyLesson,
@@ -597,6 +598,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
   const soundedSession = useRef(null);
   const [dailyPrompt, setDailyPrompt] = useState("");
   const dailyShown = useRef("");
+  const checkinSaved = useRef("");
   const [timerOpen, setTimerOpen] = useState(false);
   const timerPopoverRef = useRef(null);
   const [insightStatus, setInsightStatus] = useState("checking");
@@ -929,8 +931,14 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
     : { done: 0, total: 0, percent: 0, passed: 0, gates: 0 };
   const days = activity(records);
   const localDay = dateKey(new Date(now));
-  const rhythm = streakSummary(days, new Date(now));
+  const rhythm = streakSummary(streakActivity(records), new Date(now));
   const focusToday = focusSummary(records, new Date(now));
+  useEffect(() => {
+    if (!ready || !course || checkinSaved.current === localDay) return;
+    checkinSaved.current = localDay;
+    const id = "checkin:" + localDay;
+    if (records["settings:" + id] !== true) void save("settings", id, true);
+  }, [ready, course?.id, localDay, records]);
   const currentInsight = course ? records["insight:" + course.id] : null;
   useEffect(() => {
     if (!ready || !course || initialOffline) return;

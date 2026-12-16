@@ -28,7 +28,7 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   const endPython = course.lessons.findIndex((l) => l.id === prefix + "py-34");
   expect(endPython).toBeGreaterThan(0);
   const openModule = async (name) => {
-    const group = sidebar.locator(".module-group").filter({ hasText: name }).first();
+    const group = sidebar.locator(`.module-group[data-module="${name}"]`);
     if (!(await group.evaluate((node) => node.open))) await group.locator("summary").click();
     await expect(group).toHaveAttribute("open", "");
   };

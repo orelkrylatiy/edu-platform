@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   activity,
+  streakActivity,
+  streakSummary,
   lessonComplete,
   nextStudyLesson,
   monthCells,
@@ -303,4 +305,16 @@ test("course scoped rubric ratings take precedence, including zero", () => {
   assert.equal(rubricScore(course,item,{"rubric:r":2}),2);
   assert.equal(rubricScore(course,item,{}),undefined);
   assert.equal(courseSnapshot(course,records).rubric[0].score,0);
+});
+
+
+test("daily workspace check-ins extend the streak without adding focus time", () => {
+  const records = {
+    "session:yesterday": { date: "2026-12-15", seconds: 1500 },
+    "settings:checkin:2026-12-16": true,
+  };
+  assert.equal(activity(records)["2026-12-16"], undefined);
+  const days = streakActivity(records);
+  assert.equal(days["2026-12-16"], 1);
+  assert.equal(streakSummary(days, new Date(2026, 11, 16, 12)).current, 2);
 });
