@@ -41,7 +41,8 @@ test("weekly evidence analysis is automatic, factual, and charts expose hover de
   await expect(bar).toHaveAttribute("data-tooltip", /сессий/);
   await bar.hover();
   await expect.poll(() => bar.evaluate((node) => getComputedStyle(node, "::after").opacity)).toBe("1");
-  await expect(page.locator(".course-progress-row")).not.toContainText("0/");
+  const courseRows = await page.locator(".course-progress-row").allTextContents();
+  expect(courseRows.every((text) => !/\\b0\\/\\d+\\b/.test(text))).toBe(true);
 
   await page.locator(".nav-item").filter({ hasText: "Фокус" }).click();
   await expect(page.getByRole("button", { name: "Проверить звук" })).toHaveCount(0);

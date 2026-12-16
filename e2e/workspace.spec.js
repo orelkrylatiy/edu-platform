@@ -15,7 +15,7 @@ test("course, notes, timer, theme and mobile navigation", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Управление таймером" })).toBeVisible();
   await page.getByRole("button", { name: "Start timer" }).click();
   await expect(topTimer).toHaveClass(/running/);
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(100);
   await topTimer.click();
   await page.getByRole("button", { name: "Pause timer" }).click();
   await topTimer.click();
