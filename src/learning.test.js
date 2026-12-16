@@ -8,8 +8,7 @@ import {
   progress,
   remaining,
   streakActivity,
-  streakSummary,
-}
+} from "./learning.js";
 const course = {
   lessons: [
     {
