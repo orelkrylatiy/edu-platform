@@ -223,7 +223,7 @@ test("course selection, notes, deep links, and 90-minute timer", async ({
   await page.getByRole("button", { name: "Материалы", exact: true }).click();
   const savedCustomNote = page.locator(".custom-note-card").first();
   await expect(savedCustomNote).toContainText("Pandas joins");
-  await expect(savedCustomNote.getByRole("textbox", { name: "Содержание заметки" })).toContainText("LEFT JOIN");
+  await expect(savedCustomNote.getByRole("textbox", { name: "Содержание заметки" })).toHaveValue(/LEFT JOIN/);
   page.once("dialog", (dialog) => dialog.accept());
   await savedCustomNote.getByRole("button", { name: "Удалить заметку" }).click();
   await expect(page.locator(".custom-note-card")).toHaveCount(0);

@@ -1965,7 +1965,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                             const anchor = course.lessons.find((item) => item.id === unit.route_after);
                             const moduleName = unit.module || anchor?.module || "Практика";
                             return (
-                              <section className="card practice-card" data-module={moduleName} key={unit.id}>
+                              <section className="card practice-card module-card" data-module={moduleName} key={unit.id}>
                                 <div className="section-head">
                                   <span className="eyebrow">{String(index + 1).padStart(2, "0")} / {moduleName}</span>
                                   {lessonComplete(unit, records) && <Check size={16} />}
