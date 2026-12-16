@@ -37,7 +37,6 @@ export function StatisticsPage({ course, records, courses, language, day }) {
   }, [records, selected, period, day]);
   const max = Math.max(1, ...metrics.days.map((day) => day[series]));
   const breakdownCourse=selected||course;
-  const courseStats=breakdownCourse?progress(breakdownCourse,records):{done:0,total:0,percent:0};
   const modules=breakdownCourse?Object.entries(breakdownCourse.lessons.reduce((groups,lesson)=>{const name=lesson.module||"—";const row=groups[name]||{done:0,total:0};for(const task of lesson.tasks.filter(x=>!x.optional)){row.total++;if(records["task:"+task.id]===true)row.done++;}groups[name]=row;return groups},{})).map(([name,row])=>({name,...row})):[];
   const skillRatings=(breakdownCourse?.skills||[]).map(skill=>({skill,score:records["skill:"+breakdownCourse.id+":"+skill]})).filter(x=>Number.isInteger(x.score));
   const rubric=(breakdownCourse?.rubric||[]).map(item=>({title:item.title,max:item.max??2,score:rubricScore(breakdownCourse,item,records)})).filter(x=>Number.isInteger(x.score));
