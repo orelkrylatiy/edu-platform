@@ -23,10 +23,15 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   const response = await page.request.get("/api/content");
   expect(response.ok()).toBe(true);
   const course = (await response.json()).find((c) => c.id === id);
-  expect(course.content_version).toBe(9);
+  expect(course.content_version).toBe(10);
   expect(course.lessons).toHaveLength(30);
   const endPython = course.lessons.findIndex((l) => l.id === prefix + "py-34");
   expect(endPython).toBeGreaterThan(0);
+  const openModule = async (name) => {
+    const group = sidebar.locator(`.module-group[data-module="${name}"]`);
+    if (!(await group.evaluate((node) => node.open))) await group.locator("summary").click();
+    await expect(group).toHaveAttribute("open", "");
+  };
   const mark = async (task) => {
     const saved = await page.request.put("/api/state/task/" + task.id, {
       headers,
@@ -39,6 +44,9 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   const sidebar = page.locator(".sidebar");
   const route = sidebar.locator(".lessons .lesson-link");
   await expect(route).toHaveCount(course.lessons.length + 8);
+  await expect(sidebar.locator(".module-group")).toHaveCount(8);
+  await expect(sidebar.locator(".module-group").filter({hasText:"NumPy"})).toHaveCount(1);
+  await expect(sidebar.locator(".module-group").filter({hasText:"Pandas"})).toHaveCount(1);
   for (const title of ["Valid Palindrome", "Contains Duplicate", "Valid Anagram", "Two Sum", "Mock №", "Резерв: повторная проверка"]) {
     await expect(sidebar.locator(".lesson-link").filter({hasText:title})).toHaveCount(0);
   }
@@ -74,6 +82,8 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await expect(page.locator(".next-card h2")).toHaveText("Binary Search");
   await page.locator(".nav-item").filter({ hasText: "Практикум" }).click();
   await expect(page.locator(".practice-card")).toHaveCount(8);
+  await expect(page.getByTestId("practice-summary")).toContainText("14 заданий");
+  await expect(page.getByTestId("practice-summary")).toContainText("8 привязаны к урокам");
   await expect(
     page.locator(".practice-card").filter({ hasText: "Резерв: повторная проверка" }),
   ).toHaveCount(0);
@@ -81,6 +91,7 @@ test("streamlined route has unique practice and persists reversible deferrals", 
     has: page.getByRole("heading", { name: "Valid Parentheses", exact: true }),
   });
   await expect(card).toContainText("Пропущено");
+  await expect(card.locator(".practice-anchor")).toContainText("Урок 8.");
   await card.getByRole("button", { name: "Открыть практику" }).click();
   await expect(page.getByRole("checkbox").first()).not.toBeChecked();
   await page.getByRole("button", { name: "Вернуть в маршрут" }).click();
@@ -91,12 +102,16 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await expect(page.locator(".next-card h2")).toHaveText("Valid Parentheses");
 
   // New core tasks appear in their original lessons; old completion is not duplicated.
+  await openModule("NumPy");
   await route.filter({hasText:"Урок 14. NumPy"}).click();
   await expect(page.getByRole("link", {name:"100 NumPy Exercises №52",exact:true}).first()).toHaveAttribute("href", "https://github.com/rougier/numpy-100/blob/master/100_Numpy_exercises.md");
+  await openModule("Pandas");
   await route.filter({hasText:"Урок 15. pandas"}).click();
   await expect(page.getByRole("link", {name:"Average Selling Price",exact:true}).first()).toHaveAttribute("href", "https://leetcode.com/problems/average-selling-price/");
+  await openModule("SQL");
   await route.filter({hasText:"Урок 24. CTE и оконные функции"}).click();
   await expect(page.getByRole("link", {name:"Highest-Grossing Items",exact:true}).first()).toHaveAttribute("href", "https://datalemur.com/questions/sql-highest-grossing");
+  await openModule("EDA");
   await route.filter({hasText:"Урок 30. Визуальный анализ данных"}).click();
   await expect(page.getByText("Demo Assignment 2, §2.4, вопрос 2.4",{exact:true}).first()).toBeVisible();
   await page.locator(".nav-item").filter({hasText:"Обзор"}).click();

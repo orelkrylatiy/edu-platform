@@ -17,6 +17,12 @@ test("daily streak, completed Pomodoro and timer audio", async ({ page }) => {
   ];
   await page.route("**/api/state", (route) => route.fulfill({ json: history }));
   let saved;
+  await page.route("**/api/state/settings/*", async (route) => {
+    const id = decodeURIComponent(new URL(route.request().url()).pathname.split("/").at(-1));
+    const value = route.request().postDataJSON().value;
+    history.push({ kind: "settings", id, value, revision: 1 });
+    await route.fulfill({ json: { saved: true, revision: 1 } });
+  });
   await page.route("**/api/state/session/*", async (route) => {
     saved = route.request().postDataJSON().value;
     const id = decodeURIComponent(new URL(route.request().url()).pathname.split("/").at(-1));
@@ -57,7 +63,8 @@ test("daily streak, completed Pomodoro and timer audio", async ({ page }) => {
   });
   await page.clock.install({ time: noon });
   await page.goto("/");
-  await expect(page.getByTestId("current-streak")).toContainText("1");
+  await expect.poll(() => history.some((row) => row.kind === "settings" && row.id === "checkin:" + dateKey(noon))).toBe(true);
+  await expect(page.getByTestId("current-streak")).toContainText("2");
   await expect(page.getByLabel("Мотивация на сегодня")).toBeVisible();
   await page.getByRole("button", { name: "Закрыть мотивацию" }).click();
   await page.reload();

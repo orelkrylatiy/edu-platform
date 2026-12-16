@@ -24,7 +24,7 @@ function PixelArt() {
     </div>
   );
 }
-export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, provider, api, onAnalysis, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }) {
+export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, insightStatus, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }) {
   return (
     <>
   <div className="page-kicker">
@@ -50,8 +50,8 @@ export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, strea
         <strong>
           {rhythm.todayDone
             ? t(
-                "Сегодняшний шаг уже сделан!",
-                "Today's step is complete!",
+                "🔥 +1 день к серии. Отличная работа!",
+                "🔥 +1 day to your streak. Great work!",
               )
             : streak
               ? t(
@@ -68,12 +68,12 @@ export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, strea
         <p>
           {rhythm.todayDone
             ? t(
-                "Отличная работа. Продолжай в своём темпе.",
-                "Great work. Keep going at your own pace.",
+                "Отметка за сегодня сохранена. Фокус и задачи считаются отдельно.",
+                "Today's visit is recorded. Focus time and tasks are tracked separately.",
               )
             : t(
-                "Одна сохранённая фокус-сессия — ещё один день в серии.",
-                "One saved focus session adds another day to your streak.",
+                "Ежедневное посещение добавляет день к серии. Фокус и задачи учитываются отдельно.",
+                "A daily visit adds a day to your streak. Focus and tasks are tracked separately.",
               )}
         </p>
       </div>
@@ -190,7 +190,7 @@ export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, strea
       </p>
     </div>
   </section>
-  <LearningOverview key={course?.id} course={course} records={records} language={language} provider={provider} api={api} onAnalysis={onAnalysis} day={localDay} onStatistics={() => setPage("statistics")} />
+  <LearningOverview key={course?.id} course={course} records={records} language={language} insightStatus={insightStatus} onStatistics={() => setPage("statistics")} />
   <div className="two-col">
     <section className="card next-card">
       <div className="section-head">

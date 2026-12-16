@@ -5,7 +5,7 @@ from server.content import load_courses
 
 def test_ml_foundations_reviewed_route():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    assert course["content_version"] >= 9
+    assert course["content_version"] >= 10
     guide = next(d["body"] for d in course["documents"] if d["id"] == "ml-foundations-guide")
     activities = course["lessons"] + course["practice"]
     banned = ("мини-проверка", "мини-задача", "буквенные диапазоны", "исключить t", "рапорт")
@@ -41,7 +41,7 @@ def test_ml_foundations_replacement_sources():
 
 def test_ml_foundations_route_anchors():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    assert course["content_version"] == 9
+    assert course["content_version"] == 10
     units = {unit["id"]: unit for unit in course["practice"]}
     prefix = "ml-foundations-"
     assert len(course["lessons"]) == 30
@@ -56,7 +56,11 @@ def test_ml_foundations_route_anchors():
     assert all(unit["route_after"] == prefix + "eda-visual" for unit in units.values() if "-math-" in unit["id"])
     positions = {lesson["id"]: i for i, lesson in enumerate(course["lessons"])}
     assert positions[prefix + "sql-join"] < positions[prefix + "sql-agg"] < positions[prefix + "sql-group"] < positions[prefix + "sql-subquery"]
-    assert list(dict.fromkeys(lesson["module"] for lesson in course["lessons"])) == ["Python", "NumPy и pandas", "SQL", "Статистика", "Git", "EDA"]
+    assert list(dict.fromkeys(lesson["module"] for lesson in course["lessons"])) == ["Python", "NumPy", "Pandas", "SQL", "Статистика", "Git", "EDA"]
+    assert [unit["module"] for unit in course["practice"][:2]] == ["Python", "Python"]
+    assert all(unit["module"] == "Математика" for unit in course["practice"][2:])
+    assert sum(len(unit["tasks"]) for unit in course["practice"]) == 14
+    assert "14 заданий" in course["practice_description"]
     assert len(course["rubric"]) == 5
     assert {r["id"] for r in course["rubric"]} == {prefix + "rubric-" + suffix for suffix in ("v8-python", "v9-data", "v9-sql", "v8-statistics", "v9-eda")}
     assert all(len(r["levels"]) == 3 for r in course["rubric"])

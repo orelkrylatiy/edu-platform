@@ -74,6 +74,22 @@ export function activity(records) {
   });
   return days;
 }
+
+/** Daily workspace visits extend the streak without fabricating focus time. */
+export function streakActivity(records) {
+  const days = activity(records);
+  const prefix = "settings:checkin:";
+  Object.entries(records).forEach(([key, value]) => {
+    if (key.startsWith(prefix) && value === true) {
+      const day = key.slice(prefix.length);
+      const parsed = new Date(day + "T12:00:00");
+      if (Number.isFinite(parsed.getTime()) && dateKey(parsed) === day) {
+        days[day] = Math.max(days[day] || 0, 1);
+      }
+    }
+  });
+  return days;
+}
 export function monthCells(year, month) {
   const first = new Date(year, month, 1);
   const padding = (first.getDay() + 6) % 7;

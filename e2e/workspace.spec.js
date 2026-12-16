@@ -7,6 +7,20 @@ test.beforeEach(async ({ page }) => {
 
 test("course, notes, timer, theme and mobile navigation", async ({ page }) => {
   await page.goto("/");
+  const syncPanel = page.locator(".sync-status");
+  await expect(syncPanel).toBeVisible();
+  expect(await syncPanel.evaluate((node) => node.getBoundingClientRect().width)).toBeLessThan(1200);
+  const topTimer = page.getByTestId("top-timer-toggle");
+  await topTimer.click();
+  await expect(page.getByRole("dialog", { name: "Управление таймером" })).toBeVisible();
+  await page.getByRole("button", { name: "Start timer" }).click();
+  await expect(topTimer).toHaveClass(/running/);
+  await page.waitForTimeout(100);
+  await topTimer.click();
+  await page.getByRole("button", { name: "Pause timer" }).click();
+  await topTimer.click();
+  await page.getByRole("button", { name: "Save and reset timer" }).click();
+  await expect(topTimer).toContainText("25:00");
   await expect(
     page.getByRole("heading", { name: /Учёба — это/ }),
   ).toBeVisible();
@@ -200,6 +214,19 @@ test("course selection, notes, deep links, and 90-minute timer", async ({
   await expect(page.locator(".compact-note")).toContainText(
     "A course-specific note",
   );
+  await page.getByRole("button", { name: "Добавить заметку" }).click();
+  const customNote = page.locator(".custom-note-card").first();
+  const customEditor = customNote.getByRole("textbox", { name: "Содержание заметки" });
+  await customEditor.fill("# Pandas joins\n\nLEFT JOIN сохраняет строки левой таблицы.");
+  await expect(customNote.getByText("Сохранено", { exact: true })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Материалы", exact: true }).click();
+  const savedCustomNote = page.locator(".custom-note-card").first();
+  await expect(savedCustomNote).toContainText("Pandas joins");
+  await expect(savedCustomNote.getByRole("textbox", { name: "Содержание заметки" })).toHaveValue(/LEFT JOIN/);
+  page.once("dialog", (dialog) => dialog.accept());
+  await savedCustomNote.getByRole("button", { name: "Удалить заметку" }).click();
+  await expect(page.locator(".custom-note-card")).toHaveCount(0);
   await page.goBack();
   await expect(note).toHaveValue("A course-specific note");
   await page.getByRole("button", { name: "Фокус", exact: true }).click();

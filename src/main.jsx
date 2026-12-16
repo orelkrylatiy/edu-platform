@@ -24,9 +24,15 @@ import {
   NotebookPen,
   ScanLine,
   Target,
+  Pause,
+  Play,
+  Plus,
+  RotateCcw,
+  Trash2,
 } from "lucide-react";
 import {
   activity,
+  streakActivity,
   dateKey,
   lessonComplete,
   nextStudyLesson,
@@ -592,6 +598,10 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
   const soundedSession = useRef(null);
   const [dailyPrompt, setDailyPrompt] = useState("");
   const dailyShown = useRef("");
+  const checkinSaved = useRef("");
+  const [timerOpen, setTimerOpen] = useState(false);
+  const timerPopoverRef = useRef(null);
+  const [insightStatus, setInsightStatus] = useState("checking");
   const routeInitialized = useRef(false);
   const [docId, setDocId] = useState(() =>
     readRoute().page === "knowledge" ? readRoute().item : "",
@@ -645,6 +655,21 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
     if (chatOpen && window.innerWidth <= 1000)
       chatPanel.current?.scrollIntoView({ block: "start" });
   }, [chatOpen]);
+  useEffect(() => {
+    if (!timerOpen) return;
+    const closeOutside = (event) => {
+      if (!timerPopoverRef.current?.contains(event.target)) setTimerOpen(false);
+    };
+    const closeEscape = (event) => {
+      if (event.key === "Escape") setTimerOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeEscape);
+    };
+  }, [timerOpen]);
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -810,6 +835,34 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
     course?.practice?.some((item) => item.id === lesson?.id),
   );
   const route = studyRoute(course);
+  const moduleGroups = [];
+  const groupLookup = new Map();
+  for (const unit of route) {
+    const anchor = unit.route_after ? course?.lessons.find((item) => item.id === unit.route_after) : unit;
+    const name = unit.module || anchor?.module || t("Маршрут", "Route");
+    if (!groupLookup.has(name)) {
+      const group = { name, units: [] };
+      groupLookup.set(name, group);
+      moduleGroups.push(group);
+    }
+    groupLookup.get(name).units.push(unit);
+  }
+  const groupedNavigation = moduleGroups.length > 1 && moduleGroups.length <= 10;
+  const renderRouteItem = (unit) => (
+    <button
+      key={unit.id}
+      data-testid={unit.route_after ? "route-practice-item" : undefined}
+      className={"lesson-link " + (page === "lesson" && unit.id === lesson?.id ? "selected" : "")}
+      onClick={() => openLesson(course, unit)}
+    >
+      <span className="mono">{unit.route_after ? <Target size={14} /> : String(course.lessons.indexOf(unit) + 1).padStart(2, "0")}</span>
+      <span>{unit.title}{unit.route_after && unit.tasks.every((task) => task.optional) ? " · " + t("факультатив", "optional") : ""}</span>
+      {lessonComplete(unit, records) ? <Check size={14} /> : practiceCovered(unit, records) ? <span title={t("Аналог уже решён", "Equivalent solved")}>≈</span> : routeSkipped(unit, records) ? <span title={t("Пропущено", "Skipped")}>—</span> : null}
+    </button>
+  );
+  const customNotes = Object.entries(records)
+    .filter(([key, value]) => key.startsWith("note:" + course?.id + ":memo:") && typeof value === "string" && value.trim())
+    .map(([key, value]) => ({ id: key.slice(5), value }));
   const integrated = Boolean(course?.practice?.some((unit) => unit.route_after));
   const lessonUnits = isPractice && !lesson?.route_after
     ? (course?.practice || []).filter((unit) => !unit.route_after)
@@ -878,8 +931,54 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
     : { done: 0, total: 0, percent: 0, passed: 0, gates: 0 };
   const days = activity(records);
   const localDay = dateKey(new Date(now));
-  const rhythm = streakSummary(days, new Date(now));
+  const rhythm = streakSummary(streakActivity(records), new Date(now));
   const focusToday = focusSummary(records, new Date(now));
+  useEffect(() => {
+    if (!ready || !course || checkinSaved.current === localDay) return;
+    checkinSaved.current = localDay;
+    const id = "checkin:" + localDay;
+    if (records["settings:" + id] !== true) void save("settings", id, true);
+  }, [ready, course?.id, localDay, records]);
+  const currentInsight = course ? records["insight:" + course.id] : null;
+  useEffect(() => {
+    if (!ready || !course || initialOffline) return;
+    const generatedAt = Date.parse(currentInsight?.generated_at || "");
+    if (currentInsight?.analysis_version === 2 && Number.isFinite(generatedAt) && Date.now() - generatedAt < 7 * 86400000) {
+      setInsightStatus("current");
+      return;
+    }
+    if (!navigator.onLine) {
+      setInsightStatus("offline");
+      return;
+    }
+    const available = provider === "auto"
+      ? ["humanizer", "glm", "openai", "opencode"].some((name) => providers[name])
+      : Boolean(providers[provider]);
+    if (!available) {
+      setInsightStatus("unavailable");
+      return;
+    }
+    const attemptKey = accountPrefix + "insight-attempt:" + course.id;
+    const lastAttempt = Number(readLocal(attemptKey, 0));
+    if (lastAttempt && Date.now() - lastAttempt < 86400000) {
+      setInsightStatus("waiting");
+      return;
+    }
+    try { localStorage.setItem(attemptKey, JSON.stringify(Date.now())); } catch { /* Server cache is the second guard. */ }
+    setInsightStatus("refreshing");
+    let active = true;
+    accountApi("insights", {
+      method: "POST",
+      body: JSON.stringify({ course_id: course.id, provider, language }),
+    }).then((result) => {
+      if (!active) return;
+      setInsightStatus("current");
+      return syncRef.current?.remember("insight", course.id, result).catch(() => {});
+    }).catch(() => {
+      if (active) setInsightStatus("error");
+    });
+    return () => { active = false; };
+  }, [ready, course?.id, currentInsight?.generated_at, currentInsight?.analysis_version, provider, language, providers, initialOffline, accountPrefix]);
   useEffect(() => {
     if (!ready || !course || page !== "home" || dailyShown.current === localDay)
       return;
@@ -893,6 +992,13 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
       /* In-memory guard still applies. */
     }
   }, [ready, course, page, localDay, accountPrefix]);
+  useEffect(() => {
+    if (!ready || !course || !rhythm.todayDone) return;
+    const key = accountPrefix + "streak-celebrated";
+    if (readLocal(key, "") === localDay) return;
+    setDailyPrompt(localDay);
+    try { localStorage.setItem(key, JSON.stringify(localDay)); } catch { /* In-memory state is enough for this visit. */ }
+  }, [ready, course?.id, rhythm.todayDone, localDay, accountPrefix]);
   useEffect(
     () => () => {
       if (audio.current) void audio.current.close().catch(() => {});
@@ -1080,6 +1186,17 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
     if (!(await save("task", id, checked)))
       setRecords((old) => ({ ...old, [key]: previous }));
     setPendingTasks((old) => ({ ...old, [id]: false }));
+  }
+  async function addCourseNote() {
+    if (!course) return;
+    const id = course.id + ":memo:" + crypto.randomUUID();
+    await save("note", id, "# " + t("Новая заметка", "New note") + "\n\n");
+  }
+  async function deleteCourseNote(id) {
+    if (!window.confirm(t("Удалить заметку? Это действие нельзя отменить.", "Delete this note? This cannot be undone."))) return;
+    localStorage.removeItem(accountPrefix + "draft:note:" + id);
+    localStorage.removeItem(accountPrefix + "draft-base:note:" + id);
+    await save("note", id, "");
   }
   async function finishTimer(current, elapsed) {
     if (completing.current || !current.id) return;
@@ -1336,15 +1453,46 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
               <UserRound size={15} />
               <span>{user.username}</span>
             </button>
-            <button
-              className="top-timer"
-              onClick={() => setPage("focus")}
-              title={t("Открыть таймер", "Open focus timer")}
-            >
-              <Clock size={14} />{" "}
-              {String(Math.floor(seconds / 60)).padStart(2, "0")}:
-              {String(seconds % 60).padStart(2, "0")}
-            </button>
+            <div className="timer-control" ref={timerPopoverRef}>
+              <button
+                className={"top-timer" + (timer.end ? " running" : "")}
+                aria-label={t("Таймер " + String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0"), "Timer " + String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0"))}
+                aria-expanded={timerOpen}
+                aria-controls="top-timer-popover"
+                data-testid="top-timer-toggle"
+                onClick={() => setTimerOpen((open) => !open)}
+                title={t("Управлять таймером", "Manage focus timer")}
+              >
+                <Clock size={14} />{" "}
+                {String(Math.floor(seconds / 60)).padStart(2, "0")}:
+                {String(seconds % 60).padStart(2, "0")}
+                <span className="timer-state-dot" />
+              </button>
+              {timerOpen && (
+                <div className="timer-popover" id="top-timer-popover" role="dialog" aria-label={t("Управление таймером", "Timer controls")}>
+                  <div className="timer-popover-head">
+                    <span className="eyebrow">{t("ФОКУС-СЕССИЯ", "FOCUS SESSION")}</span>
+                    <strong>{String(Math.floor(seconds / 60)).padStart(2, "0")}:{String(seconds % 60).padStart(2, "0")}</strong>
+                  </div>
+                  <div className="timer-popover-actions">
+                    <button className="primary" disabled={!ready || savingTimer || seconds === 0 || Boolean(timer.finishedAt)} aria-label={timer.end ? "Pause timer" : "Start timer"} onClick={() => { toggleTimer(); setTimerOpen(false); }}>
+                      {timer.end ? <Pause size={15} /> : <Play size={15} />}
+                      {timer.end ? t("Пауза", "Pause") : t("Старт", "Start")}
+                    </button>
+                    <button className="secondary" disabled={!ready || savingTimer || !timer.id} aria-label="Save and reset timer" onClick={() => { void finishTimer(timer, timer.length - seconds); setTimerOpen(false); }}>
+                      <RotateCcw size={15} /> {t("Завершить", "Finish")}
+                    </button>
+                  </div>
+                  <label className="timer-duration">
+                    {t("Длительность", "Duration")}
+                    <select aria-label={t("Длительность таймера", "Timer duration")} disabled={Boolean(timer.id)} value={timer.length} onChange={(event) => setTimer({ length: +event.target.value, left: +event.target.value, end: null, id: null, started: null })}>
+                      <option value={1500}>25 min</option><option value={3000}>50 min</option><option value={5400}>90 min</option><option value={300}>5 min · break</option>
+                    </select>
+                  </label>
+                  <button className="text-button timer-open-focus" onClick={() => { setTimerOpen(false); setPage("focus"); }}>{t("Открыть страницу фокуса", "Open focus page")} <ArrowRight size={14} /></button>
+                </div>
+              )}
+            </div>
             <button
               className="icon"
               aria-label={t("Сменить тему", "Toggle theme")}
@@ -1449,29 +1597,36 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                       <i style={{ width: stats.percent + "%" }} />
                     </div>
                     <small className="muted">{stats.percent}%</small>
-                    <details className="lessons collapsible" open>
-                      <summary className="side-label sub-label">
-                        {integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}
-                      </summary>
-                      {route.map((l) => (
-                        <button
-                          key={l.id}
-                          className={
-                            "lesson-link " +
-                            (page === "lesson" && l.id === lesson?.id
-                              ? "selected"
-                              : "")
-                          }
-                          onClick={() => openLesson(course, l)}
-                        >
-                          <span className="mono">
-                            {l.route_after ? <Target size={14} /> : String(course.lessons.indexOf(l) + 1).padStart(2, "0")}
-                          </span>
-                          <span>{l.title}{l.route_after && l.tasks.every((task) => task.optional) ? " · " + t("факультатив", "optional") : ""}</span>
-                          {lessonComplete(l, records) ? <Check size={14} /> : practiceCovered(l, records) ? <span title={t("Аналог уже решён", "Equivalent solved")}>≈</span> : routeSkipped(l, records) ? <span title={t("Пропущено", "Skipped")}>—</span> : null}
-                        </button>
-                      ))}
-                    </details>
+                    {groupedNavigation ? (
+                      <div className="lessons module-navigation">
+                        <div className="side-label sub-label">{integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}</div>
+                        {moduleGroups.map((group, index) => {
+                          const defaultOpen = group.name === lesson?.module || index === 0;
+                          return (
+                            <details
+                              className="module-group collapsible"
+                              data-module={group.name}
+                              key={group.name}
+                              open={defaultOpen}
+                            >
+                              <summary className="module-summary">
+                                <i className="module-dot" />
+                                <span>{group.name}</span>
+                                <small>{group.units.length}</small>
+                              </summary>
+                              <div className="module-items">{group.units.map(renderRouteItem)}</div>
+                            </details>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <details className="lessons collapsible" open>
+                        <summary className="side-label sub-label">
+                          {integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}
+                        </summary>
+                        {route.map(renderRouteItem)}
+                      </details>
+                    )}
                     {!integrated && Boolean(course.practice?.length) && (
                       <details className="side-group collapsible" open>
                         <summary className="side-label sub-label">
@@ -1547,7 +1702,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
             ) : (
               <>
                 {page === "home" && course && (
-                  <OverviewPage {...{ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, provider, api: accountApi, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }} onAnalysis={(result) => void syncRef.current.remember("insight", course.id, result).catch(e => setError(e.message))} />
+                  <OverviewPage {...{ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, insightStatus, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }} />
                 )}
                 {page === "statistics" && <StatisticsPage key={course?.id} course={course} records={records} courses={enrolledCourses} language={language} day={localDay} />}
                 {page === "courses" && (
@@ -1615,8 +1770,8 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                 {page === "lesson" && lesson && (
                   <>
                     <div className="lesson-top">
-                      <span className="eyebrow">
-                        {course.title} / {lesson.module}
+                      <span className="eyebrow lesson-module-label">
+                        {course.title} / <span className="module-chip" data-module={lesson.module}>{lesson.module}</span>
                       </span>
                       <button
                         className="secondary lesson-chat"
@@ -1797,56 +1952,35 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                     </p>
                     {course?.practice?.length ? (
                       <>
-                        <div className="practice-stats">
-                          <span>
-                            {course.practice.length} {t("разделов", "sections")}
-                          </span>
-                          <span>
-                            {
-                              course.practice.filter((unit) =>
-                                lessonComplete(unit, records),
-                              ).length
-                            }{" "}
-                            {t("завершено", "completed")}
-                          </span>
+                        <div className="practice-stats" data-testid="practice-summary">
+                          <span>{course.practice.length} {t("разделов", "sections")}</span>
+                          <span>{course.practice.reduce((sum, unit) => sum + unit.tasks.length, 0)} {t("заданий", "tasks")}</span>
+                          <span>{course.practice.filter((unit) => unit.route_after).length} {t("привязаны к урокам", "linked to lessons")}</span>
+                          <span>{course.practice.filter((unit) => lessonComplete(unit, records)).length} {t("завершено", "completed")}</span>
                         </div>
                         <div className="practice-grid">
-                          {course.practice.map((unit, index) => (
-                            <section
-                              className="card practice-card"
-                              key={unit.id}
-                            >
-                              <div className="section-head">
-                                <span className="eyebrow">
-                                  {String(index + 1).padStart(2, "0")} /{" "}
-                                  {unit.group || unit.module}
-                                </span>
-                                {lessonComplete(unit, records) && (
-                                  <Check size={16} />
+                          {course.practice.map((unit, index) => {
+                            const anchor = course.lessons.find((item) => item.id === unit.route_after);
+                            const moduleName = unit.module || anchor?.module || "Практика";
+                            return (
+                              <section className="card practice-card module-card" data-module={moduleName} key={unit.id}>
+                                <div className="section-head">
+                                  <span className="eyebrow">{String(index + 1).padStart(2, "0")} / {moduleName}</span>
+                                  {lessonComplete(unit, records) && <Check size={16} />}
+                                </div>
+                                <h2>{unit.title}</h2>
+                                {anchor && (
+                                  <button className="practice-anchor" onClick={() => openLesson(course, anchor)}>
+                                    {t("После урока:", "After lesson:")} {anchor.title} <ArrowUpRight size={13} />
+                                  </button>
                                 )}
-                              </div>
-                              <h2>{unit.title}</h2>
-                              {unit.route_after && (
-                                <p className="muted">
-                                  {t("После:", "After:")}{" "}
-                                  {course.lessons.find((l) => l.id === unit.route_after)?.title}
-                                  {practiceCovered(unit, records) && " · " + t("Аналог уже решён", "Equivalent solved")}
-                                  {routeSkipped(unit, records) && " · " + t("Пропущено", "Skipped")}
-                                </p>
-                              )}
-                              <p>
-                                {unit.tasks.length} {t("заданий", "tasks")} ·{" "}
-                                {unit.minutes} min
-                              </p>
-                              <button
-                                className="inline-link"
-                                onClick={() => openLesson(course, unit)}
-                              >
-                                {t("Открыть практику", "Open exercise")}{" "}
-                                <ArrowRight size={16} />
-                              </button>
-                            </section>
-                          ))}
+                                <p>{unit.tasks.length} {t("заданий", "tasks")} · {unit.minutes} min {practiceCovered(unit, records) && " · " + t("Аналог уже решён", "Equivalent solved")} {routeSkipped(unit, records) && " · " + t("Пропущено", "Skipped")}</p>
+                                <button className="inline-link" onClick={() => openLesson(course, unit)}>
+                                  {t("Открыть практику", "Open exercise")} <ArrowRight size={16} />
+                                </button>
+                              </section>
+                            );
+                          })}
                         </div>
                       </>
                     ) : (
@@ -1995,8 +2129,18 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                       eyebrow="NOTES"
                       title={t("Материалы", "Materials")}
                     />
+                    {course.documents?.length > 0 && (
+                      <section className="card material-library">
+                        <div className="section-head"><h2>{t("Справочные материалы курса", "Course reference materials")}</h2><span className="eyebrow">{course.documents.length} {t("док.", "docs")}</span></div>
+                        {course.documents.map((doc) => (
+                          <button className="material-link" key={doc.id} onClick={() => openDocument(course, doc)}>
+                            <span><strong>{doc.title}</strong><small>{t("Материал курса", "Course reference")}</small></span><ArrowUpRight size={16} />
+                          </button>
+                        ))}
+                      </section>
+                    )}
                     <section className="card note-card">
-                      <h2>{t("Конспект курса", "Course notes")}</h2>
+                      <h2>{t("Общий конспект курса", "Course overview notes")}</h2>
                       <Editor
                         key={course.id}
                         draftKey={"note:" + course.id}
@@ -2006,6 +2150,18 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                         t={t}
                         namespace={accountPrefix}
                       />
+                    </section>
+                    <section className="custom-notes-section">
+                      <div className="section-head"><h2>{t("Мои заметки", "My notes")}</h2><button className="secondary" onClick={() => void addCourseNote()}><Plus size={15} /> {t("Добавить заметку", "Add note")}</button></div>
+                      {customNotes.length === 0 ? <p className="muted">{t("Создай отдельную заметку для формул, выводов или вопросов.", "Create a separate note for formulas, findings or questions.")}</p> : customNotes.map((note, index) => {
+                        const title = note.value.split(String.fromCharCode(10)).find((line) => line.trim())?.replace(/^#+ ?/, "").slice(0, 64) || t("Новая заметка", "New note");
+                        return (
+                          <section className="card custom-note-card" key={note.id}>
+                            <div className="section-head"><h3>{title || t("Новая заметка", "New note")} <small>#{index + 1}</small></h3><button className="icon" aria-label={t("Удалить заметку", "Delete note")} title={t("Удалить заметку", "Delete note")} onClick={() => void deleteCourseNote(note.id)}><Trash2 size={16} /></button></div>
+                            <Editor key={note.id} draftKey={"note:" + note.id} label={t("Содержание заметки", "Note content")} initial={note.value} onSave={(value, baseValue) => save("note", note.id, value, baseValue)} t={t} namespace={accountPrefix} />
+                          </section>
+                        );
+                      })}
                     </section>
                     <h2 className="heading">
                       {t("Заметки к урокам", "Lesson notes")}
@@ -2046,15 +2202,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                             </a>
                             <small className="muted">{l.module}</small>
                           </div>
-                          {records["note:" + l.id] ? (
-                            <div className="prose">
-                              <Md>{records["note:" + l.id]}</Md>
-                            </div>
-                          ) : (
-                            <small className="muted">
-                              {t("Нет заметок", "No notes yet")}
-                            </small>
-                          )}
+                          <div className="prose"><Md>{records["note:" + l.id]}</Md></div>
                         </section>
                       ))}
                   </>
