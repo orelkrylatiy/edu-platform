@@ -9,6 +9,9 @@ import {
   remaining,
 } from "./learning.js";
 const course = {
+  id: "test-course",
+  skills: [],
+  rubric: [],
   lessons: [
     {
       tasks: [
@@ -292,6 +295,7 @@ test("practice after an optional review does not delay the core route", () => {
 
 
 import { rubricScore } from "./learning.js";
+import { courseSnapshot } from "./features/analytics/metrics.js";
 test("course scoped rubric ratings take precedence, including zero", () => {
   const item = {id:"r",title:"Evidence",max:2};
   const course = {id:"c",skills:[],rubric:[item],lessons:[{id:"l",minutes:60,tasks:[{id:"t"}]}]};

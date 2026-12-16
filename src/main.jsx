@@ -952,7 +952,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
       return;
     }
     const generatedAt = Date.parse(currentInsight?.generated_at || "");
-    if (Number.isFinite(generatedAt) && Date.now() - generatedAt < 7 * 86400000) {
+    if (currentInsight?.analysis_version === 2 && Number.isFinite(generatedAt) && Date.now() - generatedAt < 7 * 86400000) {
       setInsightStatus("current");
       return;
     }
@@ -976,7 +976,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
       if (active) setInsightStatus("error");
     });
     return () => { active = false; };
-  }, [ready, course?.id, currentInsight?.generated_at, provider, language, providers, initialOffline, accountPrefix]);
+  }, [ready, course?.id, currentInsight?.generated_at, currentInsight?.analysis_version, provider, language, providers, initialOffline, accountPrefix]);
   useEffect(() => {
     if (!ready || !course || page !== "home" || dailyShown.current === localDay)
       return;
