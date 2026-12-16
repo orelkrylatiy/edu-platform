@@ -3,6 +3,11 @@ import { loginAsOwner } from "./helpers.js";
 
 test("weekly evidence analysis is automatic, factual, and charts expose hover details", async ({ page }) => {
   let insightCalls = 0;
+  await page.route("**/api/state", async (route) => {
+    const response = await route.fetch();
+    const rows = await response.json();
+    await route.fulfill({ response, json: rows.filter((row) => !(row.kind === "insight" && row.id === "system-analyst")) });
+  });
   await page.route("**/api/providers", (route) => route.fulfill({
     json: { auto: true, openai: true, glm: false, humanizer: false, opencode: false },
   }));
