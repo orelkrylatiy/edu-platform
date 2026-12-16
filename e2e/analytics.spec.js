@@ -42,7 +42,10 @@ test("weekly evidence analysis is automatic, factual, and charts expose hover de
   await bar.hover();
   await expect.poll(() => bar.evaluate((node) => getComputedStyle(node, "::after").opacity)).toBe("1");
   const courseRows = await page.locator(".course-progress-row").allTextContents();
-  expect(courseRows.every((text) => !/\\b0\\/\\d+\\b/.test(text))).toBe(true);
+  expect(courseRows.every((text) => {
+    const ratio = text.split(" ").find((part) => part.includes("/") && Number.isFinite(Number(part.split("/")[0])));
+    return !ratio || Number(ratio.split("/")[0]) > 0;
+  })).toBe(true);
 
   await page.locator(".nav-item").filter({ hasText: "Фокус" }).click();
   await expect(page.getByRole("button", { name: "Проверить звук" })).toHaveCount(0);
