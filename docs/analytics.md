@@ -4,7 +4,7 @@ Statistics use the browser's local day and rolling 1/7/30-day windows. Focus is 
 
 Forecasts estimate completion of the core route, not employability. The last 28 calendar days include rest days; fewer than three focus days means no estimate. The task-based estimate takes priority after at least three dated completions; otherwise estimated remaining curriculum minutes are divided by observed focus time. Actual learning outside the timer is not measured.
 
-AI analysis is opt-in and shares existing daily per-user and global request limits. The analysis sends aggregated course data, ratings, completion dates and focus durations, not raw notes or answers, to the selected provider. It does not change grades. AI output is not proof of readiness; validated artifacts, independent assessment and mock interviews remain necessary.
+AI analysis is opt-in and shares existing daily per-user and global request limits. The analysis sends aggregated course data, ratings, completion dates and focus durations, and up to 20 learner notes (each truncated to 3,000 characters) to the selected provider. Review notes for personal information before enabling AI analysis. It does not change grades. AI output is not proof of readiness; validated artifacts, independent assessment and mock interviews remain necessary.
 
 Ambient soundscapes are synthesized locally with Web Audio (not recordings of nature); legacy white/pink/brown preferences migrate to grey. The background stops with the focus timer and during breaks. No remote audio downloads. Animation respects reduced-motion preference.
 
@@ -12,4 +12,4 @@ The global limit defaults to 200 AI requests per UTC day (WORKSPACE_AI_GLOBAL_DA
 
 The statistics view includes module progress, course comparisons, self-rated skills and manual rubric criteria. It never treats these as a verified job-readiness probability.
 
-The latest successful AI analysis is saved per course/account with its generation timestamp. The readiness preparation scenario adds user-selected practice hours to the core completion forecast at the observed focus pace; it is not a prediction of readiness or hiring. Statistics can switch between focus time and dated completed tasks.
+The latest successful AI analysis is saved per course/account with its generation timestamp. The overview refreshes it automatically no more than once every seven days when the course workspace is opened; users can request a manual refresh. The overview displays factual course completion only and does not estimate finish dates or job readiness. Statistics can switch between focus time and dated completed tasks.

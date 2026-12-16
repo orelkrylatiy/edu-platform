@@ -639,6 +639,9 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
   );
   const [now, setNow] = useState(Date.now());
   const [savingTimer, setSavingTimer] = useState(false);
+  const [timerMenuOpen,setTimerMenuOpen]=useState(false);
+  const [newNoteTitle,setNewNoteTitle]=useState("");
+  const [newNoteBody,setNewNoteBody]=useState("");
   const completing = useRef(false);
   const t = (ru, en) => (language === "ru" ? ru : en);
   useEffect(() => {
@@ -1336,15 +1339,10 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
               <UserRound size={15} />
               <span>{user.username}</span>
             </button>
-            <button
-              className="top-timer"
-              onClick={() => setPage("focus")}
-              title={t("Открыть таймер", "Open focus timer")}
-            >
-              <Clock size={14} />{" "}
-              {String(Math.floor(seconds / 60)).padStart(2, "0")}:
-              {String(seconds % 60).padStart(2, "0")}
-            </button>
+            <div className="top-timer-wrap">
+              <button className="top-timer" aria-expanded={timerMenuOpen} onClick={() => setTimerMenuOpen(v=>!v)} title={t("Управление таймером","Timer controls")}><Clock size={14}/> {String(Math.floor(seconds/60)).padStart(2,"0")}:{String(seconds%60).padStart(2,"0")}</button>
+              {timerMenuOpen&&<div className="top-timer-menu" role="group" aria-label={t("Управление таймером","Timer controls")}><strong>{timer.end?t("Фокус идёт","Focus running"):timer.id?t("Пауза","Paused"):t("Готов к работе","Ready")}</strong><div className="timer-menu-actions"><button className="secondary" disabled={!ready||savingTimer||seconds===0||Boolean(timer.finishedAt)} onClick={toggleTimer}>{timer.end?t("Пауза","Pause"):t("Старт","Start")}</button><button className="secondary" disabled={!timer.id||savingTimer} onClick={()=>{void finishTimer(timer,timer.length-remaining(timer));setTimerMenuOpen(false)}}>{t("Сохранить","Save")}</button><button className="text-button" onClick={()=>{setPage("focus");setTimerMenuOpen(false)}}>{t("Открыть фокус","Open focus")}</button></div><label>{t("Длительность","Duration")} <select value={timer.length} disabled={Boolean(timer.id)} onChange={e=>setTimer({length:+e.target.value,left:+e.target.value,end:null,id:null,started:null})}><option value={1500}>25 min</option><option value={3000}>50 min</option><option value={5400}>90 min</option></select></label></div>}
+            </div>
             <button
               className="icon"
               aria-label={t("Сменить тему", "Toggle theme")}
@@ -1438,11 +1436,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                           if (chosen) openCourse(chosen);
                         }}
                       >
-                        {enrolledCourses.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.title}
-                          </option>
-                        ))}
+                        {enrolledCourses.filter(c=>progress(c,records).total>0).map(c=><option key={c.id} value={c.id}>{c.title}</option>)}
                       </select>
                     }
                     <div className="bar">
@@ -1453,7 +1447,8 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                       <summary className="side-label sub-label">
                         {integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}
                       </summary>
-                      {route.map((l) => (
+                      {Object.entries(route.reduce((groups,unit)=>{const key=unit.module||t("Прочее","Other");(groups[key]||=[]).push(unit);return groups},{})).map(([module,units],groupIndex)=><details className={"module-group module-tone-"+(groupIndex%5)} key={module} open><summary><span className="module-dot"/>{module}<small>{units.length}</small></summary>
+                      {units.map((l) => (
                         <button
                           key={l.id}
                           className={
@@ -1471,6 +1466,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                           {lessonComplete(l, records) ? <Check size={14} /> : practiceCovered(l, records) ? <span title={t("Аналог уже решён", "Equivalent solved")}>≈</span> : routeSkipped(l, records) ? <span title={t("Пропущено", "Skipped")}>—</span> : null}
                         </button>
                       ))}
+                      </details>)}
                     </details>
                     {!integrated && Boolean(course.practice?.length) && (
                       <details className="side-group collapsible" open>
@@ -1991,72 +1987,17 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                 )}
                 {page === "artifacts" && course && (
                   <>
-                    <PageTitle
-                      eyebrow="NOTES"
-                      title={t("Материалы", "Materials")}
-                    />
-                    <section className="card note-card">
-                      <h2>{t("Конспект курса", "Course notes")}</h2>
-                      <Editor
-                        key={course.id}
-                        draftKey={"note:" + course.id}
-                        label={t("Общие заметки", "General notes")}
-                        initial={records["note:" + course.id] || ""}
-                        onSave={(value, baseValue) => save("note", course.id, value, baseValue)}
-                        t={t}
-                        namespace={accountPrefix}
-                      />
+                    <PageTitle eyebrow="NOTES / LIBRARY" title={t("Материалы и заметки","Materials & notes")}/>
+                    <section className="card note-card"><h2>{t("Новая заметка","New note")}</h2>
+                      <label className="note-field">{t("Заголовок","Title")}<input value={newNoteTitle} onChange={e=>setNewNoteTitle(e.target.value)} placeholder="Pandas — merge / groupby"/></label>
+                      <label className="note-field">{t("Содержание","Content")}<textarea rows={4} value={newNoteBody} onChange={e=>setNewNoteBody(e.target.value)} placeholder={t("Формулы, примеры кода, вопросы…","Formulas, code examples, questions…")}/></label>
+                      <button className="primary" disabled={!newNoteTitle.trim()||!newNoteBody.trim()} onClick={()=>{const id=course.id+":custom:"+crypto.randomUUID();void save("note",id,{title:newNoteTitle.trim(),body:newNoteBody.trim()});setNewNoteTitle("");setNewNoteBody("")}}>{t("Добавить заметку","Add note")}</button>
                     </section>
-                    <h2 className="heading">
-                      {t("Заметки к урокам", "Lesson notes")}
-                    </h2>
-                    {![...course.lessons, ...(course.practice || [])].some(
-                      (l) => records["note:" + l.id],
-                    ) && (
-                      <p className="muted">
-                        {t(
-                          "Конспекты появятся здесь после сохранения заметок в уроках.",
-                          "Lesson notes appear here after you save them.",
-                        )}
-                      </p>
-                    )}
-                    {[...course.lessons, ...(course.practice || [])]
-                      .filter((l) => records["note:" + l.id])
-                      .map((l) => (
-                        <section
-                          className="card artifact compact-note"
-                          key={l.id}
-                        >
-                          <div className="section-head">
-                            <a
-                              href={routeHref(course.id, "lesson", l.id)}
-                              onClick={(event) => {
-                                if (
-                                  !event.metaKey &&
-                                  !event.ctrlKey &&
-                                  !event.shiftKey &&
-                                  !event.altKey
-                                ) {
-                                  event.preventDefault();
-                                  openLesson(course, l);
-                                }
-                              }}
-                            >
-                              {l.title} <ArrowUpRight size={14} />
-                            </a>
-                            <small className="muted">{l.module}</small>
-                          </div>
-                          {records["note:" + l.id] ? (
-                            <div className="prose">
-                              <Md>{records["note:" + l.id]}</Md>
-                            </div>
-                          ) : (
-                            <small className="muted">
-                              {t("Нет заметок", "No notes yet")}
-                            </small>
-                          )}
-                        </section>
-                      ))}
+                    <h2 className="heading">{t("Мои заметки","My notes")}</h2>
+                    {Object.entries(records).filter(([key,value])=>key.startsWith("note:"+course.id+":custom:")&&value&&typeof value==="object").map(([key,value])=><article className="card custom-note" key={key}><div className="section-head"><h3>{value.title}</h3><button className="text-button danger" onClick={()=>void save("note",key.slice(5),"")}>{t("Удалить","Delete")}</button></div><div className="prose"><Md>{value.body}</Md></div></article>)}
+                    <h2 className="heading">{t("Конспект курса и заметки к урокам","Course and lesson notes")}</h2>
+                    <section className="card note-card"><h3>{t("Общий конспект курса","General course notes")}</h3><Editor key={course.id} draftKey={"note:"+course.id} label={t("Общие заметки","General notes")} initial={records["note:"+course.id]||""} onSave={(value,baseValue)=>save("note",course.id,value,baseValue)} t={t} namespace={accountPrefix}/></section>
+                    {[...course.lessons,...(course.practice||[])].filter(l=>records["note:"+l.id]).map(l=><section className="card artifact compact-note" key={l.id}><div className="section-head"><a href={routeHref(course.id,"lesson",l.id)} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openLesson(course,l)}}}>{l.title} <ArrowUpRight size={14}/></a><small className="muted">{l.module}</small></div><div className="prose"><Md>{records["note:"+l.id]}</Md></div></section>)}
                   </>
                 )}
                 {page === "review" && (

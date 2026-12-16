@@ -48,3 +48,5 @@
 .readiness-plan select { background:var(--panel); color:var(--ink); border:1px solid var(--line); padding:9px; border-radius:5px; }
 .activity-chart .analytics-period { width:fit-content; margin-top:8px; }
 @media (max-width:520px) { .readiness-plan { grid-template-columns:1fr; } }
+
+.analytics-day{cursor:help;transition:background .18s ease,transform .18s ease}.analytics-day:hover{background:var(--accent-soft);transform:translateY(-3px)}.analytics-day:hover i{filter:brightness(1.2);box-shadow:0 0 12px var(--accent)}

@@ -8,7 +8,9 @@ test("statistics periods, ambient sounds and AI analysis", async ({ page }) => {
     await route.fulfill({ json: { analysis: "План: закрепить навыки.", provider: "mock" } });
   });
   await page.goto("/#/system-analyst/home");
-  await expect(page.getByText("Ориентир завершения курса")).toBeVisible();
+  await expect(page.getByText("ЗАВЕРШЁННОСТЬ КУРСА")).toBeVisible();
+  await expect(page.getByText("ПРОГНОЗ ОБУЧЕНИЯ")).toHaveCount(0);
+  await expect(page.getByText("СЦЕНАРИЙ ПОДГОТОВКИ К РАБОТЕ")).toHaveCount(0);
   await page.getByRole("button", { name: "Получить AI-анализ" }).click();
   await expect(page.getByText("План: закрепить навыки.")).toBeVisible();
   await page.getByRole("button", { name: "Вся статистика" }).click();

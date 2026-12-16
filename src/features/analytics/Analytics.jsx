@@ -1,6 +1,6 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { ArrowUpRight, Sparkles, Clock, Target, Flame, TrendingUp } from "lucide-react";
-import { collectMetrics, courseForecast, preparationDate } from "./metrics.js";
+import { collectMetrics } from "./metrics.js";
 
 const duration = (seconds, t) => {
   const minutes = Math.round(seconds / 60);
@@ -8,80 +8,39 @@ const duration = (seconds, t) => {
 };
 const formatDate = (key, language) => key ? new Intl.DateTimeFormat(language, { day: "numeric", month: "long", year: "numeric" }).format(new Date(key + "T12:00:00")) : "—";
 
-function Forecast({ course, forecast, language, day }) {
-  const t = (ru, en) => language === "ru" ? ru : en;
-  const [hours, setHours] = useState(20);
-  if (!forecast) return null;
-  const scenario = preparationDate(forecast, hours, new Date(day + "T12:00:00"));
-  return (
-    <section className="card analytics-forecast">
-      <div className="section-head"><span className="eyebrow">{t("ПРОГНОЗ ОБУЧЕНИЯ", "LEARNING FORECAST")}</span><TrendingUp size={21}/></div>
-      <div className="forecast-layout">
-        <div><span className="muted">{t("Ориентир завершения курса", "Estimated course finish")}</span>
-          <h2>{forecast.total > 0 && forecast.done === forecast.total ? t("Основной маршрут пройден", "Core route complete") : forecast.eta ? formatDate(forecast.eta, language) : t("Пока мало данных", "Not enough data yet")}</h2>
-          <p>{forecast.eta ? t("Оценка по последним 28 дням, включая дни отдыха. Не обещание и не дата готовности к работе.", "Estimate from the last 28 days, including rest days. Not a promise or a job-readiness date.") : t("Сохраняй фокус-сессии и отмечай выполненные задания. Для прогноза нужны минимум три дня с фокусом.", "Save focus sessions and mark tasks complete. At least three focus days are needed.")}</p>
-          <div className="forecast-bar" role="progressbar" aria-label={t("Прогресс курса", "Course progress")} aria-valuenow={forecast.percent} aria-valuemin={0} aria-valuemax={100}><i style={{width: forecast.percent + "%"}}/></div>
-          <small>{forecast.done}/{forecast.total} {t("обязательных задач", "required tasks")} · {forecast.percent}%</small>
-        </div>
-        <div className="forecast-grid">
-          <div><span>{t("Темп задач / нед.", "Tasks / week")}</span><strong>{forecast.tasksPerWeek.toFixed(1)}</strong></div>
-          <div><span>{t("Фокус / нед.", "Focus / week")}</span><strong>{duration(forecast.minutesPerWeek * 60, t)}</strong></div>
-          <div><span>{t("Оценка остатка", "Estimated work left")}</span><strong>{duration(forecast.remaining * 60, t)}</strong></div>
-          <div><span>{t("Контрольные задания", "Checkpoints")}</span><strong>{forecast.passed}/{forecast.gates}</strong></div>
-        </div>
-      </div>
-      <div className="readiness-plan"><div><span className="eyebrow">{t("СЦЕНАРИЙ ПОДГОТОВКИ К РАБОТЕ", "JOB PREPARATION SCENARIO")}</span><h2>{scenario ? formatDate(scenario, language) : "—"}</h2><p>{t("После основного маршрута — дополнительная практика, портфолио и пробные интервью. Это плановая дата при сохранении темпа, а не оценка трудоустройства. Для неполных профессиональных треков нужно пройти следующие этапы.", "After the core route: extra practice, portfolio and mock interviews. A planning date at current pace, not an employment prediction. Incomplete career tracks also require later stages.")}</p></div><label>{t("Дополнительная подготовка", "Extra preparation")}<select value={hours} onChange={(e) => setHours(Number(e.target.value))}>{[10,20,40,60,100].map((n) => <option key={n} value={n}>{n} {t("ч", "h")}</option>)}</select></label></div>
-      <div className="readiness-note"><Target size={19}/><div><strong>{t("Готовность к работе — отдельная цель", "Job readiness is a separate goal")}</strong><p>{t("Пройти курс недостаточно: решай новые задачи без подсказок, собери портфолио, пройди пробное собеседование. Самооценка и галочки не подтверждают компетентность.", "Completion is not mastery: solve unfamiliar tasks independently, build a portfolio, and pass mock interviews. Self-ratings and checkmarks are not proof.")} {forecast.skillRatings.length}/{course.skills.length} {t("компетенций оценено.", "skills self-rated.")}</p></div></div>
-    </section>
-  );
+function CourseCompletion({course,records,language}) {
+ const t=(ru,en)=>language==="ru"?ru:en;
+ const tasks=course.lessons.flatMap(l=>l.tasks.filter(x=>!x.optional)),done=tasks.filter(x=>records["task:"+x.id]===true).length;
+ const lessons=course.lessons.filter(l=>l.tasks.some(x=>!x.optional)),complete=lessons.filter(l=>l.tasks.filter(x=>!x.optional).every(x=>records["task:"+x.id]===true)).length;
+ return <section className="card course-completion"><div className="section-head"><span className="eyebrow">{t("ЗАВЕРШЁННОСТЬ КУРСА","COURSE COMPLETION")}</span><strong>{tasks.length?Math.round(done/tasks.length*100):0}%</strong></div><div className="completion-track"><i style={{width:(tasks.length?done/tasks.length*100:0)+"%"}}/></div><div className="completion-facts"><span>{done}/{tasks.length} {t("обязательных задач","required tasks")}</span><span>{complete}/{lessons.length} {t("уроков завершено","lessons complete")}</span></div></section>;
 }
 
-export function LearningOverview({ course, records, language, provider, api, onStatistics, onAnalysis, day }) {
-  const t = (ru, en) => language === "ru" ? ru : en;
-  const result = records["insight:" + course?.id] || null;
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const forecast = useMemo(() => courseForecast(course, records, new Date(day + "T12:00:00")), [course, records, day]);
-  async function analyze() {
-    setBusy(true); setError("");
-    try { onAnalysis(await api("insights", { method: "POST", body: JSON.stringify({ course_id: course.id, provider, language }) })); }
-    catch (e) { setError(e.message); }
-    finally { setBusy(false); }
-  }
-  if (!course) return null;
-  return <div className="learning-analytics">
-    <Forecast course={course} forecast={forecast} language={language} day={day}/>
-    <section className="card ai-insight">
-      <div className="section-head"><span className="eyebrow"><Sparkles size={16}/> {t("AI · ЛИЧНЫЙ АНАЛИЗ", "AI · PERSONAL ANALYSIS")}</span><button className="inline-link" onClick={onStatistics}>{t("Вся статистика", "All statistics")} <ArrowUpRight size={16}/></button></div>
-      <h2>{t("Как движется твоё обучение?", "How is your learning going?")}</h2>
-      <p>{t("Наставник анализирует прогресс, фокус, контрольные задания и самооценки. Запрос отправляет агрегированные показатели провайдеру AI и расходует один запрос лимита.", "The mentor analyzes progress, focus, checkpoints and self-ratings. This sends aggregate metrics to the AI provider and uses one request from your quota.")}</p>
-      <button className="secondary" disabled={busy} onClick={analyze}><Sparkles size={16}/>{busy ? t("Анализируем…", "Analyzing…") : result ? t("Обновить анализ", "Refresh analysis") : t("Получить AI-анализ", "Get AI analysis")}</button>
-      {error && <p role="alert">{error}</p>}
-      {result && <div className="analysis-result" aria-live="polite"><small>{result.provider} · {result.generated_at ? new Date(result.generated_at).toLocaleString(language) : t("На момент запроса", "As of request")}</small><div>{result.analysis}</div></div>}
-    </section>
-  </div>;
+export function LearningOverview({course,records,language,provider,api,onStatistics,onAnalysis,day}) {
+ const t=(ru,en)=>language==="ru"?ru:en,result=records["insight:"+course?.id]||null,[busy,setBusy]=useState(false),[error,setError]=useState(""),attempted=useRef("");
+ async function analyze(automatic=false){if(!course||busy)return;setBusy(true);setError("");try{onAnalysis(await api("insights",{method:"POST",body:JSON.stringify({course_id:course.id,provider,language})}))}catch(e){if(!automatic)setError(e.message)}finally{setBusy(false)}}
+ useEffect(()=>{if(!course||!day||attempted.current===course.id)return;attempted.current=course.id;const last=result?.generated_at?new Date(result.generated_at).getTime():0;if(Date.now()-last>=7*24*60*60*1000)void analyze(true)},[course?.id,day,result?.generated_at]);
+ if(!course)return null;
+ return <div className="learning-analytics"><CourseCompletion course={course} records={records} language={language}/><section className="card ai-insight"><div className="section-head"><span className="eyebrow"><Sparkles size={16}/> {t("AI · АНАЛИЗ ОБУЧЕНИЯ","AI · LEARNING ANALYSIS")}</span><button className="inline-link" onClick={onStatistics}>{t("Вся статистика","All statistics")} <ArrowUpRight size={16}/></button></div><h2>{t("Факты и динамика обучения","Learning facts and trends")}</h2><p>{t("Раз в неделю анализ обновляется автоматически при открытии курса по времени фокуса, выполненным задачам, этапам и заметкам. Можно обновить вручную.","Analysis refreshes weekly when you open the course, using focus time, completed tasks, course stages and notes. You can refresh manually.")}</p><button className="secondary" disabled={busy} onClick={()=>void analyze(false)}><Sparkles size={16}/>{busy?t("Анализируем…","Analyzing…"):result?t("Обновить анализ","Refresh analysis"):t("Получить анализ","Get analysis")}</button>{error&&<p role="alert">{error}</p>}{result&&<div className="analysis-result" aria-live="polite"><small>{result.provider} · {result.generated_at?new Date(result.generated_at).toLocaleString(language):t("На момент запроса","At request time")}</small><div>{result.analysis}</div></div>}</section></div>;
 }
 
 export function StatisticsPage({ course, records, courses, language, day }) {
   const t = (ru, en) => language === "ru" ? ru : en;
   const [period, setPeriod] = useState(7);
-  const [scope, setScope] = useState("all");
+  const [scope, setScope] = useState(course?.id || "all");
   const [series, setSeries] = useState("seconds");
-  const selected = scope === "all" ? undefined : courses.find((item) => item.id === scope);
+  const selected = scope === "all" ? undefined : courses.find((item) => item.id === scope) || course;
   const metrics = useMemo(() => collectMetrics(records, selected, new Date(day + "T12:00:00"), period), [records, selected, period, day]);
   const prior = useMemo(() => {
     const date = new Date(day + "T12:00:00"); date.setDate(date.getDate() - period);
     return collectMetrics(records, selected, date, period);
   }, [records, selected, period, day]);
-  const forecastCourse = selected || course;
-  const forecast = useMemo(() => courseForecast(forecastCourse, records, new Date(day + "T12:00:00")), [forecastCourse, records, day]);
   const max = Math.max(1, ...metrics.days.map((day) => day[series]));
   const diff = Math.round((metrics.seconds - prior.seconds) / 60);
   return <div className="learning-analytics statistics-page">
     <header className="page-title"><span className="eyebrow">LEARNING / ANALYTICS</span><h1>{t("Статистика обучения", "Learning statistics")}</h1><p>{t("Ритм, усилия и результаты — на основе сохранённых данных.", "Rhythm, effort and results based on saved data.")}</p></header>
     <div className="analytics-controls">
       <div className="analytics-period" role="group" aria-label={t("Период", "Period")}>{[[1,t("Сегодня","Today")],[7,t("7 дней","7 days")],[30,t("30 дней","30 days")]].map(([n,label]) => <button key={n} className={period === n ? "selected" : ""} aria-pressed={period === n} onClick={() => setPeriod(n)}>{label}</button>)}</div>
-      <select aria-label={t("Курс статистики", "Statistics course")} value={scope} onChange={(e) => setScope(e.target.value)}><option value="all">{t("Все курсы", "All courses")}</option>{courses.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select>
+      <select aria-label={t("Курс статистики", "Statistics course")} value={scope} onChange={(e) => setScope(e.target.value)}><option value="all">{t("Все курсы", "All courses")}</option>{courses.filter(item=>item.id===course?.id || collectMetrics(records,item,new Date(day+"T12:00:00"),30).seconds>0 || collectMetrics(records,item,new Date(day+"T12:00:00"),30).tasks>0).map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select>
     </div>
     <div className="analytics-kpis">
       {[[Clock,t("Фокус", "Focus"),duration(metrics.seconds,t)],[Target,t("Отмечено задач", "Tasks checked"),metrics.tasks],[Flame,t("Активных дней", "Active days"),metrics.active + "/" + period],[TrendingUp,t("Сессий", "Sessions"),metrics.sessions]].map(([Icon,label,value]) => <section key={label} className="card analytics-kpi"><Icon size={20}/><span>{label}</span><strong>{value}</strong></section>)}
