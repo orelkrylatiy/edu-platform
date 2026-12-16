@@ -39,10 +39,22 @@ def test_insights_uses_only_own_aggregate_data(tmp_path, monkeypatch):
     login = client.post("/api/auth/login", headers={"X-Workspace": "1"}, json={"username": "learner", "password": "test-password"})
     assert login.status_code == 200
     user_id = module.store.owner()["id"]
-    module.store.put("note", "sa-01", "PRIVATE-NOTE-SHOULD-NOT-BE-SENT", user_id=user_id)
 
     from server.content import load_courses
     import json
+
+    module.store.put(
+        "note",
+        "system-analyst",
+        json.dumps({"title": "Current course note", "body": "CURRENT-COURSE-NOTE"}),
+        user_id=user_id,
+    )
+    module.store.put(
+        "note",
+        "frontend-engineering",
+        json.dumps({"title": "Other course note", "body": "OTHER-COURSE-PRIVATE-NOTE"}),
+        user_id=user_id,
+    )
 
     course = next(c for c in load_courses(public_only=True) if c["id"] == "system-analyst")
     criterion = course["rubric"][0]["id"]
@@ -50,9 +62,17 @@ def test_insights_uses_only_own_aggregate_data(tmp_path, monkeypatch):
     module.store.put("rubric", course["id"] + ":" + criterion, 0, user_id=user_id)
 
     def fake(provider, messages):
-        assert json.loads(messages[1]["content"])["rubric"][0]["score"] == 0
-        assert "required_tasks" in messages[1]["content"]
-        assert "PRIVATE-NOTE-SHOULD-NOT-BE-SENT" not in messages[1]["content"]
+        payload = json.loads(messages[1]["content"])
+        assert payload["rubric"][0]["score"] == 0
+        assert "required_tasks" in payload
+        assert {
+            "title": "Current course note",
+            "text": "CURRENT-COURSE-NOTE",
+        } in payload["learner_notes"]
+        assert not any(
+            "OTHER-COURSE-PRIVATE-NOTE" in note["text"]
+            for note in payload["learner_notes"]
+        )
         return "Aggregate insight", provider
 
     monkeypatch.setattr(module, "generate", fake)
