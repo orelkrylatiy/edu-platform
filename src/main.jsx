@@ -599,7 +599,6 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
   const dailyShown = useRef("");
   const [timerOpen, setTimerOpen] = useState(false);
   const timerPopoverRef = useRef(null);
-  const [moduleOpen, setModuleOpen] = useState(() => stored("module-open", {}));
   const [insightStatus, setInsightStatus] = useState("checking");
   const routeInitialized = useRef(false);
   const [docId, setDocId] = useState(() =>
@@ -654,11 +653,6 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
     if (chatOpen && window.innerWidth <= 1000)
       chatPanel.current?.scrollIntoView({ block: "start" });
   }, [chatOpen]);
-  useEffect(() => {
-    try {
-      localStorage.setItem(accountPrefix + "module-open", JSON.stringify(moduleOpen));
-    } catch { /* Navigation state is a convenience, not course progress. */ }
-  }, [accountPrefix, moduleOpen]);
   useEffect(() => {
     if (!timerOpen) return;
     const closeOutside = (event) => {
@@ -1605,13 +1599,9 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                               className="module-group collapsible"
                               data-module={group.name}
                               key={group.name}
-                              open={Object.hasOwn(moduleOpen, group.name) ? moduleOpen[group.name] : defaultOpen}
+                              open={defaultOpen}
                             >
-                              <summary className="module-summary" onClick={(event) => {
-                                event.preventDefault();
-                                const isOpen = Object.hasOwn(moduleOpen, group.name) ? moduleOpen[group.name] : defaultOpen;
-                                setModuleOpen((old) => ({ ...old, [group.name]: !isOpen }));
-                              }}>
+                              <summary className="module-summary">
                                 <i className="module-dot" />
                                 <span>{group.name}</span>
                                 <small>{group.units.length}</small>
