@@ -53,7 +53,7 @@ export function LearningOverview({ course, records, language, insightStatus, onS
         <div className="section-head">
           <span className="eyebrow">{t("ФАКТЫ ОБ ОБУЧЕНИИ", "LEARNING FACTS")}</span>
           <button className="inline-link" onClick={onStatistics}>
-            {t("Подробная статистика", "Detailed statistics")} <ArrowUpRight size={16} />
+            {t("Вся статистика", "All statistics")} <ArrowUpRight size={16} />
           </button>
         </div>
         <h2>{course.title}</h2>
