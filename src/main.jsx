@@ -1606,12 +1606,12 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                               data-module={group.name}
                               key={group.name}
                               open={Object.hasOwn(moduleOpen, group.name) ? moduleOpen[group.name] : defaultOpen}
-                              onToggle={(event) => {
-                                const nextOpen = event.currentTarget.open;
-                                setModuleOpen((old) => old[group.name] === nextOpen ? old : { ...old, [group.name]: nextOpen });
-                              }}
                             >
-                              <summary className="module-summary">
+                              <summary className="module-summary" onClick={(event) => {
+                                event.preventDefault();
+                                const isOpen = Object.hasOwn(moduleOpen, group.name) ? moduleOpen[group.name] : defaultOpen;
+                                setModuleOpen((old) => ({ ...old, [group.name]: !isOpen }));
+                              }}>
                                 <i className="module-dot" />
                                 <span>{group.name}</span>
                                 <small>{group.units.length}</small>
