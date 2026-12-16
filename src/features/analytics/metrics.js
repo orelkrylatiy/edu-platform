@@ -1,4 +1,4 @@
-import { dateKey, progress, lessonComplete, streakSummary, rubricScore } from "../../learning.js";
+import { dateKey, progress, lessonComplete, streakSummary, streakActivity, rubricScore } from "../../learning.js";
 
 function daysBack(anchor, count) {
   return Array.from({ length: count }, (_, i) => {
@@ -39,7 +39,7 @@ export function collectMetrics(records, course, anchor = new Date(), period = 7)
   const sessions = days.reduce((sum, day) => sum + day.sessions, 0);
   const tasks = days.reduce((sum, day) => sum + day.tasks, 0);
   const active = days.filter((day) => day.seconds > 0 || day.tasks > 0).length;
-  return { days, seconds, sessions, tasks, active, streak: streakSummary(allDays, anchor), best: days.reduce((best, day) => day.seconds > best.seconds ? day : best, days[0]) };
+  return { days, seconds, sessions, tasks, active, streak: streakSummary(streakActivity(records), anchor), best: days.reduce((best, day) => day.seconds > best.seconds ? day : best, days[0]) };
 }
 
 export function courseSnapshot(course, records) {

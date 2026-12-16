@@ -1,6 +1,6 @@
 # Learning analytics
 
-Statistics use the browser's local day and rolling 1/7/30-day windows. Focus is saved timer time (not time spent reading outside the timer). Course attribution uses the saved course or legacy lesson ID. Old checked tasks remain completed but have no fabricated completion date. New task completion timestamps are written by the server, preserved on retries, removed when unchecked. Period task counts are currently completed tasks with a known completion date, not an immutable event ledger.
+Statistics use the browser's local day and rolling 1/7/30-day windows. Focus is saved timer time (not time spent reading outside the timer). The consecutive-day streak is based on one saved workspace check-in per local day; focus time and task activity remain separate measures. Course attribution uses the saved course or legacy lesson ID. Old checked tasks remain completed but have no fabricated completion date. New task completion timestamps are written by the server, preserved on retries, removed when unchecked. Period task counts are currently completed tasks with a known completion date, not an immutable event ledger.
 
 The workspace does not display completion-date forecasts or job-preparation scenarios. Course completion is a factual snapshot of required tasks; optional exercises do not block the core route. Actual learning outside the timer is not measured.
 
