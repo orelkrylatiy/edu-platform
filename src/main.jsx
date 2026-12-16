@@ -24,7 +24,6 @@ import {
   NotebookPen,
   ScanLine,
   Target,
-  Flame,
   Pause,
   Play,
   Plus,
@@ -991,6 +990,13 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
       /* In-memory guard still applies. */
     }
   }, [ready, course, page, localDay, accountPrefix]);
+  useEffect(() => {
+    if (!ready || !course || !rhythm.todayDone) return;
+    const key = accountPrefix + "streak-celebrated";
+    if (readLocal(key, "") === localDay) return;
+    setDailyPrompt(localDay);
+    try { localStorage.setItem(key, JSON.stringify(localDay)); } catch { /* In-memory state is enough for this visit. */ }
+  }, [ready, course?.id, rhythm.todayDone, localDay, accountPrefix]);
   useEffect(
     () => () => {
       if (audio.current) void audio.current.close().catch(() => {});
@@ -1590,7 +1596,8 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                     </div>
                     <small className="muted">{stats.percent}%</small>
                     {groupedNavigation ? (
-                      <div className="module-navigation">
+                      <div className="lessons module-navigation">
+                        <div className="side-label sub-label">{integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}</div>
                         {moduleGroups.map((group, index) => {
                           const defaultOpen = group.name === lesson?.module || index === 0;
                           return (
@@ -2149,7 +2156,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                     <section className="custom-notes-section">
                       <div className="section-head"><h2>{t("Мои заметки", "My notes")}</h2><button className="secondary" onClick={() => void addCourseNote()}><Plus size={15} /> {t("Добавить заметку", "Add note")}</button></div>
                       {customNotes.length === 0 ? <p className="muted">{t("Создай отдельную заметку для формул, выводов или вопросов.", "Create a separate note for formulas, findings or questions.")}</p> : customNotes.map((note, index) => {
-                        const title = note.value.split(/\\r?\\n/).find((line) => line.trim())?.replace(/^#{1,6}\\s*/, "").slice(0, 64) || t("Новая заметка", "New note");
+                        const title = note.value.split(String.fromCharCode(10)).find((line) => line.trim())?.replace(/^#+ ?/, "").slice(0, 64) || t("Новая заметка", "New note");
                         return (
                           <section className="card custom-note-card" key={note.id}>
                             <div className="section-head"><h3>{title || t("Новая заметка", "New note")} <small>#{index + 1}</small></h3><button className="icon" aria-label={t("Удалить заметку", "Delete note")} title={t("Удалить заметку", "Delete note")} onClick={() => void deleteCourseNote(note.id)}><Trash2 size={16} /></button></div>
