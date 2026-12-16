@@ -42,27 +42,12 @@ export function collectMetrics(records, course, anchor = new Date(), period = 7)
   return { days, seconds, sessions, tasks, active, streak: streakSummary(allDays, anchor), best: days.reduce((best, day) => day.seconds > best.seconds ? day : best, days[0]) };
 }
 
-export function courseForecast(course, records, anchor = new Date()) {
+export function courseSnapshot(course, records) {
   if (!course) return null;
   const stats = progress(course, records);
-  const remaining = course.lessons.reduce((sum, lesson) => {
-    const tasks = lesson.tasks.filter((task) => !task.optional);
-    const undone = tasks.filter((task) => records["task:" + task.id] !== true).length;
-    return sum + (tasks.length ? (lesson.minutes || 0) * undone / tasks.length : 0);
-  }, 0);
-  const recent = collectMetrics(records, course, anchor, 28);
-  const focusDays = recent.days.filter((day) => day.seconds > 0).length;
-  const datedRequired = course.lessons.flatMap((lesson) => lesson.tasks.filter((task) => !task.optional))
-    .filter((task) => records["task:" + task.id] === true && recent.days.some((day) => day.key === taskDay(records["task-date:" + task.id]))).length;
-  // Calendar-day pace includes rest days; do not extrapolate on a single session.
-  const tasksPerWeek = datedRequired / 4;
-  const minutesPerWeek = recent.seconds / 60 / 4;
-  const daysByTasks = datedRequired >= 3 && focusDays >= 3 && stats.total > stats.done ? Math.ceil((stats.total - stats.done) / (datedRequired / 28)) : null;
-  const daysByTime = focusDays >= 3 && remaining > 0 && minutesPerWeek > 0 ? Math.ceil(remaining / (minutesPerWeek / 7)) : null;
-  const estimate = daysByTasks ?? daysByTime;
-  const eta = estimate !== null && estimate <= 3650 ? dateKey(new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + estimate)) : null;
+  const requiredLessons = course.lessons.filter((lesson) => lesson.tasks.some((task) => !task.optional));
+  const completedLessons = requiredLessons.filter((lesson) => lessonComplete(lesson, records)).length;
   const skillRatings = course.skills.map((skill) => ({ skill, score: records["skill:" + course.id + ":" + skill] })).filter((item) => Number.isInteger(item.score));
-  const completedLessons = course.lessons.filter((lesson) => lessonComplete(lesson, records)).length;
   const modules = Object.entries(course.lessons.reduce((map, lesson) => {
     const module = lesson.module || "—";
     const group = map[module] || { total: 0, done: 0 };
@@ -74,15 +59,5 @@ export function courseForecast(course, records, anchor = new Date()) {
     return map;
   }, Object.create(null))).map(([name, value]) => ({ name, ...value }));
   const rubric = (course.rubric || []).map((item) => ({ title: item.title, max: item.max ?? 2, score: rubricScore(course, item, records) })).filter((item) => Number.isInteger(item.score));
-  return { ...stats, modules, rubric, remaining: Math.round(remaining), tasksPerWeek, minutesPerWeek, focusDays, datedRequired, eta, estimate, method: daysByTasks !== null ? "tasks" : "time", skillRatings, completedLessons };
-}
-
-/** A scenario for finishing additional preparation, not a hiring prediction. */
-export function preparationDate(forecast, hours, anchor = new Date()) {
-  if (!forecast || !Number.isFinite(hours) || hours < 0 || forecast.focusDays < 3 || forecast.minutesPerWeek <= 0) return null;
-  const coreDone = forecast.total > 0 && forecast.done === forecast.total;
-  if (!coreDone && !forecast.eta) return null;
-  const days = (coreDone ? 0 : forecast.estimate) + Math.ceil(hours * 60 / (forecast.minutesPerWeek / 7));
-  if (days > 3650) return null;
-  return dateKey(new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + days));
+  return { ...stats, modules, rubric, skillRatings, completedLessons, totalLessons: requiredLessons.length };
 }
