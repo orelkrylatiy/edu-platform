@@ -65,12 +65,10 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
           <span>{t("Pomodoro сегодня", "Pomodoros today")}</span>
           <strong>{focusToday.completed}</strong>
         </div>
-        <div>
+        {stats.done > 0 && <div>
           <span>{t("Задачи курса", "Course tasks")}</span>
-          <strong>
-            {stats.done}/{stats.total}
-          </strong>
-        </div>
+          <strong>{stats.done}/{stats.total}</strong>
+        </div>}
       </div>
       <div className="section-head">
         <span className="muted">

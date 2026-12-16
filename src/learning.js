@@ -82,7 +82,8 @@ export function streakActivity(records) {
   Object.entries(records).forEach(([key, value]) => {
     if (key.startsWith(prefix) && value === true) {
       const day = key.slice(prefix.length);
-      if (/^\\d{4}-\\d{2}-\\d{2}$/.test(day)) {
+      const parsed = new Date(day + "T12:00:00");
+      if (Number.isFinite(parsed.getTime()) && dateKey(parsed) === day) {
         days[day] = Math.max(days[day] || 0, 1);
       }
     }

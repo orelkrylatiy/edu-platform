@@ -4,7 +4,7 @@ Statistics use the browser's local day and rolling 1/7/30-day windows. Focus is 
 
 The workspace does not display completion-date forecasts or job-preparation scenarios. Course completion is a factual snapshot of required tasks; optional exercises do not block the core route. Actual learning outside the timer is not measured.
 
-AI analysis is opt-in and shares existing daily per-user and global request limits. The analysis sends aggregated course data, ratings, completion dates and focus durations, and up to 20 learner notes (each truncated to 3,000 characters) to the selected provider. Review notes for personal information before enabling AI analysis. It does not change grades. AI output is not proof of readiness; validated artifacts, independent assessment and mock interviews remain necessary.
+AI analysis refreshes automatically once per seven days when the course overview is opened, and manual refresh is also available. It shares the existing daily per-user and global request limits. The analysis sends aggregated course data, ratings, completion dates and focus durations, and up to 20 learner notes (each truncated to 3,000 characters) to the selected provider. Review notes for personal information before enabling AI analysis. It does not change grades. AI output is not proof of readiness; validated artifacts, independent assessment and mock interviews remain necessary.
 
 Ambient soundscapes are synthesized locally with Web Audio (not recordings of nature); legacy white/pink/brown preferences migrate to grey. The background stops with the focus timer and during breaks. No remote audio downloads. Animation respects reduced-motion preference.
 
