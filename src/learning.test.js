@@ -247,7 +247,7 @@ test("old noise preferences migrate to the single grey option", () => {
   for (const kind of ["white", "pink", "brown"]) assert.equal(noiseKind(kind), "grey");
 });
 
-import { collectMetrics, courseForecast } from "./features/analytics/metrics.js";
+import { collectMetrics, courseSnapshot } from "./features/analytics/metrics.js";
 test("statistics exclude breaks, future data and undated legacy task marks", () => {
   const course = {id:"c", skills:[], lessons:[{id:"l",minutes:60,tasks:[{id:"a"},{id:"b"}]}]};
   const records = {"task:a":true,"task:b":true,"task-date:a":"2026-12-13T12:00:00Z",
@@ -256,7 +256,11 @@ test("statistics exclude breaks, future data and undated legacy task marks", () 
     "session:future":{course:"c",date:"2026-12-14",seconds:1500}};
   const m = collectMetrics(records, course, new Date(2026,11,13,12), 1);
   assert.equal(m.seconds,1500); assert.equal(m.tasks,1);
-  assert.equal(courseForecast(course,records,new Date(2026,11,13)).eta,null);
+  const snapshot = courseSnapshot(course, records);
+  assert.equal(snapshot.percent, 100);
+  assert.equal(snapshot.done, 2);
+  assert.equal(snapshot.completedLessons, 1);
+  assert.equal(snapshot.modules[0].done, 2);
 });
 
 test("optional practice with unfinished optional anchor cannot block required work", () => {
@@ -266,14 +270,6 @@ test("optional practice with unfinished optional anchor cannot block required wo
   const course = { lessons:[optional,core], practice:[practice] };
   assert.equal(nextStudyLesson(course, {}).id,"core");
   assert.equal(nextStudyLesson(course, {"task:intro-task":true}).id,"lab");
-});
-
-import { preparationDate } from "./features/analytics/metrics.js";
-test("preparation scenario is conditional on observed pace and core estimate", () => {
-  const anchor = new Date(2026, 11, 13);
-  assert.equal(preparationDate({focusDays:2,minutesPerWeek:140,done:1,total:1},20,anchor),null);
-  assert.equal(preparationDate({focusDays:5,minutesPerWeek:420,done:1,total:1},7,anchor),"2026-12-20");
-  assert.equal(preparationDate({focusDays:5,minutesPerWeek:420,done:1,total:2,eta:"2026-12-20",estimate:7},7,anchor),"2026-12-27");
 });
 
 test("practice after an optional review does not delay the core route", () => {
@@ -303,5 +299,5 @@ test("course scoped rubric ratings take precedence, including zero", () => {
   assert.equal(rubricScore(course,item,records),0);
   assert.equal(rubricScore(course,item,{"rubric:r":2}),2);
   assert.equal(rubricScore(course,item,{}),undefined);
-  assert.equal(courseForecast(course,records).rubric[0].score,0);
+  assert.equal(courseSnapshot(course,records).rubric[0].score,0);
 });
