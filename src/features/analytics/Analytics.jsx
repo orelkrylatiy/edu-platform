@@ -120,7 +120,8 @@ export function StatisticsPage({ course, records, courses, language, day }) {
     date.setDate(date.getDate() - period);
     return collectMetrics(records, selected, date, period);
   }, [records, selected, period, day]);
-  const breakdownCourse = selected || course;
+  const activeSnapshot = useMemo(() => courseSnapshot(course, records), [course, records]);
+  const breakdownCourse = selected || (activeSnapshot?.done > 0 ? course : progressCourses[0]?.item || null);
   const snapshot = useMemo(() => courseSnapshot(breakdownCourse, records), [breakdownCourse, records]);
   const diff = Math.round((metrics.seconds - prior.seconds) / 60);
   return (
