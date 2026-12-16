@@ -11,7 +11,7 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
       aria-label={t("Учебная серия", "Study streak")}
     >
       <div className="streak-heading">
-        <div className="streak-flame">
+        <div className={"streak-flame" + (rhythm.todayDone ? " lit" : "")} title={t("Серия засчитывается после сохранённой фокус-сессии", "A streak day is earned after a saved focus session")}>
           <Flame size={32} aria-hidden="true" />
         </div>
         <div>
