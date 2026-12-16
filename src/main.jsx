@@ -1444,7 +1444,11 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                           if (chosen) openCourse(chosen);
                         }}
                       >
-                        {enrolledCourses.filter(c=>c.id===courseId||progress(c,records).done>0).map(c=><option key={c.id} value={c.id}>{c.title}</option>)}
+                        {enrolledCourses.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.title}
+                          </option>
+                        ))}
                       </select>
                     }
                     {stats.done > 0 && <>
