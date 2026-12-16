@@ -79,7 +79,7 @@ test("timer cannot display more than its starting remainder", () => {
   assert.equal(remaining({ end: 10000, left: 5 }, 4500), 5);
 });
 
-import { streakSummary, focusSummary } from "./learning.js";
+import { focusSummary } from "./learning.js";
 
 test("streak preserves yesterday until midnight and tracks historical best", () => {
   const days = {
