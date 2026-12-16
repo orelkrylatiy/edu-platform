@@ -1560,7 +1560,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                       <ArrowRight size={15} />
                     </button>
                     <div className="course-grid">
-                      {enrolledCourses
+                      {enrolledCourses.filter(c=>progress(c,records).total>0)
                         .slice()
                         .sort(
                           (a, b) =>
@@ -1794,17 +1794,8 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                     {course?.practice?.length ? (
                       <>
                         <div className="practice-stats">
-                          <span>
-                            {course.practice.length} {t("разделов", "sections")}
-                          </span>
-                          <span>
-                            {
-                              course.practice.filter((unit) =>
-                                lessonComplete(unit, records),
-                              ).length
-                            }{" "}
-                            {t("завершено", "completed")}
-                          </span>
+                          <span>{course.practice.reduce((sum,unit)=>sum+unit.tasks.length,0)} {t("заданий","tasks")} · {course.practice.length} {t("разделов","sections")}</span>
+                          <span>{course.practice.filter(unit=>lessonComplete(unit,records)).length} {t("разделов завершено","sections completed")}</span>
                         </div>
                         <div className="practice-grid">
                           {course.practice.map((unit, index) => (
