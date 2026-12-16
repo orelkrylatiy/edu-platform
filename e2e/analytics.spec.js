@@ -3,10 +3,12 @@ import { loginAsOwner } from "./helpers.js";
 
 test("weekly evidence analysis is automatic, factual, and charts expose hover details", async ({ page }) => {
   let insightCalls = 0;
+  let persistedInsight = null;
   await page.route("**/api/state", async (route) => {
     const response = await route.fetch();
-    const rows = await response.json();
-    await route.fulfill({ response, json: rows.filter((row) => !(row.kind === "insight" && row.id === "system-analyst")) });
+    const rows = (await response.json()).filter((row) => !(row.kind === "insight" && row.id === "system-analyst"));
+    if (persistedInsight) rows.push({ kind: "insight", id: "system-analyst", value: persistedInsight, revision: 1 });
+    await route.fulfill({ response, json: rows });
   });
   await page.route("**/api/providers", (route) => route.fulfill({
     json: { auto: true, openai: true, glm: false, humanizer: false, opencode: false },
@@ -16,14 +18,13 @@ test("weekly evidence analysis is automatic, factual, and charts expose hover de
     const body = route.request().postDataJSON();
     expect(body.course_id).toBe("system-analyst");
     expect(body.provider).toBe("auto");
-    await route.fulfill({
-      json: {
-        analysis: "В заметках есть объяснение JOIN и примеры проверки результата.",
-        provider: "mock",
-        generated_at: new Date().toISOString(),
-        analysis_version: 2,
-      },
-    });
+    persistedInsight = {
+      analysis: "В заметках есть объяснение JOIN и примеры проверки результата.",
+      provider: "mock",
+      generated_at: new Date().toISOString(),
+      analysis_version: 2,
+    };
+    await route.fulfill({ json: persistedInsight });
   });
   await loginAsOwner(page);
   await page.goto("/#/system-analyst/home");
