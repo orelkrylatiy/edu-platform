@@ -9,9 +9,15 @@ test("IndexedDB outbox survives reload, syncs and resolves device conflicts", as
   await page.goto("/#/system-analyst/lesson/sa-01");
   const note = page.getByRole("textbox", { name: "Мысли, выводы, вопросы" });
   await expect(note).toBeVisible();
-  const blockWrites = route => route.abort("internetdisconnected");
+  let blockedWrites = 0;
+  const blockWrites = async route => {
+    blockedWrites += 1;
+    await route.abort("internetdisconnected");
+  };
   await page.route("**/api/state/note/*", blockWrites);
   await note.fill("Offline draft");
+  await page.locator(".note-card").getByRole("button", { name: "Сохранить", exact: true }).click();
+  await expect.poll(() => blockedWrites).toBe(1);
   await expect(page.getByTestId("sync-status")).toContainText("к отправке: 1");
   await expect(page.locator(".note-card").getByText("Сохранено", {exact:true})).toBeVisible();
   await page.reload();
@@ -23,6 +29,8 @@ test("IndexedDB outbox survives reload, syncs and resolves device conflicts", as
   expect((await data.json()).find(r => r.kind === "note" && r.id === "sa-01").value).toBe("Offline draft");
   await page.route("**/api/state/note/*", blockWrites);
   await note.fill("Local edit");
+  await page.locator(".note-card").getByRole("button", { name: "Сохранить", exact: true }).click();
+  await expect.poll(() => blockedWrites).toBe(2);
   await expect(page.getByTestId("sync-status")).toContainText("к отправке: 1");
   await expect(page.locator(".note-card").getByText("Сохранено", {exact:true})).toBeVisible();
   expect((await page.request.put("/api/state/note/sa-01", {headers,data:{value:"Other device"}})).ok()).toBe(true);
