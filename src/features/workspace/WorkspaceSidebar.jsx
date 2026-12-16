@@ -1,0 +1,149 @@
+import { ChevronRight, PanelLeftClose, Target, CalendarDays, ChartNoAxesColumn, Clock, NotebookPen, ScanLine } from "lucide-react";
+import { PanelResize } from "../../components/WorkspacePrimitives.jsx";
+import { useWorkspaceContext } from "./WorkspaceContext.js";
+
+const nav = [
+  ["home", "Обзор", "Overview"],
+  ["practice", "Практикум", "Practice"],
+  ["calendar", "Активность", "Activity"],
+  ["statistics", "Статистика", "Statistics"],
+  ["focus", "Фокус", "Focus"],
+  ["artifacts", "Материалы", "Materials"],
+];
+const navIcons = {
+  home: ScanLine, practice: Target, calendar: CalendarDays,
+  statistics: ChartNoAxesColumn, focus: Clock, artifacts: NotebookPen,
+};
+
+export function WorkspaceSidebar() {
+  const { page, setPage, sidebar, setSidebar, navWidth, setNavWidth, t, enrolledCourses, course, lesson, route, moduleGroups, groupedNavigation, renderRouteItem, integrated, stats, openCourse, openLesson } = useWorkspaceContext();
+  return (
+          {sidebar && (
+            <aside className="sidebar">
+              <div className="sidebar-content">
+                <div className="side-label">
+                  {t("НАВИГАЦИЯ", "NAVIGATION")}
+                  <button
+                    className="icon"
+                    onClick={() => setSidebar(false)}
+                    aria-label="Collapse navigation"
+                  >
+                    <PanelLeftClose size={16} />
+                  </button>
+                </div>
+                {nav
+                  .filter(
+                    ([id]) => id !== "practice" || course?.practice?.length,
+                  )
+                  .map(([id, ru, en]) => {
+                    const Icon = navIcons[id];
+                    return (
+                      <button
+                        key={id}
+                        className={
+                          "nav-item " + (page === id ? "selected" : "")
+                        }
+                        onClick={() => {
+                          setPage(id);
+                          if (window.innerWidth <= 650) setSidebar(false);
+                        }}
+                      >
+                        <Icon size={17} />
+                        <span>{t(ru, en)}</span>
+                        <ChevronRight size={14} className="nav-arrow" />
+                      </button>
+                    );
+                  })}
+                <div className="side-label course-label">
+                  {t("ПРОГРАММА", "PROGRAM")}
+                </div>
+                {course && (
+                  <>
+                    {
+                      <select
+                        className="workspace-course-switch"
+                        aria-label={t("Активный курс", "Active course")}
+                        value={course.id}
+                        onChange={(e) => {
+                          const chosen = enrolledCourses.find(
+                            (c) => c.id === e.target.value,
+                          );
+                          if (chosen) openCourse(chosen);
+                        }}
+                      >
+                        {enrolledCourses.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.title}
+                          </option>
+                        ))}
+                      </select>
+                    }
+                    <div className="bar">
+                      <i style={{ width: stats.percent + "%" }} />
+                    </div>
+                    <small className="muted">{stats.percent}%</small>
+                    {groupedNavigation ? (
+                      <div className="lessons module-navigation">
+                        <div className="side-label sub-label">{integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}</div>
+                        {moduleGroups.map((group, index) => {
+                          const defaultOpen = group.name === lesson?.module || index === 0;
+                          return (
+                            <details
+                              className="module-group collapsible"
+                              data-module={group.name}
+                              key={group.name}
+                              open={defaultOpen}
+                            >
+                              <summary className="module-summary">
+                                <i className="module-dot" />
+                                <span>{group.name}</span>
+                                <small>{group.units.length}</small>
+                              </summary>
+                              <div className="module-items">{group.units.map(renderRouteItem)}</div>
+                            </details>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <details className="lessons collapsible" open>
+                        <summary className="side-label sub-label">
+                          {integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}
+                        </summary>
+                        {route.map(renderRouteItem)}
+                      </details>
+                    )}
+                    {!integrated && Boolean(course.practice?.length) && (
+                      <details className="side-group collapsible" open>
+                        <summary className="side-label sub-label">
+                          {t("ПРАКТИКУМ", "PRACTICE")}
+                        </summary>
+                        {course.practice.map((unit) => (
+                          <button
+                            key={unit.id}
+                            className={
+                              "lesson-link " +
+                              (page === "lesson" && lesson?.id === unit.id
+                                ? "selected"
+                                : "")
+                            }
+                            onClick={() => openLesson(course, unit)}
+                          >
+                            <Target size={14} />
+                            <span>{unit.title}</span>
+                          </button>
+                        ))}
+                      </details>
+                    )}
+                  </>
+                )}
+              </div>
+              <PanelResize
+                side="nav"
+                value={navWidth}
+                onChange={setNavWidth}
+                t={t}
+              />
+            </aside>
+          )}
+  );
+}
