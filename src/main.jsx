@@ -1447,7 +1447,7 @@ function Workspace({ user, initialEnrollments, offline: initialOffline, offlineU
                       <summary className="side-label sub-label">
                         {integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}
                       </summary>
-                      {Object.entries(route.reduce((groups,unit)=>{const key=unit.module||t("Прочее","Other");(groups[key]||=[]).push(unit);return groups},{})).map(([module,units],groupIndex)=><details className={"module-group module-tone-"+(groupIndex%5)} key={module} open><summary><span className="module-dot"/>{module}<small>{units.length}</small></summary>
+                      {route.reduce((groups,unit)=>{const key=unit.module||t("Прочее","Other");const last=groups.at(-1);if(last?.name===key)last.units.push(unit);else groups.push({name:key,units:[unit]});return groups},[]).map(({name:module,units},groupIndex)=><details className={"module-group module-tone-"+(groupIndex%5)} key={module+"-"+groupIndex} open><summary><span className="module-dot"/>{module}<small>{units.length}</small></summary>
                       {units.map((l) => (
                         <button
                           key={l.id}
