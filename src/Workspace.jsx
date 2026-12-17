@@ -129,6 +129,11 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
       chatPanel.current?.scrollIntoView({ block: "start" });
   }, [chatOpen]);
   useEffect(() => {
+    const openTimerFromLesson = () => setTimerOpen(true);
+    window.addEventListener("workspace:open-timer", openTimerFromLesson);
+    return () => window.removeEventListener("workspace:open-timer", openTimerFromLesson);
+  }, []);
+  useEffect(() => {
     if (!timerOpen) return;
     const closeOutside = (event) => {
       if (!timerPopoverRef.current?.contains(event.target)) setTimerOpen(false);
