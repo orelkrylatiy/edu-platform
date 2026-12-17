@@ -1,6 +1,6 @@
 # ML Engineer learning track — UI and unlock design
 
-**Status:** design proposal only. No runtime behavior is changed by this document. Implement together with the reviewed Stage 2 manifest, not as an isolated UI patch.
+**Status:** implementation in progress in this PR. Stage 2 and Stage 3 manifests remain unpublished; no learner-facing course content is added here.
 
 ## 1. Goal
 
@@ -93,17 +93,19 @@ Current platform behavior to account for:
 - WorkspaceSidebar currently lists enrolled courses in a select and renders module groups from the active course.
 - The current progress helper counts only non-optional lesson tasks.
 
-The lock must not be front-end-only. A learner should not be able to enroll in Stage 2 or fetch its full content by calling an API directly.
+The lock must not be front-end-only. A learner must not be able to enroll in Stage 2, pre-complete its task IDs, or fetch its full content by calling an API directly.
 
 Implementation requirements:
 
 1. Add optional track metadata validation in server/content.py. Validate positive stage_number, nonempty track_id/stage_title, unique stage numbers within a track, and a valid previous-stage dependency within the same track. Reject cycles and gaps.
-2. Add one shared server-side helper that checks whether all mandatory tasks in requires_course are complete for the authenticated user. Use the same definition as frontend progress, but calculate it from the canonical manifest and the user's stored task records.
-3. Enforce the prerequisite in POST /api/enrollments/{course_id}. Return a clear 403 or 409 for a locked stage; do not silently enroll.
-4. Filter /api/content so locked future manifests are not returned to the learner. The catalog may return a safe program/stage summary, but not locked lesson lists or source content.
-5. Keep existing non-track courses and legacy enrollment behavior unchanged.
-6. Do not change existing task IDs, course IDs, progress rows or rubric records. Stage 1 stays ml-foundations.
-7. Use server-authorized content as the source of truth. Offline mode may reopen a previously cached unlocked stage, but it must not locally unlock a new stage from stale progress; refresh authorization when online.
+2. Add one shared server-side helper that checks whether all mandatory lesson tasks in requires_course are complete for the authenticated user. Calculate it from the canonical manifest and stored task records; optional practice never counts.
+3. Persist the first successful unlock in a non-destructive course_unlocks table. Unlocks are monotonic: ordinary later edits to the prerequisite manifest do not revoke a stage already unlocked. New requirements apply before the first unlock.
+4. Reject attempts to mark a task complete when its ID belongs to a currently locked course. Unknown legacy state keys remain accepted for backward compatibility, but they cannot satisfy a manifest prerequisite.
+5. Enforce the prerequisite in POST /api/enrollments/{course_id}; return 409 with a stable course_locked error for a known but locked stage.
+6. Filter /api/content, /api/catalog, enrollment responses, chat context and insight context. The public catalog must not disclose locked stage names, counts, lesson titles or source content.
+7. Keep existing non-track courses and legacy enrollment behavior unchanged.
+8. Do not change existing task IDs, course IDs, progress rows or rubric records. Stage 1 stays ml-foundations.
+9. Use server-authorized content as the source of truth. Offline mode may reopen previously cached authorized content, but it must not locally unlock a new stage from stale progress; refresh authorization when online.
 
 The catalog endpoint is currently public. If track summaries are grouped there, include only public-safe metadata. Do not expose locked lesson bodies or private content to guests.
 
@@ -131,6 +133,10 @@ The catalog endpoint is currently public. If track summaries are grouped there, 
 - Direct API access to locked course content is rejected or filtered.
 - Earlier stages remain accessible after unlocking later stages.
 - Courses without track metadata retain current behavior.
+- Unlocks are persisted once and remain granted after later task edits or curriculum additions.
+- A locked-stage task ID cannot be pre-marked through PUT /api/state/task/{id}.
+- The public /api/catalog response omits all future-stage details; authenticated catalog responses include only server-authorized stages.
+- A tracked course with no mandatory lesson tasks is rejected.
 - Invalid metadata (duplicate stage, missing dependency, cycle, cross-track dependency) fails validation.
 
 ### Frontend/E2E tests
