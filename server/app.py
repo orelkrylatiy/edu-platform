@@ -161,7 +161,7 @@ def ensure_default_enrollment(user: dict):
     track_start = next(
         (
             course for course in courses
-            if course.get("track_id") and course.get("stage_number") == 1
+            if course.get("track_id") == "ml-engineer" and course.get("stage_number") == 1
         ),
         None,
     )
