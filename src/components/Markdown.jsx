@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { headingSlug, linkWiki } from "../app/markdown.js";
+import { readRoute } from "../app/runtime.js";
 
 export { headingSlug, linkWiki } from "../app/markdown.js";
 
@@ -18,6 +19,15 @@ export function RenderMarkdown({ text }) {
             target={href?.startsWith("http") ? "_blank" : undefined}
             rel={href?.startsWith("http") ? "noreferrer noopener" : undefined}
             onClick={(event) => {
+              if (href?.startsWith("#/")) {
+                const route = readRoute(href);
+                const targetPage = route.page || route.course;
+                if (targetPage === "focus") {
+                  event.preventDefault();
+                  window.dispatchEvent(new CustomEvent("workspace:open-timer"));
+                  return;
+                }
+              }
               if (href?.startsWith("#workspace-doc/")) {
                 event.preventDefault();
                 const [, id, anchor = ""] = href.slice(1).split("/");
