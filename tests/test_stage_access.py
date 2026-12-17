@@ -30,8 +30,6 @@ def tracked_course(course_id, stage_number, prerequisite, task_ids, *, optional_
         "stage_title": f"Stage {stage_number}",
         "requires_course": prerequisite,
     }
-    if stage_number == 1:
-        course["default_enrollment"] = True
     if optional_practice:
         course["practice"] = [
             {
@@ -97,6 +95,10 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
     assert [item["id"] for item in public_catalog.json()] == ["ml-foundations"]
     assert "classical-task" not in public_catalog.text
 
+    started_stage1 = client.post(
+        "/api/enrollments/ml-foundations", auth=auth, headers=headers
+    )
+    assert started_stage1.status_code == 200
     initial_content = client.get("/api/content", auth=auth)
     assert initial_content.status_code == 200
     assert [item["id"] for item in initial_content.json()] == ["ml-foundations"]
@@ -186,7 +188,7 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
         "ml-foundations", "ml-classical", "ml-engineering"
     }
 
-def test_stage_one_auto_enrollment_preserves_existing_standalone_enrollment(monkeypatch, tmp_path):
+def test_stage_one_does_not_replace_existing_standalone_enrollment(monkeypatch, tmp_path):
     monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
     test_store = Store(tmp_path / "db.sqlite")
     monkeypatch.setattr(module, "store", test_store)
@@ -213,7 +215,7 @@ def test_stage_one_auto_enrollment_preserves_existing_standalone_enrollment(monk
     client = TestClient(module.app)
     response = client.get("/api/enrollments", auth=("learner", "test-password"))
     assert response.status_code == 200
-    assert set(response.json()) == {"legacy-course", "ml-foundations"}
+    assert set(response.json()) == {"legacy-course"}
     legacy_task = client.put(
         "/api/state/task/legacy-task",
         auth=("learner", "test-password"),
@@ -221,3 +223,4 @@ def test_stage_one_auto_enrollment_preserves_existing_standalone_enrollment(monk
         json={"value": True},
     )
     assert legacy_task.status_code == 200
+    assert not test_store.enrolled(owner["id"], "ml-foundations")
