@@ -1,5 +1,9 @@
 {
   "id": "ml-foundations",
+  "track_id": "ml-engineer",
+  "stage_number": 1,
+  "stage_title": "Data Foundations",
+  "requires_course": null,
   "title": "ML Engineer — этап 1. База Data",
   "description": "Python, NumPy и pandas, SQL с CTE и оконными функциями, статистика, Git, EDA и визуальный анализ. Только конкретные оригинальные задания; два алгоритма и математика — факультатив.",
   "skills": [
