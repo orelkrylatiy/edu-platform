@@ -147,7 +147,9 @@ def locked_task_for_user(task_id: str, user: dict) -> bool:
     )
     if owner is None:
         return False  # Preserve historical, non-manifest state keys.
-    return owner["id"] not in {course["id"] for course in available_courses(user)}
+    if owner["id"] not in {course["id"] for course in available_courses(user)}:
+        return True
+    return not store.enrolled(user["id"], owner["id"])
 
 
 def ensure_default_enrollment(user: dict):
