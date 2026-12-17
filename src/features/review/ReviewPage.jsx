@@ -57,6 +57,11 @@ export function ReviewPage({ enrolledCourses, records, save, openLesson, setPage
   const course = enrolledCourses.find((item) => item.id === "ml-foundations");
   const states = useMemo(() => Object.fromEntries(reviewBank.map((item) => [item.id, records["settings:review:" + item.id] || {}])), [records]);
   const queue = useMemo(() => buildReviewQueue(course, records, reviewBank, states), [course, records, states]);
+  const completedToday = reviewBank.filter((item) => {
+    const stamp = states[item.id]?.lastReviewedAt;
+    return stamp && new Date(stamp).toDateString() === new Date().toDateString();
+  }).length;
+  const totalDue = queue.due.length;
   const [sessionDone, setSessionDone] = useState([]);
   const available = queue.due.filter((item) => !sessionDone.includes(item.id));
   const todayCount = Math.max(completedToday, sessionDone.length);
@@ -65,11 +70,6 @@ export function ReviewPage({ enrolledCourses, records, save, openLesson, setPage
   const todayTarget = Math.min(DAILY_LIMIT, completedToday + totalDue);
   const [activeId, setActiveId] = useState("");
   const active = session.find((item) => item.id === activeId) || session[0];
-  const completedToday = reviewBank.filter((item) => {
-    const stamp = states[item.id]?.lastReviewedAt;
-    return stamp && new Date(stamp).toDateString() === new Date().toDateString();
-  }).length;
-  const totalDue = queue.due.length;
   const nextUpcoming = queue.upcoming.slice(0, 5);
   const completedPercent = queue.totalLessons ? Math.round(queue.completedLessons / queue.totalLessons * 100) : 0;
 
