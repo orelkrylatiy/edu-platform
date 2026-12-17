@@ -164,6 +164,59 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 
 **Результат проекта:** один репозиторий с воспроизводимым запуском, описанием задачи, split-протоколом, baseline, сравнением моделей, метриками, error analysis и ограничениями. Не требовать API, Docker и облачного деплоя на этом этапе — это Stage 3.
 
+## 3.1. Источники и критерии приёмки по каждому уроку
+
+Для каждого урока ниже указан основной материал и минимальный проверяемый результат. Это не копирование чужих упражнений: learner-facing task формулируется своими словами, с точной ссылкой на раздел источника и проверяемым deliverable.
+
+| Урок | Основной источник | Критерий приёмки |
+|---|---|---|
+| 0.1 | [Python venv](https://docs.python.org/3/library/venv.html), [Jupyter](https://docs.jupyter.org/en/latest/) | Создать воспроизводимое окружение; notebook запускается с чистого kernel; версии и random seed зафиксированы |
+| 0.2 | [Stage 1 math guide](https://github.com/orelkrylatiy/edu-platform/blob/content/content/guides/ml-stage-1.md), ISLP Ch. 2 | Диагностически проверить формы векторов/матриц, dot product, производную/градиент и базовую вероятность; указать, что повторить при пробеле |
+| 1.1 | ISLP Ch. 2 | Для кейса записать объект наблюдения, target, тип задачи и момент предсказания |
+| 1.2 | [Dummy estimators](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html), Yandex ML Handbook | Построить baseline для задачи и объяснить, почему выбранная стратегия является честной точкой сравнения |
+| 1.3 | [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html) | Выбрать split под структуру данных и показать пример leakage, который этот split предотвращает |
+| 2.1 | ISLP Ch. 3, [Yandex linear models](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models) | Объяснить OLS, веса и loss; обучить LinearRegression и проверить размерности |
+| 2.2 | Yandex linear models, разделы про optimization и SGD | Реализовать gradient descent на NumPy; показать изменение loss и сравнить предсказания с sklearn в заданном tolerance |
+| 2.3 | [scikit-learn metrics](https://scikit-learn.org/stable/modules/model_evaluation.html) | Рассчитать MAE/MSE/RMSE/R² и объяснить, что видно по residuals |
+| 2.4 | ISLP Ch. 6, Yandex linear models, раздел regularization | Сравнить OLS/Ridge/Lasso; масштабирование fit только на train; объяснить влияние alpha |
+| 2.5 | [mlcourse.ai Assignment 4](https://mlcourse.ai/book/topic04/assignment04_regression_wine.html), [UCI Wine Quality DOI](https://doi.org/10.24432/C56S3T) | Сравнить mean baseline/OLS/Ridge/Lasso; объяснить ограничения регрессионной трактовки ordinal quality |
+| 3.1 | ISLP Ch. 4, Yandex linear models, раздел Logistic Regression | Обучить LogisticRegression; объяснить log-odds, predict_proba и log-loss |
+| 3.2 | Yandex linear models, Logistic Regression; [decision-threshold tuning](https://scikit-learn.org/stable/modules/model_evaluation.html) | Выбрать threshold только на validation и показать изменение precision/recall |
+| 3.3 | ISLP Ch. 4, [Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html), [Naive Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html) | Сравнить KNN и Naive Bayes с корректным масштабированием там, где оно требуется; объяснить ограничения |
+| 3.4 | [UCI German Credit](https://archive.ics.uci.edu/dataset/144/statlog-german-credit-data), Yandex linear models | Использовать исходные категориальные признаки; собрать минимальный Pipeline; рассчитать cost matrix и назвать fairness limitations |
+| 4.1 | [Yandex classification/regression metrics](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics), scikit-learn metrics | Выбрать и рассчитать регрессионные метрики под заданный профиль ошибки |
+| 4.2 | Yandex metrics, разделы confusion matrix, precision, recall, F1 | Построить confusion matrix; объяснить FP/FN и почему accuracy может вводить в заблуждение |
+| 4.3 | Yandex metrics, ROC-AUC/PR-AUC; scikit-learn metrics | Сравнить ROC-AUC и PR-AUC на несбалансированном примере; threshold не подбирать по test |
+| 4.4 | [Yandex cross-validation](https://contest.yandex.ru/tracks/ml/model-evaluation/cross-validation), [scikit-learn model selection](https://scikit-learn.org/stable/model_selection) | Обосновать выбор KFold/StratifiedKFold/GroupKFold/TimeSeriesSplit под единицу наблюдения |
+| 4.5 | [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html), [calibration](https://scikit-learn.org/stable/modules/calibration.html) | Найти утечку в примере и объяснить calibration curve на уровне интерпретации |
+| 4.6 | Собственные артефакты модулей 1–4 | Исправить найденные ошибки в существующем ноутбуке; подтвердить target, split, baseline, metrics и отсутствие leakage |
+| 5.1 | ISLP Ch. 8, [Yandex decision trees](https://contest.yandex.ru/tracks/ml/supervised-learning/decision-trees), Assignment 3 | Объяснить критерий разбиения и построить маленькое дерево с читаемой структурой |
+| 5.2 | [scikit-learn decision trees](https://scikit-learn.org/stable/modules/tree.html) | Сравнить train/validation при разных depth/leaf limits и объяснить overfitting |
+| 5.3 | ISLP Ch. 8, [Yandex ensembles](https://contest.yandex.ru/tracks/ml/supervised-learning/ensembles-in-machine-learning) | Сравнить одиночное дерево и Random Forest на одинаковом split; объяснить bagging и random feature selection |
+| 5.4 | [mlcourse.ai Assignment 3](https://mlcourse.ai/book/topic03/assignment03_decision_trees.html) | Обучить дерево на Adult; не повторять EDA Stage 1; корректно обработать категориальные признаки |
+| 6.1 | [Preprocessing](https://scikit-learn.org/stable/modules/preprocessing.html), [imputation](https://scikit-learn.org/stable/modules/impute.html) | Imputer/encoder/scaler обучаются только на train; неизвестные категории обрабатываются явно |
+| 6.2 | [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html) | Собрать единый preprocessing+estimator pipeline и передать его в CV без leakage |
+| 6.3 | [Feature selection](https://scikit-learn.org/stable/modules/feature_selection.html), [permutation importance](https://scikit-learn.org/stable/modules/permutation_importance.html) | Построить допустимые признаки; проверить доступность на момент предсказания; объяснить, что importance не доказывает причинность |
+| 6.4 | [Model selection](https://scikit-learn.org/stable/model_selection), permutation importance | Настроить гиперпараметры только на train/CV; validation использовать для выбора; описать ошибки по сегментам |
+| 7.1 | [Yandex gradient boosting](https://contest.yandex.ru/tracks/ml/supervised-learning/gradient-boosting), ISLP Ch. 8 | Объяснить последовательное добавление слабых моделей, learning rate и число итераций |
+| 7.2 | [CatBoost Quickstart](https://catboost.ai/docs/en/concepts/python-quickstart), [categorical features](https://catboost.ai/docs/en/features/categorical-features) | Обучить CatBoostClassifier/Regressor; передать категориальные признаки нативно и зафиксировать cat_features |
+| 7.3 | [CatBoost overfitting detector](https://catboost.ai/docs/en/concepts/overfitting-detector) | Использовать eval_set/early stopping; best iteration выбирается по validation, не test |
+| 7.4 | CatBoost docs, scikit-learn metrics | Сравнить baseline, Logistic Regression, Random Forest и CatBoost на одинаковом split и метриках |
+| 7.5 | Собственные артефакты модулей 5–7 | Найти и исправить ошибки preprocessing, сравнения и validation в существующих экспериментах |
+| 8.1 | [scikit-learn clustering](https://scikit-learn.org/stable/modules/clustering.html), Assignment 7 | Подобрать KMeans baseline; интерпретировать inertia/silhouette и ограничения геометрии кластеров |
+| 8.2 | ISLP Ch. 12, [scikit-learn decomposition/PCA](https://scikit-learn.org/stable/modules/decomposition.html) | Обучить scaler/PCA только на train; объяснить explained variance и потерю информации |
+| 8.3 | [UCI HAR](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones), Assignment 7 | Сохранить subject-level train/test; выполнить train-fit/test-transform; использовать labels только для post-hoc интерпретации |
+| 9.1 | [UCI Bank Marketing](https://www.archive.ics.uci.edu/dataset/222/bankmarketing) и bank-additional-names.txt | Зафиксировать pre-call use case, target, допустимые признаки и список исключённых post-contact полей |
+| 9.2 | [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html), Yandex cross-validation | Сохранить исходный порядок строк; сделать train/validation/test split и baseline без shuffle |
+| 9.3 | scikit-learn Pipeline, CatBoost Quickstart/Categorical Features | Сравнить Logistic Regression, Random Forest и CatBoost с одним feature-availability contract |
+| 9.4 | Yandex metrics, scikit-learn model evaluation | Test используется один раз; PR-AUC/ROC-AUC и threshold/lift обоснованы; разобраны ошибки и ограничения |
+| 9.5 | Python venv/Jupyter docs, README шаблон проекта | Репозиторий запускается с нуля по README; версии и seed зафиксированы |
+| 9.6 | Course rubric и review checklist | Проверить уже готовый проект по пяти критериям 0–2; исправить блокирующие ошибки в том же репозитории |
+
+### Темы, которые сознательно остаются за пределами ядра
+
+Чтобы 100-часовой этап не превратился в энциклопедию алгоритмов, в обязательное ядро не добавляем SVM и kernel methods (ISLP Ch. 9), нелинейную регрессию/GAM (ISLP Ch. 7), XGBoost/LightGBM, глубокий SHAP и расширенный anomaly detection. Это факультативные ветки после освоения baseline → validation → pipeline → tree ensembles. CatBoost выбран как один основной boosting stack; обзор других библиотек не должен дублировать практику.
+
 ## 4. Практика: что является проектом, а что нет
 
 Чтобы не перегрузить программу, разделяем короткие лабораторные и портфолио-проект:
