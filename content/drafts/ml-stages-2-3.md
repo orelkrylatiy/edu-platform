@@ -166,7 +166,7 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 
 ## 3.1. Источники и критерии приёмки по каждому уроку
 
-Для каждого урока ниже указан основной материал и минимальный проверяемый результат. Это не копирование чужих упражнений: learner-facing task формулируется своими словами, с точной ссылкой на раздел источника и проверяемым deliverable.
+Для каждого урока ниже указан основной материал и минимальный проверяемый результат. Все обязательные задания Stage 2 формулируются самостоятельно; mlcourse.ai и другие внешние homework-страницы не копируются в платформу.
 
 | Урок | Основной источник | Критерий приёмки |
 |---|---|---|
@@ -179,7 +179,7 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 | 2.2 | Yandex linear models, разделы про optimization и SGD | Реализовать gradient descent на NumPy; показать изменение loss и сравнить предсказания с sklearn в заданном tolerance |
 | 2.3 | [scikit-learn metrics](https://scikit-learn.org/stable/modules/model_evaluation.html) | Рассчитать MAE/MSE/RMSE/R² и объяснить, что видно по residuals |
 | 2.4 | ISLP Ch. 6, Yandex linear models, раздел regularization | Сравнить OLS/Ridge/Lasso; масштабирование fit только на train; объяснить влияние alpha |
-| 2.5 | [mlcourse.ai Assignment 4](https://mlcourse.ai/book/topic04/assignment04_regression_wine.html), [UCI Wine Quality DOI](https://doi.org/10.24432/C56S3T) | Сравнить mean baseline/OLS/Ridge/Lasso; объяснить ограничения регрессионной трактовки ordinal quality |
+| 2.5 | [UCI Wine Quality](https://archive.ics.uci.edu/dataset/186/wine%2Bquality), ISLP Ch. 3 | Сравнить mean baseline/OLS/Ridge/Lasso; объяснить ограничения регрессионной трактовки ordinal quality |
 | 3.1 | ISLP Ch. 4, Yandex linear models, раздел Logistic Regression | Обучить LogisticRegression; объяснить log-odds, predict_proba и log-loss |
 | 3.2 | Yandex linear models, Logistic Regression; [decision-threshold tuning](https://scikit-learn.org/stable/modules/model_evaluation.html) | Выбрать threshold только на validation и показать изменение precision/recall |
 | 3.3 | ISLP Ch. 4, [Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html), [Naive Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html) | Сравнить KNN и Naive Bayes с корректным масштабированием там, где оно требуется; объяснить ограничения |
@@ -190,10 +190,10 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 | 4.4 | [Yandex cross-validation](https://contest.yandex.ru/tracks/ml/model-evaluation/cross-validation), [scikit-learn model selection](https://scikit-learn.org/stable/model_selection) | Обосновать выбор KFold/StratifiedKFold/GroupKFold/TimeSeriesSplit под единицу наблюдения |
 | 4.5 | [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html), [calibration](https://scikit-learn.org/stable/modules/calibration.html) | Найти утечку в примере и объяснить calibration curve на уровне интерпретации |
 | 4.6 | Собственные артефакты модулей 1–4 | Исправить найденные ошибки в существующем ноутбуке; подтвердить target, split, baseline, metrics и отсутствие leakage |
-| 5.1 | ISLP Ch. 8, [Yandex decision trees](https://contest.yandex.ru/tracks/ml/supervised-learning/decision-trees), Assignment 3 | Объяснить критерий разбиения и построить маленькое дерево с читаемой структурой |
+| 5.1 | ISLP Ch. 8, [Yandex decision trees](https://contest.yandex.ru/tracks/ml/supervised-learning/decision-trees) | Объяснить критерий разбиения и построить маленькое дерево с читаемой структурой |
 | 5.2 | [scikit-learn decision trees](https://scikit-learn.org/stable/modules/tree.html) | Сравнить train/validation при разных depth/leaf limits и объяснить overfitting |
 | 5.3 | ISLP Ch. 8, [Yandex ensembles](https://contest.yandex.ru/tracks/ml/supervised-learning/ensembles-in-machine-learning) | Сравнить одиночное дерево и Random Forest на одинаковом split; объяснить bagging и random feature selection |
-| 5.4 | [mlcourse.ai Assignment 3](https://mlcourse.ai/book/topic03/assignment03_decision_trees.html) | Обучить дерево на Adult; не повторять EDA Stage 1; корректно обработать категориальные признаки |
+| 5.4 | [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult) | Обучить дерево на официальном train split; не повторять EDA Stage 1; test оставить нетронутым; unknown values и fairness проверить отдельно |
 | 6.1 | [Preprocessing](https://scikit-learn.org/stable/modules/preprocessing.html), [imputation](https://scikit-learn.org/stable/modules/impute.html) | Imputer/encoder/scaler обучаются только на train; неизвестные категории обрабатываются явно |
 | 6.2 | [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html) | Собрать единый preprocessing+estimator pipeline и передать его в CV без leakage |
 | 6.3 | [Feature selection](https://scikit-learn.org/stable/modules/feature_selection.html), [permutation importance](https://scikit-learn.org/stable/modules/permutation_importance.html) | Построить допустимые признаки; проверить доступность на момент предсказания; объяснить, что importance не доказывает причинность |
@@ -203,9 +203,9 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 | 7.3 | [CatBoost overfitting detector](https://catboost.ai/docs/en/concepts/overfitting-detector) | Использовать eval_set/early stopping; best iteration выбирается по validation, не test |
 | 7.4 | CatBoost docs, scikit-learn metrics | Сравнить baseline, Logistic Regression, Random Forest и CatBoost на одинаковом split и метриках |
 | 7.5 | Собственные артефакты модулей 5–7 | Найти и исправить ошибки preprocessing, сравнения и validation в существующих экспериментах |
-| 8.1 | [scikit-learn clustering](https://scikit-learn.org/stable/modules/clustering.html), Assignment 7 | Подобрать KMeans baseline; интерпретировать inertia/silhouette и ограничения геометрии кластеров |
+| 8.1 | [scikit-learn clustering](https://scikit-learn.org/stable/modules/clustering.html), ISLP Ch. 12 | Подобрать KMeans baseline; интерпретировать inertia/silhouette и ограничения геометрии кластеров |
 | 8.2 | ISLP Ch. 12, [scikit-learn decomposition/PCA](https://scikit-learn.org/stable/modules/decomposition.html) | Обучить scaler/PCA только на train; объяснить explained variance и потерю информации |
-| 8.3 | [UCI HAR](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones), Assignment 7 | Сохранить subject-level train/test; выполнить train-fit/test-transform; использовать labels только для post-hoc интерпретации |
+| 8.3 | [UCI HAR](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) | Сохранить subject-level train/test; выполнить train-fit/test-transform; использовать labels только для post-hoc интерпретации |
 | 9.1 | [UCI Bank Marketing](https://www.archive.ics.uci.edu/dataset/222/bankmarketing) и bank-additional-names.txt | Зафиксировать pre-call use case, target, допустимые признаки и список исключённых post-contact полей |
 | 9.2 | [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html), Yandex cross-validation | Сохранить исходный порядок строк; сделать train/validation/test split и baseline без shuffle |
 | 9.3 | scikit-learn Pipeline, CatBoost Quickstart/Categorical Features | Сравнить Logistic Regression, Random Forest и CatBoost с одним feature-availability contract |
@@ -292,7 +292,7 @@ Review-блоки 4.6 и 7.5 используют соответствующие
 - CatBoost Categorical Features: https://catboost.ai/docs/en/features/categorical-features
 - CatBoost Overfitting Detector: https://catboost.ai/docs/en/concepts/overfitting-detector
 
-Практические оригинальные материалы:
+Дополнительное чтение по практическим заданиям (необязательное; не копировать в платформу):
 
 - mlcourse.ai Assignment 3 — Decision Trees: https://mlcourse.ai/book/topic03/assignment03_decision_trees.html
 - mlcourse.ai Assignment 4 — OLS/Lasso/RF regression: https://mlcourse.ai/book/topic04/assignment04_regression_wine.html
@@ -302,24 +302,25 @@ Review-блоки 4.6 и 7.5 используют соответствующие
 
 Данные:
 
-- UCI Wine Quality: https://doi.org/10.24432/C56S3T (CC BY 4.0)
-- UCI Statlog German Credit: https://archive.ics.uci.edu/dataset/144/statlog-german-credit-data (CC BY 4.0; use original categorical german.data)
+- UCI Wine Quality: https://archive.ics.uci.edu/dataset/186/wine%2Bquality (CC BY 4.0; DOI https://doi.org/10.24432/C56S3T)
+- UCI Statlog German Credit: https://archive.ics.uci.edu/dataset/144/statlog-german-credit-data (CC BY 4.0; use original categorical german.data; DOI https://doi.org/10.24432/C5NC77)
+- UCI Adult: https://archive.ics.uci.edu/dataset/2/adult (CC BY 4.0; official adult.data/adult.test split; DOI https://doi.org/10.24432/C5XW20)
 - UCI Bank Marketing: https://www.archive.ics.uci.edu/dataset/222/bankmarketing (CC BY 4.0; choose exact bank-additional-full.csv; DOI https://doi.org/10.24432/C5K306)
 - UCI Human Activity Recognition: https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones (CC BY 4.0)
 
 ### Результат проверки источников на 2026-12-17
 
-Проверены открытием страниц: ISLP и Python resources; Yandex linear models, decision trees, ensembles, gradient boosting, metrics, cross-validation и hyperparameter tuning; scikit-learn Getting Started, Model Selection, Common Pitfalls, Metrics, Calibration, Preprocessing, Imputation, Feature Selection, Permutation Importance, Pipeline/ColumnTransformer, TimeSeriesSplit, Trees, Clustering, PCA, Nearest Neighbors, Naive Bayes и DummyRegressor; CatBoost Quickstart, Categorical Features и Overfitting Detector; mlcourse.ai Assignments 3/4/5/7/10; UCI Wine Quality, Statlog German Credit, Bank Marketing и HAR. В GitHub-репозитории ISLP_labs подтверждены ноутбуки Ch02, Ch03, Ch04, Ch05, Ch06, Ch08 и Ch12.
+Проверены открытием страниц: ISLP и Python resources; Yandex linear models, decision trees, ensembles, gradient boosting, metrics, cross-validation и hyperparameter tuning; scikit-learn Getting Started, Model Selection, Common Pitfalls, Metrics, Calibration, Preprocessing, Imputation, Feature Selection, Permutation Importance, Pipeline/ColumnTransformer, TimeSeriesSplit, Trees, Clustering, PCA, Nearest Neighbors, Naive Bayes и DummyRegressor; CatBoost Quickstart, Categorical Features и Overfitting Detector; mlcourse.ai Assignments 3/4/5/7/10; UCI Wine Quality, Statlog German Credit, Bank Marketing и HAR. В GitHub-репозитории ISLP_labs подтверждены ноутбуки Ch02, Ch03, Ch04, Ch05, Ch06, Ch08 и Ch12. Через GitHub дополнительно проверены LICENSE.md mlcourse.ai (CC BY-NC-SA 4.0) и наличие Stage 1 guide.
 
 Ограничения проверки:
 
 - Это проверка доступности страниц в текущем инструменте, не гарантия доступа из сети ученика и не проверка интерактивной отправки. Прямой URL UCI Bank Marketing с plus в slug не открылся в проверяющем инструменте; ссылка заменена на открывающуюся страницу UCI с www и дополнена DOI/точным именем файла.
 - IMDA PDF из предыдущей версии удалён: автоматическая проверка упиралась в anti-bot страницу, а документ не является учебным источником Stage 2.
 - Kaggle notebooks и Google Forms не нужны для обязательного прохождения.
-- Содержимое mlcourse.ai распространяется по CC BY-NC-SA 4.0. В платформе безопаснее ссылаться на оригинал и формулировать собственные acceptance criteria; не копировать целые тексты, ноутбуки или решения в публичный репозиторий без проверки условий лицензии и режима использования. Официальный сайт ISLP указывает copyright / all rights reserved для книги: ссылаться на книгу и писать собственные объяснения, не переносить главы в курс. Отдельный репозиторий ISLP_labs имеет BSD 2-Clause; перед повторным использованием конкретного ноутбука сохранять его лицензионные notices и атрибуцию.
+- mlcourse.ai распространяется по CC BY-NC-SA 4.0: лицензия требует атрибуции, запрещает коммерческое использование и распространяет ShareAlike на адаптации. В Stage 2 эти материалы оставлены только как необязательное внешнее чтение; обязательные задачи и acceptance criteria пишутся самостоятельно, данные берутся из UCI. Важно: Stage 1 уже ссылается на оригинальное mlcourse.ai Adult assignment и содержит задания по нему. Если платформа будет коммерческой/монетизируемой, отдельно проверить права на уже существующий Stage 1 контент; получить разрешение правообладателя или заменить/переработать материалы до коммерческого запуска. Официальный сайт ISLP указывает copyright / all rights reserved для книги: ссылаться на книгу и писать собственные объяснения, не переносить главы в курс. Отдельный репозиторий ISLP_labs имеет BSD 2-Clause; перед повторным использованием конкретного ноутбука сохранять его лицензионные notices и атрибуцию.
 - Assignment 5 содержит пример imputation на всей таблице до split — этот порядок не переносить. Основная credit-scoring лабораторная переведена на UCI Statlog German Credit с CC BY 4.0; mlcourse.ai assignment остаётся чтением.
 - Assignment 7 явно объединяет X_train и X_test для clustering. Это transductive вариант; основной курс сохраняет готовый subject-level split UCI HAR и обучает scaler/PCA/KMeans только на train.
-- Assignment 10 завязан на Kaggle competition и XGBoost — оставить дополнительным чтением, не делать обязательной задачей и не подменять им CatBoost-практику.
+- Assignment 10 завязан на Kaggle competition и XGBoost — оставить дополнительным чтением, не делать обязательной задачей и не подменять им CatBoost-практику. Ни одно упражнение mlcourse.ai не является обязательным для завершения Stage 2.
 - Ранее предложенный адрес Assignment 7 с названием assignment07_pca_clustering.html неверен. Подтверждённый адрес — assignment07_unsupervised_learning.html.
 - Страницы UCI Wine Quality, Statlog German Credit, Bank Marketing и HAR указывают CC BY 4.0; при публикации датасетных ссылок добавить citation/attribution. UCI Bank Marketing: верхняя сводка страницы описывает старый bank-full (45 211 строк, 16 features), а Additional Information отдельно описывает bank-additional-full.csv (41 188 строк, 20 inputs); проект использует именно второй файл. Переменные сверять с bank-additional-names.txt, не с таблицей старой версии. Архивы в нашем окружении ещё не скачивались и не распаковывались.
 - Скачивание/распаковка UCI архивов и выполнение всех ноутбуков на чистом окружении ещё не проведены. Перед публикацией зафиксировать Python/sklearn/CatBoost versions, проверить загрузку данных и запустить адаптированные упражнения. На дату проверки scikit-learn stable docs показывали версию 1.10.0; не фиксировать её автоматически без теста совместимости проекта.
