@@ -17,15 +17,6 @@ function completionDate(lesson, records) {
   return Math.max(...timestamps);
 }
 
-export function reviewSchedule(course, records, states = {}, now = Date.now()) {
-  if (!course || course.id !== "ml-foundations") return { due: [], upcoming: [], completedLessons: 0, totalLessons: 0 };
-  const lessons = new Map((course.lessons || []).map((lesson) => [lesson.id, lesson]));
-  const completedLessons = (course.lessons || []).filter((lesson) => completionDate(lesson, records) !== null).length;
-  const items = [];
-  // The bank is passed by the caller so scheduling logic remains independently testable.
-  return { due: items, upcoming: [], completedLessons, totalLessons: course.lessons?.length || 0 };
-}
-
 export function buildReviewQueue(course, records, bank, states = {}, now = Date.now()) {
   if (!course || course.id !== "ml-foundations") return { due: [], upcoming: [], completedLessons: 0, totalLessons: 0 };
   const lessons = new Map((course.lessons || []).map((lesson) => [lesson.id, lesson]));
