@@ -63,6 +63,15 @@ def test_track_metadata_requires_complete_and_sequential_chain():
         content_module.validate_track_courses([first, tracked_course("stage-three", 3, "stage-two", ["three-task"])])
     with pytest.raises(ValueError, match="must require"):
         content_module.validate_track_courses([first, {**second, "requires_course": "wrong-course"}])
+    untracked_classical = {
+        "id": "ml-classical",
+        "track_id": "another-track",
+        "stage_number": 1,
+        "stage_title": "Wrong track",
+        "requires_course": None,
+    }
+    with pytest.raises(ValueError, match="must declare track_id"):
+        content_module.validate_track_courses([first, untracked_classical])
 
 
 def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monkeypatch, tmp_path):
