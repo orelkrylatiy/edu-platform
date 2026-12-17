@@ -85,6 +85,13 @@ class Store:
                         created_at INTEGER NOT NULL,
                         PRIMARY KEY(user_id,course_id)
                     );
+                    CREATE TABLE IF NOT EXISTS course_unlocks (
+                        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                        course_id TEXT NOT NULL,
+                        prerequisite_course_id TEXT NOT NULL,
+                        unlocked_at TEXT NOT NULL,
+                        PRIMARY KEY(user_id,course_id)
+                    );
                     CREATE TABLE IF NOT EXISTS auth_throttle (
                         key TEXT PRIMARY KEY, attempts INTEGER NOT NULL,
                         window_start INTEGER NOT NULL
@@ -267,6 +274,22 @@ class Store:
                     (user_id,),
                 )
             ]
+
+    def course_unlocked(self, user_id: int, course_id: str) -> bool:
+        with self.connect() as db:
+            return db.execute(
+                "SELECT 1 FROM course_unlocks WHERE user_id=? AND course_id=?",
+                (user_id, course_id),
+            ).fetchone() is not None
+
+    def unlock_course(self, user_id: int, course_id: str, prerequisite_course_id: str) -> None:
+        """Persist a first unlock; ordinary curriculum edits never revoke access."""
+        with self.connect() as db:
+            db.execute(
+                "INSERT OR IGNORE INTO course_unlocks "
+                "(user_id,course_id,prerequisite_course_id,unlocked_at) VALUES(?,?,?,?)",
+                (user_id, course_id, prerequisite_course_id, datetime.now(timezone.utc).isoformat()),
+            )
 
     def all(self, user_id: int | None = None):
         with self.connect() as db:
