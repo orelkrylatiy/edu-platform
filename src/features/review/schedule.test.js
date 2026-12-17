@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { buildReviewQueue, nextReviewState, REVIEW_INTERVALS } from "./schedule.js";
+import { reviewBank } from "./review-bank.js";
+import courseManifest from "../../../content/courses/ml-foundations.json" with { type: "json" };
 
 const now = Date.parse("2026-12-17T12:00:00Z");
 const course = {
@@ -40,4 +42,18 @@ test("forgotten and difficult reviews schedule an earlier retry without advancin
   const hard = nextReviewState(first, "hard", now);
   assert.equal(Date.parse(hard.nextDueAt), now + 3 * 86400000);
   assert.equal(hard.intervalIndex, 0);
+});
+
+test("every Stage 1 lesson has at least one unique, linked practical review task", () => {
+  const lessonIds = new Set(courseManifest.lessons.map((lesson) => lesson.id));
+  const bankIds = new Set();
+  const linkedLessons = new Set();
+  for (const item of reviewBank) {
+    assert.ok(item.id && !bankIds.has(item.id), "review item IDs must be unique");
+    assert.ok(lessonIds.has(item.lessonId), item.id + " must link to an existing Stage 1 lesson");
+    assert.ok(item.prompt && item.solution && item.checks, item.id + " must include a concrete task and reference");
+    bankIds.add(item.id);
+    linkedLessons.add(item.lessonId);
+  }
+  assert.equal(linkedLessons.size, courseManifest.lessons.length);
 });
