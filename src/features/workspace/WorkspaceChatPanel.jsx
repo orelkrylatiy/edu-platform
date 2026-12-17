@@ -201,6 +201,11 @@ export function WorkspaceChatPanel() {
                       aria-label="Message"
                       value={draft}
                       onChange={(e) => setDraft(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing || e.keyCode === 229) return;
+                        e.preventDefault();
+                        if (!busy && draft.trim()) e.currentTarget.form?.requestSubmit();
+                      }}
                       placeholder={t("Задай вопрос…", "Ask a question…")}
                       rows={3}
                     />
