@@ -75,7 +75,7 @@ test("course, notes, timer, theme and mobile navigation", async ({ page }) => {
   await expect(
     page.getByRole("dialog", { name: "Управление таймером" }),
   ).toBeVisible();
-  await expect(page).toHaveURL(/#\/frontend\/lesson\//);
+  await expect(page).toHaveURL(/#\/system-analyst\/lesson\//);
   await expect(
     page.getByRole("heading", { name: /диагностика/i }),
   ).toBeVisible();
