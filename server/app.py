@@ -153,28 +153,17 @@ def locked_task_for_user(task_id: str, user: dict) -> bool:
 
 
 def ensure_default_enrollment(user: dict):
-    if user["role"] != "owner":
-        return
-    courses = load_courses(public_only=True)
-    # The ML Engineer track is the primary learning route. Add its Stage 1
-    # without deleting or replacing any existing standalone-course enrollment.
-    track_start = next(
-        (
-            course for course in courses
-            if course.get("track_id") == "ml-engineer" and course.get("stage_number") == 1
-        ),
-        None,
-    )
-    if track_start and not store.enrolled(user["id"], track_start["id"]):
-        store.enroll(user["id"], track_start["id"])
-    if not store.enrollments(user["id"]):
+    if user["role"] == "owner" and not store.enrollments(user["id"]):
         default = next(
-            (course for course in courses if course.get("default_enrollment") is True),
+            (
+                course
+                for course in load_courses(public_only=True)
+                if course.get("default_enrollment") is True
+            ),
             None,
         )
         if default:
             store.enroll(user["id"], default["id"])
-
 
 def auth_payload(user: dict, token: str | None = None):
     ensure_default_enrollment(user)
