@@ -296,7 +296,14 @@ def catalog(request: Request, user: dict | None = Depends(optional_user)):
             "lessons": len(course["lessons"]),
             "practice": len(course.get("practice", [])),
             "minutes": sum(item.get("minutes", 0) for item in course["lessons"]),
-            "preview": [item["title"] for item in course["lessons"][:3]],
+            # Do not expose lesson titles before the learner explicitly starts a tracked stage.
+            "preview": (
+                [item["title"] for item in course["lessons"][:3]]
+                if not course.get("track_id") or (
+                    user is not None and store.enrolled(user["id"], course["id"])
+                )
+                else []
+            ),
             **(
                 {"track_id": course["track_id"], "stage_number": course["stage_number"],
                  "stage_title": course["stage_title"]}
@@ -379,7 +386,12 @@ def health():
 
 @app.get("/api/content")
 def content(user: dict = Depends(auth)):
-    return available_courses(user)
+    # Available is not the same as enrolled: a newly unlocked stage is only a
+    # summary until the learner explicitly starts it.
+    return [
+        course for course in available_courses(user)
+        if store.enrolled(user["id"], course["id"])
+    ]
 
 
 @app.get("/api/state")
