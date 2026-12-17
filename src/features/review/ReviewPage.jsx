@@ -53,13 +53,16 @@ function ReviewTask({ item, index, total, t, onRate, onOpenLesson }) {
   );
 }
 
-export function ReviewPage({ enrolledCourses, records, save, openLesson, t, language }) {
+export function ReviewPage({ enrolledCourses, records, save, openLesson, setPage, t, language }) {
   const course = enrolledCourses.find((item) => item.id === "ml-foundations");
   const states = useMemo(() => Object.fromEntries(reviewBank.map((item) => [item.id, records["settings:review:" + item.id] || {}])), [records]);
   const queue = useMemo(() => buildReviewQueue(course, records, reviewBank, states), [course, records, states]);
   const [sessionDone, setSessionDone] = useState([]);
   const available = queue.due.filter((item) => !sessionDone.includes(item.id));
-  const session = available.slice(0, DAILY_LIMIT);
+  const todayCount = Math.max(completedToday, sessionDone.length);
+  const remainingToday = Math.max(0, DAILY_LIMIT - todayCount);
+  const session = available.slice(0, remainingToday);
+  const todayTarget = Math.min(DAILY_LIMIT, completedToday + totalDue);
   const [activeId, setActiveId] = useState("");
   const active = session.find((item) => item.id === activeId) || session[0];
   const completedToday = reviewBank.filter((item) => {
@@ -94,6 +97,7 @@ export function ReviewPage({ enrolledCourses, records, save, openLesson, t, lang
           <Brain size={28}/>
           <h2>{t("Сначала начни Stage 1", "Start Stage 1 first")}</h2>
           <p>{t("Банк практических повторений сейчас привязан к ML Foundations. Он появится здесь после записи на этот курс.", "The practical review bank is currently linked to ML Foundations. It will appear here after you enroll in that course.")}</p>
+          <button className="primary" onClick={() => setPage("catalog")}>{t("Открыть каталог курсов", "Open course catalog")} <ArrowRight size={15}/></button>
         </section>
       </div>
     );
@@ -106,10 +110,10 @@ export function ReviewPage({ enrolledCourses, records, save, openLesson, t, lang
       <section className="review-overview">
         <div className="review-overview-main">
           <span className="eyebrow">{t("СЕГОДНЯ", "TODAY")}</span>
-          <strong>{Math.min(totalDue, DAILY_LIMIT)}</strong>
+          <strong>{todayTarget}</strong>
           <span>{t("заданий к повторению", "reviews due")}</span>
           <div className="review-progress"><i style={{ width: (completedToday ? Math.min(100, completedToday / DAILY_LIMIT * 100) : 0) + "%" }}/></div>
-          <small>{completedToday} / {DAILY_LIMIT} {t("повторений сегодня", "reviews completed today")}</small>
+          <small>{todayCount} / {DAILY_LIMIT} {t("повторений сегодня", "reviews completed today")}</small>
         </div>
         <div className="review-overview-stat"><Clock3/><strong>5–10</strong><span>{t("минут в день", "minutes a day")}</span></div>
         <div className="review-overview-stat"><BookOpen/><strong>{queue.completedLessons}/{queue.totalLessons}</strong><span>{t("уроков завершено", "lessons completed")}</span></div>
@@ -121,8 +125,8 @@ export function ReviewPage({ enrolledCourses, records, save, openLesson, t, lang
       </section>
       {active ? (
         <>
-          <div className="section-head review-section-heading"><h2>{t("Очередь на сегодня", "Due today")}</h2><span className="eyebrow">{session.length} / {Math.min(totalDue, DAILY_LIMIT)}</span></div>
-          <ReviewTask key={active.id} item={active} index={session.findIndex((item) => item.id === active.id)} total={Math.min(totalDue, DAILY_LIMIT)} t={t} onRate={rate} onOpenLesson={openSource}/>
+          <div className="section-head review-section-heading"><h2>{t("Очередь на сегодня", "Due today")}</h2><span className="eyebrow">{Math.min(todayCount + 1, todayTarget)} / {todayTarget}</span></div>
+          <ReviewTask key={active.id} item={active} index={todayCount} total={todayTarget} t={t} onRate={rate} onOpenLesson={openSource}/>
           {session.length > 1 && <div className="review-queue-list">{session.filter((item) => item.id !== active.id).map((item) => <div className="review-queue-row" key={item.id}><span>{item.module}</span><strong>{item.title}</strong><small>{item.overdueDays ? t("Просрочено на ", "Overdue by ") + item.overdueDays + t(" дн.", " days") : t("Сегодня", "Today")}</small></div>)}</div>}
         </>
       ) : totalDue > 0 ? (
