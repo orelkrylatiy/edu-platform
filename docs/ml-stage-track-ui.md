@@ -87,9 +87,10 @@ A future revision may add a specific manually reviewed capstone gate, but it sho
 Current platform behavior to account for:
 
 - Course manifests are canonical on the content branch and materialized by content.lock.
-- /api/catalog currently returns a public list of course summaries.
-- /api/content returns visible course manifests.
-- POST /api/enrollments/{course_id} currently checks course visibility, then enrolls.
+- /api/catalog returns summaries, while /api/content is the full-manifest endpoint.
+- /api/content returns full manifests only for courses that are both server-authorized and enrolled.
+- /api/catalog returns only server-authorized summaries; it omits locked stages and hides lesson previews for unlocked-but-not-enrolled tracked stages.
+- POST /api/enrollments/{course_id} checks both course visibility and prerequisite authorization before enrollment.
 - WorkspaceSidebar currently lists enrolled courses in a select and renders module groups from the active course.
 - The current progress helper counts only non-optional lesson tasks.
 
@@ -113,8 +114,9 @@ The catalog endpoint is currently public. If track summaries are grouped there, 
 
 - Group catalog entries by track_id and render one program card for a track; keep ungrouped courses as current standalone cards.
 - For the active track, replace the generic course select with a stage selector/list. Preserve the generic course select for non-track courses.
+- Fetch the safe catalog summaries separately from enrolled full course content; merge them by course ID in the workspace.
 - Render only stages returned as available by the server. Never infer unlock from a local checkbox alone.
-- When Stage 2 becomes available, show its summary and explicit start action. Starting calls the existing enrollment endpoint; only after success should the active course switch.
+- When Stage 2 becomes available, show its summary and explicit start action. Starting calls the enrollment endpoint, then refreshes /api/content; only after the full manifest is returned should the active course switch.
 - Reuse existing module-group accordion behavior within the selected stage.
 - Keep course-scoped notes, tasks, chat history, progress and URL routing unchanged.
 - Add a small stage indicator to the overview (for example, “Stage 1 of 3 · Data Foundations”), without duplicating the full course title everywhere.
@@ -130,7 +132,9 @@ The catalog endpoint is currently public. If track summaries are grouped there, 
 - Stage 3 remains unavailable until all required Stage 2 tasks are complete.
 - Optional Stage 1 practice and optional math do not block Stage 2.
 - 100% rounded progress with one required task missing does not unlock the next stage.
-- Direct API access to locked course content is rejected or filtered.
+- Direct API access to locked course content, chat and insight context is rejected or filtered.
+- An unlocked but not enrolled stage returns only a summary, not lesson bodies or task IDs.
+- Locked-stage task IDs cannot be pre-completed through the state API.
 - Earlier stages remain accessible after unlocking later stages.
 - Courses without track metadata retain current behavior.
 - Unlocks are persisted once and remain granted after later task edits or curriculum additions.
