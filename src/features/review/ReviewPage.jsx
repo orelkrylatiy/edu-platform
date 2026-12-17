@@ -62,9 +62,11 @@ export function ReviewPage({ enrolledCourses, records, save, openLesson, setPage
     return stamp && new Date(stamp).toDateString() === new Date().toDateString();
   }).length;
   const totalDue = queue.due.length;
-  const [sessionDone, setSessionDone] = useState([]);
-  const available = queue.due.filter((item) => !sessionDone.includes(item.id));
-  const todayCount = Math.max(completedToday, sessionDone.length);
+  const [sessionDone, setSessionDone] = useState({ day: "", ids: [] });
+  const day = new Date().toDateString();
+  const sessionIds = sessionDone.day === day ? sessionDone.ids : [];
+  const available = queue.due.filter((item) => !sessionIds.includes(item.id));
+  const todayCount = Math.max(completedToday, sessionIds.length);
   const remainingToday = Math.max(0, DAILY_LIMIT - todayCount);
   const session = available.slice(0, remainingToday);
   const todayTarget = Math.min(DAILY_LIMIT, completedToday + totalDue);
@@ -77,7 +79,7 @@ export function ReviewPage({ enrolledCourses, records, save, openLesson, setPage
     const next = nextReviewState(item.state, rating);
     const ok = await save("settings", "review:" + item.id, next);
     if (ok) {
-      setSessionDone((old) => [...old, item.id]);
+      setSessionDone((old) => ({ day, ids: [...(old.day === day ? old.ids : []), item.id] }));
       setActiveId("");
     }
   }
