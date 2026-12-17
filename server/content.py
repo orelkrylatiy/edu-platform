@@ -116,6 +116,17 @@ def validate_track_courses(courses: list[dict]) -> None:
             raise ValueError(f"Duplicate stage number {number} in track {course['track_id']}")
         stages[number] = course
 
+    # These IDs are reserved for the ML Engineer track. Once Stage 1 opts
+    # into the track, a future stage cannot accidentally publish as standalone
+    # merely because its author forgot the prerequisite metadata.
+    if "ml-engineer" in tracks:
+        for course in courses:
+            if course["id"] in {"ml-foundations", "ml-classical", "ml-engineering"}:
+                if course.get("track_id") != "ml-engineer":
+                    raise ValueError(
+                        f"{course['id']} must declare track_id='ml-engineer'"
+                    )
+
     for track_id, stages in tracks.items():
         numbers = sorted(stages)
         if numbers != list(range(1, numbers[-1] + 1)):
