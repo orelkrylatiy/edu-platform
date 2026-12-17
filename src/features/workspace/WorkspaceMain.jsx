@@ -9,9 +9,10 @@ import { StatisticsPage } from "../analytics/Analytics.jsx";
 import { lessonComplete, nextStudyLesson, practiceCovered, routeSkipped, progress, rubricScore } from "../../learning.js";
 import { routeHref } from "../../app/runtime.js";
 import { useWorkspaceContext } from "./WorkspaceContext.js";
+import { ReviewPage } from "../review/ReviewPage.jsx";
 
 export function WorkspaceMain() {
-  const { accountPrefix, enrollments, courses, records, pendingTasks, providers, error, setError, ready, page, setPage, modal, setModal, sound, setSound, noise, setNoise, noiseVolume, setNoiseVolume, dailyPrompt, setDailyPrompt, insightStatus, courseId, setCourseId, setLessonId, theme, setTheme, language, setLanguage, setChatOpen, setTaskId, provider, setProvider, month, setMonth, timer, setTimer, savingTimer, t, enrolledCourses, course, lesson, isPractice, customNotes, lessonUnits, lessonIndex, forwardUnit, covered, skipped, selectedDocument, stats, days, localDay, rhythm, focusToday, seconds, next, save, toggleTask, addCourseNote, deleteCourseNote, finishTimer, toggleTimer, discardTimer, enrollCourse, openCourse, openLesson, openDocument, openChat, exportData, totalSeconds, today, fmt, weekSeconds, lastWeekSeconds, weeklyDelta, streak, activeWeek, insightTitle, insightBody, onLogout, user } = useWorkspaceContext();
+  const { accountPrefix, enrollments, courses, records, pendingTasks, providers, error, setError, ready, page, setPage, modal, setModal, sound, setSound, noise, setNoise, noiseVolume, setNoiseVolume, dailyPrompt, setDailyPrompt, insightStatus, courseId,  theme, setTheme, language, setLanguage, setChatOpen, setTaskId, provider, setProvider, month, setMonth, timer, setTimer, savingTimer, t, enrolledCourses, course, lesson, isPractice, customNotes, lessonUnits, lessonIndex, forwardUnit, covered, skipped, selectedDocument, stats, days, localDay, rhythm, focusToday, seconds, next, save, toggleTask, addCourseNote, deleteCourseNote, finishTimer, toggleTimer, discardTimer, enrollCourse, openCourse, openLesson, openDocument, openChat, exportData, totalSeconds, today, fmt, weekSeconds, lastWeekSeconds, weeklyDelta, streak, activeWeek, insightTitle, insightBody, onLogout, user } = useWorkspaceContext();
   return (
           <main className="main">
             {!ready ? (
@@ -560,92 +561,7 @@ export function WorkspaceMain() {
                       ))}
                   </>
                 )}
-                {page === "review" && (
-                  <>
-                    <PageTitle
-                      eyebrow="PRACTICE / REVIEW"
-                      title={t("Повторение", "Review")}
-                    />
-                    <p className="muted">
-                      {t(
-                        "Возвращайся к навыкам ниже 3/4 и незавершённым проверкам. Самооценка не заменяет самостоятельное решение.",
-                        "Revisit skills below 3/4 and unfinished assessments. Self-rating does not replace independent work.",
-                      )}
-                    </p>
-                    {enrolledCourses.map((c) => (
-                      <section className="card skill-card" key={c.id}>
-                        <h2>{c.title}</h2>
-                        {c.skills
-                          .filter(
-                            (skill) =>
-                              Number.isInteger(
-                                records["skill:" + c.id + ":" + skill],
-                              ) && records["skill:" + c.id + ":" + skill] < 3,
-                          )
-                          .map((skill) => (
-                            <div
-                              className="section-head review-row"
-                              key={skill}
-                            >
-                              <span>
-                                {skill} ·{" "}
-                                {records["skill:" + c.id + ":" + skill]}/4
-                              </span>
-                              <button
-                                className="text-button"
-                                onClick={() => {
-                                  const l =
-                                    c.lessons.find((l) => l.module === skill) ||
-                                    c.lessons[0];
-                                  openLesson(c, l);
-                                  openChat();
-                                }}
-                              >
-                                {t("Повторить", "Review")}{" "}
-                                <ArrowRight size={16} />
-                              </button>
-                            </div>
-                          ))}
-                        {c.lessons
-                          .filter(
-                            (l) =>
-                              l.tasks.some(
-                                (task) =>
-                                  ["gate", "assessment"].includes(task.type) &&
-                                  records["task:" + task.id] !== true,
-                              ) &&
-                              l.tasks.some(
-                                (task) => records["task:" + task.id] === true,
-                              ),
-                          )
-                          .map((l) => (
-                            <div className="section-head review-row" key={l.id}>
-                              <span>{l.title}</span>
-                              <button
-                                className="text-button"
-                                onClick={() => openLesson(c, l)}
-                              >
-                                {t("Проверка", "Assessment")}{" "}
-                                <ArrowRight size={16} />
-                              </button>
-                            </div>
-                          ))}
-                        <button
-                          className="text-button"
-                          onClick={() => {
-                            setCourseId(c.id);
-                            setLessonId(c.lessons[0].id);
-                            setTaskId("");
-                            setChatOpen(true);
-                          }}
-                        >
-                          {t("План повторения с AI", "AI review plan")}{" "}
-                          <ArrowUpRight size={16} />
-                        </button>
-                      </section>
-                    ))}
-                  </>
-                )}
+                {page === "review" && <ReviewPage enrolledCourses={enrolledCourses} records={records} save={save} openLesson={openLesson} setPage={setPage} t={t} language={language} />}
                 {modal === "skills" && (
                   <Modal
                     title={t("Карта компетенций", "Skill map")}
