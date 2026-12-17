@@ -102,6 +102,16 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
         "/api/state/task/classical-task", auth=auth, headers=headers, json={"value": True}
     )
     assert precompletion.status_code == 404
+    locked_chat = client.post(
+        "/api/chat",
+        auth=auth,
+        headers=headers,
+        json={"course_id": "ml-classical", "lesson_id": "ml-classical-lesson", "text": "Help"},
+    )
+    assert locked_chat.status_code == 404
+    assert {item["id"] for item in client.get("/api/catalog", auth=auth).json()} == {
+        "ml-foundations"
+    }
 
     for task_id in ["foundation-task-1", "foundation-task-2"]:
         response = client.put(
@@ -116,6 +126,7 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
     assert set(catalog_by_id) == {"ml-foundations", "ml-classical"}
     assert catalog_by_id["ml-classical"]["preview"] == []
     assert "classical-task" not in catalog.text
+    assert client.get("/api/enrollments", auth=auth).json() == ["ml-foundations"]
 
     # Unlocked is not enrolled: full Stage 2 content is still withheld.
     assert [item["id"] for item in client.get("/api/content", auth=auth).json()] == [
@@ -156,3 +167,32 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
     assert {item["id"] for item in client.get("/api/content", auth=auth).json()} == {
         "ml-foundations", "ml-classical", "ml-engineering"
     }
+
+def test_stage_one_auto_enrollment_preserves_existing_standalone_enrollment(monkeypatch, tmp_path):
+    monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
+    test_store = Store(tmp_path / "db.sqlite")
+    monkeypatch.setattr(module, "store", test_store)
+    stage1 = tracked_course("ml-foundations", 1, None, ["foundation-task"])
+    legacy = {
+        "id": "legacy-course",
+        "title": "Legacy course",
+        "skills": [],
+        "lessons": [
+            {
+                "id": "legacy-lesson",
+                "title": "Legacy lesson",
+                "module": "General",
+                "minutes": 10,
+                "body": "Legacy content",
+                "tasks": [{"id": "legacy-task", "text": "Task", "optional": False}],
+            }
+        ],
+    }
+    monkeypatch.setattr(module, "load_courses", lambda public_only=False: [legacy, stage1])
+
+    owner = test_store.owner()
+    test_store.enroll(owner["id"], "legacy-course")
+    client = TestClient(module.app)
+    response = client.get("/api/enrollments", auth=("learner", "test-password"))
+    assert response.status_code == 200
+    assert set(response.json()) == {"legacy-course", "ml-foundations"}
