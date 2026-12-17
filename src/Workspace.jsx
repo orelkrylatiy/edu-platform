@@ -433,7 +433,7 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
   useEffect(() => {
     if (!ready || !course || initialOffline) return;
     const generatedAt = Date.parse(currentInsight?.generated_at || "");
-    if (currentInsight?.analysis_version === 2 && Number.isFinite(generatedAt) && Date.now() - generatedAt < 7 * 86400000) {
+    if (currentInsight?.analysis_version === 3 && Number.isFinite(generatedAt) && Date.now() - generatedAt < 7 * 86400000) {
       setInsightStatus("current");
       return;
     }
@@ -448,7 +448,7 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
       setInsightStatus("unavailable");
       return;
     }
-    const attemptKey = accountPrefix + "insight-attempt:" + course.id;
+    const attemptKey = accountPrefix + "insight-attempt:v3:" + course.id;
     const lastAttempt = Number(readLocal(attemptKey, 0));
     if (lastAttempt && Date.now() - lastAttempt < 86400000) {
       setInsightStatus("waiting");
