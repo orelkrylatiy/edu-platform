@@ -67,6 +67,22 @@ test("course, notes, timer, theme and mobile navigation", async ({ page }) => {
     fullPage: true,
   });
   await page.getByRole("button", { name: "Close chat" }).click();
+  // Opening the focus timer from within a lesson must show the anchored
+  // popover without navigating away from the current lesson.
+  await page.evaluate(() =>
+    window.dispatchEvent(new CustomEvent("workspace:open-timer")),
+  );
+  await expect(
+    page.getByRole("dialog", { name: "Управление таймером" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/#\/system-analyst\/lesson\//);
+  await expect(
+    page.getByRole("heading", { name: /диагностика/i }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(
+    page.getByRole("dialog", { name: "Управление таймером" }),
+  ).toHaveCount(0);
   await page.getByRole("button", { name: "Фокус", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: /Меньше шума/ }),

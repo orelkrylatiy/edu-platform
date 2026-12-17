@@ -1,4 +1,5 @@
 import httpx
+import json
 import pytest
 
 from server import ai
@@ -19,7 +20,17 @@ def test_direct_providers_mocked_http(monkeypatch, provider, key_name, expected)
         response.append(request)
         assert str(request.url) == expected
         assert request.headers["Authorization"] == "Bearer safe-test-key"
-        assert b'"messages"' in request.content
+        payload = json.loads(request.content)
+        assert "messages" in payload
+        if provider == "openai":
+            assert payload["model"] == "gpt-6-luna"
+            assert payload["max_completion_tokens"] == 3000
+            assert payload["reasoning_effort"] == "none"
+            assert payload["store"] is False
+            assert "max_tokens" not in payload
+        else:
+            assert payload["max_tokens"] == 3000
+            assert "max_completion_tokens" not in payload
         return httpx.Response(200, json={"choices": [{"message": {"content": "Feedback"}}]})
 
     client_class = httpx.Client

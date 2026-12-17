@@ -18,3 +18,10 @@ test("wiki links preserve unknown targets and reject unsafe external links", () 
   assert.equal(linkWiki("[[External]]",course),"[External](https://example.com/docs)");
   assert.equal(linkWiki("[[Unsafe]]",course),"[[Unsafe]]");
 });
+
+test("focus-page markdown links are identified as timer popover targets", async () => {
+  const { readRoute } = await import("./runtime.js");
+  assert.equal(readRoute("#/ml-foundations/focus").page, "focus");
+  assert.equal(readRoute("#/focus").course, "focus");
+  assert.notEqual(readRoute("#/ml-foundations/lesson/intro").page, "focus");
+});

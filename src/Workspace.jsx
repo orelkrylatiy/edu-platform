@@ -13,6 +13,16 @@ import { WorkspaceMain } from "./features/workspace/WorkspaceMain.jsx";
 import { WorkspaceSidebar } from "./features/workspace/WorkspaceSidebar.jsx";
 import { WorkspaceChatPanel } from "./features/workspace/WorkspaceChatPanel.jsx";
 
+function mergeCourseCatalog(fullCourses = [], summaries = []) {
+  const fullById = new Map(fullCourses.map((course) => [course.id, course]));
+  const merged = summaries.map((summary) => fullById.get(summary.id) || summary);
+  const included = new Set(merged.map((course) => course.id));
+  for (const course of fullCourses) {
+    if (!included.has(course.id)) merged.push(course);
+  }
+  return merged;
+}
+
 export function Workspace({ user, initialEnrollments, offline: initialOffline, offlineUntil, onRevalidated, onLogout }) {
   const accountPrefix = "account:" + user.id + ":";
   const stored = (key, fallback) => readLocal(accountPrefix + key, fallback);
@@ -119,6 +129,11 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
       chatPanel.current?.scrollIntoView({ block: "start" });
   }, [chatOpen]);
   useEffect(() => {
+    const openTimerFromLesson = () => setTimerOpen(true);
+    window.addEventListener("workspace:open-timer", openTimerFromLesson);
+    return () => window.removeEventListener("workspace:open-timer", openTimerFromLesson);
+  }, []);
+  useEffect(() => {
     if (!timerOpen) return;
     const closeOutside = (event) => {
       if (!timerPopoverRef.current?.contains(event.target)) setTimerOpen(false);
@@ -198,8 +213,14 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
         const result = await accountApi("auth/me");
         if (!alive || !revalidatedRef.current(result)) return;
         offlineRef.current = false;
-        const [c, p] = await Promise.all([accountApi("content"),accountApi("providers"),controller.sync()]);
+        const [fullCourses, catalog, p] = await Promise.all([
+          accountApi("content"),
+          accountApi("catalog"),
+          accountApi("providers"),
+          controller.sync(),
+        ]);
         if (!alive) return;
+        const c = mergeCourseCatalog(fullCourses, catalog);
         coursesRef.current = c;
         setCourses(c);
         setProviders(p);
@@ -229,8 +250,14 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
           setReady(true);
           return;
         }
-        const [c, , p] = await Promise.all([accountApi("content"),controller.init(),accountApi("providers")]);
+        const [fullCourses, , p, catalog] = await Promise.all([
+          accountApi("content"),
+          controller.init(),
+          accountApi("providers"),
+          accountApi("catalog"),
+        ]);
         if (!alive) return;
+        const c = mergeCourseCatalog(fullCourses, catalog);
         coursesRef.current = c;
         setCourses(c);
         setProviders(p);
@@ -738,10 +765,21 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
       const result = await accountApi("enrollments/" + encodeURIComponent(c.id), {
         method: "POST",
       });
+      const [fullCourses, catalog] = await Promise.all([
+        accountApi("content"),
+        accountApi("catalog"),
+      ]);
+      const updatedCourses = mergeCourseCatalog(fullCourses, catalog);
+      const startedCourse = fullCourses.find((course) => course.id === c.id);
+      if (!startedCourse?.lessons?.length) {
+        throw new Error("Course content is not available after enrollment");
+      }
+      coursesRef.current = updatedCourses;
+      setCourses(updatedCourses);
       setEnrollments(result.enrollments);
-      if (localTicket()?.user.id === user.id) await cacheWorkspace(user, coursesRef.current, result.enrollments).catch(() => {});
+      if (localTicket()?.user.id === user.id) await cacheWorkspace(user, updatedCourses, result.enrollments).catch(() => {});
       setCourseId(c.id);
-      setLessonId(c.lessons[0].id);
+      setLessonId(startedCourse.lessons[0].id);
       setPage("home");
       setModal("");
       setChatOpen(false);

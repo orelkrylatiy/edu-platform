@@ -70,16 +70,27 @@ def generate(provider, messages):
     if provider == "openai":
         url = "https://api.openai.com/v1/chat/completions"
         key = os.environ["OPENAI_API_KEY"]
-        model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+        model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
     else:
         url = "https://api.z.ai/api/paas/v4/chat/completions"
         key = os.environ["ZAI_API_KEY"]
         model = os.getenv("ZAI_MODEL", "glm-5.3-flash")
     with httpx.Client(timeout=90) as client:
+        if provider == "openai":
+            payload = {
+                "model": model,
+                "messages": messages,
+                "max_completion_tokens": 3000,
+                "store": False,
+            }
+            if model == "gpt-6-luna":
+                payload["reasoning_effort"] = "none"
+        else:
+            payload = {"model": model, "messages": messages, "max_tokens": 3000}
         response = client.post(
             url,
             headers={"Authorization": f"Bearer {key}"},
-            json={"model": model, "messages": messages, "max_tokens": 3000},
+            json=payload,
         )
         response.raise_for_status()
         answer = response.json()["choices"][0]["message"]["content"]

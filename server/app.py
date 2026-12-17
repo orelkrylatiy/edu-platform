@@ -87,6 +87,71 @@ def visible_courses(user: dict | None = None):
     return load_courses(public_only=not user or user["role"] != "owner")
 
 
+def available_courses(user: dict) -> list[dict]:
+    """Return only courses whose prerequisite has been server-authorized."""
+    courses = visible_courses(user)
+    by_id = {course["id"]: course for course in courses}
+    available = {
+        course["id"]
+        for course in courses
+        if not course.get("track_id") or course.get("requires_course") is None
+    }
+    ordered = sorted(
+        (course for course in courses if course.get("track_id")),
+        key=lambda course: (course["track_id"], course["stage_number"]),
+    )
+    changed = True
+    while changed:
+        changed = False
+        for course in ordered:
+            course_id = course["id"]
+            if course_id in available:
+                continue
+            prerequisite_id = course.get("requires_course")
+            prerequisite = by_id.get(prerequisite_id)
+            if prerequisite is None or prerequisite_id not in available:
+                continue
+            if store.course_unlocked(user["id"], course_id):
+                available.add(course_id)
+                changed = True
+                continue
+            required_task_ids = [
+                task["id"]
+                for lesson in prerequisite["lessons"]
+                for task in lesson["tasks"]
+                if task.get("optional") is False
+            ]
+            if required_task_ids and all(
+                store.get("task", task_id, False, user_id=user["id"]) is True
+                for task_id in required_task_ids
+            ):
+                store.unlock_course(user["id"], course_id, prerequisite_id)
+                available.add(course_id)
+                changed = True
+    return [course for course in courses if course["id"] in available]
+
+
+def locked_task_for_user(task_id: str, user: dict) -> bool:
+    """Prevent pre-completing tasks belonging to a stage not yet unlocked."""
+    owner = next(
+        (
+            course
+            for course in visible_courses(user)
+            if any(
+                task["id"] == task_id
+                for activity in [*course["lessons"], *course.get("practice", [])]
+                for task in activity["tasks"]
+            )
+        ),
+        None,
+    )
+    if owner is None or not owner.get("track_id"):
+        return False  # Preserve legacy progress semantics for standalone courses.
+    if owner["id"] not in {course["id"] for course in available_courses(user)}:
+        return True
+    return not store.enrolled(user["id"], owner["id"])
+
+
 def ensure_default_enrollment(user: dict):
     if user["role"] == "owner" and not store.enrollments(user["id"]):
         default = next(
@@ -100,11 +165,15 @@ def ensure_default_enrollment(user: dict):
         if default:
             store.enroll(user["id"], default["id"])
 
-
 def auth_payload(user: dict, token: str | None = None):
     ensure_default_enrollment(user)
+    available_ids = {course["id"] for course in available_courses(user)}
     return {
-        "user": user_view(user), "enrollments": store.enrollments(user["id"]),
+        "user": user_view(user),
+        "enrollments": [
+            course_id for course_id in store.enrollments(user["id"])
+            if course_id in available_ids
+        ],
         "offline_until": store.offline_until(token, user["id"]),
     }
 
@@ -208,7 +277,17 @@ def logout(request: Request, response: Response, user: dict | None = Depends(opt
 
 
 @app.get("/api/catalog")
-def catalog():
+def catalog(request: Request, user: dict | None = Depends(optional_user)):
+    if user:
+        verify_account(request, user)
+        ensure_default_enrollment(user)
+        courses = available_courses(user)
+    else:
+        # Public catalog never discloses future-stage names, counts or previews.
+        courses = [
+            course for course in load_courses(public_only=True)
+            if not course.get("track_id") or course.get("requires_course") is None
+        ]
     return [
         {
             "id": course["id"],
@@ -218,15 +297,31 @@ def catalog():
             "lessons": len(course["lessons"]),
             "practice": len(course.get("practice", [])),
             "minutes": sum(item.get("minutes", 0) for item in course["lessons"]),
-            "preview": [item["title"] for item in course["lessons"][:3]],
+            # Do not expose lesson titles before the learner explicitly starts a tracked stage.
+            "preview": (
+                [item["title"] for item in course["lessons"][:3]]
+                if not course.get("track_id") or (
+                    user is not None and store.enrolled(user["id"], course["id"])
+                )
+                else []
+            ),
+            **(
+                {"track_id": course["track_id"], "stage_number": course["stage_number"],
+                 "stage_title": course["stage_title"]}
+                if course.get("track_id") else {}
+            ),
         }
-        for course in load_courses(public_only=True)
+        for course in courses
     ]
 
 
 @app.get("/api/enrollments", dependencies=[Depends(auth)])
 def enrollment_list(user: dict = Depends(auth)):
-    return store.enrollments(user["id"])
+    available_ids = {course["id"] for course in available_courses(user)}
+    return [
+        course_id for course_id in store.enrollments(user["id"])
+        if course_id in available_ids
+    ]
 
 
 @app.post("/api/enrollments/{course_id}")
@@ -234,8 +329,16 @@ def start_course(course_id: str, user: dict = Depends(auth)):
     visible = {course["id"] for course in visible_courses(user)}
     if course_id not in visible:
         raise HTTPException(404, "Course not found")
+    available_ids = {course["id"] for course in available_courses(user)}
+    if course_id not in available_ids:
+        raise HTTPException(409, {"code": "course_locked", "message": "Complete the prerequisite stage first"})
     store.enroll(user["id"], course_id)
-    return {"enrollments": store.enrollments(user["id"])}
+    return {
+        "enrollments": [
+            enrolled_id for enrolled_id in store.enrollments(user["id"])
+            if enrolled_id in available_ids
+        ]
+    }
 
 
 @app.middleware("http")
@@ -284,7 +387,12 @@ def health():
 
 @app.get("/api/content")
 def content(user: dict = Depends(auth)):
-    return visible_courses(user)
+    # Available is not the same as enrolled: a newly unlocked stage is only a
+    # summary until the learner explicitly starts it.
+    return [
+        course for course in available_courses(user)
+        if store.enrolled(user["id"], course["id"])
+    ]
 
 
 @app.get("/api/state")
@@ -311,6 +419,8 @@ def save(kind: str, key: str, record: Record, user: dict = Depends(auth)):
     value = record.value
     if kind == "task" and not isinstance(value, bool):
         raise HTTPException(422, "Task requires boolean")
+    if kind == "task" and locked_task_for_user(key, user):
+        raise HTTPException(404, "Task not found")
     if kind == "skill" and value is not None and (type(value) is not int or not 0 <= value <= 4):
         raise HTTPException(422, "Skill requires 0–4")
     if kind == "rubric" and (type(value) is not int or not 0 <= value <= 2):
@@ -355,7 +465,7 @@ class ChatRequest(BaseModel):
 def resolve_chat_context(req: ChatRequest, user: dict):
     course = None
     lesson = None
-    for item in visible_courses(user):
+    for item in available_courses(user):
         if req.course_id and item["id"] != req.course_id:
             continue
         candidate = next(
@@ -552,7 +662,7 @@ def _fresh_learning_insight(user_id: int, course_id: str):
 
 @app.post("/api/insights")
 def learning_insights(req: InsightRequest, user: dict = Depends(auth)):
-    course = next((c for c in visible_courses(user) if c["id"] == req.course_id), None)
+    course = next((c for c in available_courses(user) if c["id"] == req.course_id), None)
     if course is None or not store.enrolled(user["id"], req.course_id):
         raise HTTPException(404, "Enrolled course not found")
     # The API is polled on workspace initialization. Return a server-owned weekly

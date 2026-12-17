@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ADAPTERS = {"system-analyst-v1": (build_course, lambda: (SOURCES / "roadmap.md").exists())}
 
 
+TRACK_FIELDS = {"track_id", "stage_number", "stage_title", "requires_course"}
+
+
 def validate_course(course: dict, seen: set[str]) -> None:
     required = {"id", "title", "skills", "lessons"}
     if (
@@ -20,6 +23,23 @@ def validate_course(course: dict, seen: set[str]) -> None:
         raise ValueError("Invalid course manifest")
     if not isinstance(course["lessons"], list) or not course["lessons"]:
         raise ValueError("Course needs lessons")
+    track_fields = TRACK_FIELDS.intersection(course)
+    if track_fields and track_fields != TRACK_FIELDS:
+        raise ValueError("Track metadata requires track_id, stage_number, stage_title and requires_course")
+    if track_fields:
+        if not isinstance(course["track_id"], str) or not course["track_id"].strip():
+            raise ValueError("Invalid track_id")
+        if type(course["stage_number"]) is not int or course["stage_number"] < 1:
+            raise ValueError("stage_number must be a positive integer")
+        if not isinstance(course["stage_title"], str) or not course["stage_title"].strip():
+            raise ValueError("Invalid stage_title")
+        prerequisite = course["requires_course"]
+        if course["stage_number"] == 1 and prerequisite is not None:
+            raise ValueError("Stage 1 must not have a prerequisite")
+        if course["stage_number"] > 1 and (
+            not isinstance(prerequisite, str) or not prerequisite.strip()
+        ):
+            raise ValueError("Stages after Stage 1 require requires_course")
     activities = [*course["lessons"], *course.get("practice", [])]
     documents = course.get("documents", [])
     for item in [course, *activities, *documents]:
@@ -77,6 +97,48 @@ def validate_course(course: dict, seen: set[str]) -> None:
     for doc in documents:
         if not isinstance(doc.get("body"), str):
             raise ValueError("Document requires Markdown body")
+    if track_fields and not any(
+        task.get("optional") is False
+        for lesson in course["lessons"]
+        for task in lesson["tasks"]
+    ):
+        raise ValueError("A tracked course needs at least one mandatory lesson task")
+
+
+def validate_track_courses(courses: list[dict]) -> None:
+    tracks: dict[str, dict[int, dict]] = {}
+    for course in courses:
+        if "track_id" not in course:
+            continue
+        stages = tracks.setdefault(course["track_id"], {})
+        number = course["stage_number"]
+        if number in stages:
+            raise ValueError(f"Duplicate stage number {number} in track {course['track_id']}")
+        stages[number] = course
+
+    # These IDs are reserved for the ML Engineer track. Once Stage 1 opts
+    # into the track, a future stage cannot accidentally publish as standalone
+    # merely because its author forgot the prerequisite metadata.
+    if "ml-engineer" in tracks:
+        for course in courses:
+            if course["id"] in {"ml-foundations", "ml-classical", "ml-engineering"}:
+                if course.get("track_id") != "ml-engineer":
+                    raise ValueError(
+                        f"{course['id']} must declare track_id='ml-engineer'"
+                    )
+
+    for track_id, stages in tracks.items():
+        numbers = sorted(stages)
+        if numbers != list(range(1, numbers[-1] + 1)):
+            raise ValueError(f"Track {track_id} has a missing stage")
+        if stages[1]["requires_course"] is not None:
+            raise ValueError(f"Stage 1 in track {track_id} cannot have a prerequisite")
+        for number in numbers[1:]:
+            expected = stages[number - 1]["id"]
+            if stages[number]["requires_course"] != expected:
+                raise ValueError(
+                    f"Stage {number} in track {track_id} must require {expected}"
+                )
 
 
 def load_courses(public_only: bool = False) -> list[dict]:
@@ -101,4 +163,5 @@ def load_courses(public_only: bool = False) -> list[dict]:
             course["default_enrollment"] = True
         validate_course(course, seen)
         courses.append(course)
+    validate_track_courses(courses)
     return courses
