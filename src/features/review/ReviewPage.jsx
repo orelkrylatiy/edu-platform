@@ -2,11 +2,9 @@ import { useMemo, useState } from "react";
 import { ArrowRight, BookOpen, Brain, CalendarClock, CheckCircle2, Clock3, RotateCcw } from "lucide-react";
 import { PageTitle } from "../../components/WorkspacePrimitives.jsx";
 import { reviewBank } from "./review-bank.js";
-import { buildReviewQueue, nextReviewState, REVIEW_INTERVALS } from "./schedule.js";
+import { buildReviewQueue, nextReviewState } from "./schedule.js";
 
 const DAILY_LIMIT = 5;
-const DAY = 86400000;
-
 function dateLabel(value, language) {
   return new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "en", { day: "numeric", month: "short" }).format(new Date(value));
 }
