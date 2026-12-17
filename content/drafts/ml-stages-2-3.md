@@ -173,7 +173,7 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 | 0.1 | [Python venv](https://docs.python.org/3/library/venv.html), [Jupyter](https://docs.jupyter.org/en/latest/) | Создать воспроизводимое окружение; notebook запускается с чистого kernel; версии и random seed зафиксированы |
 | 0.2 | [Stage 1 math guide](https://github.com/orelkrylatiy/edu-platform/blob/content/content/guides/ml-stage-1.md), ISLP Ch. 2 | Диагностически проверить формы векторов/матриц, dot product, производную/градиент и базовую вероятность; указать, что повторить при пробеле |
 | 1.1 | ISLP Ch. 2 | Для кейса записать объект наблюдения, target, тип задачи и момент предсказания |
-| 1.2 | [Dummy estimators](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html), Yandex ML Handbook | Построить baseline для задачи и объяснить, почему выбранная стратегия является честной точкой сравнения |
+| 1.2 | [DummyRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html) / [DummyClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html), Yandex ML Handbook | Построить baseline для задачи и объяснить, почему выбранная стратегия является честной точкой сравнения |
 | 1.3 | [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html) | Выбрать split под структуру данных и показать пример leakage, который этот split предотвращает |
 | 2.1 | ISLP Ch. 3, [Yandex linear models](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models) | Объяснить OLS, веса и loss; обучить LinearRegression и проверить размерности |
 | 2.2 | Yandex linear models, разделы про optimization и SGD | Реализовать gradient descent на NumPy; показать изменение loss и сравнить предсказания с sklearn в заданном tolerance |
@@ -286,6 +286,7 @@ Review-блоки 4.6 и 7.5 используют соответствующие
 - scikit-learn nearest neighbors: https://scikit-learn.org/stable/modules/neighbors.html
 - scikit-learn Naive Bayes: https://scikit-learn.org/stable/modules/naive_bayes.html
 - scikit-learn DummyRegressor: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html
+- scikit-learn DummyClassifier: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html
 - Python virtual environments: https://docs.python.org/3/library/venv.html
 - Jupyter documentation: https://docs.jupyter.org/en/latest/
 - CatBoost Quickstart: https://catboost.ai/docs/en/concepts/python-quickstart
@@ -315,7 +316,7 @@ Review-блоки 4.6 и 7.5 используют соответствующие
 
 Ограничения проверки:
 
-- В плане перечислено 48 уникальных URL. Основные страницы документации и UCI dataset records открыты; четыре DOI сверены с DOI-полями соответствующих UCI-записей. GitHub LICENSE.md и внутренний Stage 1 guide проверены через GitHub API; ZIP-архивы в чистом окружении ещё не скачивались.
+- В плане перечислено 49 уникальных URL. Основные страницы документации и UCI dataset records открыты; четыре DOI сверены с DOI-полями соответствующих UCI-записей. GitHub LICENSE.md и внутренний Stage 1 guide проверены через GitHub API; ZIP-архивы в чистом окружении ещё не скачивались.
 - Это проверка доступности страниц в текущем инструменте, не гарантия доступа из сети ученика и не проверка интерактивной отправки. Прямой URL UCI Bank Marketing с plus в slug не открылся в проверяющем инструменте; ссылка заменена на открывающуюся страницу UCI с www и дополнена DOI/точным именем файла.
 - IMDA PDF из предыдущей версии удалён: автоматическая проверка упиралась в anti-bot страницу, а документ не является учебным источником Stage 2.
 - Kaggle notebooks и Google Forms не нужны для обязательного прохождения.
