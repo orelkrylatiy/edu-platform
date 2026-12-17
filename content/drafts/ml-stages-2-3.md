@@ -93,11 +93,11 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 | 4.3. ROC-AUC, PR-AUC и threshold | 2 ч | Ranking vs threshold metrics, стоимость FP/FN, выбор порога только на validation |
 | 4.4. Cross-validation | 2 ч | Hold-out, K-Fold, StratifiedKFold, GroupKFold, TimeSeriesSplit; когда каждый вариант корректен |
 | 4.5. Leakage, неопределённость и калибровка | 1 ч | Типичные утечки, bootstrap-интуиция и calibration/reliability diagram на обзорном уровне; test используется один раз |
-| 4.6. Ревью 1 — постановка задачи и оценка | 2 ч | Перепроверить уже выполненные baseline/классификационную работу: target, момент предсказания, split, метрики, leakage и корректность выводов; исправить найденные ошибки в исходном артефакте |
+| 4.6. Ревью 1 — постановка задачи и оценка | 2 ч | Перепроверить уже выполненные регрессионную и классификационную работы: target, момент предсказания, split, метрики, leakage и корректность выводов; исправить найденные ошибки в исходном артефакте |
 
 Основные источники: ISLP, глава 5; Яндекс, раздел 3 «Оценка качества моделей», особенно метрики и кросс-валидация; scikit-learn Model Selection and Evaluation и Common Pitfalls.
 
-Ревью 1 — не новый проект и не экзамен на скорость. Проверяется уже сделанная работа из модулей 1–4 по короткому чек-листу: постановка и доступность признаков; baseline; отсутствие утечки; соответствие метрик задаче; корректность выбора порога; честное использование validation/test. При необходимости ученик исправляет прежний ноутбук, а не создаёт второй отчёт.
+Ревью 1 — не новый проект и не экзамен на скорость. Проверяются уже сделанные регрессионная и классификационная работы из модулей 1–4 по короткому чек-листу: постановка и доступность признаков; baseline; отсутствие утечки; соответствие метрик задаче; корректность выбора порога; честное использование validation/test. При необходимости ученик исправляет прежний ноутбук, а не создаёт второй отчёт.
 
 ### Модуль 5. Деревья и Random Forest — 9 ч
 
@@ -360,10 +360,11 @@ Stage 2 формирует основу для самостоятельной р
 - [x] Для Bank Marketing зафиксированы prediction time, исключение duration/campaign, временной split и корректная метрика при дисбалансе.
 - [x] Для UCI HAR зафиксированы subject-level split и запрет объединять train/test в основном протоколе.
 - [ ] Сверить каждый адаптированный ноутбук на чистом окружении и актуальных версиях библиотек.
-- [ ] Скачать/распаковать UCI Wine, German Credit, Bank Marketing и HAR; зафиксировать точные filenames/columns/checksums.
+- [ ] Скачать/распаковать UCI Wine, German Credit, Adult, Bank Marketing и HAR; зафиксировать точные filenames/columns/checksums.
 - [ ] Подготовить course JSON ml-classical-*, guide и тесты; пока это не опубликованный manifest.
 - [ ] Если требуется mentor approve/rework workflow, отдельно спроектировать и реализовать его в приложении; текущая rubric/checkbox модель не является системой рецензирования.
-- [ ] Реализовать backend track metadata validation, prerequisite checks на enrollment и фильтрацию locked content; сейчас этого runtime gate ещё нет. PR #34 содержит только дизайн-спецификацию.\n- [ ] Реализовать визуальный Stage Track selector и accordion поведения; текущий WorkspaceSidebar ещё показывает обычный course switcher и module groups.
+- [ ] Реализовать backend track metadata validation, prerequisite checks на enrollment и фильтрацию locked content; сейчас этого runtime gate ещё нет. PR #34 содержит только дизайн-спецификацию.
+- [ ] Реализовать визуальный Stage Track selector и accordion поведения; текущий WorkspaceSidebar ещё показывает обычный course switcher и module groups.
 - [ ] Не публиковать Stage 2 и не менять content.lock до проверки точной ревизии и одобрения владельца.
 
 **Текущий статус:** curriculum reviewed by AI and ready for owner approval. Stage 2 не опубликован; Stage 1, его IDs и прогресс не меняются.
