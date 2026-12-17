@@ -205,3 +205,10 @@ def test_stage_one_auto_enrollment_preserves_existing_standalone_enrollment(monk
     response = client.get("/api/enrollments", auth=("learner", "test-password"))
     assert response.status_code == 200
     assert set(response.json()) == {"legacy-course", "ml-foundations"}
+    legacy_task = client.put(
+        "/api/state/task/legacy-task",
+        auth=("learner", "test-password"),
+        headers={"X-Workspace": "1"},
+        json={"value": True},
+    )
+    assert legacy_task.status_code == 200
