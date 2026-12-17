@@ -1,10 +1,11 @@
-import { ChevronRight, PanelLeftClose, Target, CalendarDays, ChartNoAxesColumn, Clock, NotebookPen, ScanLine } from "lucide-react";
+import { ChevronRight, PanelLeftClose, Target, CalendarDays, ChartNoAxesColumn, Clock, NotebookPen, ScanLine, Brain } from "lucide-react";
 import { PanelResize } from "../../components/WorkspacePrimitives.jsx";
 import { useWorkspaceContext } from "./WorkspaceContext.js";
 
 const nav = [
   ["home", "Обзор", "Overview"],
   ["practice", "Практикум", "Practice"],
+  ["review", "Повторение", "Review"],
   ["calendar", "Активность", "Activity"],
   ["statistics", "Статистика", "Statistics"],
   ["focus", "Фокус", "Focus"],
@@ -12,7 +13,7 @@ const nav = [
 ];
 const navIcons = {
   home: ScanLine, practice: Target, calendar: CalendarDays,
-  statistics: ChartNoAxesColumn, focus: Clock, artifacts: NotebookPen,
+  statistics: ChartNoAxesColumn, focus: Clock, artifacts: NotebookPen, review: Brain,
 };
 
 export function WorkspaceSidebar() {
