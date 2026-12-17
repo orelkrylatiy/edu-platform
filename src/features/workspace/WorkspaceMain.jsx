@@ -561,7 +561,7 @@ export function WorkspaceMain() {
                       ))}
                   </>
                 )}
-                {page === "review" && <ReviewPage enrolledCourses={enrolledCourses} records={records} save={save} openLesson={openLesson} t={t} language={language} />}
+                {page === "review" && <ReviewPage enrolledCourses={enrolledCourses} records={records} save={save} openLesson={openLesson} setPage={setPage} t={t} language={language} />}
                 {modal === "skills" && (
                   <Modal
                     title={t("Карта компетенций", "Skill map")}
