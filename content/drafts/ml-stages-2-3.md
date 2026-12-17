@@ -63,9 +63,9 @@
 | 2.2. Оптимизация на NumPy | 3 ч | Векторно-матричная запись, производная и градиент, градиентный спуск; самостоятельно реализовать простую линейную регрессию и сравнить с sklearn |
 | 2.3. Ошибки регрессии и диагностика | 2 ч | MAE, MSE, RMSE, R², residuals, распределение ошибок, ограничения одной агрегированной метрики |
 | 2.4. Регуляризация | 2 ч | Ridge/L2, Lasso/L1, влияние масштаба признаков, компромисс bias/variance |
-| 2.5. Практикум: Wine Quality | 3 ч | На UCI Wine Quality самостоятельно поставить regression task, сравнить mean baseline, OLS, Ridge и Lasso; исследовать остатки и устойчивость коэффициентов. Quality — дискретная порядковая оценка, поэтому отдельно обсудить ограничения регрессионной трактовки. |
+| 2.5. Практикум: Wine Quality | 3 ч | На UCI Wine Quality использовать только winequality-white.csv (4 898 строк), самостоятельно поставить regression task, сравнить mean baseline, OLS, Ridge и Lasso; исследовать остатки и устойчивость коэффициентов. Quality — дискретная порядковая оценка, поэтому отдельно обсудить ограничения регрессионной трактовки. |
 
-Основные источники: ISLP, главы 2, 3 и 6; Яндекс, раздел 2.2 «Линейные модели»; UCI Wine Quality. Задание на Wine Quality формулируется самостоятельно по открытым данным. mlcourse.ai Assignment 4 — только дополнительное чтение: не переносить его формулировки, notebook или solution в платформу. Раздел Random Forest из Assignment 4 не дублировать здесь: деревья изучаются позже.
+Основные источники: ISLP, главы 2, 3 и 6; Яндекс, раздел 2.2 «Линейные модели»; UCI Wine Quality. Использовать именно winequality-white.csv (4 898 наблюдений); не объединять красное и белое вино в один набор без отдельной постановки. Задание на Wine Quality формулируется самостоятельно по открытым данным. mlcourse.ai Assignment 4 — только дополнительное чтение: не переносить его формулировки, notebook или solution в платформу. Раздел Random Forest из Assignment 4 не дублировать здесь: деревья изучаются позже.
 
 ### Модуль 3. Классификация — 9 ч
 
@@ -74,11 +74,11 @@
 | 3.1. Logistic Regression | 2 ч | Сигмоида, log-odds, log-loss, вероятностное предсказание |
 | 3.2. Граница решения и порог | 2 ч | Decision boundary, predict vs predict_proba, multiclass на обзорном уровне, почему 0.5 не универсальный порог |
 | 3.3. Метрические методы и Naive Bayes | 2 ч | KNN, расстояния и масштабирование; Naive Bayes — интуиция и ограничения, без глубокого математического вывода |
-| 3.4. Практикум: German Credit | 3 ч | На оригинальном UCI Statlog German Credit обучить Logistic Regression через минимальный Pipeline и корректное кодирование категорий, посчитать стоимость ошибок по исходной cost matrix и обсудить fairness; не трактовать коды категорий как количественные признаки |
+| 3.4. Практикум: German Credit | 3 ч | На оригинальном UCI Statlog German Credit обучить Logistic Regression через минимальный ColumnTransformer/Pipeline и корректное кодирование категорий, посчитать стоимость ошибок по исходной cost matrix и обсудить fairness; не трактовать коды категорий как количественные признаки |
 
 Основные источники: ISLP, глава 4; Яндекс, разделы 2.2 и 2.3; UCI Statlog German Credit. Использовать исходный категориальный файл `german.data`, а не `german.data-numeric`: во втором категории уже закодированы числами и их легко ошибочно принять за количественные величины. У набора 1 000 наблюдений, 20 признаков и опубликованная cost matrix: строки — фактический класс, столбцы — предсказанный; при кодах 1=Good, 2=Bad ошибка Bad→Good стоит 5, Good→Bad — 1. В sklearn явно сопоставить labels/classes и проверить порядок осей матрицы, чтобы не инвертировать цену ошибок. В упражнении обязательно обсудить ограничения набора и чувствительные признаки (возраст, пол/семейное положение, статус иностранного работника); это учебный эксперимент, не модель для реального кредитного решения.
 
-mlcourse.ai Assignment 5 оставить дополнительным чтением, а не основным датасетом. В оригинале пропуски заполняются медианой до разбиения данных — этот порядок не переносить. Обязательная практика использует UCI German Credit, где пропусков нет; imputation и обработка неизвестных категорий изучаются отдельно в модуле 6. Минимальный Pipeline и OneHotEncoder вводятся здесь, чтобы последующие упражнения не учили небезопасной ручной предобработке; модуль 6 развивает навык через ColumnTransformer, imputation и CV. Ответы Google Form и Kaggle submission не требуются.
+mlcourse.ai Assignment 5 оставить дополнительным чтением, а не основным датасетом. В оригинале пропуски заполняются медианой до разбиения данных — этот порядок не переносить. Обязательная практика использует UCI German Credit, где пропусков нет; imputation и обработка неизвестных категорий изучаются отдельно в модуле 6. Минимальный ColumnTransformer/Pipeline и OneHotEncoder вводятся здесь, чтобы последующие упражнения не учили небезопасной ручной предобработке; модуль 6 развивает навык через imputation, missing indicators, scaling и CV. Ответы Google Form и Kaggle submission не требуются.
 
 ### Модуль 4. Оценка и валидация — 11 ч
 
@@ -104,13 +104,13 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 | 5.3. Bagging и Random Forest | 2 ч | Bootstrap, случайный выбор признаков, out-of-bag как идея, отличие от одного дерева |
 | 5.4. Практикум: Adult как ML-задача | 3 ч | Использовать UCI Adult после Stage 1: обучить дерево, сохранить официальный train/test split, не повторять EDA; отдельно разобрать missing tokens и group-wise fairness |
 
-Основные источники: ISLP, глава 8; Яндекс, разделы 2.4 и 2.5; UCI Adult. Использовать исходное задание, написанное для платформы; mlcourse.ai Assignment 3 — только дополнительное чтение, не копировать prompt/notebook/solution. Graphviz — факультатив, не блокирующая зависимость.
+Основные источники: ISLP, глава 8; Яндекс, разделы 2.4 и 2.5; UCI Adult (48 842 строки, 14 признаков, официальный adult.data/adult.test split). В данных есть missing tokens в workclass, occupation и native-country; test не перемешивать и не использовать для tuning. race и sex сохранять для group-wise fairness audit, но не включать автоматически в feature matrix. Использовать исходное задание, написанное для платформы; mlcourse.ai Assignment 3 — только дополнительное чтение, не копировать prompt/notebook/solution. Graphviz — факультатив, не блокирующая зависимость.
 
 ### Модуль 6. Preprocessing, Feature Engineering и Pipeline — 11 ч
 
 | Урок | Время | Содержание и результат |
 |---|---:|---|
-| 6.1. Подготовка разных типов признаков | 3 ч | Imputation, missing indicators, OneHotEncoder, scaling, неизвестные категории |
+| 6.1. Подготовка разных типов признаков | 3 ч | На Adult обработать ? как missing; imputation, missing indicators, OneHotEncoder, scaling, неизвестные категории; все fit-преобразования только на train |
 | 6.2. Pipeline и ColumnTransformer | 3 ч | Связать preprocessing и estimator; обучать преобразования только на train внутри CV |
 | 6.3. Feature Engineering и Selection | 2 ч | Даты, категории, простые взаимодействия, отбор признаков; не создавать признаки без понимания момента их доступности |
 | 6.4. Tuning и Error Analysis | 3 ч | GridSearchCV/RandomizedSearchCV, learning/validation curves, permutation importance, анализ ошибок по сегментам |
@@ -179,7 +179,7 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 | 2.2 | Yandex linear models, разделы про optimization и SGD | Реализовать gradient descent на NumPy; показать изменение loss и сравнить предсказания с sklearn в заданном tolerance |
 | 2.3 | [scikit-learn metrics](https://scikit-learn.org/stable/modules/model_evaluation.html) | Рассчитать MAE/MSE/RMSE/R² и объяснить, что видно по residuals |
 | 2.4 | ISLP Ch. 6, Yandex linear models, раздел regularization | Сравнить OLS/Ridge/Lasso; масштабирование fit только на train; объяснить влияние alpha |
-| 2.5 | [UCI Wine Quality](https://archive.ics.uci.edu/dataset/186/wine%2Bquality), ISLP Ch. 3 | Сравнить mean baseline/OLS/Ridge/Lasso; объяснить ограничения регрессионной трактовки ordinal quality |
+| 2.5 | [UCI Wine Quality](https://archive.ics.uci.edu/dataset/186/wine%2Bquality), ISLP Ch. 3 | Использовать white subset (4 898 строк); сравнить mean baseline/OLS/Ridge/Lasso; объяснить ordinal target |
 | 3.1 | ISLP Ch. 4, Yandex linear models, раздел Logistic Regression | Обучить LogisticRegression; объяснить log-odds, predict_proba и log-loss |
 | 3.2 | Yandex linear models, Logistic Regression; [decision-threshold tuning](https://scikit-learn.org/stable/modules/model_evaluation.html) | Выбрать threshold только на validation и показать изменение precision/recall |
 | 3.3 | ISLP Ch. 4, [Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html), [Naive Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html) | Сравнить KNN и Naive Bayes с корректным масштабированием там, где оно требуется; объяснить ограничения |
@@ -193,7 +193,7 @@ mlcourse.ai Assignment 5 оставить дополнительным чтен�
 | 5.1 | ISLP Ch. 8, [Yandex decision trees](https://contest.yandex.ru/tracks/ml/supervised-learning/decision-trees) | Объяснить критерий разбиения и построить маленькое дерево с читаемой структурой |
 | 5.2 | [scikit-learn decision trees](https://scikit-learn.org/stable/modules/tree.html) | Сравнить train/validation при разных depth/leaf limits и объяснить overfitting |
 | 5.3 | ISLP Ch. 8, [Yandex ensembles](https://contest.yandex.ru/tracks/ml/supervised-learning/ensembles-in-machine-learning) | Сравнить одиночное дерево и Random Forest на одинаковом split; объяснить bagging и random feature selection |
-| 5.4 | [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult) | Обучить дерево на официальном train split; не повторять EDA Stage 1; test оставить нетронутым; unknown values и fairness проверить отдельно |
+| 5.4 | [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult) | Использовать adult.data/adult.test; обучить дерево только на train; test не трогать; missing tokens и fairness проверить отдельно |
 | 6.1 | [Preprocessing](https://scikit-learn.org/stable/modules/preprocessing.html), [imputation](https://scikit-learn.org/stable/modules/impute.html) | Imputer/encoder/scaler обучаются только на train; неизвестные категории обрабатываются явно |
 | 6.2 | [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html) | Собрать единый preprocessing+estimator pipeline и передать его в CV без leakage |
 | 6.3 | [Feature selection](https://scikit-learn.org/stable/modules/feature_selection.html), [permutation importance](https://scikit-learn.org/stable/modules/permutation_importance.html) | Построить допустимые признаки; проверить доступность на момент предсказания; объяснить, что importance не доказывает причинность |
@@ -302,15 +302,16 @@ Review-блоки 4.6 и 7.5 используют соответствующие
 
 Данные:
 
-- UCI Wine Quality: https://archive.ics.uci.edu/dataset/186/wine%2Bquality (CC BY 4.0; DOI https://doi.org/10.24432/C56S3T)
+- UCI Wine Quality: https://archive.ics.uci.edu/dataset/186/wine%2Bquality (CC BY 4.0; использовать white file 4 898 rows; DOI https://doi.org/10.24432/C56S3T)
 - UCI Statlog German Credit: https://archive.ics.uci.edu/dataset/144/statlog-german-credit-data (CC BY 4.0; use original categorical german.data; DOI https://doi.org/10.24432/C5NC77)
 - UCI Adult: https://archive.ics.uci.edu/dataset/2/adult (CC BY 4.0; official adult.data/adult.test split; DOI https://doi.org/10.24432/C5XW20)
+- mlcourse.ai LICENSE.md: https://github.com/Yorko/mlcourse.ai/blob/main/LICENSE.md (CC BY-NC-SA 4.0; assignments are optional reading only)
 - UCI Bank Marketing: https://www.archive.ics.uci.edu/dataset/222/bankmarketing (CC BY 4.0; choose exact bank-additional-full.csv; DOI https://doi.org/10.24432/C5K306)
 - UCI Human Activity Recognition: https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones (CC BY 4.0)
 
 ### Результат проверки источников на 2026-12-17
 
-Проверены открытием страниц: ISLP и Python resources; Yandex linear models, decision trees, ensembles, gradient boosting, metrics, cross-validation и hyperparameter tuning; scikit-learn Getting Started, Model Selection, Common Pitfalls, Metrics, Calibration, Preprocessing, Imputation, Feature Selection, Permutation Importance, Pipeline/ColumnTransformer, TimeSeriesSplit, Trees, Clustering, PCA, Nearest Neighbors, Naive Bayes и DummyRegressor; CatBoost Quickstart, Categorical Features и Overfitting Detector; mlcourse.ai Assignments 3/4/5/7/10; UCI Wine Quality, Statlog German Credit, Bank Marketing и HAR. В GitHub-репозитории ISLP_labs подтверждены ноутбуки Ch02, Ch03, Ch04, Ch05, Ch06, Ch08 и Ch12. Через GitHub дополнительно проверены LICENSE.md mlcourse.ai (CC BY-NC-SA 4.0) и наличие Stage 1 guide.
+Проверены открытием страниц: ISLP и Python resources; Yandex linear models, decision trees, ensembles, gradient boosting, metrics, cross-validation и hyperparameter tuning; scikit-learn Getting Started, Model Selection, Common Pitfalls, Metrics, Calibration, Preprocessing, Imputation, Feature Selection, Permutation Importance, Pipeline/ColumnTransformer, TimeSeriesSplit, Trees, Clustering, PCA, Nearest Neighbors, Naive Bayes и DummyRegressor; CatBoost Quickstart, Categorical Features и Overfitting Detector; mlcourse.ai Assignments 3/4/5/7/10; UCI Wine Quality, Statlog German Credit, Bank Marketing и HAR. В GitHub-репозитории ISLP_labs подтверждены ноутбуки Ch02, Ch03, Ch04, Ch05, Ch06, Ch08 и Ch12. Проверены лицензии: ISLP_labs — BSD 2-Clause; mlcourse.ai LICENSE.md — CC BY-NC-SA 4.0. UCI Adult и Wine Quality страницы подтверждают CC BY 4.0, размеры наборов и официальные файлы.
 
 Ограничения проверки:
 
