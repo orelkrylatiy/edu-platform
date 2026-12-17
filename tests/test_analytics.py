@@ -70,6 +70,6 @@ def test_insights_uses_only_own_aggregate_data(tmp_path, monkeypatch):
     # A fresh result is served from SQLite without a second provider call or quota charge.
     cached = client.post("/api/insights", headers={"X-Workspace": "1"}, json={"course_id": "system-analyst"})
     assert cached.status_code == 200
-    assert cached.json()["analysis_version"] == 2
+    assert cached.json()["analysis_version"] == 3
     assert len(calls) == 1
     assert client.post("/api/insights", headers={"X-Workspace": "1"}, json={"course_id": "unknown"}).status_code == 404
