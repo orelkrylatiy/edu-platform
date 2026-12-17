@@ -132,6 +132,9 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
     assert [item["id"] for item in client.get("/api/content", auth=auth).json()] == [
         "ml-foundations"
     ]
+    assert client.put(
+        "/api/state/task/classical-task", auth=auth, headers=headers, json={"value": True}
+    ).status_code == 404
 
     started = client.post("/api/enrollments/ml-classical", auth=auth, headers=headers)
     assert started.status_code == 200
@@ -153,8 +156,14 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
     stage3_catalog = client.get("/api/catalog", auth=auth)
     assert "ml-engineering" in {item["id"] for item in stage3_catalog.json()}
 
+    assert client.put(
+        "/api/state/task/engineering-task", auth=auth, headers=headers, json={"value": True}
+    ).status_code == 404
     assert client.post(
         "/api/enrollments/ml-engineering", auth=auth, headers=headers
+    ).status_code == 200
+    assert client.put(
+        "/api/state/task/engineering-task", auth=auth, headers=headers, json={"value": True}
     ).status_code == 200
 
     # Unlock snapshots are monotonic; unchecking an old prerequisite does not
