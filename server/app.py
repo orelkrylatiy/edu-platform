@@ -145,8 +145,8 @@ def locked_task_for_user(task_id: str, user: dict) -> bool:
         ),
         None,
     )
-    if owner is None:
-        return False  # Preserve historical, non-manifest state keys.
+    if owner is None or not owner.get("track_id"):
+        return False  # Preserve legacy progress semantics for standalone courses.
     if owner["id"] not in {course["id"] for course in available_courses(user)}:
         return True
     return not store.enrolled(user["id"], owner["id"])
