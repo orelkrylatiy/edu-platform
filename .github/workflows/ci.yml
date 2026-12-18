@@ -55,6 +55,33 @@ jobs:
         with:
           name: screenshots-and-browser-results
           path: test-results/
+  sql-lab:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local-ci-lab-only
+          POSTGRES_DB: ml_sql_lab
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d ml_sql_lab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/materialize_content.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas sqlalchemy "psycopg[binary]"
+      - run: python scripts/check_ml_sql_lab.py
+        env:
+          LAB_DB_PORT: ${{ job.services.postgres.ports[5432] }}
+          LAB_DB_PASSWORD: local-ci-lab-only
   docker:
     runs-on: ubuntu-24.04
     steps:

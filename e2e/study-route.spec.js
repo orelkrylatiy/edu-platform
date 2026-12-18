@@ -23,8 +23,8 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   const response = await page.request.get("/api/content");
   expect(response.ok()).toBe(true);
   const course = (await response.json()).find((c) => c.id === id);
-  expect(course.content_version).toBe(10);
-  expect(course.lessons).toHaveLength(30);
+  expect(course.content_version).toBe(11);
+  expect(course.lessons).toHaveLength(33);
   const endPython = course.lessons.findIndex((l) => l.id === prefix + "py-34");
   expect(endPython).toBeGreaterThan(0);
   const openModule = async (name) => {
@@ -43,7 +43,7 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await expect(page.locator(".next-card h2")).toContainText("Урок 6.");
   const sidebar = page.locator(".sidebar");
   const route = sidebar.locator(".lessons .lesson-link");
-  await expect(route).toHaveCount(course.lessons.length + 8);
+  await expect(route).toHaveCount(course.lessons.length + 11);
   await expect(sidebar.locator(".module-group")).toHaveCount(8);
   await expect(sidebar.locator(".module-group").filter({hasText:"NumPy"})).toHaveCount(1);
   await expect(sidebar.locator(".module-group").filter({hasText:"Pandas"})).toHaveCount(1);
@@ -56,6 +56,10 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await expect(route.filter({hasText:"Урок 24. CTE и оконные функции"})).toHaveCount(1);
   await expect(route.filter({hasText:"Урок 30. Визуальный анализ данных"})).toHaveCount(1);
   const routeTitles = await route.allTextContents();
+  const dbStart = routeTitles.findIndex((title) => title.includes("Урок 24. CTE"));
+  for (const [offset, title] of ["Урок 24.1.", "Базы данных: нормализация", "Урок 24.2.", "PostgreSQL: зачем нужны индексы", "Урок 24.3.", "SQL: история событий", "Урок 25."].entries()) {
+    expect(routeTitles[dbStart + offset + 1]).toContain(title);
+  }
   expect(routeTitles[7]).toContain("Урок 8.");
   expect(routeTitles[8]).toContain("Valid Parentheses");
   expect(routeTitles[9]).toContain("Binary Search");
@@ -81,9 +85,9 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await page.locator(".nav-item").filter({ hasText: "Обзор" }).click();
   await expect(page.locator(".next-card h2")).toHaveText("Binary Search");
   await page.locator(".nav-item").filter({ hasText: "Практикум" }).click();
-  await expect(page.locator(".practice-card")).toHaveCount(8);
-  await expect(page.getByTestId("practice-summary")).toContainText("14 заданий");
-  await expect(page.getByTestId("practice-summary")).toContainText("8 привязаны к урокам");
+  await expect(page.locator(".practice-card")).toHaveCount(11);
+  await expect(page.getByTestId("practice-summary")).toContainText("17 заданий");
+  await expect(page.getByTestId("practice-summary")).toContainText("11 привязаны к урокам");
   await expect(
     page.locator(".practice-card").filter({ hasText: "Резерв: повторная проверка" }),
   ).toHaveCount(0);
