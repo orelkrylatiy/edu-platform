@@ -31,7 +31,7 @@ git worktree add ../edu-materials content
 
 Перед публикацией обязательны три прохода: сверка с исходным планом, проверка всех ссылок и реальных условий/уровня, независимая вычитка карточек и синхронизации JSON/гайда. Проверить стабильность ID и CI приложения на точной ревизии. См. правила в AGENTS.md. Редакторские ограничения не означают, что ученик должен сам придумывать, что решать.
 
-Для ML Engineer, этап 1: [маршрут](content/guides/ml-stage-1.md), [редакторский журнал](content/guides/ml-stage-1-editorial-notes.md). Этапы 2 и 3 — черновики, не расширять их в рамках правок этапа 1.
+Для ML Engineer, этап 1: [маршрут](content/guides/ml-stage-1.md), [редакторский журнал](content/guides/ml-stage-1-editorial-notes.md). [Аудит всех тем этапа 1](content/guides/ml-stage-1-comprehensive-audit.md). Этап 2: [Classical ML](content/guides/ml-stage-2.md), [редакторский журнал](content/guides/ml-stage-2-editorial-notes.md). Этап 3 остаётся черновиком.
 
 ### Integrated practice
 See `AGENTS.md` and the application branch's `docs/course-authoring.md` / `docs/content.md` for course design, route anchors (`route_after`), optionality, documented reuse (`reuse_task_id`), and publication checks.
