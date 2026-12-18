@@ -114,10 +114,10 @@ DummyRegressor/DummyClassifier, бизнес-смысл ошибки, какие
 [DummyRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
 
 ## Подход
-Baseline — модель, с которой сравнивается польза усложнения. Среднее минимизирует квадратную потерю, медиана — абсолютную. Для бинарных данных majority baseline не описывает качество редкого класса. Используй make_regression и make_classification(n_samples=500, n_features=6, weights=[0.8,0.2], random_state=42).
+Baseline — модель, с которой сравнивается польза усложнения. Среднее минимизирует квадратную потерю, медиана — абсолютную. Для бинарных данных majority baseline не описывает качество редкого класса. Используй make_regression(n_samples=300,n_features=3,noise=10,random_state=42) и make_classification(n_samples=500,n_features=6,weights=[0.8,0.2],random_state=42). Сразу отложи 20% test и сохрани индексы; оставшиеся 80% раздели на train/validation 75/25. В 1.3 оформим тот же протокол в функцию, не создавая новый test.
 
 - Изучить [DummyRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
-- Сначала раздели X/y на train и validation 80/20 (stratify для классификации); обучи DummyRegressor(strategy='mean') и DummyClassifier(strategy='prior') только на train. Сохрани MAE, RMSE, долю положительных и accuracy/average precision на validation. Критерий: постоянное предсказание соответствует train, а не всему набору; сравнение далее использует те же индексы.
+- Сначала зарезервируй 20% test, затем раздели оставшиеся 80% на train и validation 75/25 с seed 42 на обоих шагах (stratify для классификации); обучи DummyRegressor(strategy='mean') и DummyClassifier(strategy='prior') только на train. Сохрани MAE, RMSE, долю положительных и accuracy/average precision на validation. Критерий: постоянное предсказание соответствует train, а не всему набору; сравнение далее использует те же индексы.
 
 ### 1.3. Разбиение данных и обобщающая способность — 120 мин
 
@@ -133,7 +133,7 @@ Train/validation/test, overfitting/underfitting, первичное знаком
 Train обучает, validation выбирает, test проверяет итог один раз. Разбивка после утечки уже не спасает. Для синтетических независимых наблюдений зафиксируй train/val/test 60/20/20: сначала 20% test, затем 25% оставшегося validation; для classification стратификация на каждом шаге. Для событий одного клиента нужен group split, для временных данных — порядок времени.
 
 - Изучить [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html); [Model Selection and Evaluation](https://scikit-learn.org/stable/model_selection); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Common pitfalls: Inconsistent preprocessing, Data leakage; ISLP глава 2, test error; Model Selection: cross-validation intro.
-- Создай функцию split_indices для синтетических данных 1.2 с seed 42 и сохранением непересекающихся индексов. Проверь покрытие всех строк и распределение классов. Объясни, почему нельзя вычислять среднее scaler на всём X до split или случайно разделять повторные события одного объекта. Test до итогового решения оставь закрытым.
+- Создай функцию split_indices для синтетических данных 1.2 с seed 42; проверь, что она воспроизводит сохранённые индексы 1.2, не создаёт новый test. Проверь покрытие всех строк и распределение классов. Объясни, почему нельзя вычислять среднее scaler на всём X до split или случайно разделять повторные события одного объекта. Test до итогового решения оставь закрытым.
 
 ### 2.1. Линейная регрессия и OLS — 120 мин
 
@@ -146,7 +146,7 @@ Train обучает, validation выбирает, test проверяет ит�
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/stable/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: постановка и аналитический метод; Linear Models: Ordinary Least Squares; ISLP глава 3.
 
 ## Подход
-Модель ŷ=Xw+b; loss=MSE. Для n объектов и p признаков X имеет (n,p), w (p,), y (n,). OLS минимизирует сумму квадратов остатков, не делает коэффициенты причинными. Используй make_regression(n_samples=300,n_features=3,noise=10,random_state=42) и фиксированный split 1.3.
+Модель ŷ=Xw+b; loss=MSE. Для n объектов и p признаков X имеет (n,p), w (p,), y (n,). OLS минимизирует сумму квадратов остатков, не делает коэффициенты причинными. Используй те же make_regression(n_samples=300,n_features=3,noise=10,random_state=42) и сохранённый split 1.2–1.3.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/stable/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: постановка и аналитический метод; Linear Models: Ordinary Least Squares; ISLP глава 3.
 - В 02_regression.ipynb обучи LinearRegression на train. Проверь assert coef_.shape==(3,), predict(X_val).shape==(len(y_val),) и совпадение predict с X_val @ coef_ + intercept_; сравни MAE с DummyRegressor на validation.
@@ -162,7 +162,7 @@ Train обучает, validation выбирает, test проверяет ит�
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: приближённый численный метод, стохастический градиентный спуск (интуиция); ISLP глава 3.
 
 ## Подход
-Возьми независимую проверяемую задачу X = [[-1],[0],[1],[2]], y=[1,3,5,7]. Инициализируй w=0,b=0; MSE=mean((X@w+b-y)**2). Градиенты 2 X.T@e/n и 2 mean(e). Обновляй w,b одновременно на предыдущем e; lr=0.1, 200 шагов. Не вычисляй обратную матрицу. SGD обновляет веса по батчу, здесь достаточно полного GD.
+Возьми независимую проверяемую задачу X = [[-1],[0],[1],[2]], y=[1,3,5,7]. Инициализируй w=0,b=0; MSE=mean((X@w+b-y)**2). Градиенты 2 X.T@e/n и 2 mean(e). Обновляй w,b одновременно на предыдущем e; lr=0.1, 200 шагов. Не вычисляй обратную матрицу. SGD обновляет веса по отдельному примеру (на практике часто используют мини-батч); здесь достаточно полного GD.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: приближённый численный метод, стохастический градиентный спуск (интуиция); ISLP глава 3.
 - Реализуй fit_gd и график loss. Проверь, что loss уменьшается, w≈2, b≈3 и max(abs(pred_gd - LinearRegression().fit(X,y).predict(X))) < 1e-4. Проверь, что изменение шага до 2 может вызвать рост loss; объясни эффект масштаба. Это синтетическая проверка оптимизатора, не оценка обобщения.
@@ -564,7 +564,7 @@ Eval_set в CatBoost — набор, по которому выбирается 
 Сопоставить результаты на одних и тех же train/validation индексах, доступных признаках, target, AP/ROC и пороге, выбранном по validation. Справедливость сравнения не требует одинакового encodera: CatBoost нативный, sklearn pipeline. Время fit измерять с одними ресурсами и фиксированным seed.
 
 - Изучить [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html); [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html); [CatBoost Quickstart](https://catboost.ai/docs/en/concepts/python-quickstart). Метрики и корректные пути preprocessing для sklearn и CatBoost.
-- В Adult notebook собрать одну таблицу Dummy prior, LogisticRegression, RandomForest, CatBoost: AP, ROC-AUC, время fit, число FP/FN при выбранной validation operating point, краткая причина выбора. Если модель не выигрывает baseline, отметить это. Зафиксировать модель/настройки до 7.5; не открывать test.
+- В Adult notebook обучи RandomForestClassifier(n_estimators=100,max_depth=8,random_state=42,n_jobs=2) внутри preprocessing Pipeline на том же train; собери одну таблицу Dummy prior, LogisticRegression, RandomForest, CatBoost: AP, ROC-AUC, время fit, число FP/FN при выбранной validation operating point, краткая причина выбора. Если модель не выигрывает baseline, отметить это. Зафиксировать модель/настройки до 7.5; не открывать test.
 
 ### 7.5. Ревью 2 — модели и pipeline — 120 мин
 
