@@ -74,7 +74,7 @@ export function WorkspaceSidebar() {
                           if (chosen) openCourse(chosen);
                         }}
                       >
-                        {enrolledCourses.map((c) => (
+                        {enrolledCourses.slice().sort((a, b) => a.track_id && a.track_id === b.track_id ? a.stage_number - b.stage_number : 0).map((c) => (
                           <option key={c.id} value={c.id}>
                             {c.track_id ? `${t("Этап", "Stage")} ${c.stage_number} · ${c.stage_title}` : c.title}
                           </option>
