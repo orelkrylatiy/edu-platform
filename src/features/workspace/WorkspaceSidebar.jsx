@@ -17,7 +17,8 @@ const navIcons = {
 };
 
 export function WorkspaceSidebar() {
-  const { page, setPage, sidebar, setSidebar, navWidth, setNavWidth, t, enrolledCourses, course, lesson, route, moduleGroups, groupedNavigation, renderRouteItem, integrated, stats, openCourse, openLesson } = useWorkspaceContext();
+  const { page, setPage, sidebar, setSidebar, navWidth, setNavWidth, t, enrolledCourses, course, lesson, route, moduleGroups, groupedNavigation, renderRouteItem, integrated, stats, openCourse, openLesson, courses, enrollments, enrollCourse } = useWorkspaceContext();
+  const nextStage = course?.track_id && courses.find((item) => item.track_id === course.track_id && item.stage_number === course.stage_number + 1 && !enrollments.includes(item.id));
   return (
     <>
           {sidebar && (
@@ -51,7 +52,7 @@ export function WorkspaceSidebar() {
                         }}
                       >
                         <Icon size={17} />
-                        <span>{t(ru, en)}</span>
+                        <span>{id === "review" && course?.stage_number > 1 ? t("Повторение этапа 1", "Stage 1 review") : t(ru, en)}</span>
                         <ChevronRight size={14} className="nav-arrow" />
                       </button>
                     );
@@ -73,9 +74,9 @@ export function WorkspaceSidebar() {
                           if (chosen) openCourse(chosen);
                         }}
                       >
-                        {enrolledCourses.map((c) => (
+                        {enrolledCourses.slice().sort((a, b) => a.track_id && a.track_id === b.track_id ? a.stage_number - b.stage_number : 0).map((c) => (
                           <option key={c.id} value={c.id}>
-                            {c.title}
+                            {c.track_id ? `${t("Этап", "Stage")} ${c.stage_number} · ${c.stage_title}` : c.title}
                           </option>
                         ))}
                       </select>
@@ -84,6 +85,11 @@ export function WorkspaceSidebar() {
                       <i style={{ width: stats.percent + "%" }} />
                     </div>
                     <small className="muted">{stats.percent}%</small>
+                    {nextStage && <section className="card" data-testid="next-stage">
+                      <strong>{t("Этап", "Stage")} {nextStage.stage_number} · {nextStage.stage_title}</strong>
+                      <small className="muted">{Math.round(nextStage.minutes / 60)} {t("ч", "h")} · {nextStage.lessons} {t("уроков", "lessons")}</small>
+                      <button className="primary" onClick={() => enrollCourse(nextStage)}>{t("Начать этап", "Start stage")} {nextStage.stage_number}</button>
+                    </section>}
                     {groupedNavigation ? (
                       <div className="lessons module-navigation">
                         <div className="side-label sub-label">{integrated ? t("МАРШРУТ", "STUDY ROUTE") : t("УРОКИ / ДНИ", "LESSONS / DAYS")}</div>

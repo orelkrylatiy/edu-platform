@@ -32,6 +32,7 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
   const revalidatedRef = useRef(onRevalidated);
   revalidatedRef.current = onRevalidated;
   const coursesRef = useRef([]);
+  const refreshWorkspaceRef = useRef(null);
   const leaseRef = useRef(offlineUntil);
   leaseRef.current = offlineUntil;
   const [records, setRecords] = useState({});
@@ -230,6 +231,7 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
       finally { refreshing = false; }
     };
     const trigger = () => void refresh();
+    refreshWorkspaceRef.current = trigger;
     const offline = () => { offlineRef.current = true; setSyncStatus(old => ({ ...old,state:"offline" })); };
     const interval = setInterval(trigger, 20000);
     window.addEventListener("online", trigger);
@@ -284,6 +286,7 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
     void load().catch(error => { if (alive) setError(error.message); });
     return () => {
       alive = false;
+      refreshWorkspaceRef.current = null;
       clearInterval(interval);
       window.removeEventListener("online",trigger);
       window.removeEventListener("focus",trigger);
@@ -311,6 +314,9 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
     localStorage.setItem(accountPrefix + "provider", JSON.stringify(provider));
   }, [courseId, lessonId, provider]);
 
+  useEffect(() => {
+    if (ready && page === "catalog") refreshWorkspaceRef.current?.();
+  }, [ready, page]);
   const enrolledCourses = courses.filter((c) => enrollments.includes(c.id));
   useEffect(() => {
     if (ready && enrolledCourses.length === 0) setPage("catalog");
@@ -346,7 +352,7 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
       onClick={() => openLesson(course, unit)}
     >
       <span className="mono">{unit.route_after ? <Target size={14} /> : String(course.lessons.indexOf(unit) + 1).padStart(2, "0")}</span>
-      <span>{unit.title}{unit.route_after && unit.tasks.every((task) => task.optional) ? " · " + t("факультатив", "optional") : ""}</span>
+      <span>{unit.title}{unit.tasks.every((task) => task.optional) ? " · " + t("факультатив", "optional") : ""}</span>
       {lessonComplete(unit, records) ? <Check size={14} /> : practiceCovered(unit, records) ? <span title={t("Аналог уже решён", "Equivalent solved")}>≈</span> : routeSkipped(unit, records) ? <span title={t("Пропущено", "Skipped")}>—</span> : null}
     </button>
   );
@@ -673,8 +679,11 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
     const previous = records[key] === true;
     setPendingTasks((old) => ({ ...old, [id]: true }));
     setRecords((old) => ({ ...old, [key]: checked }));
-    if (!(await save("task", id, checked)))
-      setRecords((old) => ({ ...old, [key]: previous }));
+    const saved = await save("task", id, checked);
+    if (!saved) setRecords((old) => ({ ...old, [key]: previous }));
+    else if (checked && course?.track_id && course.lessons.flatMap((l) => l.tasks).filter((task) => !task.optional).every((task) => task.id === id || records["task:" + task.id] === true)) {
+      refreshWorkspaceRef.current?.();
+    }
     setPendingTasks((old) => ({ ...old, [id]: false }));
   }
   async function addCourseNote() {

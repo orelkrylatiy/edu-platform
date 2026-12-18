@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("streamlined route has unique practice and persists reversible deferrals", async ({
   page,
 }) => {
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   const headers = { "X-Workspace": "1" };
   const id = "ml-foundations";
   const prefix = id + "-";
@@ -135,4 +135,35 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await expect(page.getByText("Python: решения с автопроверкой",{exact:true})).toBeVisible();
   const rows=await (await page.request.get("/api/state")).json();
   expect(rows.find(r=>r.kind==="rubric"&&r.id===id+":"+id+"-rubric-v8-python").value).toBe(2);
+
+  // Actual published next stage: locked until the last mandatory Stage 1 task.
+  const mandatory = course.lessons.flatMap(l => l.tasks.filter(t => !t.optional));
+  const last = mandatory.at(-1);
+  for (const task of mandatory.slice(0, -1)) await mark(task);
+  await page.reload();
+  await expect(page.getByTestId("next-stage")).toHaveCount(0);
+  expect((await page.request.post("/api/enrollments/ml-classical", {headers})).status()).toBe(409);
+  expect((await (await page.request.get("/api/catalog")).json()).some(c=>c.id==="ml-classical")).toBe(false);
+  await mark(last);
+  await page.reload();
+  const nextStage = page.getByTestId("next-stage");
+  await expect(nextStage).toContainText("Classical ML");
+  await expect(nextStage).toContainText("100 ч");
+  await expect(nextStage).toContainText("42 уроков");
+  await nextStage.getByRole("button", {name: "Начать этап 2"}).click();
+  await expect(sidebar.getByRole("combobox", {name:"Активный курс"})).toHaveValue("ml-classical");
+  await expect(sidebar.locator(".module-group")).toHaveCount(10);
+  await expect(route).toHaveCount(42);
+  await expect(route.filter({hasText:"0.2. Проверка математической готовности"})).toContainText("факультатив");
+  const second = (await (await page.request.get("/api/content")).json()).find(c=>c.id==="ml-classical");
+  expect(second.lessons).toHaveLength(42);
+  await mark(second.lessons[0].tasks[0]);
+  await page.reload();
+  await expect(sidebar.getByRole("combobox", {name:"Активный курс"})).toHaveValue("ml-classical");
+  await sidebar.getByRole("combobox", {name:"Активный курс"}).selectOption(id);
+  await expect(route).toHaveCount(44);
+  await expect(sidebar).toContainText("100%");
+  const state = await (await page.request.get("/api/state")).json();
+  expect(state.find(r=>r.kind==="task"&&r.id===last.id).value).toBe(true);
+  expect(state.find(r=>r.kind==="task"&&r.id===second.lessons[0].tasks[0].id).value).toBe(true);
 });
