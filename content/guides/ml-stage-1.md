@@ -1,6 +1,6 @@
 # Этап 1 — База Data
 
-**Ориентир:** 66 ч 15 мин основной маршрут, 68 ч 10 мин с повторением. Факультативы — 10 ч. Это плановый бюджет, не обязательная норма.
+**Ориентир:** 64 ч 45 мин основной маршрут, 66 ч 40 мин с повторением. Факультативы — 11 ч 30 мин (включая SQL-углубление 1 ч 30 мин). Это плановый бюджет, не обязательная норма.
 
 ## Как проходить
 
@@ -8,7 +8,7 @@
 
 ## Порядок блоков
 
-Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегации, подзапросы, CTE, окна, основы БД, PostgreSQL и подготовка признаков) → статистика → Git → Adult EDA → визуальный анализ. Две отдельные алгоритмические задачи после коллекций и шесть тем математики после EDA факультативны. Они не влияют на обязательный процент.
+Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегации, подзапросы, CTE, окна, основы БД, PostgreSQL и подготовка признаков) → статистика → Git → Adult EDA → визуальный анализ. Две отдельные алгоритмические задачи после коллекций, три SQL-углубления сразу после уроков 24.1–24.3 и шесть тем математики после EDA факультативны. Они не влияют на обязательный процент.
 
 ## Результат этапа
 
@@ -18,7 +18,7 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 
 Карта навыков 0–4: 0 — Пока не применял навык. 1 — Знаком с темой, выполняю действия по примеру. 2 — Решаю типовые задачи с подсказками или документацией. 3 — Решаю типовые задачи самостоятельно. 4 — Самостоятельно применяю навык в новой задаче и исправляю ошибки.
 
-Рубрика результатов 0–2 оценивается по уже выполненной работе, а не через новые задания. Если ещё не оценивал, оставь пустым. Математика и два алгоритма не входят в обязательную рубрику.
+Рубрика результатов 0–2 оценивается по уже выполненной работе, а не через новые задания. Если ещё не оценивал, оставь пустым. Факультативные SQL-углубления, математика и два алгоритма не входят в обязательную рубрику.
 
 ### Python: решения с автопроверкой
 - 0 — Обязательные упражнения ещё не решались или нет принятых решений.
@@ -228,11 +228,12 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 
 ### Статистика
 
-#### Урок 24.1. Фундамент баз данных — 105 мин
+#### Урок 24.1. Фундамент баз данных — 45 мин
 
-## Материал
+## Обязательный материал
 База данных — организованные данные; СУБД — программа, которая хранит их, выполняет запросы и обеспечивает целостность. В реляционной модели строки представляют записи, а таблицы связаны ключами.
 
+### Справочные ссылки (по необходимости)
 - [IBM: What is a database?](https://www.ibm.com/think/topics/database) — определение, СУБД, реляционные и нереляционные модели (документы, ключ–значение, графы); SQL — язык, а NoSQL — группа моделей хранения, не запрет на запросы.
 - [PostgreSQL: Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) — только PRIMARY KEY, FOREIGN KEY, UNIQUE и NOT NULL. Первичный ключ уникален и не NULL; внешний ключ ссылается на существующий ключ.
 - [IBM: Entity relationship diagram](https://www.ibm.com/think/topics/entity-relationship-diagram) — Relationship cardinality: 1:1, 1:N, M:N.
@@ -244,15 +245,16 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 
 Пример: users(user_id, city) и orders(order_id, user_id, ordered_on, amount). Один пользователь может иметь много покупок (1:N). Для 1:1 отдельная запись профиля имеет уникальный user_id; для M:N заказы и товары связывает таблица order_items с составным ключом (order_id, product_id). JOIN с позициями заказа может размножить строки заказа: сумма amount станет ошибочной. Сначала агрегируй позиции на нужном уровне, затем соединяй.
 
-Для ML часто строят денормализованную таблицу признаков: одна строка на пользователя и момент наблюдения. Это не повод изменять исходную операционную схему. OLTP/OLAP — назначение нагрузки, не взаимоисключающие типы СУБД. Сложное проектирование, индексы и оптимизация — позже.
+Для ML часто строят денормализованную таблицу признаков: одна строка на пользователя и момент наблюдения. Это не повод изменять исходную операционную схему. OLTP/OLAP — назначение нагрузки, не взаимоисключающие типы СУБД. Сложное проектирование, углубление в индексы и оптимизация — позже.
 
-- Изучить [IBM: What is a database?](https://www.ibm.com/think/topics/database) (определение, СУБД, SQL/NoSQL), [PostgreSQL: Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) (PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL) и [IBM: Relationship cardinality](https://www.ibm.com/think/topics/entity-relationship-diagram) (1:1, 1:N, M:N). Разобрать, почему JOIN пользователей с покупками меняет число строк и как ключи помогают выбрать правильную гранулярность.
-- Изучить [IBM: Database normalization](https://www.ibm.com/think/topics/database-normalization) (только 1NF–3NF и денормализация) и [OLTP versus OLAP](https://www.ibm.com/think/topics/oltp). На примере users/orders из урока понять, почему сведения клиента хранят отдельно, а признаки для модели собирают в одну аналитическую таблицу. Без отдельного отчёта.
+Кратко: OLTP — частые короткие изменения и чтение записей, OLAP — аналитические запросы и агрегации больших объёмов. В NoSQL используются, например, документы, пары ключ–значение или графы; выбор зависит от структуры и запросов. Для нашего курса достаточно PostgreSQL. Отдельная практика по нормальным формам не обязательна.
+
+- Разобрать краткий материал урока: БД и СУБД, реляционная модель, PK/FK, связи 1:1, 1:N, M:N, 1NF–3NF, денормализация, SQL/NoSQL и OLTP/OLAP. В [PostgreSQL: Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) прочитать только PRIMARY KEY и FOREIGN KEY; разобрать пример users/orders и понять, почему JOIN может размножить строки. Остальные ссылки — для факультативного углубления.
 
 #### Урок 24.2. Практическая работа с PostgreSQL — 90 мин
 
 ## Материал и среда
-[PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html): §1.3–1.4 (создание БД и подключение), §2.3–2.4 (CREATE TABLE, типы, INSERT), §2.8–2.9 (UPDATE, DELETE), §3.3–3.4 (внешний ключ, транзакции). [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html): CHECK, NOT NULL, PRIMARY KEY, FOREIGN KEY, UNIQUE. [Indexes: Introduction](https://www.postgresql.org/docs/18/indexes-intro.html): назначение индекса, компромисс чтения и записи, без EXPLAIN. ACID: атомарность, согласованность ограничений, изоляция параллельных транзакций, долговечность подтверждённых изменений.
+[PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html): §1.3–1.4 (создание БД и подключение), §2.3–2.4 (CREATE TABLE, типы, INSERT), §2.8–2.9 (UPDATE, DELETE), §3.3 (внешний ключ); §3.4 — факультативно. [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html): CHECK, NOT NULL, PRIMARY KEY, FOREIGN KEY, UNIQUE. Индекс ускоряет некоторые запросы к таблице, но требует места и обновлений при записи. ACID: атомарность, согласованность ограничений, изоляция параллельных транзакций, долговечность подтверждённых изменений.
 
 Работай в отдельной локальной учебной БД ml_sql_lab (не в БД платформы). Если PostgreSQL ещё не установлен, выбери пакет своей ОС на [официальной странице загрузки](https://www.postgresql.org/download/), установи сервер и клиент psql, запусти сервер. Время первой установки может быть дополнительным. Через psql подключись к существующей локальной БД под своим учебным пользователем с правом создавать БД; выполни CREATE DATABASE ml_sql_lab; затем \c ml_sql_lab. Не используй реальные данные и не сохраняй пароль в коде.
 
@@ -304,26 +306,22 @@ print(df.shape)
 ```
 Если локальный порт отличается, укажи свой. Не публикуй пароль или строку подключения с паролем. Ожидается (6, 4); SELECT COUNT(*) из users — 4, orders — 6, сумма amount — 1729. Сохрани SQL и ноутбук/скрипт для следующего урока.
 
-- Изучить [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html), §1.3–1.4, §2.3–2.4, §2.8–2.9, §3.3–3.4; [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) (PK, FK, UNIQUE, NOT NULL, CHECK), [Indexes: Introduction](https://www.postgresql.org/docs/18/indexes-intro.html). Понимать типы integer, text, date, numeric, назначение ACID и индексов, без оптимизации запросов.
+- Изучить [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html), §1.3–1.4, §2.3–2.4, §2.8–2.9, §3.3; [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) (PK, FK, UNIQUE, NOT NULL, CHECK). Понимать типы integer, text, date, numeric, базовое назначение транзакций и индексов (по пояснению урока), без оптимизации запросов.
 - Создать учебную БД ml_sql_lab и обе таблицы по схеме в уроке. Импортировать приведённые CSV через [psql \copy](https://www.postgresql.org/docs/18/app-psql.html), проверить 4 пользователя, 6 покупок, уникальность ключей, отсутствие нарушений FK и отрицательных сумм; выполнить INSERT, UPDATE, DELETE и проверить ROLLBACK по изменению города, проверить отказ FK на некорректной покупке. Критерий — исходные данные сохранены и проверки проходят.
 - Подключить Python к учебной БД через [SQLAlchemy PostgreSQL/psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html), получить таблицу orders через [pandas.read_sql_query](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html). Критерий — DataFrame размера (6, 4), сумма amount = 1729; SQL и скрипт/ноутбук сохранены без пароля.
 
-#### Урок 24.3. Аналитический SQL и подготовка признаков для ML — 150 мин
+#### Урок 24.3. Аналитический SQL и подготовка признаков для ML — 120 мин
 
 ## Материал
 - [Conditional expressions](https://www.postgresql.org/docs/18/functions-conditional.html) — CASE WHEN и COALESCE. Не заменяй NULL нулём автоматически: 0 заказов — не то же самое, что неизвестный средний чек.
 - [Value expressions](https://www.postgresql.org/docs/18/sql-expressions.html) — §4.2.9 Type Casts (CAST).
-- [Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; при равных датах сортируй по order_id, указывай ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.
+- Факультативно: [Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; при равных датах сортируй по order_id, указывай ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.
 - [Date/time functions](https://www.postgresql.org/docs/18/functions-datetime.html) — DATE_TRUNC, INTERVAL, разница двух DATE в днях.
-- [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION удаляет одинаковые строки, UNION ALL сохраняет их.
+- Факультативно: [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION удаляет одинаковые строки, UNION ALL сохраняет их.
 - [Feast: Point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins) — только идея восстановления состояния признаков на историческую дату; устанавливать Feast не нужно.
 
 ## Практика: продолжаем лабораторную 24.2
 Дата расчёта — DATE '2025-02-01' (начало дня). В этой задаче предполагаем, что запись была доступна сразу в дату события; в реальности надо учитывать и время поступления данных. События с ordered_on >= дате расчёта запрещены. Пользователи, зарегистрированные на эту дату или позже, также исключаются.
-
-Сначала потренируй конструкции на одной истории покупок:
-1. Отфильтруй историю до даты расчёта и для пользователя 1 отсортируй по ordered_on, order_id. Выведи предыдущую и следующую даты покупки (LAG, LEAD), накопительную сумму и месяц через CAST(DATE_TRUNC('month', ordered_on) AS date). Суммы 50, 150, 450; предыдущие даты NULL, 2024-12-20, 2025-01-10; следующие даты 2025-01-10, 2025-01-25, NULL. LEAD нужен только для анализа последовательности — не используй его как признак, доступный в момент исходного события.
-2. Объедини два набора SELECT user_id FROM users WHERE city = 'Almaty' и SELECT user_id FROM users WHERE user_id = 1: UNION возвращает 1 и 3, UNION ALL — 1, 1, 3 (порядок не гарантируется без ORDER BY).
 
 ## Итоговая задача: одна строка на пользователя
 Создай CTE с историей покупок до даты расчёта и отдельный CTE агрегации по user_id. Для исторических покупок посчитай COUNT(order_id), AVG(amount), MAX(ordered_on), количество заказов за [дата расчёта − INTERVAL '30 days', дата расчёта). Используй LEFT JOIN от зарегистрированных пользователей, COALESCE для отсутствующих количеств, CASE WHEN для целочисленного бинарного has_orders (1 при наличии заказов, иначе 0). Количество дней с покупки — дата расчёта минус MAX(ordered_on); если покупок нет, days_since_purchase и avg_order остаются NULL.
@@ -338,8 +336,7 @@ print(df.shape)
 
 Проверь: 3 строки и 3 уникальных user_id, отсутствует пользователь 4. Добавление или изменение покупки пользователя 1 с датой >= '2025-02-01' не меняет ни один признак (проверку можно сделать в транзакции с откатом). Выгрузи SQL-результат в pandas через уже настроенное подключение; сохрани запрос и DataFrame в CSV без индекса. Таргет и обучение модели — этап 2; эти данные только для проверки подготовки признаков.
 
-- Изучить [CASE и COALESCE](https://www.postgresql.org/docs/18/functions-conditional.html), [CAST, §4.2.9](https://www.postgresql.org/docs/18/sql-expressions.html), [LAG, LEAD и накопительные агрегаты](https://www.postgresql.org/docs/18/functions-window.html), [DATE_TRUNC и INTERVAL](https://www.postgresql.org/docs/18/functions-datetime.html), [UNION / UNION ALL](https://www.postgresql.org/docs/18/queries-union.html); понять принцип [point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins), без установки Feast.
-- На данных 24.2 выполнить два запроса из раздела «Практика»: история пользователя 1 до 2025-02-01 с LAG, LEAD, DATE_TRUNC, CAST и накопительным SUM; сравнить UNION и UNION ALL. Критерий — даты, накопительные суммы и число строк совпадают с указанными результатами.
+- Изучить [CASE и COALESCE](https://www.postgresql.org/docs/18/functions-conditional.html), [CAST, §4.2.9](https://www.postgresql.org/docs/18/sql-expressions.html), [DATE_TRUNC и INTERVAL](https://www.postgresql.org/docs/18/functions-datetime.html); понять принцип [point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins), без установки Feast. LAG, LEAD, UNION и накопительные агрегаты — в факультативе после урока.
 - Собрать итоговую таблицу признаков на 2025-02-01 из users/orders по точному условию и ожидаемой таблице урока: один пользователь — одна строка, 3 уникальных ID, нулевые счётчики и NULL для неизвестных значений, будущие покупки и регистрации исключены. Проверить неизменность признаков при изменении будущей покупки. Получить результат в pandas, сохранить SQL и CSV. Критерий — все поля совпадают с ожидаемой таблицей; модель не обучать.
 
 #### Урок 25. Выборка и меры центральной тенденции — 200 мин
@@ -406,6 +403,40 @@ print(df.shape)
 - [Demo Assignment 2, §2.4, вопрос 2.4](https://mlcourse.ai/book/topic02/assignment02_analyzing_cardiovascular_desease_data.html): округлить возраст до целых лет по уточнению §1.2, построить countplot возраста с разделением по cardio. Выбрать наименьший подходящий возраст из вариантов оригинала, при котором записей с cardio=1 больше, чем с cardio=0. Критерий — график и ответ совпадают с разбором; ноутбук с этими тремя задачами запускается с чистого ядра.
 
 ## Факультативы
+
+### Базы данных: нормализация и типы хранения — 45 мин
+
+После: Урок 24.1. Фундамент баз данных (факультатив).
+
+Факультативное углубление после 24.1. Прочитай только указанные разделы; повторно выполнять обязательные задания не нужно.
+
+[IBM: Database normalization](https://www.ibm.com/think/topics/database-normalization) — примеры 1NF–3NF и смысл денормализации. [IBM: Database](https://www.ibm.com/think/topics/database) — модели хранения. [OLTP versus OLAP](https://www.ibm.com/think/topics/oltp) — различия нагрузок. [Relationship cardinality](https://www.ibm.com/think/topics/entity-relationship-diagram) — связи и кратность.
+
+- Изучить примеры [IBM: Database normalization](https://www.ibm.com/think/topics/database-normalization) (только 1NF–3NF и денормализация), [Database](https://www.ibm.com/think/topics/database) (SQL/NoSQL), [OLTP versus OLAP](https://www.ibm.com/think/topics/oltp) и [Relationship cardinality](https://www.ibm.com/think/topics/entity-relationship-diagram). Сопоставить их со схемой users/orders. Отдельный отчёт не нужен.
+
+### PostgreSQL: зачем нужны индексы и ACID — 15 мин
+
+После: Урок 24.2. Практическая работа с PostgreSQL (факультатив).
+
+Факультатив. [Indexes: Introduction](https://www.postgresql.org/docs/18/indexes-intro.html): индекс помогает некоторым запросам, но усложняет запись; не нужно изучать планы запросов. [Tutorial: Transactions](https://www.postgresql.org/docs/18/tutorial-transactions.html): прочитать пример атомарной группы операций, не изучать изоляцию и блокировки.
+
+- Прочитать [Indexes: Introduction](https://www.postgresql.org/docs/18/indexes-intro.html) и [Tutorial: Transactions](https://www.postgresql.org/docs/18/tutorial-transactions.html); понять, почему наличие индекса не гарантирует ускорения любого запроса и почему группа изменений должна быть атомарной. Без дополнительной сдачи.
+
+### SQL: история событий и накопительные агрегаты — 30 мин
+
+После: Урок 24.3. Аналитический SQL и подготовка признаков для ML (факультатив).
+
+Факультатив. Используй уже созданную лабораторную БД, не повторяй импорт.
+
+[Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; при равных датах сортируй по order_id, указывай ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION удаляет одинаковые строки, UNION ALL сохраняет их.
+
+Дата расчёта — DATE '2025-02-01' (начало дня). В этой задаче предполагаем, что запись была доступна сразу в дату события; в реальности надо учитывать и время поступления данных. События с ordered_on >= дате расчёта запрещены. Пользователи, зарегистрированные на эту дату или позже, также исключаются.
+
+Сначала потренируй конструкции на одной истории покупок:
+1. Отфильтруй историю до даты расчёта и для пользователя 1 отсортируй по ordered_on, order_id. Выведи предыдущую и следующую даты покупки (LAG, LEAD), накопительную сумму и месяц через CAST(DATE_TRUNC('month', ordered_on) AS date). Суммы 50, 150, 450; предыдущие даты NULL, 2024-12-20, 2025-01-10; следующие даты 2025-01-10, 2025-01-25, NULL. LEAD нужен только для анализа последовательности — не используй его как признак, доступный в момент исходного события.
+2. Объедини два набора SELECT user_id FROM users WHERE city = 'Almaty' и SELECT user_id FROM users WHERE user_id = 1: UNION возвращает 1 и 3, UNION ALL — 1, 1, 3 (порядок не гарантируется без ORDER BY).
+
+- На данных 24.2 выполнить два запроса из факультатива: история пользователя 1 до 2025-02-01 с [LAG, LEAD и накопительным SUM](https://www.postgresql.org/docs/18/functions-window.html), DATE_TRUNC и CAST; сравнить [UNION и UNION ALL](https://www.postgresql.org/docs/18/queries-union.html). Критерий — даты, накопительные суммы и число строк совпадают с указанными результатами.
 
 ### Valid Parentheses — 60 мин
 
