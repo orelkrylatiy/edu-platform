@@ -1,6 +1,6 @@
 # ML Engineer learning track — UI and unlock design
 
-**Status:** implementation in progress in this PR. Stage 2 and Stage 3 manifests remain unpublished; no learner-facing course content is added here.
+**Status:** Stage 1 and Stage 2 have actual manifests; Stage 3 is still a plan. The Stage 2 release pins an exact content revision, groups authorized catalog entries and enables an explicit next-stage action. Locked content remains absent from learner-facing APIs.
 
 ## 1. Goal
 

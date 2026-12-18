@@ -22,6 +22,12 @@ export function CatalogView({
   english = false,
   guest = false,
 }) {
+  const programs = [];
+  for (const course of courses) {
+    const group = course.track_id && programs.find((items) => items[0].track_id === course.track_id);
+    if (group) group.push(course);
+    else programs.push([course]);
+  }
   return (
     <section
       className="catalog-section"
@@ -30,7 +36,7 @@ export function CatalogView({
       <div className="catalog-lead">
         <div>
           <span className="eyebrow">
-            COURSES / {String(courses.length).padStart(2, "0")}
+            COURSES / {String(programs.length).padStart(2, "0")}
           </span>
           <h2>
             {label(
@@ -52,7 +58,29 @@ export function CatalogView({
         </span>
       </div>
       <div className="catalog-list">
-        {courses.map((course, index) => {
+        {programs.map((group, index) => {
+          const course = group[0];
+          if (group.length > 1) {
+            return <article className="catalog-card" key={course.track_id}>
+              <div className="catalog-card-number">0{index + 1} <span>— PROGRAM</span></div>
+              <div className="catalog-card-body">
+                <h3>{course.track_id === "ml-engineer" ? "ML Engineer" : course.title}</h3>
+                {group.slice().sort((a, b) => a.stage_number - b.stage_number).map((stage) => {
+                  const started = enrolled.includes(stage.id);
+                  const minutes = stage.minutes ?? stage.lessons?.reduce?.((sum, lesson) => sum + lesson.minutes, 0) ?? 0;
+                  const count = Array.isArray(stage.lessons) ? stage.lessons.length : stage.lessons;
+                  return <section className="card" key={stage.id}>
+                    <h4>{label("Stage", "Этап", english)} {stage.stage_number} · {stage.stage_title}</h4>
+                    <p>{stage.description}</p>
+                    <p>{count} {label("lessons", "уроков", english)} · {Math.round(minutes / 60)} {label("h", "ч", english)}</p>
+                    <button className={started ? "secondary" : "primary"} onClick={() => started ? onOpen?.(stage) : onStart?.(stage)}>
+                      {started ? label("Continue stage", "Продолжить этап", english) : label("Start stage", "Начать этап", english)} {stage.stage_number}<ArrowUpRight size={17} />
+                    </button>
+                  </section>;
+                })}
+              </div>
+            </article>;
+          }
           const isEnrolled = enrolled.includes(course.id);
           const count = Array.isArray(course.lessons)
             ? course.lessons.length
