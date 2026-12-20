@@ -4,7 +4,13 @@
 
 ## Как проходить
 
-Этап открывается после сохранённого выполнения всех обязательных задач этапа 1. Факультативы Stage 1 и диагностика 0.2 не являются условием допуска. Сначала выполни setup 0.1. Рабочие ноутбуки сохраняй в собственном репозитории; не коммить реальные персональные данные, пароли, сырые датасеты. Код запускается локально, в платформе можно отметить выполнение и сохранить ссылку/короткий вывод. Все обязательные упражнения ниже — собственные учебные задания по согласованному плану и официальным источникам; никаких внешних сдач, Kaggle или mlcourse.ai решений.
+Рекомендуемый порядок — завершить обязательные задачи этапа 1 до перехода на этап 2. Платформа также допускает раннее ручное зачисление; факультативы и диагностика 0.2 не являются условием прохождения. Сначала выполни setup 0.1. Рабочие ноутбуки сохраняй в собственном репозитории; не коммить реальные персональные данные, пароли, сырые датасеты. Код запускается локально, в платформе можно отметить выполнение и сохранить ссылку/короткий вывод. Практика строится на оригинальных упражнениях и примерах авторов, а собственные лабораторные нужны для переноса навыка. Не сдавай одно задание на двух площадках. В карточке указан точный источник и ограничение объёма; решай самостоятельно, затем сверяйся с решением автора, где оно есть.
+
+### Как запускать авторские задания
+
+- INRIA: [оглавление](https://inria.github.io/scikit-learn-mooc/toc.html), [репозиторий курса](https://github.com/INRIA/scikit-learn-mooc), [локальная установка](https://github.com/INRIA/scikit-learn-mooc/blob/3335e1195dc0f3782d4e084ae3de2fd4b627f716/local-install-instructions.md). Клонируй репозиторий, перейди на ревизию `3335e1195dc0f3782d4e084ae3de2fd4b627f716` и следуй инструкции автора в отдельном окружении (scikit-learn 1.8, seaborn и другие зависимости). Открой `full-index.ipynb` либо конкретный notebook из `notebooks/`. Относительные пути `../datasets/` работают из каталога ноутбуков. Не устанавливай MOOC зависимости поверх pinned окружения наших UCI лабораторных. Оригинальные задания и решения — у автора; CC BY 4.0.
+- Google ML Crash Course: указанные интерактивы и вопросы проходят на странице автора; обратная связь там же. scikit-learn 1.6 examples: кнопка Download Jupyter notebook на странице, запускай в основном окружении. Для Titanic нужен доступ к OpenML; California housing скачивается через sklearn. ISLP Chapter 12: запускай только обозначенные секции, для USArrests в отдельном окружении установи statsmodels (вместе с numpy, pandas, matplotlib, scikit-learn); `get_rdataset` требует сеть. Эти лабораторные используют авторский код, не его перепечатку.
+- Все авторские наборы — отдельные учебные эксперименты. Не переиспользуй их holdout как итоговый test наших проектов. Не проходи упражнения INRIA на полном Adult Census: официальный Adult test у нас зарезервирован до 7.5. Если источник недоступен, сохрани проблему отдельно; не отмечай упражнение как выполненное и не подменяй его чужим решением.
 
 ### Данные и формат
 
@@ -25,7 +31,7 @@
 
 ### Факультативная глубина
 
-SVM, kernels, GAM, другие boosting stacks, SHAP, anomaly detection и сложная калибровка не входят в обязательные 100 ч. При желании после курса прочитать ISLP главы 7 и 9 через [официальный источник](https://www.statlearning.com/resources-python), без новых обязательных задач. Углублённые практические ветки — только по необходимости в следующем проекте.
+Математика SVM и kernels, GAM, DBSCAN, иерархическая кластеризация, другие boosting stacks, SHAP, anomaly detection и сложная калибровка не входят в обязательные 100 ч. При желании после курса прочитать ISLP главы 7 и 9 через [официальный источник](https://www.statlearning.com/resources-python), без новых обязательных задач. Углублённые практические ветки — только по необходимости в следующем проекте.
 
 ## Рубрика результата (самооценка 0–2)
 
@@ -53,6 +59,7 @@ SVM, kernels, GAM, другие boosting stacks, SHAP, anomaly detection и сл
 - 0 — Проект не запускается с нуля.
 - 1 — Запуск требует ручных исправлений.
 - 2 — Чистое окружение запускается по README; версии, данные, код, метрики и выводы согласованы.
+
 
 ## Уроки
 
@@ -114,44 +121,44 @@ DummyRegressor/DummyClassifier, бизнес-смысл ошибки, какие
 [DummyRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
 
 ## Подход
-Baseline — модель, с которой сравнивается польза усложнения. Среднее минимизирует квадратную потерю, медиана — абсолютную. Для бинарных данных majority baseline не описывает качество редкого класса. Используй make_regression(n_samples=300,n_features=3,noise=10,random_state=42) и make_classification(n_samples=500,n_features=6,weights=[0.8,0.2],random_state=42). Сразу отложи 20% test и сохрани индексы; оставшиеся 80% раздели на train/validation 75/25. В 1.3 оформим тот же протокол в функцию, не создавая новый test.
+Baseline — точка сравнения, а не модель, которую нужно обязательно превзойти. Среднее минимизирует квадратную потерю, медиана — абсолютную. Синтетические наборы make_regression(n_samples=300,n_features=3,noise=10,random_state=42) и make_classification(n_samples=500,n_features=6,weights=[0.8,0.2],random_state=42) нужны для коротких связанных экспериментов 2–3. Сразу сохрани train/validation/test 60/20/20: сначала 20% test, затем 25% оставшегося validation; для классификации stratify на обоих шагах. В 1.3 разберём CV и pipeline на отдельном наборе.
 
 - Изучить [DummyRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
 - Сначала зарезервируй 20% test, затем раздели оставшиеся 80% на train и validation 75/25 с seed 42 на обоих шагах (stratify для классификации); обучи DummyRegressor(strategy='mean') и DummyClassifier(strategy='prior') только на train. Сохрани MAE, RMSE, долю положительных и accuracy/average precision на validation. Критерий: постоянное предсказание соответствует train, а не всему набору; сравнение далее использует те же индексы.
 
-### 1.3. Разбиение данных и обобщающая способность — 120 мин
+### 1.3. Разбиение, первый Pipeline и обобщение — 180 мин
 
 **Модуль:** Постановка ML-задачи
 
 ## Цель
-Train/validation/test, overfitting/underfitting, первичное знакомство с data leakage, воспроизводимость
+Train/validation/test, Pipeline, CV, overfit/underfit и bias–variance trade-off; отличить learning curve от validation curve.
 
 ## Материал
-[Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html); [Model Selection and Evaluation](https://scikit-learn.org/stable/model_selection); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Common pitfalls: Inconsistent preprocessing, Data leakage; ISLP глава 2, test error; Model Selection: cross-validation intro.
+[INRIA — Model evaluation using cross-validation](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_cross_validation.html); [INRIA — Bias versus variance trade-off](https://inria.github.io/scikit-learn-mooc/overfit/overfit_bias_variance_index.html); [Common pitfalls](https://scikit-learn.org/1.6/common_pitfalls.html). CV, inconsistent preprocessing, data leakage.
 
 ## Подход
-Train обучает, validation выбирает, test проверяет итог один раз. Разбивка после утечки уже не спасает. Для синтетических независимых наблюдений зафиксируй train/val/test 60/20/20: сначала 20% test, затем 25% оставшегося validation; для classification стратификация на каждом шаге. Для событий одного клиента нужен group split, для временных данных — порядок времени.
+Train обучает, validation выбирает, test проверяет финальный результат. В CV преобразования fit отдельно внутри каждого fold: передавай исходные X в Pipeline. SVC в авторском упражнении — готовая модель, gamma регулирует гибкость; математический вывод SVM не требуется. Высокий bias связан с недообучением, высокий variance — с чувствительностью к выборке. CV test_score обозначает оценку на validation fold, не наш закрытый test 1.2. Для повторных событий нужен group split, для временных — порядок времени.
 
-- Изучить [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html); [Model Selection and Evaluation](https://scikit-learn.org/stable/model_selection); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Common pitfalls: Inconsistent preprocessing, Data leakage; ISLP глава 2, test error; Model Selection: cross-validation intro.
-- Создай функцию split_indices для синтетических данных 1.2 с seed 42; проверь, что она воспроизводит сохранённые индексы 1.2, не создаёт новый test. Проверь покрытие всех строк и распределение классов. Объясни, почему нельзя вычислять среднее scaler на всём X до split или случайно разделять повторные события одного объекта. Test до итогового решения оставь закрытым.
+- Изучить [INRIA — Model evaluation using cross-validation](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_cross_validation.html); [INRIA — Bias versus variance trade-off](https://inria.github.io/scikit-learn-mooc/overfit/overfit_bias_variance_index.html); [Common pitfalls](https://scikit-learn.org/1.6/common_pitfalls.html). CV, inconsistent preprocessing, data leakage.
+- Реши [INRIA — Exercise M2.01](https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_ex_01.html) полностью в отдельном ноутбуке автора: pipeline, оценки CV, обе кривые. Сверь с решением только после попытки; результат — выполненные ячейки и понимание, где недообучение/переобучение и поможет ли больше данных. Сохрани индексы синтетического split 1.2 без изменения; не открывай его test.
 
 ### 2.1. Линейная регрессия и OLS — 120 мин
 
 **Модуль:** Регрессия
 
 ## Цель
-Вектор признаков, веса, bias, предсказание, функция потерь, смысл метода наименьших квадратов
+Линейная модель, параметры, функция ошибки, OLS и fit/predict.
 
 ## Материал
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/stable/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: постановка и аналитический метод; Linear Models: Ordinary Least Squares; ISLP глава 3.
 
 ## Подход
-Модель ŷ=Xw+b; loss=MSE. Для n объектов и p признаков X имеет (n,p), w (p,), y (n,). OLS минимизирует сумму квадратов остатков, не делает коэффициенты причинными. Используй те же make_regression(n_samples=300,n_features=3,noise=10,random_state=42) и сохранённый split 1.2–1.3.
+Модель ŷ=Xw+b; loss=MSE. OLS минимизирует сумму квадратов остатков, коэффициенты не доказывают причинность. Упражнение INRIA исследует качество подгонки на учебных данных; для собственной оценки обобщения используй сохранённый split 1.2.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/stable/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: постановка и аналитический метод; Linear Models: Ordinary Least Squares; ISLP глава 3.
-- В 02_regression.ipynb обучи LinearRegression на train. Проверь assert coef_.shape==(3,), predict(X_val).shape==(len(y_val),) и совпадение predict с X_val @ coef_ + intercept_; сравни MAE с DummyRegressor на validation.
+- Выполни [INRIA — Exercise M4.01](https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_01.html) (Main exercise): построенные линии и функция ошибки, выбор лучшей из предложенных тобой моделей. Затем в 02_regression.ipynb обучи LinearRegression на регрессионном train из 1.2; сохрани validation predictions и MAE baseline/OLS для урока 2.3. Test не открывай.
 
-### 2.2. Оптимизация на NumPy — 180 мин
+### 2.2. Оптимизация на NumPy — 120 мин
 
 **Модуль:** Регрессия
 
@@ -220,16 +227,16 @@ Ridge штрафует квадрат нормы, Lasso — абсолютные
 **Модуль:** Классификация
 
 ## Цель
-Сигмоида, log-odds, log-loss, вероятностное предсказание
+Сигмоида, log-odds, log-loss, бинарная вероятность и обзор multiclass softmax.
 
 ## Материал
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/stable/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html). Линейная классификация и логистическая регрессия; ISLP глава 4; log-loss.
 
 ## Подход
-Сигмоида превращает log-odds z=Xw+b в вероятность. Log-loss штрафует уверенные ошибки. Синтетическая бинарная задача 1.2 с зафиксированным split 1.3; StandardScaler+LogisticRegression fit только train.
+Сигмоида переводит log-odds в вероятность, log-loss штрафует уверенные ошибки. Для нескольких взаимоисключающих классов LogisticRegression с подходящим solver оценивает распределение вероятностей (softmax); argmax — базовое решение, а оценку по классам разберём в 4.2. На синтетической бинарной задаче 1.2 fit StandardScaler+LogisticRegression только на train.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/stable/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html). Линейная классификация и логистическая регрессия; ISLP глава 4; log-loss.
-- В 03_classification.ipynb получи predict_proba на validation, явно найди столбец класса 1 через classes_; проверь диапазон вероятностей, сумму по строкам и форму. Сравни log_loss с DummyClassifier(strategy='prior'); объясни предсказание для z=0 и z=2.
+- Ответь на оба вопроса Exercise: Check your understanding в [Google ML Crash Course — Calculating a probability](https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function). В 03_classification.ipynb обучи StandardScaler+LogisticRegression на бинарном train 1.2 и сохрани validation predict_proba, выбрав столбец класса 1 через classes_; сравни log-loss с Dummy prior. Критерий: ответы автора проверены, вероятности корректной формы, test закрыт.
 
 ### 3.2. Граница решения и порог — 120 мин
 
@@ -242,26 +249,26 @@ Decision boundary, predict vs predict_proba, multiclass на обзорном у
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Logistic Regression, decision threshold и precision/recall; multiclass только обзор.
 
 ## Подход
-Класс 1 условно положительный. Порог 0.5 не оптимален для любой стоимости ошибок. В multiclass задача требует выбора класса/стратегии; в практике только binary.
+Порог превращает вероятность в решение. Изменение порога не переобучает модель: меняются FP/FN, precision и recall. Используй validation probabilities 3.1; test закрыт.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Logistic Regression, decision threshold и precision/recall; multiclass только обзор.
-- На сохранённых validation probability 3.1 построить таблицу thresholds [0.2,0.5,0.8], precision, recall и число предсказанных положительных; при zero_division=0 отдельно отмечать отсутствие positive predictions. Зафиксируй порог для учебного ограничения recall≥0.7, при равенстве выбрать более высокий precision. Не подбирать по test. Если ни один вариант не достигает ограничения, зафиксируй это и не изменяй критерий по test.
+- Пройди интерактив Thresholding в [Google ML Crash Course — Thresholds and the confusion matrix](https://developers.google.com/machine-learning/crash-course/classification/thresholding). На validation probabilities 3.1 подбери порог для recall≥0.7 с наибольшим precision; при недостижимом ограничении зафиксируй это. Сохрани кривую или таблицу порогов и выбранную точку. Test не используй.
 
-### 3.3. Метрические методы и Naive Bayes — 120 мин
+### 3.3. KNN, Naive Bayes и сложность классификатора — 120 мин
 
 **Модуль:** Классификация
 
 ## Цель
-KNN, расстояния и масштабирование; Naive Bayes — интуиция и ограничения, без глубокого математического вывода
+KNN, масштабирование, GaussianNB; как регуляризация LogisticRegression влияет на веса и границу.
 
 ## Материал
 [Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html); [Naive Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Nearest Neighbors: classification; Gaussian Naive Bayes; ISLP глава 4.
 
 ## Подход
-KNN чувствителен к масштабу и локальному расстоянию; GaussianNB приближает условные распределения и предполагает условную независимость признаков. В этой лабораторной используем непрерывные синтетические признаки.
+KNN чувствителен к масштабу, GaussianNB предполагает условную независимость признаков. В упражнении INRIA C регулирует обратную силу регуляризации; отложенные данные автора используются для иллюстрации, не для отбора собственной модели. Nystroem не входит в ядро.
 
 - Изучить [Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html); [Naive Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Nearest Neighbors: classification; Gaussian Naive Bayes; ISLP глава 4.
-- На split 3.1 обучи StandardScaler+KNeighborsClassifier(n_neighbors=5) и GaussianNB на train, сравни validation accuracy и log_loss с logistic model; обоснуй масштабирование KNN и ограничения предположений NB. Не применять GaussianNB к разреженной one-hot матрице.
+- В [INRIA — Exercise M4.04](https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_04.html) выполни Influence of the parameter C on the decision boundary и Impact of the regularization on the weights; пропусти секцию non-linear feature engineering. На validation 1.2 сравни KNN со scaling и GaussianNB с логистической моделью по log-loss/accuracy без подбора параметров. Достаточно таблицы и краткого вывода о масштабе/условной независимости.
 
 ### 3.4. Практикум: German Credit — 180 мин
 
@@ -290,26 +297,26 @@ MAE/MSE/RMSE/R², выбор метрики под характер ошибки
 [Яндекс: Метрики классификации и регрессии](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html). Regression metrics: MAE, MSE/RMSE, R²; выбор метрики.
 
 ## Подход
-Вместо повторного расчёта 2.3 используй разные профили ошибок. Например residual A=[−3,0,3], B=[−2,−2,2]: MAE A=2, B=2; RMSE A=sqrt(6), B=2. R² не определяет бизнес-цену ошибки.
+Сначала различи единицы MAE/RMSE и безразмерный R². В sklearn search/CV отрицательный scorer для ошибки нужно вернуть к положительной величине перед интерпретацией. В Wine метрики уже рассчитаны; новая задача использует Ames.
 
 - Изучить [Яндекс: Метрики классификации и регрессии](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html). Regression metrics: MAE, MSE/RMSE, R²; выбор метрики.
-- На уже сохранённых validation results Wine Quality выбери одну главную метрику и объясни, что могло бы изменить выбор (дорогие большие ошибки vs простая интерпретация). Сравни порядок моделей по MAE и RMSE; продемонстрируй указанный пример без нового fit.
+- Выполни [INRIA — Exercise M7.03](https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_ex_02.html) полностью: оценки R² и MAE по KFold и совместное вычисление через cross_validate. Сверь код с решением автора, интерпретируй знак MAE и разброс folds. В Wine зафиксируй главную метрику до 4.6, не пересчитывая уже готовую таблицу.
 
-### 4.2. Метрики классификации — 120 мин
+### 4.2. Метрики бинарной и многоклассовой классификации — 150 мин
 
 **Модуль:** Оценка и валидация
 
 ## Цель
-Confusion matrix, accuracy, precision, recall, F1, class imbalance
+Confusion matrix, precision/recall/F1, balanced accuracy; per-class, macro/micro/weighted, multiclass predict.
 
 ## Материал
-[Яндекс: Метрики классификации и регрессии](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html). Confusion matrix, accuracy, precision, recall, F1, imbalance.
+[Яндекс: Метрики классификации и регрессии](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics); [scikit-learn 1.6 — Classification metrics](https://scikit-learn.org/1.6/modules/model_evaluation.html#classification-metrics). Binary и multiclass averages.
 
 ## Подход
-Матрица sklearn с labels=[0,1]: rows true, columns predicted, TN/FP/FN/TP. На 100 примерах с 5 positive модель always-negative даёт accuracy=95%, recall=0. F1 не учитывает TN, precision зависит от prevalence.
+В single-label multiclass micro-F1 совпадает с accuracy; macro усредняет классы одинаково, weighted учитывает support. German Credit уже содержит бинарную матрицу и цену ошибок. Digits — небольшой встроенный набор на 10 классов; SVC используется как готовый estimator.
 
-- Изучить [Яндекс: Метрики классификации и регрессии](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html). Confusion matrix, accuracy, precision, recall, F1, imbalance.
-- Из validation prediction German Credit получи матрицу при пороге 0.5, рассчитай precision/recall/F1/accuracy вручную по counts и сверись со sklearn. Укажи, какая ошибка стоит больше; не изменяй выбранный в 3.4 порог для этого упражнения.
+- Изучить [Яндекс: Метрики классификации и регрессии](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics); [scikit-learn 1.6 — Classification metrics](https://scikit-learn.org/1.6/modules/model_evaluation.html#classification-metrics). Binary и multiclass averages.
+- Выполни авторский пример [scikit-learn 1.6 — Recognizing hand-written digits](https://scikit-learn.org/1.6/auto_examples/classification/plot_digits_classification.html) до вывода confusion matrix включительно. По его y_test/predicted получи macro, micro и weighted F1, объясни отличие и найди наиболее проблемный класс. В German notebook используй готовую матрицу 3.4 для интерпретации FP/FN, не меняя выбранный порог. Критерий: корректная многоклассовая матрица и объяснение averages.
 
 ### 4.3. ROC-AUC, PR-AUC и threshold — 120 мин
 
@@ -325,7 +332,7 @@ Ranking vs threshold metrics, стоимость FP/FN, выбор порога 
 ROC-AUC — ranking; AP — взвешенная precision по приросту recall, не обязательно площадь трапециями под PR. Подписывай метрику AP явно. Порог относится к операционной точке и выбирается без test.
 
 - Изучить [Яндекс: Метрики классификации и регрессии](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html). ROC curve, ROC-AUC, precision-recall curve и average_precision_score.
-- На сохранённых validation scores German Credit выведи ROC-AUC, AP и PR/ROC кривые, baseline AP=prevalence. Сопоставь 3.4 threshold с precision/recall и cost. Для синтетического дисбаланса 1.2 сравни с dummy; не повторяй обучение и не используй test для выбора.
+- Пройди интерактив ROC curve и Check your understanding в [Google ML Crash Course — ROC and AUC](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc). На сохранённых validation scores German Credit выведи ROC-AUC, AP и PR/ROC кривые; сравни AP с prevalence и объясни выбранный в 3.4 порог. Не считать AP равным площади PR по трапециям, не повторять обучение или подбор на test.
 
 ### 4.4. Cross-validation — 120 мин
 
@@ -338,26 +345,26 @@ Hold-out, K-Fold, StratifiedKFold, GroupKFold, TimeSeriesSplit; когда ка�
 [Яндекс: Кросс-валидация](https://contest.yandex.ru/tracks/ml/model-evaluation/cross-validation); [Model Selection and Evaluation](https://scikit-learn.org/stable/model_selection); [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Holdout, KFold, StratifiedKFold, GroupKFold, TimeSeriesSplit; ISLP глава 5.
 
 ## Подход
-Разделение определяется зависимостью наблюдений: i.i.d. регрессия -> KFold; classification -> StratifiedKFold; группы клиентов -> GroupKFold; время -> TimeSeriesSplit, без shuffle. Преобразования fit внутри pipeline на каждой train-fold.
+CV уже применялся в 1.3 и 4.1. Здесь не повторяем случайные разбиения: сравни i.i.d., stratified, group и time-aware split по тому, какие наблюдения могут быть зависимы. CV mean/std — описательная оценка по folds, не доверительный интервал. В German train используй stratified CV, не открывая test.
 
 - Изучить [Яндекс: Кросс-валидация](https://contest.yandex.ru/tracks/ml/model-evaluation/cross-validation); [Model Selection and Evaluation](https://scikit-learn.org/stable/model_selection); [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Holdout, KFold, StratifiedKFold, GroupKFold, TimeSeriesSplit; ISLP глава 5.
 - На German train используй StratifiedKFold(n_splits=3,shuffle=True,random_state=42) и cross_validate с существующим pipeline. На искусственных group ids [0,0,1,1,...] и упорядоченных timestamps проверь отсутствие пересечения групп и max(train) < min(val) для GroupKFold и TimeSeriesSplit. Wine duplicates используют группы. Report mean и std CV, не называть std доверительным интервалом.
 
-### 4.5. Leakage, неопределённость и калибровка — 60 мин
+### 4.5. Leakage, неопределённость и калибровка — 30 мин
 
 **Модуль:** Оценка и валидация
 
 ## Цель
-Типичные утечки, bootstrap-интуиция и calibration/reliability diagram на обзорном уровне; test используется один раз
+Концептуально: leakage, надёжность вероятностей и неопределённость малых выборок.
 
 ## Материал
 [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html); [Probability calibration](https://scikit-learn.org/stable/modules/calibration.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Data leakage, calibration curves; ISLP глава 5, bootstrap только интуиция.
 
 ## Подход
-Калибровка: среди объектов с вероятностью около 0.7 примерно 70% positive при корректной оценке частоты. ROC-AUC не гарантирует calibration. Bootstrap повторно выбирает наблюдения с возвращением, оценивает изменчивость; при зависимых объектах нужен иной ресемплинг.
+Калибровка сравнивает предсказанные вероятности с фактическими частотами, не измеряет способность ранжирования. Схему калибровки/настройки выбирают на train/validation, не на final test. Случайные малые группы дают шумные оценки; bootstrap и глубокую калибровку отложи.
 
 - Изучить [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html); [Probability calibration](https://scikit-learn.org/stable/modules/calibration.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Data leakage, calibration curves; ISLP глава 5, bootstrap только интуиция.
-- На synthetic validation 3.1 изобрази calibration_curve с 5 bins, объясни оси и ограничение малых групп. Найди проблему в псевдокоде `scaler.fit_transform(X); train_test_split(...)` и исправь порядок. Bootstrap и алгоритмы калибровки не реализовывать сейчас.
+- В Common pitfalls (ссылка выше) пройди оригинальные примеры Inconsistent preprocessing и Data leakage; сравни неправильный fit до split и исправление с Pipeline. На примере Reliability diagram из Probability calibration объясни, что означает диагональ и почему малое число объектов в bin ограничивает выводы. Не создавай ещё один notebook и не повторяй обучение моделей.
 
 ### 4.6. Ревью 1 — постановка задачи и оценка — 120 мин
 
@@ -385,26 +392,26 @@ Hold-out, K-Fold, StratifiedKFold, GroupKFold, TimeSeriesSplit; когда ка�
 [Яндекс: Решающие деревья](https://contest.yandex.ru/tracks/ml/supervised-learning/decision-trees); [Decision Trees](https://scikit-learn.org/stable/modules/tree.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Критерии разбиения: Gini, entropy/information gain; regression MSE; ISLP глава 8.
 
 ## Подход
-Дерево разбивает X по порогам, выбирая уменьшение нечистоты (взвешенный gain). Для regression предсказание листа — среднее; criterion squared_error. Для binary classification Gini=1−sum(p_k²). На synthetic X=[0,1,2,3], y=[0,0,1,1] порог 1.5 даёт чистые листья.
+Дерево выбирает уменьшение взвешенной нечистоты. Gini=1−Σp²; для regression со squared_error лист предсказывает среднее. В авторском упражнении три класса penguins: используем response_method='predict' для границы, не выбираем модель по тесту.
 
 - Изучить [Яндекс: Решающие деревья](https://contest.yandex.ru/tracks/ml/supervised-learning/decision-trees); [Decision Trees](https://scikit-learn.org/stable/modules/tree.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Критерии разбиения: Gini, entropy/information gain; regression MSE; ISLP глава 8.
-- Рассчитай Gini до и после порога 1.5 (0.5 -> 0), entropy до/после (1 -> 0 bit), обучи DecisionTreeClassifier(max_depth=1,random_state=42), проверь predict и plot_tree/export_text. Для y_reg=[1,1,5,5] объясни squared_error порога и предсказание листьев. Не нужен Graphviz.
+- Реши [INRIA — Exercise M5.01](https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_01.html) полностью: классификационное дерево, граница, plot_tree, accuracy. По одному внутреннему узлу объясни, почему разбиение уменьшает нечистоту. Сверь с решением автора после своей попытки.
 
 ### 5.2. Ограничение сложности дерева — 120 мин
 
 **Модуль:** Деревья и Random Forest
 
 ## Цель
-max_depth, min_samples_leaf, pruning-интуиция, переобучение дерева
+Глубина, min_samples_leaf, pruning-интуиция, piecewise constant regression и экстраполяция.
 
 ## Материал
 [Decision Trees](https://scikit-learn.org/stable/modules/tree.html); [Яндекс: Решающие деревья](https://contest.yandex.ru/tracks/ml/supervised-learning/decision-trees). Decision trees: practical tips, minimal cost-complexity pruning.
 
 ## Подход
-На binary synthetic 3.1 неизменный split. Глубокие деревья могут подстроиться под шум и иметь высокую train-метрику, слабую validation. max_depth, min_samples_leaf регулируют сложность; pruning ccp_alpha — идея удаления лишних ветвей.
+Дерево регрессии не продолжает линейный тренд за пределами train. Глубина и минимальный размер листа ограничивают сложность. Для собственной классификации используй сохранённый split 1.2, не source test.
 
 - Изучить [Decision Trees](https://scikit-learn.org/stable/modules/tree.html); [Яндекс: Решающие деревья](https://contest.yandex.ru/tracks/ml/supervised-learning/decision-trees). Decision trees: practical tips, minimal cost-complexity pruning.
-- Сравни max_depth=[2,4,8,None] при min_samples_leaf=[1,5] на train/validation AP; выведи depth/get_n_leaves и разницу качества, выбери по validation. Не использовать test, не делать отдельный перебор pruning.
+- Выполни [INRIA — Exercise M5.02](https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_02.html): две модели и графики внутри/вне диапазона исходных данных. На синтетической классификации 1.2 сравни shallow и глубокое дерево по train/validation AP; параметры выбери сам. Объясни отличие экстраполяции и обобщения.
 
 ### 5.3. Bagging и Random Forest — 120 мин
 
@@ -420,7 +427,7 @@ Bootstrap, случайный выбор признаков, out-of-bag как �
 Bagging усредняет деревья на bootstrap выборках, Random Forest дополнительно случайно выбирает признаки на разбиении; это уменьшает корреляцию ошибок, но не гарантирует выигрыш. OOB — оценки на объектах, не вошедших в bootstrap конкретного дерева.
 
 - Изучить [Яндекс: Ансамбли](https://contest.yandex.ru/tracks/ml/supervised-learning/ensembles-in-machine-learning); [Ensembles](https://scikit-learn.org/stable/modules/ensemble.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Bagging, random forests; ISLP глава 8.
-- Сравни одиночное дерево из 5.2 и RandomForestClassifier(n_estimators=100,max_features='sqrt',random_state=42,n_jobs=2) на неизменном split. Зафиксируй AP и время fit, кратко объясни OOB; оценка на validation остаётся основной.
+- Реши [INRIA — Exercise M6.02](https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_02.html) целиком. Сохрани MAE и график отдельных деревьев и леса; объясни, почему прогноз леса менее чувствителен к отдельному дереву. Сравнение RF с другими классификаторами будет в Adult, отдельный synthetic RF не нужен.
 
 ### 5.4. Практикум: Adult как ML-задача — 180 мин
 
@@ -436,23 +443,23 @@ Bagging усредняет деревья на bootstrap выборках, Rando
 Loader `data.py adult`: train 32 561, test 16 281, 14 признаков, target income>50K. В test первая строка комментарий, метки с завершающей точкой; strip пробелов, убрать точку, '?' -> NaN. От adult.data выдели stratified 20% validation, официальный adult.test оставь закрытым до 7.5. Race и sex (и age для group-wise audit) сохрани отдельно, по умолчанию исключи из X; это не доказывает fairness. fnlwgt — вес обследования, исключи из простой модели, явно укажи, что метрики невзвешенные.
 
 - Изучить [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult); [Decision Trees](https://scikit-learn.org/stable/modules/tree.html); [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html). UCI Adult: adult.data, adult.test, adult.names; Decision Trees; ColumnTransformer.
-- В adult.ipynb используй train/validation из adult.data, Pipeline(SimpleImputer для числовых, most_frequent или constant для категорий, OneHotEncoder(handle_unknown='ignore'), DecisionTreeClassifier(max_depth=5)). Сравни Dummy prior и tree по AP на validation; покажи размеры групп и доли ошибок по sex/race (малые группы не интерпретировать), не повторяй EDA и не используй test.
+- В adult.ipynb используй зафиксированный train/validation из adult.data и preprocessing Pipeline с ColumnTransformer. Обучи дерево, выбрав разумное ограничение сложности самостоятельно. Сравни Dummy prior и tree по validation AP; отдельно оцени FP/FN по sex/race с размерами групп и ограничениями. Не повторяй EDA и не открывай adult.test.
 
 ### 6.1. Подготовка разных типов признаков — 180 мин
 
 **Модуль:** Признаки и Pipeline
 
 ## Цель
-На Adult обработать ? как missing; imputation, missing indicators, OneHotEncoder, scaling, неизвестные категории; все fit-преобразования только на train
+Пропуски, imputation, scaling, one-hot, неизвестные категории, ColumnTransformer и feature selection внутри Pipeline.
 
 ## Материал
 [Preprocessing data](https://scikit-learn.org/stable/modules/preprocessing.html); [Imputation](https://scikit-learn.org/stable/modules/impute.html); [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult). StandardScaler, OneHotEncoder, SimpleImputer, MissingIndicator; Adult missing tokens.
 
 ## Подход
-Обработай '?' как missing до fit — детерминированное чтение. Числовые медианы, категориальное most_frequent/constant, missing indicators и scaling изучаются здесь. Системы предсказания должны работать с незнакомыми уровнями категорий.
+Оригинальный Titanic пример использует ограниченный заранее заданный список признаков, разные преобразования для разных типов и выбор части one-hot признаков. Не добавляй столбцы, доступные лишь после исхода. На Adult '?' — missing; fit imputer/encoder только на train/CV. В sklearn OneHotEncoder(handle_unknown='ignore') обеспечивает стабильную размерность для новых категорий.
 
 - Изучить [Preprocessing data](https://scikit-learn.org/stable/modules/preprocessing.html); [Imputation](https://scikit-learn.org/stable/modules/impute.html); [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult). StandardScaler, OneHotEncoder, SimpleImputer, MissingIndicator; Adult missing tokens.
-- На том же Adult train разбери числовой Pipeline(SimpleImputer(strategy='median',add_indicator=True),StandardScaler()) и категориальный Pipeline(SimpleImputer(strategy='constant',fill_value='missing'),OneHotEncoder(handle_unknown='ignore')). fit только train. Преобразуй validation и один искусственный пример с неизвестной категорией и числовым NaN: не должно быть ошибки или изменения числа столбцов. Не повторять загрузку данных.
+- Запусти оригинальный пример [scikit-learn 1.6 — Column Transformer with Mixed Types](https://scikit-learn.org/1.6/auto_examples/compose/plot_column_transformer_mixed_types.html): от загрузки данных до окончания Use ColumnTransformer by selecting column by names, включая fit и оценку; dtype selector и RandomizedSearch пока пропусти. Разбери, в какой ветви выполняются imputation, scaling, encoding и SelectPercentile. Сравни с подготовкой Adult 5.4 и исправь её при необходимости; не создавай отдельный отчёт.
 
 ### 6.2. Pipeline и ColumnTransformer — 180 мин
 
@@ -465,42 +472,42 @@ Loader `data.py adult`: train 32 561, test 16 281, 14 признаков, target
 [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html); [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html); [Model Selection and Evaluation](https://scikit-learn.org/stable/model_selection). Pipeline, ColumnTransformer и использование в cross-validation.
 
 ## Подход
-Собери обе ветви 6.1 в ColumnTransformer, затем соединяй с estimator внутри Pipeline. Передавай необработанный X в cross_validate, а не X, преобразованный по всему train до CV.
+Применяем уже изученный в 1.3 Pipeline и оригинальный mixed-types пример 6.1 на Adult. Сохрани схему колонок, обработай unknown и NaN без fit на validation. Передавай необработанный X в cross_validate, а не X, преобразованный по всему train до CV.
 
 - Изучить [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html); [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html); [Model Selection and Evaluation](https://scikit-learn.org/stable/model_selection). Pipeline, ColumnTransformer и использование в cross-validation.
-- Собери Adult pipeline(LogisticRegression(max_iter=1000)), проверь fit/predict, StratifiedKFold(3) на train с AP. Покажи, что именованные шаги доступны и что unseen категории проходят через тот же pipeline. Validation — отдельная оценка. Официальный test закрыт.
+- Собери Adult pipeline с LogisticRegression и предобработкой. Получи AP в stratified CV на train и на неизменном validation, проверь predict для неизвестной категории и NaN. Сохрани модель/предсказания для 7.4. Выбирай параметры сам; официальный test закрыт.
 
 ### 6.3. Feature Engineering и Selection — 120 мин
 
 **Модуль:** Признаки и Pipeline
 
 ## Цель
-Даты, категории, простые взаимодействия, отбор признаков; не создавать признаки без понимания момента их доступности
+PolynomialFeatures и interaction features, сравнение с baseline, отбор признаков внутри CV, ограничения доступности.
 
 ## Материал
 [Feature selection](https://scikit-learn.org/stable/modules/feature_selection.html); [Permutation feature importance](https://scikit-learn.org/stable/modules/permutation_importance.html); [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html). Feature selection и permutation importance: важность условна на конкретной модели; interaction features.
 
 ## Подход
-На Adult сравни простой baseline признаков и один осмысленный новый признак: capital-gain > 0, capital-loss > 0 или hours_per_week / условную шкалу (проверить нули/смысл). Для дат — месяц/день из доступной даты, для событий — point-in-time признаки из 24.3 Stage 1. Adult не содержит даты, поэтому даты демонстрируй на синтетической таблице событий (без future).
+Новые признаки должны быть доступны в момент inference; даты и point-in-time уже отработаны на Stage 1 (24.3). PolynomialFeatures увеличивает размерность; проверяй пользу на CV. Для отбора используй train-only fit внутри Pipeline (см. SelectPercentile в 6.1), а importance не равна причинности. Nystroem — факультатив.
 
 - Изучить [Feature selection](https://scikit-learn.org/stable/modules/feature_selection.html); [Permutation feature importance](https://scikit-learn.org/stable/modules/permutation_importance.html); [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html). Feature selection и permutation importance: важность условна на конкретной модели; interaction features.
-- Добавь один детерминированный признак до pipeline и сравни validation AP. Если используешь SelectKBest, помести внутрь pipeline, fit только на folds. Покажи два примера дат: из 2025-01-15 получи месяц=1; для cutoff 2025-02-01 исключи событие 2025-02-02. Обоснуй доступность признака; importance не причинность.
+- Реши [INRIA — Exercise M4.02](https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_02.html) от загрузки данных до сравнения MAE с PolynomialFeatures включительно; секцию Nystroem пропусти. Проверь сгенерированные признаки и выигрыш/проигрыш по CV. На Adult 6.2 проверь один осмысленный новый признак либо отбор внутри pipeline; сохрани сравнение с неизменным baseline.
 
 ### 6.4. Tuning и Error Analysis — 180 мин
 
 **Модуль:** Признаки и Pipeline
 
 ## Цель
-GridSearchCV/RandomizedSearchCV, learning/validation curves, permutation importance, анализ ошибок по сегментам
+GridSearchCV/RandomizedSearchCV, выбор параметров, cv_results, permutation importance и error analysis.
 
 ## Материал
 [Яндекс: Подбор гиперпараметров](https://contest.yandex.ru/tracks/ml/model-evaluation/hyperparameter-tuning); [Model Selection and Evaluation](https://scikit-learn.org/stable/model_selection); [Permutation feature importance](https://scikit-learn.org/stable/modules/permutation_importance.html). GridSearchCV/RandomizedSearchCV, learning/validation curves, permutation importance.
 
 ## Подход
-Не перебирай сотни конфигураций на CPU. Adult train, StratifiedKFold(3), AP как primary. GridSearchCV pipeline для LogisticRegression C=[0.1,1,10] или RandomForest max_depth=[5,12], n_estimators=[50,100]. Для learning_curve достаточно 3 размеров train, validation_curve — значения одного параметра.
+GridSearch перебирает сетку, RandomizedSearch ограничивает число испытаний. Упражнение California housing выполняется на отдельном наборе автора; CV на train, один test после выбора. Learning/validation curves уже пройдены в 1.3. На Adult используем сохранённые predictions для анализа ошибок; importance вычисляется на validation, не test.
 
 - Изучить [Яндекс: Подбор гиперпараметров](https://contest.yandex.ru/tracks/ml/model-evaluation/hyperparameter-tuning); [Model Selection and Evaluation](https://scikit-learn.org/stable/model_selection); [Permutation feature importance](https://scikit-learn.org/stable/modules/permutation_importance.html). GridSearchCV/RandomizedSearchCV, learning/validation curves, permutation importance.
-- Выбери один небольшой grid, сохрани CV mean/std и best_params. Построй одну learning или validation curve, вторую интерпретируй по cv_results/примеру источника. На validation оцени permutation importance (n_repeats=3, scoring='average_precision'), проанализируй FP/FN по одному сегменту с численностью. Не применять importance на test для отбора.
+- Реши [INRIA — Exercise M3.02](https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_ex_03.html) полностью: pipeline KNN regression, RandomizedSearchCV, лучшие параметры и финальный MAE автора. На Adult pipeline 6.2 оцени permutation importance на validation с AP и разбери FP/FN одного сегмента с численностью. Не трать время на повторное построение learning curve и не отбирай признаки по test.
 
 ### 7.1. Интуиция Gradient Boosting — 120 мин
 
@@ -513,10 +520,10 @@ GridSearchCV/RandomizedSearchCV, learning/validation curves, permutation importa
 [Яндекс: Градиентный бустинг](https://contest.yandex.ru/tracks/ml/supervised-learning/gradient-boosting); [Ensembles](https://scikit-learn.org/stable/modules/ensemble.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Gradient boosting: residuals, learning rate, number of estimators; ISLP глава 8.
 
 ## Подход
-Bagging — параллельное усреднение, boosting — последовательное уменьшение loss. Для squared error добавление дерева к остатку соответствует шагу градиентного спуска в пространстве предсказаний; для log-loss остаток иной.
+Bagging усредняет, boosting последовательно уменьшает loss. Для squared error добавление дерева к остатку соответствует шагу градиентного спуска в пространстве прогнозов. В авторской задаче validation curves строятся только по train; test используется после выбора early stopping. Не переносить настройки California housing напрямую в Adult.
 
 - Изучить [Яндекс: Градиентный бустинг](https://contest.yandex.ru/tracks/ml/supervised-learning/gradient-boosting); [Ensembles](https://scikit-learn.org/stable/modules/ensemble.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Gradient boosting: residuals, learning rate, number of estimators; ISLP глава 8.
-- На synthetic regression 2.1 сравни GradientBoostingRegressor(n_estimators=20,learning_rate=0.1,max_depth=2,random_state=42) с 100 итерациями. Выведи staged_predict validation RMSE и объясни компромисс скорости/переобучения. Не нужен XGBoost/LightGBM.
+- Реши [INRIA — Exercise M6.03](https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_03.html) полностью: кривые числа деревьев для двух семейств, early stopping и финальный MAE. Запусти тяжёлые ячейки по одной на CPU, ограничь параллельность. Сравни форму кривых и фактическое число деревьев. При медленном запуске сначала отладь код на малой сетке; финальный вывод сделай по полной авторской сетке.
 
 ### 7.2. CatBoost на табличных данных — 120 мин
 
@@ -529,10 +536,10 @@ CatBoostClassifier/Regressor, категориальные признаки, Poo
 [CatBoost Quickstart](https://catboost.ai/docs/en/concepts/python-quickstart); [CatBoost Categorical Features](https://catboost.ai/docs/en/features/categorical-features). CatBoostClassifier/Regressor, Pool, cat_features, fit и predict.
 
 ## Подход
-Для Adult используй тот же feature contract и split; категории преобразуй в str с отдельным маркером missing, числовые оставь numeric/NaN. Категориальные признаки передаются по именам в Pool; не делать one-hot до CatBoost. CPU thread_count=2, random_seed=42, verbose=False, allow_writing_files=False.
+Для Adult используй тот же feature contract и split; категории преобразуй в str с отдельным маркером missing, числовые оставь numeric/NaN. Категориальные признаки передаются по именам в Pool, без one-hot. Выбирай depth/learning_rate/iterations сам, ограничь CPU thread_count и сохраняй random_seed. В Quickstart CatBoostClassifier показан только API: его пример предсказывает на train и не является проверкой обобщения.
 
 - Изучить [CatBoost Quickstart](https://catboost.ai/docs/en/concepts/python-quickstart); [CatBoost Categorical Features](https://catboost.ai/docs/en/features/categorical-features). CatBoostClassifier/Regressor, Pool, cat_features, fit и predict.
-- Обучи CatBoostClassifier(iterations=100,depth=4,learning_rate=0.1,random_seed=42,thread_count=2,verbose=False,allow_writing_files=False) на train Pool, оцени predict_proba на validation Pool; проверь совпадение имён столбцов и cat_features. Для регрессии повтори Quickstart API на синтетических числах с CatBoostRegressor на 20 итераций, без большого проекта.
+- На основе официального CatBoost Quickstart (раздел CatBoostClassifier) обучи CatBoost на Adult train с нативными категориями. Выбери небольшую стартовую конфигурацию и объясни выбор; оцени AP и log-loss на неизменном validation. Сохрани параметры и время fit. Test закрыт.
 
 ### 7.3. Validation и overfitting detector — 120 мин
 
@@ -548,7 +555,7 @@ eval_set, early stopping, выбор метрики, основные парам
 Eval_set в CatBoost — набор, по которому выбирается лучшая итерация, никогда официальный test. Для сравнения моделей всех семейств используй validation AP; early stopping может использовать Logloss, явно обозначь различие между метрикой остановки и итоговой primary metric.
 
 - Изучить [CatBoost Overfitting Detector](https://catboost.ai/docs/en/concepts/overfitting-detector); [CatBoost Quickstart](https://catboost.ai/docs/en/concepts/python-quickstart); [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html). Overfitting detector: Iter; eval_set, use_best_model и early_stopping_rounds.
-- На Adult train/validation запусти CatBoost с iterations=500, depth=4 или 6, early_stopping_rounds=30, use_best_model=True и eval_set=validation Pool. Зафиксируй get_best_iteration() (нулевая индексация), tree_count_, Logloss и AP. Не использовать test как eval_set; не обязан получить остановку раньше лимита.
+- На Adult сравни свою стартовую конфигурацию CatBoost с конфигурацией с early stopping, используя validation Pool как eval_set. Выбери ограниченный бюджет итераций и patience самостоятельно; объясни критерий остановки, сохрани best_iteration, validation AP и параметры. Не передавай официальный test в eval_set.
 
 ### 7.4. Сравнение моделей — 120 мин
 
@@ -564,7 +571,7 @@ Eval_set в CatBoost — набор, по которому выбирается 
 Сопоставить результаты на одних и тех же train/validation индексах, доступных признаках, target, AP/ROC и пороге, выбранном по validation. Справедливость сравнения не требует одинакового encodera: CatBoost нативный, sklearn pipeline. Время fit измерять с одними ресурсами и фиксированным seed.
 
 - Изучить [scikit-learn Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html); [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html); [CatBoost Quickstart](https://catboost.ai/docs/en/concepts/python-quickstart). Метрики и корректные пути preprocessing для sklearn и CatBoost.
-- В Adult notebook обучи RandomForestClassifier(n_estimators=100,max_depth=8,random_state=42,n_jobs=2) внутри preprocessing Pipeline на том же train; собери одну таблицу Dummy prior, LogisticRegression, RandomForest, CatBoost: AP, ROC-AUC, время fit, число FP/FN при выбранной validation operating point, краткая причина выбора. Если модель не выигрывает baseline, отметить это. Зафиксировать модель/настройки до 7.5; не открывать test.
+- В Adult notebook обучи RandomForest внутри preprocessing Pipeline на том же train, самостоятельно выбери разумное ограничение сложности. Сравни Dummy prior, LogisticRegression, RandomForest, CatBoost в одной таблице: AP, ROC-AUC, время fit, FP/FN при validation operating point. Выбери champion и заморозь параметры/порог до 7.5. Не требовать победы конкретного алгоритма, test закрыт.
 
 ### 7.5. Ревью 2 — модели и pipeline — 120 мин
 
@@ -592,10 +599,10 @@ Eval_set в CatBoost — набор, по которому выбирается 
 [Clustering](https://scikit-learn.org/stable/modules/clustering.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). KMeans, inertia и silhouette; ISLP глава 12.
 
 ## Подход
-KMeans минимизирует сумму квадратов расстояний до центроидов; inertia уменьшается с ростом k, поэтому не выбираем k по одному её минимуму. Масштаб признаков влияет. Генерируй make_blobs(n_samples=400,centers=3,n_features=2,random_state=42); метки скрыть до post-hoc.
+KMeans минимизирует сумму квадратов расстояний до центроидов; inertia уменьшается при увеличении k. Исследовательский пример автора не является оценкой предсказательной системы. Для переноса на HAR применяй fit только на train и оценивай силу кластеров на отложенных участниках.
 
 - Изучить [Clustering](https://scikit-learn.org/stable/modules/clustering.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). KMeans, inertia и silhouette; ISLP глава 12.
-- На фиксированном train/validation split (80/20) сравнить StandardScaler + KMeans(k=2,3,4,random_state=42,n_init=10) по inertia train и silhouette validation (если ≥2 разных кластеров и < n объектов). Выбери k без меток, объясни почему кластер не равно класс.
+- В [ISLP Chapter 12 Lab — Unsupervised Learning](https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html) выполни только K-Means Clustering: используй numpy, matplotlib, KMeans; остальные импорты для этой части не нужны. Сравни рисунки при k=2/3 и inertia для разных n_init. Прочитай про silhouette в sklearn Clustering и объясни, почему minimum inertia не определяет лучший k. Иерархическую кластеризацию не выполнять.
 
 ### 8.2. PCA — 120 мин
 
@@ -608,10 +615,10 @@ KMeans минимизирует сумму квадратов расстояни
 [Decomposition — PCA](https://scikit-learn.org/stable/modules/decomposition.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [Preprocessing data](https://scikit-learn.org/stable/modules/preprocessing.html). PCA, explained_variance_ratio_, transform/inverse_transform; ISLP глава 12.
 
 ## Подход
-PCA — ортогональная проекция на направления наибольшей дисперсии; компоненты могут не иметь простой семантики. Масштабирование важно. На make_blobs с 5 признаками fit scaler и PCA на train, validation лишь transform.
+PCA — ортогональная проекция на направления наибольшей дисперсии; знак компоненты произволен, масштаб важен. USArrests — описательный эксперимент без target. Для predictive-протокола в 8.3 fit scaler и PCA только на train.
 
 - Изучить [Decomposition — PCA](https://scikit-learn.org/stable/modules/decomposition.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [Preprocessing data](https://scikit-learn.org/stable/modules/preprocessing.html). PCA, explained_variance_ratio_, transform/inverse_transform; ISLP глава 12.
-- Сравнить PCA(n_components=2) и PCA(n_components=0.9) на train; проверить форму transformed validation, сумму explained_variance_ratio_, восстановление validation (inverse_transform обеих стадий). Сохранить projection scatter и качество реконструкции; не считать PCA моделью supervised.
+- В [ISLP Chapter 12 Lab — Unsupervised Learning](https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html) выполни только Principal Components Analysis на USArrests: scaling, PCA, scores/loadings, biplot, explained variance. Не переходи к matrix completion и последующим блокам. Для get_rdataset используй отдельное окружение с statsmodels, из верхних импортируй только numpy/pandas/matplotlib, get_rdataset, PCA и StandardScaler. Результат — график и обоснование числа компонент, без отдельной сдачи.
 
 ### 8.3. Практикум: Human Activity Recognition — 120 мин
 
@@ -666,16 +673,16 @@ Baseline, временное разбиение, зафиксированные 
 **Модуль:** Итоговый проект
 
 ## Цель
-Logistic Regression, Random Forest, CatBoost; Pipeline, tuning на train/validation
+Самостоятельный эксперимент: baseline и три семейства моделей, обоснованная настройка и выбор champion.
 
 ## Материал
 [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html); [Imputation](https://scikit-learn.org/stable/modules/impute.html); [Яндекс: Подбор гиперпараметров](https://contest.yandex.ru/tracks/ml/model-evaluation/hyperparameter-tuning); [CatBoost Quickstart](https://catboost.ai/docs/en/concepts/python-quickstart); [CatBoost Categorical Features](https://catboost.ai/docs/en/features/categorical-features); [CatBoost Overfitting Detector](https://catboost.ai/docs/en/concepts/overfitting-detector). Pipeline/ColumnTransformer, tuning, native categories, early stopping.
 
 ## Подход
-Один и тот же feature contract и split. sklearn: числовая медиана+scaling для logistic, категориальные constant/one-hot ignore, всё внутри CV pipeline; forest не требует scaling. CatBoost: категориальные строки и numerical NaN, отдельный Pool, без one-hot. Для CPU сетка небольшая: LR C=[0.1,1,10]; RF n_estimators=[50,100], depth=[5,12]; CatBoost depth=[4,6], iterations=300, learning_rate=0.1, early_stopping_rounds=30. Выбирать LR/RF на TimeSeriesSplit train, использовать validation только для выбора семейства и порога; CatBoost eval_set validation не test. Все эксперименты с seed 42, limit threads.
+Используй неизменный feature contract и split 9.1–9.2. Самостоятельно выбери preprocessing, признаки в рамках контракта, гиперпараметры и бюджет CPU. sklearn — fit-преобразования внутри CV pipeline; CatBoost — отдельный корректный путь для категорий, eval_set не test. Для LR/RF применяй time-aware CV на train, для CatBoost early stopping на validation допустим с явным описанием протокола. Не фиксируем сетку или требуемый выигрыш: обоснуй эксперимент, сохрани сравнимые метрики и не открывай test.
 
 - Изучить [Pipeline and ColumnTransformer](https://scikit-learn.org/stable/modules/compose.html); [Imputation](https://scikit-learn.org/stable/modules/impute.html); [Яндекс: Подбор гиперпараметров](https://contest.yandex.ru/tracks/ml/model-evaluation/hyperparameter-tuning); [CatBoost Quickstart](https://catboost.ai/docs/en/concepts/python-quickstart); [CatBoost Categorical Features](https://catboost.ai/docs/en/features/categorical-features); [CatBoost Overfitting Detector](https://catboost.ai/docs/en/concepts/overfitting-detector). Pipeline/ColumnTransformer, tuning, native categories, early stopping.
-- Собрать один воспроизводимый train.py/ноутбук с baseline, LR, RF, CatBoost. Сохранить CV/validation результаты AP/ROC, fit time, hyperparams, feature contract и validation probabilities. Все fit-преобразования train/folds; на validation сравнить с baseline, выбрать один champion. Не требовать превосходства конкретного алгоритма; объяснить свой выбор. Не заглядывать в test.
+- Реши бизнес-задачу Bank Marketing: сравни baseline, LogisticRegression, RandomForest и CatBoost на едином контракте данных, самостоятельно спланируй признаки, ограниченный поиск параметров и модель. Сохрани CV/validation AP/ROC, fit time, hyperparams, feature contract и validation probabilities в одном воспроизводимом train.py или notebook. Выбери champion и объясни компромисс. Test закрыт.
 
 ### 9.4. Финальная оценка и анализ ошибок — 240 мин
 
