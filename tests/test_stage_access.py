@@ -119,7 +119,8 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
         headers=headers,
         json={"course_id": "ml-classical", "lesson_id": "ml-classical-lesson", "text": "Help"},
     )
-    assert locked_chat.status_code == 404
+    assert locked_chat.status_code == 403
+    assert locked_chat.json()["detail"] == "Enroll in the course first"
     assert {item["id"] for item in client.get("/api/catalog", auth=auth).json()} == {
         "ml-foundations", "ml-classical"
     }

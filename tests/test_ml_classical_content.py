@@ -29,7 +29,7 @@ def test_classical_ml_manifest():
     assert "ml-engineering" not in courses
 
 
-def test_real_stage2_unlock_requires_all_stage1_mandatory_tasks(monkeypatch, tmp_path):
+def test_real_stage2_early_enrollment_preserves_stage1_progress(monkeypatch, tmp_path):
     monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
     monkeypatch.setattr(module, "store", Store(tmp_path / "db.sqlite"))
     first = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
@@ -41,13 +41,10 @@ def test_real_stage2_unlock_requires_all_stage1_mandatory_tasks(monkeypatch, tmp
     headers = {"X-Workspace": "1"}
     assert "ml-classical" not in {c["id"] for c in client.get("/api/catalog").json()}
     assert client.post("/api/enrollments/ml-foundations", auth=auth, headers=headers).status_code == 200
-    for task in required[:-1]:
-        assert client.put(f"/api/state/task/{task}", auth=auth, headers=headers,
-                          json={"value": True}).status_code == 200
-    assert client.post("/api/enrollments/ml-classical", auth=auth, headers=headers).status_code == 409
+    # Catalog access is not enrollment and does not permit writing tasks.
     assert client.put("/api/state/task/ml-classical-0-1-read", auth=auth, headers=headers,
                       json={"value": True}).status_code == 404
-    assert client.put(f"/api/state/task/{required[-1]}", auth=auth, headers=headers,
+    assert client.put(f"/api/state/task/{required[0]}", auth=auth, headers=headers,
                       json={"value": True}).status_code == 200
     visible = {c["id"]: c for c in client.get("/api/catalog", auth=auth).json()}
     assert visible["ml-classical"]["lessons"] == 42
@@ -57,5 +54,7 @@ def test_real_stage2_unlock_requires_all_stage1_mandatory_tasks(monkeypatch, tmp
     full = {c["id"]: c for c in client.get("/api/content", auth=auth).json()}
     assert len(full["ml-classical"]["lessons"]) == 42
     assert "ml-foundations" in full
+    assert module.store.get("task", required[0], False, user_id=1) is True
+    assert module.store.get("task", required[-1], False, user_id=1) is False
     assert client.put("/api/state/task/ml-classical-0-1-read", auth=auth, headers=headers,
                       json={"value": True}).status_code == 200
