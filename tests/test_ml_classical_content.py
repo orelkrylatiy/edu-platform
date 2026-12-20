@@ -58,3 +58,26 @@ def test_real_stage2_early_enrollment_preserves_stage1_progress(monkeypatch, tmp
     assert module.store.get("task", required[-1], False, user_id=1) is False
     assert client.put("/api/state/task/ml-classical-0-1-read", auth=auth, headers=headers,
                       json={"value": True}).status_code == 200
+
+
+def test_classical_ml_source_first_revision():
+    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
+    assert course["content_version"] == 2
+    lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
+    tasks = {task["id"]: task for lesson in lessons.values() for task in lesson["tasks"]}
+    # A new assignment must not inherit a completed checkbox for a retired assignment.
+    revised = [task for key, task in tasks.items() if key.endswith("-apply-v2")]
+    assert len(revised) == 18
+    assert all(not task["optional"] for task in revised)
+    assert all(key.removesuffix("-v2") not in tasks for key in tasks if key.endswith("-v2"))
+    sources = {
+        "inria.github.io/scikit-learn-mooc/python_scripts/": 10,
+        "developers.google.com/machine-learning/crash-course/": 3,
+        "scikit-learn.org/1.6/auto_examples/": 2,
+        "islp.readthedocs.io/en/latest/labs/": 2,
+    }
+    for source, count in sources.items():
+        assert sum(source in task["text"] for task in revised) == count
+    early = lessons["ml-classical-1-3"]
+    assert all(term in early["body"] for term in ("Pipeline", "CV", "bias–variance"))
+    assert "digits" in tasks["ml-classical-4-2-apply-v2"]["text"]
