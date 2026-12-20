@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, UserRound, Check, Clock, Menu, MessageCircle, Moon, PanelRightClose, Settings, Sun, X, Target, Pause, Play, RotateCcw } from "lucide-react";
-import { activity, streakActivity, dateKey, lessonComplete, nextStudyLesson, studyRoute, practiceCovered, routeSkipped, progress, remaining, getWeekDays, weekTotal, streakSummary, focusSummary } from "./learning.js";
+import { activity, streakActivity, dateKey, lessonComplete, nextStudyLesson, studyRoute, isReadingOnly, practiceUnits, practiceCovered, routeSkipped, progress, remaining, getWeekDays, weekTotal, streakSummary, focusSummary } from "./learning.js";
 import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
 import { api, panelWidth, readLocal, readRoute, routeHref, timerSound } from "./app/runtime.js";
 import { CourseContext } from "./components/Markdown.jsx";
@@ -72,7 +72,6 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
   const soundedSession = useRef(null);
   const [dailyPrompt, setDailyPrompt] = useState("");
   const dailyShown = useRef("");
-  const checkinSaved = useRef("");
   const [timerOpen, setTimerOpen] = useState(false);
   const timerPopoverRef = useRef(null);
   const [insightStatus, setInsightStatus] = useState("checking");
@@ -360,9 +359,11 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
     .filter(([key, value]) => key.startsWith("note:" + course?.id + ":memo:") && typeof value === "string" && value.trim())
     .map(([key, value]) => ({ id: key.slice(5), value }));
   const integrated = Boolean(course?.practice?.some((unit) => unit.route_after));
-  const lessonUnits = isPractice && !lesson?.route_after
-    ? (course?.practice || []).filter((unit) => !unit.route_after)
-    : route;
+  const lessonUnits = isPractice && isReadingOnly(lesson) && lesson.route_after
+    ? route.flatMap((unit) => unit.id === lesson.route_after ? [unit, lesson] : [unit])
+    : isPractice && !lesson?.route_after
+      ? practiceUnits(course).filter((unit) => !unit.route_after)
+      : route;
   const lessonIndex = lessonUnits.indexOf(lesson);
   const forwardUnit = lessonUnits.slice(lessonIndex + 1).find((unit) =>
     !practiceCovered(unit, records) && !routeSkipped(unit, records),
@@ -429,12 +430,6 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
   const localDay = dateKey(new Date(now));
   const rhythm = streakSummary(streakActivity(records), new Date(now));
   const focusToday = focusSummary(records, new Date(now));
-  useEffect(() => {
-    if (!ready || !course || checkinSaved.current === localDay) return;
-    checkinSaved.current = localDay;
-    const id = "checkin:" + localDay;
-    if (records["settings:" + id] !== true) void save("settings", id, true);
-  }, [ready, course?.id, localDay, records]);
   const currentInsight = course ? records["insight:" + course.id] : null;
   useEffect(() => {
     if (!ready || !course || initialOffline) return;

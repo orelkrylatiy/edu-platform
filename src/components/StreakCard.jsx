@@ -11,7 +11,7 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
       aria-label={t("Учебная серия", "Study streak")}
     >
       <div className="streak-heading">
-        <div className={"streak-flame" + (rhythm.todayDone ? " lit" : "")} title={t("Один вход в рабочее пространство засчитывается за день", "One workspace visit is counted per day")}>
+        <div className={"streak-flame" + (rhythm.todayDone ? " lit" : "")} title={t("День засчитывается после 25 минут фокуса", "A day counts after 25 minutes of focus")}>
           <Flame size={32} aria-hidden="true" />
         </div>
         <div>
@@ -22,7 +22,7 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
         </div>
         <span className={"streak-status " + (rhythm.todayDone ? "done" : "")}>
           {rhythm.todayDone
-            ? t("✓ Сегодня отмечено", "✓ Checked in today")
+            ? t("✓ Цель на сегодня выполнена", "✓ Today's goal reached")
             : t("Сегодня ещё впереди", "Today is still ahead")}
         </span>
       </div>
@@ -58,7 +58,7 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
           </strong>
         </div>
         <div>
-          <span>{t("Всего дней отмечено", "Total check-in days")}</span>
+          <span>{t("Дней с 25+ минутами", "Days with 25+ minutes")}</span>
           <strong>{rhythm.activeDays}</strong>
         </div>
         <div>
@@ -93,8 +93,8 @@ export function StreakCard({ rhythm, focusToday, stats, t, language, onFocus }) 
       </div>
       <p>
         {t(
-          "Серия растёт после ежедневного посещения. Фокус-сессии и задачи считаются отдельно; пропуск дня прерывает серию.",
-          "A daily workspace visit extends your streak. Focus sessions and tasks are tracked separately; a missed day breaks the streak.",
+          "День засчитывается после 25 минут сохранённого фокуса. Перерывы и посещения не считаются. Пропуск дня прерывает серию.",
+          "A day counts after 25 minutes of saved focus. Breaks and visits do not count. A missed day breaks the streak.",
         )}
       </p>
       {!rhythm.todayDone && (

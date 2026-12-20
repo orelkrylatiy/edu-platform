@@ -88,7 +88,7 @@ def visible_courses(user: dict | None = None):
 
 
 def available_courses(user: dict) -> list[dict]:
-    """Return only courses whose prerequisite has been server-authorized."""
+    """Return courses authorized by completion or explicit early Stage 2 access."""
     courses = visible_courses(user)
     by_id = {course["id"]: course for course in courses}
     available = {
@@ -112,6 +112,17 @@ def available_courses(user: dict) -> list[dict]:
             if prerequisite is None or prerequisite_id not in available:
                 continue
             if store.course_unlocked(user["id"], course_id):
+                available.add(course_id)
+                changed = True
+                continue
+            # Stage 2 may be explored early once the learner joins Stage 1.
+            # This grants access only; no prerequisite task or rubric is marked complete.
+            if (
+                course_id == "ml-classical"
+                and prerequisite_id == "ml-foundations"
+                and store.enrolled(user["id"], prerequisite_id)
+            ):
+                store.unlock_course(user["id"], course_id, prerequisite_id)
                 available.add(course_id)
                 changed = True
                 continue

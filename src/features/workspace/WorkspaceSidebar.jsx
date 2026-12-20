@@ -1,5 +1,6 @@
 import { ChevronRight, PanelLeftClose, Target, CalendarDays, ChartNoAxesColumn, Clock, NotebookPen, ScanLine, Brain } from "lucide-react";
 import { PanelResize } from "../../components/WorkspacePrimitives.jsx";
+import { practiceUnits } from "../../learning.js";
 import { useWorkspaceContext } from "./WorkspaceContext.js";
 
 const nav = [
@@ -36,7 +37,7 @@ export function WorkspaceSidebar() {
                 </div>
                 {nav
                   .filter(
-                    ([id]) => id !== "practice" || course?.practice?.length,
+                    ([id]) => id !== "practice" || practiceUnits(course).length,
                   )
                   .map(([id, ru, en]) => {
                     const Icon = navIcons[id];
@@ -88,6 +89,7 @@ export function WorkspaceSidebar() {
                     {nextStage && <section className="card" data-testid="next-stage">
                       <strong>{t("Этап", "Stage")} {nextStage.stage_number} · {nextStage.stage_title}</strong>
                       <small className="muted">{Math.round(nextStage.minutes / 60)} {t("ч", "h")} · {nextStage.lessons} {t("уроков", "lessons")}</small>
+                      {stats.done < stats.total && <small className="muted">{t("Можно начать раньше. Прогресс этапа 1 сохранится.", "Start early if you wish. Stage 1 progress is preserved.")}</small>}
                       <button className="primary" onClick={() => enrollCourse(nextStage)}>{t("Начать этап", "Start stage")} {nextStage.stage_number}</button>
                     </section>}
                     {groupedNavigation ? (
@@ -120,12 +122,12 @@ export function WorkspaceSidebar() {
                         {route.map(renderRouteItem)}
                       </details>
                     )}
-                    {!integrated && Boolean(course.practice?.length) && (
+                    {!integrated && Boolean(practiceUnits(course).length) && (
                       <details className="side-group collapsible" open>
                         <summary className="side-label sub-label">
                           {t("ПРАКТИКУМ", "PRACTICE")}
                         </summary>
-                        {course.practice.map((unit) => (
+                        {practiceUnits(course).map((unit) => (
                           <button
                             key={unit.id}
                             className={

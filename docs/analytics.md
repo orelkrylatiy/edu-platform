@@ -1,6 +1,6 @@
 # Learning analytics
 
-Statistics use the browser's local day and rolling 1/7/30-day windows. Focus is saved timer time (not time spent reading outside the timer). The consecutive-day streak is based on one saved workspace check-in per local day; focus time and task activity remain separate measures. Course attribution uses the saved course or legacy lesson ID. Old checked tasks remain completed but have no fabricated completion date. New task completion timestamps are written by the server, preserved on retries, removed when unchecked. Period task counts are currently completed tasks with a known completion date, not an immutable event ledger.
+Statistics use the browser's local day and rolling 1/7/30-day windows. Focus is saved timer time (not time spent reading outside the timer). The consecutive-day streak requires at least 1,500 saved focus seconds per browser-local day. Breaks and old workspace check-ins do not count; history is recalculated from focus records. Task activity remains a separate measure. Course attribution uses the saved course or legacy lesson ID. Old checked tasks remain completed but have no fabricated completion date. New task completion timestamps are written by the server, preserved on retries, removed when unchecked. Period task counts are currently completed tasks with a known completion date, not an immutable event ledger.
 
 The workspace does not display completion-date forecasts or job-preparation scenarios. Course completion is a factual snapshot of required tasks; optional exercises do not block the core route. Actual learning outside the timer is not measured.
 
@@ -12,4 +12,4 @@ The global limit defaults to 200 AI requests per UTC day (WORKSPACE_AI_GLOBAL_DA
 
 The statistics view includes module progress, course comparisons, self-rated skills and manual rubric criteria. It never treats these as a verified job-readiness probability.
 
-The latest successful AI analysis is saved per course/account with its generation timestamp. Users can request a manual refresh. Daily workspace check-ins extend the visit streak, while focus time and task completion remain separate metrics. Statistics can switch between focus time and dated completed tasks.
+The latest successful AI analysis is saved per course/account with its generation timestamp. Users can request a manual refresh. The streak increases after 25 minutes of recorded daily focus; task completion remains a separate metric. Statistics can switch between focus time and dated completed tasks.

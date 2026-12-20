@@ -104,7 +104,7 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
     assert [item["id"] for item in initial_content.json()] == ["ml-foundations"]
 
     locked_enrollment = client.post(
-        "/api/enrollments/ml-classical", auth=auth, headers=headers
+        "/api/enrollments/ml-engineering", auth=auth, headers=headers
     )
     assert locked_enrollment.status_code == 409
     assert locked_enrollment.json()["detail"]["code"] == "course_locked"
@@ -119,10 +119,21 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
         headers=headers,
         json={"course_id": "ml-classical", "lesson_id": "ml-classical-lesson", "text": "Help"},
     )
-    assert locked_chat.status_code == 404
+    assert locked_chat.status_code == 403
+    assert locked_chat.json()["detail"] == "Enroll in the course first"
     assert {item["id"] for item in client.get("/api/catalog", auth=auth).json()} == {
-        "ml-foundations"
+        "ml-foundations", "ml-classical"
     }
+
+    # Stage 2 can be explicitly started before any required Stage 1 task is checked.
+    early = client.post("/api/enrollments/ml-classical", auth=auth, headers=headers)
+    assert early.status_code == 200
+    assert "ml-classical" in early.json()["enrollments"]
+    assert not test_store.get("task", "foundation-task-1", False, user_id=1)
+    assert not test_store.get("task", "foundation-task-2", False, user_id=1)
+    assert [item["id"] for item in client.get("/api/content", auth=auth).json()] == [
+        "ml-classical", "ml-foundations"
+    ]
 
     for task_id in ["foundation-task-1", "foundation-task-2"]:
         response = client.put(
@@ -130,29 +141,10 @@ def test_server_stage_unlock_hides_content_until_enrolled_and_is_monotonic(monke
         )
         assert response.status_code == 200
 
-    # Optional practice is still incomplete and does not block the next stage.
-    catalog = client.get("/api/catalog", auth=auth)
-    assert catalog.status_code == 200
-    catalog_by_id = {item["id"]: item for item in catalog.json()}
-    assert set(catalog_by_id) == {"ml-foundations", "ml-classical"}
-    assert catalog_by_id["ml-classical"]["preview"] == []
-    assert "classical-task" not in catalog.text
-    assert client.get("/api/enrollments", auth=auth).json() == ["ml-foundations"]
-
-    # Unlocked is not enrolled: full Stage 2 content is still withheld.
-    assert [item["id"] for item in client.get("/api/content", auth=auth).json()] == [
-        "ml-foundations"
-    ]
-    assert client.put(
-        "/api/state/task/classical-task", auth=auth, headers=headers, json={"value": True}
-    ).status_code == 404
-
-    started = client.post("/api/enrollments/ml-classical", auth=auth, headers=headers)
-    assert started.status_code == 200
-    enrolled_content = client.get("/api/content", auth=auth)
-    assert [item["id"] for item in enrolled_content.json()] == [
-        "ml-classical", "ml-foundations"
-    ]
+    # Optional practice is still incomplete and Stage 2 remains enrolled.
+    assert set(client.get("/api/enrollments", auth=auth).json()) == {
+        "ml-foundations", "ml-classical"
+    }
 
     assert client.post(
         "/api/enrollments/ml-engineering", auth=auth, headers=headers

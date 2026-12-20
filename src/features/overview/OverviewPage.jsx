@@ -68,12 +68,12 @@ export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, strea
         <p>
           {rhythm.todayDone
             ? t(
-                "Отметка за сегодня сохранена. Фокус и задачи считаются отдельно.",
-                "Today's visit is recorded. Focus time and tasks are tracked separately.",
+                "Сегодня набрано не менее 25 минут фокуса.",
+                "At least 25 minutes of focus recorded today.",
               )
             : t(
-                "Ежедневное посещение добавляет день к серии. Фокус и задачи учитываются отдельно.",
-                "A daily visit adds a day to your streak. Focus and tasks are tracked separately.",
+                "Набери 25 минут фокуса сегодня, чтобы продолжить серию.",
+                "Record 25 minutes of focus today to continue your streak.",
               )}
         </p>
       </div>

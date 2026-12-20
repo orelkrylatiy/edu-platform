@@ -51,3 +51,18 @@ export function nextReviewState(previous = {}, rating, now = Date.now()) {
     attempts: (previous.attempts || 0) + 1,
   };
 }
+
+/** Links to the original lesson resources, not invented external copies of the review. */
+export function reviewSourceLinks(lesson) {
+  if (!lesson) return [];
+  const sources = [...(lesson.tasks || []).filter((task) => task.type === "practice"),
+    ...(lesson.tasks || []).filter((task) => task.type !== "practice"),
+    { text: lesson.body || "" }];
+  const links = new Map();
+  for (const { text = "" } of sources) {
+    for (const match of text.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+      if (!links.has(match[2])) links.set(match[2], { label: match[1], url: match[2] });
+    }
+  }
+  return [...links.values()];
+}

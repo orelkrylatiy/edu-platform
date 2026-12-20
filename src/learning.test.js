@@ -308,13 +308,26 @@ test("course scoped rubric ratings take precedence, including zero", () => {
 });
 
 
-test("daily workspace check-ins extend the streak without adding focus time", () => {
+test("streak requires 25 saved focus minutes, ignores visits and breaks", () => {
   const records = {
     "session:yesterday": { date: "2026-12-15", seconds: 1500 },
     "settings:checkin:2026-12-16": true,
+    "session:partial": { date: "2026-12-16", seconds: 1499 },
+    "session:break": { date: "2026-12-16", seconds: 300, duration: 300 },
   };
-  assert.equal(activity(records)["2026-12-16"], undefined);
+  assert.deepEqual(streakActivity(records), { "2026-12-15": 1500 });
+  assert.equal(streakSummary(streakActivity(records), new Date(2026, 11, 16, 12)).todayDone, false);
+  records["session:another"] = { date: "2026-12-16", seconds: 1 };
   const days = streakActivity(records);
-  assert.equal(days["2026-12-16"], 1);
+  assert.equal(days["2026-12-16"], 1500);
   assert.equal(streakSummary(days, new Date(2026, 11, 16, 12)).current, 2);
+});
+
+test("pure reading is not assigned as practice; practical electives stay in route", () => {
+  const lesson = { id: "base", tasks: [{ id: "base-task" }] };
+  const reading = { id: "reading", route_after: "base", tasks: [{ id: "r", type: "theory", optional: true }] };
+  const exercise = { id: "exercise", route_after: "base", tasks: [{ id: "e", type: "practice", optional: true }] };
+  const c = { lessons: [lesson], practice: [reading, exercise] };
+  assert.deepEqual(studyRoute(c), [lesson, exercise]);
+  assert.equal(nextStudyLesson(c, { "task:base-task": true }).id, "exercise");
 });
