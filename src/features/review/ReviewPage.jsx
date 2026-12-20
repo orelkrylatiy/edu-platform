@@ -2,14 +2,14 @@ import { useMemo, useState } from "react";
 import { ArrowRight, BookOpen, Brain, CalendarClock, CheckCircle2, Clock3, RotateCcw } from "lucide-react";
 import { PageTitle } from "../../components/WorkspacePrimitives.jsx";
 import { reviewBank } from "./review-bank.js";
-import { buildReviewQueue, nextReviewState } from "./schedule.js";
+import { buildReviewQueue, nextReviewState, reviewSourceLinks } from "./schedule.js";
 
 const DAILY_LIMIT = 5;
 function dateLabel(value, language) {
   return new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "en", { day: "numeric", month: "short" }).format(new Date(value));
 }
 
-function ReviewTask({ item, index, total, t, onRate, onOpenLesson }) {
+function ReviewTask({ item, lesson, index, total, t, onRate, onOpenLesson }) {
   const [answer, setAnswer] = useState("");
   const [revealed, setRevealed] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -26,17 +26,27 @@ function ReviewTask({ item, index, total, t, onRate, onOpenLesson }) {
       </div>
       <h2>{item.title}</h2>
       <p className="review-prompt">{item.prompt}</p>
+      {item.sourceExercise && <p><a href={item.sourceExercise.url} target="_blank" rel="noopener noreferrer">{item.sourceExercise.label}</a> · {t("оригинальная задача, можно проверить там", "original exercise, you can check there")}</p>}
       {item.starter && <pre className="review-code"><code>{item.starter}</code></pre>}
       <label className="review-answer-label" htmlFor="review-answer">{t("Твоё решение", "Your solution")}</label>
       <textarea id="review-answer" className="review-answer" rows={5} value={answer} onChange={(event) => setAnswer(event.target.value)} placeholder={t("Реши задачу самостоятельно. Можно написать код или краткий расчёт…", "Solve it independently. Write code or a short calculation…")} />
       {!revealed ? (
-        <button className="primary" disabled={!answer.trim()} onClick={() => setRevealed(true)}>{t("Показать эталон и критерии", "Reveal solution and checks")} <ArrowRight size={15}/></button>
+        <button className="primary" onClick={() => setRevealed(true)}>{answer.trim() ? t("Показать эталон и критерии", "Reveal solution and checks") : t("Не вспомнил — показать эталон", "Forgot — reveal solution")} <ArrowRight size={15}/></button>
       ) : (
         <div className="review-solution" aria-live="polite">
           <div className="section-head"><strong>{t("Эталонное решение", "Reference solution")}</strong><span className="eyebrow">{t("СВЕРЬ СВОЙ ОТВЕТ", "COMPARE")}</span></div>
           <pre className="review-code"><code>{item.solution}</code></pre>
           <p><strong>{t("Что проверить:", "What to check:")}</strong> {item.checks}</p>
           <p className="muted">{t("Решение проверяется самостоятельно по критериям. Платформа не выдаёт текстовое совпадение за корректное выполнение кода.", "Compare your work against the criteria. The platform does not pretend that text matching is code execution.")}</p>
+          {reviewSourceLinks(lesson).length > 0 && (
+            <details className="review-source-links">
+              <summary>{t("Материалы и оригинальные задания урока", "Lesson resources and original exercises")}</summary>
+              <p className="muted">{t("Если есть пробел, вернись к источнику или проверь навык на оригинальной задаче. Повторно сдавать уже принятое задание не нужно.", "If needed, revisit the source or check the skill on the original exercise. No resubmission is required.")}</p>
+              <ul>{reviewSourceLinks(lesson).map(({ label, url }) => (
+                <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>
+              ))}</ul>
+            </details>
+          )}
           <div className="review-rating">
             <button className="secondary" disabled={saving} onClick={() => void rate("again")}><RotateCcw size={15}/> {t("Не вспомнил · 1 день", "Forgot · 1 day")}</button>
             <button className="secondary" disabled={saving} onClick={() => void rate("hard")}>{t("С трудом · 3 дня", "Hard · 3 days")}</button>
@@ -128,7 +138,7 @@ export function ReviewPage({ enrolledCourses, records, save, openLesson, setPage
       {active ? (
         <>
           <div className="section-head review-section-heading"><h2>{t("Очередь на сегодня", "Due today")}</h2><span className="eyebrow">{Math.min(todayCount + 1, todayTarget)} / {todayTarget}</span></div>
-          <ReviewTask key={active.id} item={active} index={todayCount} total={todayTarget} t={t} onRate={rate} onOpenLesson={openSource}/>
+          <ReviewTask key={active.id} item={active} lesson={course.lessons.find((lesson) => lesson.id === active.lessonId)} index={todayCount} total={todayTarget} t={t} onRate={rate} onOpenLesson={openSource}/>
           {session.length > 1 && <div className="review-queue-list">{session.filter((item) => item.id !== active.id).map((item) => <div className="review-queue-row" key={item.id}><span>{item.module}</span><strong>{item.title}</strong><small>{item.overdueDays ? t("Просрочено на ", "Overdue by ") + item.overdueDays + t(" дн.", " days") : t("Сегодня", "Today")}</small></div>)}</div>}
         </>
       ) : totalDue > 0 ? (

@@ -63,8 +63,8 @@ test("daily streak, completed Pomodoro and timer audio", async ({ page }) => {
   });
   await page.clock.install({ time: noon });
   await page.goto("/");
-  await expect.poll(() => history.some((row) => row.kind === "settings" && row.id === "checkin:" + dateKey(noon))).toBe(true);
-  await expect(page.getByTestId("current-streak")).toContainText("2");
+  await expect(page.getByTestId("current-streak")).toContainText("1");
+  expect(history.some((row) => row.kind === "settings" && row.id === "checkin:" + dateKey(noon))).toBe(false);
   await expect(page.getByLabel("Мотивация на сегодня")).toBeVisible();
   await page.getByRole("button", { name: "Закрыть мотивацию" }).click();
   await page.reload();

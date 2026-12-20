@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildReviewQueue, nextReviewState, REVIEW_INTERVALS } from "./schedule.js";
+import { buildReviewQueue, nextReviewState, REVIEW_INTERVALS, reviewSourceLinks } from "./schedule.js";
 import { reviewBank } from "./review-bank.js";
 import courseManifest from "../../../content/courses/ml-foundations.json" with { type: "json" };
 
@@ -56,4 +56,16 @@ test("every Stage 1 lesson has at least one unique, linked practical review task
     linkedLessons.add(item.lessonId);
   }
   assert.equal(linkedLessons.size, courseManifest.lessons.length);
+});
+
+test("review cards link to original lesson resources without creating new submissions", () => {
+  const lessons = new Map(courseManifest.lessons.map((lesson) => [lesson.id, lesson]));
+  for (const item of reviewBank) {
+    const links = reviewSourceLinks(lessons.get(item.lessonId));
+    assert.ok(links.length, item.id);
+    if (item.sourceExercise) assert.ok(links.some((link) => link.url === item.sourceExercise.url), item.id);
+  }
+  const links = reviewSourceLinks(lessons.get("ml-foundations-py-53"));
+  assert.ok(links.some((link) => link.url === "https://www.hackerrank.com/challenges/exceptions/problem"));
+  assert.equal(new Set(links.map((link) => link.url)).size, links.length);
 });

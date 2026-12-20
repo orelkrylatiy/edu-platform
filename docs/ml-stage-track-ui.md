@@ -2,6 +2,8 @@
 
 **Status:** Stage 1 and Stage 2 have actual manifests; Stage 3 is still a plan. The Stage 2 release pins an exact content revision, groups authorized catalog entries and enables an explicit next-stage action. Locked content remains absent from learner-facing APIs.
 
+**Policy update:** Enrolled Stage 1 learners can explicitly begin Stage 2 before completing Stage 1, with no automatic completion or enrollment. Stage 3 remains gated. The earlier-stage lock description below is historical where it contradicts this policy.
+
 ## 1. Goal
 
 Present the ML Engineer learning path as one program with three sequential stages:

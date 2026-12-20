@@ -29,9 +29,16 @@ export function lessonComplete(lesson, records) {
     tracked.every((task) => records["task:" + task.id] === true)
   );
 }
+// Theory-only electives are linked from their source lesson, not assigned as practice.
+export function isReadingOnly(unit) {
+  return Boolean(unit?.route_after && unit.tasks?.length && unit.tasks.every((task) => task.optional && task.type === "theory"));
+}
+export function practiceUnits(course) {
+  return (course?.practice || []).filter((unit) => !isReadingOnly(unit));
+}
 // Unanchored practice stays in the catalog; legacy courses retain their route.
 export function studyRoute(course) {
-  const practice = course?.practice || [];
+  const practice = practiceUnits(course);
   return (course?.lessons || []).flatMap((lesson) => [
     lesson,
     ...practice.filter((unit) => unit.route_after === lesson.id),
@@ -75,20 +82,18 @@ export function activity(records) {
   return days;
 }
 
-/** Daily workspace visits extend the streak without fabricating focus time. */
+/** A streak day requires at least 25 minutes of recorded focus, excluding breaks. */
+export const STREAK_MIN_SECONDS = 25 * 60;
 export function streakActivity(records) {
-  const days = activity(records);
-  const prefix = "settings:checkin:";
-  Object.entries(records).forEach(([key, value]) => {
-    if (key.startsWith(prefix) && value === true) {
-      const day = key.slice(prefix.length);
-      const parsed = new Date(day + "T12:00:00");
-      if (Number.isFinite(parsed.getTime()) && dateKey(parsed) === day) {
-        days[day] = Math.max(days[day] || 0, 1);
-      }
-    }
-  });
-  return days;
+  const totals = {};
+  for (const [key, value] of Object.entries(records)) {
+    if (!key.startsWith("session:") || !Number.isFinite(value?.seconds) ||
+        value.seconds <= 0 || value.duration === 300 || typeof value.date !== "string") continue;
+    const parsed = new Date(value.date + "T12:00:00");
+    if (!Number.isFinite(parsed.getTime()) || dateKey(parsed) !== value.date) continue;
+    totals[value.date] = (totals[value.date] || 0) + value.seconds;
+  }
+  return Object.fromEntries(Object.entries(totals).filter(([, seconds]) => seconds >= STREAK_MIN_SECONDS));
 }
 export function monthCells(year, month) {
   const first = new Date(year, month, 1);

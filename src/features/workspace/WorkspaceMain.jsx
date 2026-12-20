@@ -6,13 +6,15 @@ import { Md } from "../../components/Markdown.jsx";
 import { FocusPage } from "../focus/FocusPage.jsx";
 import { OverviewPage } from "../overview/OverviewPage.jsx";
 import { StatisticsPage } from "../analytics/Analytics.jsx";
-import { lessonComplete, nextStudyLesson, practiceCovered, routeSkipped, progress, rubricScore } from "../../learning.js";
+import { lessonComplete, nextStudyLesson, isReadingOnly, practiceUnits, practiceCovered, routeSkipped, progress, rubricScore } from "../../learning.js";
 import { routeHref } from "../../app/runtime.js";
 import { useWorkspaceContext } from "./WorkspaceContext.js";
 import { ReviewPage } from "../review/ReviewPage.jsx";
 
 export function WorkspaceMain() {
   const { accountPrefix, enrollments, courses, records, pendingTasks, providers, error, setError, ready, page, setPage, modal, setModal, sound, setSound, noise, setNoise, noiseVolume, setNoiseVolume, dailyPrompt, setDailyPrompt, insightStatus, courseId,  theme, setTheme, language, setLanguage, setChatOpen, setTaskId, provider, setProvider, month, setMonth, timer, setTimer, savingTimer, t, enrolledCourses, course, lesson, isPractice, customNotes, lessonUnits, lessonIndex, forwardUnit, covered, skipped, selectedDocument, stats, days, localDay, rhythm, focusToday, seconds, next, save, toggleTask, addCourseNote, deleteCourseNote, finishTimer, toggleTimer, discardTimer, enrollCourse, openCourse, openLesson, openDocument, openChat, exportData, totalSeconds, today, fmt, weekSeconds, lastWeekSeconds, weeklyDelta, streak, activeWeek, insightTitle, insightBody, onLogout, user } = useWorkspaceContext();
+  const practicalUnits = practiceUnits(course);
+  const extraReading = (course?.practice || []).filter((unit) => unit.route_after === lesson?.id && isReadingOnly(unit));
   return (
           <main className="main">
             {!ready ? (
@@ -138,7 +140,7 @@ export function WorkspaceMain() {
                     <PageTitle
                       eyebrow={
                         isPractice
-                          ? "PRACTICE LAB"
+                          ? (isReadingOnly(lesson) ? t("ДОПОЛНИТЕЛЬНОЕ ЧТЕНИЕ", "OPTIONAL READING") : "PRACTICE LAB")
                           : t("УРОК", "LESSON") +
                             " " +
                             String(course.lessons.indexOf(lesson) + 1).padStart(2, "0")
@@ -159,12 +161,22 @@ export function WorkspaceMain() {
                         {course.lessons.find((unit) => unit.id === lesson.route_after)?.title}
                         {lesson.tasks.every((task) => task.optional) && " · " + t("Факультатив", "Optional")}
                         {covered && " · " + t("Аналогичная задача уже отмечена; повтор не требуется", "Equivalent task already checked; no repeat needed")}
-                        {skipped && " · " + t("Пропущено (доступно в практикуме)", "Skipped (available in Practice Lab)")}
+                        {skipped && " · " + t("Пропущено (можно открыть снова)", "Skipped (can be reopened)")}
                       </p>
                     )}
                     <article className="prose">
                       <Md>{lesson.body}</Md>
                     </article>
+                    {extraReading.length > 0 && (
+                      <details className="card">
+                        <summary>{t("Дополнительное чтение (необязательно)", "Optional reading")}</summary>
+                        {extraReading.map((unit) => (
+                          <button key={unit.id} className="inline-link" onClick={() => openLesson(course, unit)}>
+                            {unit.title} <ArrowRight size={14} />
+                          </button>
+                        ))}
+                      </details>
+                    )}
                     <h2 className="heading">{t("Задания", "Tasks")}</h2>
                     {lesson.tasks.map((task) => (
                       <section
@@ -275,7 +287,7 @@ export function WorkspaceMain() {
                             }
                           }}
                         >
-                          {skipped ? t("Вернуть в маршрут", "Restore to route") : t("Пропустить факультатив", "Skip optional practice")}
+                          {skipped ? t("Вернуть в маршрут", "Restore to route") : t("Пропустить факультатив", "Skip optional activity")}
                         </button>
                       )}
                       <button
@@ -298,22 +310,22 @@ export function WorkspaceMain() {
                       title={t("Практикум", "Practice Lab")}
                     />
                     <p className="page-intro">
-                      {course?.practice_description ||
+                      {(practicalUnits.length === course?.practice?.length ? course?.practice_description : "") ||
                         t(
                           "Выполняй задания и сохраняй собственные решения.",
                           "Complete exercises and save your own work.",
                         )}
                     </p>
-                    {course?.practice?.length ? (
+                    {practicalUnits.length ? (
                       <>
                         <div className="practice-stats" data-testid="practice-summary">
-                          <span>{course.practice.length} {t("разделов", "sections")}</span>
-                          <span>{course.practice.reduce((sum, unit) => sum + unit.tasks.length, 0)} {t("заданий", "tasks")}</span>
-                          <span>{course.practice.filter((unit) => unit.route_after).length} {t("привязаны к урокам", "linked to lessons")}</span>
-                          <span>{course.practice.filter((unit) => lessonComplete(unit, records)).length} {t("завершено", "completed")}</span>
+                          <span>{practicalUnits.length} {t("разделов", "sections")}</span>
+                          <span>{practicalUnits.reduce((sum, unit) => sum + unit.tasks.length, 0)} {t("заданий", "tasks")}</span>
+                          <span>{practicalUnits.filter((unit) => unit.route_after).length} {t("привязаны к урокам", "linked to lessons")}</span>
+                          <span>{practicalUnits.filter((unit) => lessonComplete(unit, records)).length} {t("завершено", "completed")}</span>
                         </div>
                         <div className="practice-grid">
-                          {course.practice.map((unit, index) => {
+                          {practicalUnits.map((unit, index) => {
                             const anchor = course.lessons.find((item) => item.id === unit.route_after);
                             const moduleName = unit.module || anchor?.module || "Практика";
                             return (
