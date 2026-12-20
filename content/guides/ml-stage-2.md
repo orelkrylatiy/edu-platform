@@ -134,12 +134,12 @@ Baseline — точка сравнения, а не модель, которую
 Train/validation/test, Pipeline, CV, overfit/underfit и bias–variance trade-off; отличить learning curve от validation curve.
 
 ## Материал
-[INRIA — Model evaluation using cross-validation](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_cross_validation.html); [INRIA — Bias versus variance trade-off](https://inria.github.io/scikit-learn-mooc/overfit/overfit_bias_variance_index.html); [Common pitfalls](https://scikit-learn.org/1.6/common_pitfalls.html). CV, inconsistent preprocessing, data leakage.
+[scikit-learn 1.6 — Cross-validation](https://scikit-learn.org/1.6/modules/cross_validation.html); [INRIA — Bias versus variance trade-off](https://inria.github.io/scikit-learn-mooc/overfit/overfit_bias_variance_index.html); [Common pitfalls](https://scikit-learn.org/1.6/common_pitfalls.html). CV, inconsistent preprocessing, data leakage.
 
 ## Подход
 Train обучает, validation выбирает, test проверяет финальный результат. В CV преобразования fit отдельно внутри каждого fold: передавай исходные X в Pipeline. SVC в авторском упражнении — готовая модель, gamma регулирует гибкость; математический вывод SVM не требуется. Высокий bias связан с недообучением, высокий variance — с чувствительностью к выборке. CV test_score обозначает оценку на validation fold, не наш закрытый test 1.2. Для повторных событий нужен group split, для временных — порядок времени.
 
-- Изучить [INRIA — Model evaluation using cross-validation](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_cross_validation.html); [INRIA — Bias versus variance trade-off](https://inria.github.io/scikit-learn-mooc/overfit/overfit_bias_variance_index.html); [Common pitfalls](https://scikit-learn.org/1.6/common_pitfalls.html). CV, inconsistent preprocessing, data leakage.
+- Изучить [scikit-learn 1.6 — Cross-validation](https://scikit-learn.org/1.6/modules/cross_validation.html); [INRIA — Bias versus variance trade-off](https://inria.github.io/scikit-learn-mooc/overfit/overfit_bias_variance_index.html); [Common pitfalls](https://scikit-learn.org/1.6/common_pitfalls.html). CV, inconsistent preprocessing, data leakage.
 - Реши [INRIA — Exercise M2.01](https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_ex_01.html) полностью в отдельном ноутбуке автора: pipeline, оценки CV, обе кривые. Сверь с решением только после попытки; результат — выполненные ячейки и понимание, где недообучение/переобучение и поможет ли больше данных. Сохрани индексы синтетического split 1.2 без изменения; не открывай его test.
 
 ### 2.1. Линейная регрессия и OLS — 120 мин
