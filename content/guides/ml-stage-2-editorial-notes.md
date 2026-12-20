@@ -1,56 +1,98 @@
-# Этап 2 — редакторский журнал
+# Этап 2 v2 — комплексное редакторское ревью
 
-Дата: 18.12.2026. Сверка с согласованным планом 42 уроков/100 часов. Материалы — оригинальные задания, официальная документация и открытые данные. Проверен порядок зависимостей, достаточность результата, время, схема, отсутствие лишних артефактов и утечек. Диагностика 0.2 факультативна (1 час); 99 часов ядра. Три обязательных ревью существующих результатов (4.6, 7.5, 9.6), не одобрение независимого ревьюера. `reviewed: false` сохраняет статус человеческого одобрения.
+Дата: 21.12.2026. Согласовано с владельцем в диалоге: приоритет оригинальных упражнений, более ранняя валидация, multiclass, самостоятельность, лимит 100 часов. Не расширяем ядро SVM/DBSCAN/production. `reviewed:false`: это редакторское self-review, не независимое человеческое одобрение.
 
-## Проверка каждой темы
+## Проход 1 — сравнение программ и бюджет
 
-| Урок | Методическая проверка / результат |
+[INRIA MOOC](https://inria.github.io/scikit-learn-mooc/toc.html) даёт ранний predictive pipeline, CV, tuning, linear/tree/ensembles, оценку. [ISLP Python](https://www.statlearning.com/resources-python) даёт теорию регрессии, классификации, resampling, regularization, trees и unsupervised. [Google MLCC exercises](https://developers.google.com/machine-learning/crash-course/exercises) — короткие проверки вероятностей и метрик. В нашем ядре добавлены multiclass и явный bias–variance, Pipeline/CV до проектов. Не добавлены отдельные большие курсы, DL/serving, kernel methods, сложная статистика. Четыре независимых мини-лабы и Bank сохранены; 79 обязательных и 1 факультативное задание, 42 урока, 10 модулей. Оценка времени плановая, не измерение фактических затрат ученика.
+
+| Модуль | Минуты |
+|---|---:|
+| Среда и математика | 120 |
+| Постановка ML-задачи | 420 |
+| Регрессия | 660 |
+| Классификация | 540 |
+| Оценка и валидация | 660 |
+| Деревья и Random Forest | 540 |
+| Признаки и Pipeline | 660 |
+| Gradient Boosting и CatBoost | 600 |
+| Unsupervised Learning | 360 |
+| Итоговый проект | 1440 |
+| Всего | 6000 |
+
+## Проход 2 — точный источник и границы
+
+Прочитаны условия выбранных оригинальных задач в публичном HTML; сверены M2.01 и M6.03 с исходниками INRIA на ревизии 3335e1195dc0f3782d4e084ae3de2fd4b627f716. Репозиторий INRIA CC BY 4.0, Google страницы CC BY 4.0 (код Apache 2.0), scikit-learn примеры BSD, ISLP — ссылки на авторские lab, не перепубликация. Не копируются тексты или решения. MOOC использует отдельное окружение (его requirements scikit-learn 1.8, не наши 1.6.1). Полный Adult Census в M1.02/M1.03/M1.04/M1.05/M3.01/M7.01 исключён из новой обязательной практики ради резерва official Adult test; избежали повторной EDA. M4.04 и M4.02 ограничены секциями до Nystroem. M2.01 вводит SVC только как готовый estimator, без обязательной теории ядер. Источники ISLP и sklearn — готовые labs/examples, не задачи с автопроверкой.
+
+| Урок | Источник | Объём | Зачем |
+|---|---|---|---|
+| 1-3 | [INRIA — Exercise M2.01](https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_ex_01.html) | Всё упражнение: blood transfusion, scaler + SVC, ShuffleSplit, validation/learning curves. | Перенос Pipeline, CV и bias–variance до всех прикладных лабораторных; SVC используется как готовый estimator без изучения ядер. |
+| 2-1 | [INRIA — Exercise M4.01](https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_01.html) | Полное упражнение на penguins regression; затем короткий перенос на синтетический split 1.2. | Готовая задача на веса и функцию ошибки вместо пошаговых assert; сохранить общий notebook для остаточной диагностики. |
+| 3-1 | [Google ML Crash Course — Calculating a probability](https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function) | Exercise: Check your understanding, оба вопроса про log-odds и вероятность. | Оригинальная короткая проверка формулы вместо самодельной арифметики; собственный notebook необходим для дальнейших порогов. |
+| 3-2 | [Google ML Crash Course — Thresholds and the confusion matrix](https://developers.google.com/machine-learning/crash-course/classification/thresholding) | Интерактив Thresholding; затем выбор порога на уже рассчитанных validation predictions. | Готовая интерактивная практика и перенос на сохранённые scores. |
+| 3-3 | [INRIA — Exercise M4.04](https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_04.html) | Только первые две секции: влияние C на границу и веса; без Nystroem. Связать с KNN/NB через существующий локальный эксперимент. | Усилить понимание регуляризации классификации, не добавлять kernels; оставить KNN/NB компактным. |
+| 4-1 | [INRIA — Exercise M7.03](https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_ex_02.html) | Ames housing: KFold, R², MAE, cross_validate с несколькими метриками. | Оригинальная задача на выбор и реализацию scoring; не повторять Wine-расчёты. |
+| 4-2 | [scikit-learn 1.6 — Recognizing hand-written digits](https://scikit-learn.org/1.6/auto_examples/classification/plot_digits_classification.html) | Оригинальный пример Classification до reconstruction from confusion matrix; встроенный digits. | Добавить многоклассовую классификацию без нового датасета-загрузки и повторного расчёта German. |
+| 4-3 | [Google ML Crash Course — ROC and AUC](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc) | Интерактив ROC curve и Check your understanding ROC/AUC. | Оригинальное упражнение на ROC, AP закрепляется на уже сохранённых German scores. |
+| 5-1 | [INRIA — Exercise M5.01](https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_01.html) | Penguins: multiclass tree, decision boundary, plot_tree, accuracy. | Авторское упражнение вместо игрушечного дерева; формула Gini остаётся теорией. |
+| 5-2 | [INRIA — Exercise M5.02](https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_02.html) | Полное сравнение экстраполяции линейной и древовидной регрессии; плюс глубина на сохранённом synthetic split. | Покрыть деревья регрессии и ограничения, вместо большого перебора гиперпараметров. |
+| 5-3 | [INRIA — Exercise M6.02](https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_02.html) | Penguins regression: лес из трёх деревьев, MAE, визуализация отдельных деревьев и среднего. | Оригинальная демонстрация усреднения; сравнение RF классификации останется в Adult. |
+| 6-1 | [scikit-learn 1.6 — Column Transformer with Mixed Types](https://scikit-learn.org/1.6/auto_examples/compose/plot_column_transformer_mixed_types.html) | Оригинальный Titanic notebook: Load data и Use ColumnTransformer by selecting column by names, без повторного dtype selector и randomized search. | Изучить imputation, scaling, one-hot и feature selection внутри готового pipeline до самостоятельной сборки. |
+| 6-3 | [INRIA — Exercise M4.02](https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_02.html) | Основная часть до Nystroem: полиномиальные и interaction features, MAE по CV. | Оригинальная практика создания признаков; отбор в 6.1, point-in-time уже Stage 1. Без kernel approximation. |
+| 6-4 | [INRIA — Exercise M3.02](https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_ex_03.html) | Оригинальное упражнение с StandardScaler, KNeighborsRegressor и RandomizedSearchCV; затем короткий error analysis на Adult. | Параметры выбираются в готовом задании; не повторять кривые 1.3 и лишний grid на Adult. |
+| 7-1 | [INRIA — Exercise M6.03](https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_03.html) | Полное упражнение: validation curves RF/GB, early stopping, MAE на отложенной части California housing. | Заменить готовое диктование n_estimators анализом оригинальной задачи; связать с CatBoost. |
+| 8-1 | [ISLP Chapter 12 Lab — Unsupervised Learning](https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html) | Только K-Means Clustering: k=2, k=3 и сравнение n_init. | Оригинальная лабораторная на воспроизводимый KMeans, без лишних иерархических методов. |
+| 8-2 | [ISLP Chapter 12 Lab — Unsupervised Learning](https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html) | Principal Components Analysis: USArrests, scaling, loadings/scores, biplot и explained variance; остановиться до matrix completion. | Оригинальная PCA-лабораторная, без дополнительного ML-проекта. |
+
+## Проход 3 — проверка каждого урока
+
+| Урок | Решение |
 |---|---|
-| 0.1. Рабочее окружение ML | Чистый запуск и фиксированные версии |
-| 0.2. Проверка математической готовности | Диагностика только; нужные пробелы повторить |
-| 1.1. Что именно мы предсказываем | Объект, target и доступность в момент inference |
-| 1.2. Baseline и момент предсказания | Наивный baseline и leakage |
-| 1.3. Разбиение данных и обобщающая способность | Разделение до fit; test один раз |
-| 2.1. Линейная регрессия и OLS | OLS и ошибки на синтетике |
-| 2.2. Оптимизация на NumPy | Ручной градиент и сравнение с sklearn |
-| 2.3. Ошибки регрессии и диагностика | Остатки, MAE/RMSE, без подбора по test |
-| 2.4. Регуляризация | L1/L2 и scaling в train |
-| 2.5. Практикум: Wine Quality | Wine white: группы дубликатов, нет утечки |
-| 3.1. Logistic Regression | Вероятность, log loss |
-| 3.2. Граница решения и порог | Валидационный порог |
-| 3.3. Метрические методы и Naive Bayes | Сравнение на одном split; preprocessing |
-| 3.4. Практикум: German Credit | German Credit: явный положительный класс bad, FN/FP |
-| 4.1. Метрики регрессии | MAE/RMSE/R² и ограничения |
-| 4.2. Метрики классификации | Матрица ошибок и выбор по задаче |
-| 4.3. ROC-AUC, PR-AUC и threshold | PR/AP vs ROC; порог не на test |
-| 4.4. Cross-validation | Стратификация/группы/время |
-| 4.5. Leakage, неопределённость и калибровка | Правильный pipeline, calibration на train/val |
-| 4.6. Ревью 1 — постановка задачи и оценка | Заморозить модель до однократного test |
-| 5.1. Как дерево выбирает разбиение | Критерии split, визуализация |
-| 5.2. Ограничение сложности дерева | Контроль max_depth по validation |
-| 5.3. Bagging и Random Forest | Bagging vs RF, seed |
-| 5.4. Практикум: Adult как ML-задача | Adult: официальное train/test |
-| 6.1. Подготовка разных типов признаков | Missing, one-hot, scaling только train |
-| 6.2. Pipeline и ColumnTransformer | Pipeline внутри CV |
-| 6.3. Feature Engineering и Selection | Отбор только train; leakage |
-| 6.4. Tuning и Error Analysis | GridSearch и анализ ошибок на validation |
-| 7.1. Интуиция Gradient Boosting | Сравнение последовательного boosting с baseline |
-| 7.2. CatBoost на табличных данных | Native CatBoost categories, не one-hot |
-| 7.3. Validation и overfitting detector | Early stopping только eval validation |
-| 7.4. Сравнение моделей | Единый протокол сравнения, выбор до test |
-| 7.5. Ревью 2 — модели и pipeline | Проверить существующие артефакты и открыть test один раз |
-| 8.1. K-Means и качество кластеризации | Кластеры без целевых меток |
-| 8.2. PCA | PCA только train, explained variance |
-| 8.3. Практикум: Human Activity Recognition | HAR: независимые участники, labels только post-hoc |
-| 9.1. Постановка задачи и аудит данных | Bank: pre-call contract и ограничения данных |
-| 9.2. Baseline и корректная валидация | Хронология без shuffle, baseline |
-| 9.3. Модели и эксперименты | Сравнение только на validation |
-| 9.4. Финальная оценка и анализ ошибок | Замороженные признаки, порог, один test |
-| 9.5. Воспроизводимый репозиторий | Чистый запуск, версии и attribution |
-| 9.6. Финальное ревью проекта | Итоговая рубрика и ограничения |
+| 0.1. Рабочее окружение ML | Оставлен чистый запуск, нужен для всех лабораторных. |
+| 0.2. Проверка математической готовности | Факультатив, без новой обязательной математики. |
+| 1.1. Что именно мы предсказываем | Формулировка задачи необходима до модели; оставлена короткая практика. |
+| 1.2. Baseline и момент предсказания | Общий baseline и фиксированные индексы для 2–3; не дублировать Adult. |
+| 1.3. Разбиение, первый Pipeline и обобщение | Перенос Pipeline, CV и bias–variance до всех прикладных лабораторных; SVC используется как готовый estimator без изучения ядер. |
+| 2.1. Линейная регрессия и OLS | Готовая задача на веса и функцию ошибки вместо пошаговых assert; сохранить общий notebook для остаточной диагностики. |
+| 2.2. Оптимизация на NumPy | Ручной GD — перенос в DL; сокращено на 60 минут, без лишних отчётов. |
+| 2.3. Ошибки регрессии и диагностика | Остатки на сохранённом OLS, не новая модель. |
+| 2.4. Регуляризация | Ridge/Lasso на одном split, не дублировать классификацию. |
+| 2.5. Практикум: Wine Quality | Wine независимый перенос, удержаны группы дубликатов. |
+| 3.1. Logistic Regression | Оригинальная короткая проверка формулы вместо самодельной арифметики; собственный notebook необходим для дальнейших порогов. |
+| 3.2. Граница решения и порог | Готовая интерактивная практика и перенос на сохранённые scores. |
+| 3.3. KNN, Naive Bayes и сложность классификатора | Усилить понимание регуляризации классификации, не добавлять kernels; оставить KNN/NB компактным. |
+| 3.4. Практикум: German Credit | German Credit: стоимость FN/FP, отдельный аудит и закрытый test. |
+| 4.1. Метрики регрессии | Оригинальная задача на выбор и реализацию scoring; не повторять Wine-расчёты. |
+| 4.2. Метрики бинарной и многоклассовой классификации | Добавить многоклассовую классификацию без нового датасета-загрузки и повторного расчёта German. |
+| 4.3. ROC-AUC, PR-AUC и threshold | Оригинальное упражнение на ROC, AP закрепляется на уже сохранённых German scores. |
+| 4.4. Cross-validation | После раннего CV акцент на зависимых группах и хронологии. |
+| 4.5. Leakage, неопределённость и калибровка | Сокращено до концептуальной калибровки и готовых примеров утечки. |
+| 4.6. Ревью 1 — постановка задачи и оценка | Один test Wine/German после заморозки; не дополнительный проект. |
+| 5.1. Как дерево выбирает разбиение | Авторское упражнение вместо игрушечного дерева; формула Gini остаётся теорией. |
+| 5.2. Ограничение сложности дерева | Покрыть деревья регрессии и ограничения, вместо большого перебора гиперпараметров. |
+| 5.3. Bagging и Random Forest | Оригинальная демонстрация усреднения; сравнение RF классификации останется в Adult. |
+| 5.4. Практикум: Adult как ML-задача | Adult independent transfer, сохранить официальный test, убрать заданную глубину. |
+| 6.1. Подготовка разных типов признаков | Изучить imputation, scaling, one-hot и feature selection внутри готового pipeline до самостоятельной сборки. |
+| 6.2. Pipeline и ColumnTransformer | Сборка своего pipeline после готового Titanic примера; нужен LR для 7.4. |
+| 6.3. Feature Engineering и Selection | Оригинальная практика создания признаков; отбор в 6.1, point-in-time уже Stage 1. Без kernel approximation. |
+| 6.4. Tuning и Error Analysis | Параметры выбираются в готовом задании; не повторять кривые 1.3 и лишний grid на Adult. |
+| 7.1. Интуиция Gradient Boosting | Заменить готовое диктование n_estimators анализом оригинальной задачи; связать с CatBoost. |
+| 7.2. CatBoost на табличных данных | CatBoost Quickstart + перенос, параметры выбирает ученик; seed и лимит CPU. |
+| 7.3. Validation и overfitting detector | Early stopping на validation, ученик выбирает параметры. |
+| 7.4. Сравнение моделей | Сопоставимое сравнение моделей, самостоятельный выбор champion. |
+| 7.5. Ревью 2 — модели и pipeline | Однократный Adult test, проверка существующего артефакта. |
+| 8.1. K-Means и качество кластеризации | Оригинальная лабораторная на воспроизводимый KMeans, без лишних иерархических методов. |
+| 8.2. PCA | Оригинальная PCA-лабораторная, без дополнительного ML-проекта. |
+| 8.3. Практикум: Human Activity Recognition | HAR: независимость участников и labels post-hoc. |
+| 9.1. Постановка задачи и аудит данных | Pre-call contract, исключены post-call и недоказанно доступные признаки. |
+| 9.2. Baseline и корректная валидация | Сохранён временной proxy split, baseline, проверка двух классов. |
+| 9.3. Модели и эксперименты | Три семейства и baseline сохранены, самостоятельные признаки и tuning. |
+| 9.4. Финальная оценка и анализ ошибок | Заморозка порога, один final test и ограниченная условная стоимость. |
+| 9.5. Воспроизводимый репозиторий | Воспроизводимый запуск без deployment. |
+| 9.6. Финальное ревью проекта | Оценка существующего проекта по неизменным пяти критериям. |
 
-## Источники и проверяемость
+Все lesson IDs, course ID, assessment IDs и rubric IDs сохранены. Для существенно изменённых заданий новые ID, старые записи не переносятся автоматически. Изменения формулировок без изменения результата сохраняют старый ID. Retired IDs: `ml-classical-1-3-read`, `ml-classical-1-3-apply`, `ml-classical-2-1-apply`, `ml-classical-3-1-apply`, `ml-classical-3-2-apply`, `ml-classical-3-3-apply`, `ml-classical-4-1-apply`, `ml-classical-4-2-read`, `ml-classical-4-2-apply`, `ml-classical-4-3-apply`, `ml-classical-4-5-apply`, `ml-classical-5-1-apply`, `ml-classical-5-2-apply`, `ml-classical-5-3-apply`, `ml-classical-6-1-apply`, `ml-classical-6-3-apply`, `ml-classical-6-4-apply`, `ml-classical-7-1-apply`, `ml-classical-8-1-apply`, `ml-classical-8-2-apply`. Сохранены 42 урока, 6000 мин, 79 обязательных + 1 факультативное, три assessment, соответствие текста guide/JSON; структурные проверки выполнены при генерации. Stage 1 и его progress не изменяются. В гайде исправлено описание раннего ручного зачисления согласно актуальному тесту приложения; поведение приложения не менялось.
 
-Сверены официальные материалы scikit-learn, CatBoost, NumPy, Python/Jupyter, UCI, документация инструментов. Пять UCI наборов загружаются скриптом, фиксируются контрольные суммы; CI проверяет представительные эксперименты с исходными данными, а не выдаёт гарантию корректности будущих ноутбуков ученика. Никаких обещаний качества модели по одной цифре. Не добавляем SVM, XGBoost/LightGBM, сложный AutoML, causal inference, deep learning или production serving в обязательную программу; вернуться по реальным задачам следующих этапов. Точные ссылки и результаты практики — в опубликованном гайде и заданиях. Полный текст задачи оригинальный; внешние материалы читаются у автора.
+## Ограничения проверки перед публикацией
 
-Повторная вычитка: протокол 60/20/20 зафиксирован уже на уроке 1.2, а 1.3 лишь воспроизводит его; ранее просмотренная validation не может незаметно стать test. Adult Random Forest явно обучается в 7.4 на том же train (pipeline), а не переносится с синтетического набора из 5.3.
+HTML/условия и лицензии новых источников просмотрены, но интерактивы, загрузки OpenML/California/USArrests и все внешние ноутбуки не запускались end-to-end. Повторно открыты также сохранённые ссылки на документацию, Яндекс и UCI; просмотрены соответствующие разделы. В 1.3 теорию CV заменили на документацию 1.6, чтобы избежать демонстрации на полном Adult перед закрытым Adult test. В закреплённой ревизии INRIA 3335e1195dc0f3782d4e084ae3de2fd4b627f716 подтверждено наличие всех десяти выбранных notebooks и файлов локальных данных. Stable-документация sklearn используется для понятий, при несовпадении API ориентироваться на документацию 1.6 для UCI-практикумов. Проверки приложения и UCI smoke tests должны выполняться на точном content.lock после content PR; не заменяют запуск каждого авторского notebook и проверку доступа из сети ученика. Никакой гарантии качества модели или готовности к Middle по прохождению курса. Предыдущий аудит v1 сохранён в git history.
