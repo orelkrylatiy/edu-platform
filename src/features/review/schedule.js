@@ -68,7 +68,7 @@ export function reviewSummary(courses, records, bank, now = Date.now()) {
   const remaining = Math.max(0, DAILY_REVIEW_LIMIT - ratedToday.size);
   const selected = [];
   const selectedIds = new Set();
-  const modules = new Set();
+  const modules = new Set(bank.filter((item) => ratedToday.has(item.id)).map((item) => item.courseId + ':' + item.module));
   for (const item of available) {
     if (selected.length >= remaining) break;
     const group = item.courseId + ":" + item.module;

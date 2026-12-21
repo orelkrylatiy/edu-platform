@@ -161,4 +161,28 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   const state = await (await page.request.get("/api/state")).json();
   expect(state.find(r=>r.kind==="task"&&r.id===last.id)?.value).not.toBe(true);
   expect(state.find(r=>r.kind==="task"&&r.id===second.lessons[0].tasks[0].id).value).toBe(true);
+
+  // Both stages share a daily recall queue; use this account, not another registration.
+  // The first five optional-only Python lessons were intentionally skipped earlier.
+  for (const task of second.lessons[0].tasks.filter(t=>!t.optional)) await mark(task);
+  await page.clock.setFixedTime(new Date(Date.now()+8*86400000));
+  await page.reload();
+  const badge=page.getByTestId("review-nav-badge");
+  await expect(badge).toHaveText("5");
+  await page.getByRole("button",{name:"Повторение",exact:true}).click();
+  await expect(page.locator(".review-stage-list")).toContainText("Этап 1");
+  await expect(page.locator(".review-stage-list")).toContainText("Этап 2");
+  const reviewTask=page.getByTestId("review-task");
+  await expect(reviewTask).toContainText("Этап 1");
+  await reviewTask.getByRole("button",{name:"Не вспомнил — показать эталон"}).click();
+  await reviewTask.getByRole("button",{name:"Уверенно"}).click();
+  await expect(badge).toHaveText("4");
+  // The next different module is Stage 2, not another overdue Python card.
+  await expect(reviewTask).toContainText("Этап 2");
+  await expect(reviewTask.getByRole("heading")).toContainText("Python: изолировать зависимости");
+  await reviewTask.getByRole("button",{name:"Открыть исходный урок"}).click();
+  await expect(page.locator(".page-title")).toContainText("Рабочее окружение ML");
+  await expect(sidebar.getByRole("combobox",{name:"Активный курс"})).toHaveValue("ml-classical");
+  await page.reload();
+  await expect(badge).toHaveText("4");
 });

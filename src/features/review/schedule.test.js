@@ -52,6 +52,7 @@ test("one daily cap across stages, diverse modules, and no repeat on the same da
   q=reviewSummary([course,stage2],{...bothComplete,...rated},all,now);
   assert.equal(q.session.length,4);
   assert.equal(q.completedToday,1);
+  assert.equal(q.session[0].id,"review-b"); // A new module is first even after re-computing the session.
   assert.ok(!q.session.some(x=>x.id==="a0"));
   const five=Object.fromEntries(Array.from({length:5},(_,i)=>["settings:review:retired-"+i,nextReviewState({},"good",now)]));
   q=reviewSummary([course,stage2],{...bothComplete,...five},all,now);
