@@ -17,7 +17,7 @@ def test_classical_ml_manifest():
     assert len({lesson["module"] for lesson in lessons}) == 10
     assert sum(lesson["minutes"] for lesson in lessons) == 6000
     tasks = [task for lesson in lessons for task in lesson["tasks"]]
-    assert sum(not task["optional"] for task in tasks) == 79
+    assert sum(not task["optional"] for task in tasks) == 80
     assert [task["id"] for task in tasks if task["optional"]] == ["ml-classical-0-2-diagnostic"]
     assert [task["id"] for task in tasks if task["type"] == "assessment"] == [
         "ml-classical-4-6-review", "ml-classical-7-5-review", "ml-classical-9-6-review",
@@ -62,7 +62,7 @@ def test_real_stage2_early_enrollment_preserves_stage1_progress(monkeypatch, tmp
 
 def test_classical_ml_source_first_revision():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
-    assert course["content_version"] == 2
+    assert course["content_version"] == 3
     lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
     tasks = {task["id"]: task for lesson in lessons.values() for task in lesson["tasks"]}
     # A new assignment must not inherit a completed checkbox for a retired assignment.
@@ -81,3 +81,22 @@ def test_classical_ml_source_first_revision():
     early = lessons["ml-classical-1-3"]
     assert all(term in early["body"] for term in ("Pipeline", "CV", "bias–variance"))
     assert "digits" in tasks["ml-classical-4-2-apply-v2"]["text"]
+
+
+def test_classical_ml_prerequisite_order_and_weighting():
+    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
+    lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
+    order = list(lessons)
+    assert order.index("ml-classical-6-1") < order.index("ml-classical-3-4")
+    assert order.index("ml-classical-3-4") < order.index("ml-classical-5-4")
+    mixed = lessons["ml-classical-6-1"]
+    german = lessons["ml-classical-3-4"]
+    assert mixed["title"].startswith("3.4.") and mixed["module"] == german["module"]
+    assert german["title"].startswith("3.5.")
+    assert mixed["minutes"] == 150 and german["minutes"] == 210
+    weighting = next(task for task in german["tasks"] if task["id"] == "ml-classical-3-4-imbalance-v3")
+    assert not weighting["optional"]
+    assert all(term in weighting["text"] for term in ("class_weight='balanced'", "validation", "FP+5*FN"))
+    assert "ml-classical-3-4-apply" in {task["id"] for task in german["tasks"]}
+    guide = course["documents"][0]["body"]
+    assert guide.index("### 3.4.") < guide.index("### 3.5.") < guide.index("### 5.4.")
