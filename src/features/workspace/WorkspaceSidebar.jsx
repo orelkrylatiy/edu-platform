@@ -18,7 +18,7 @@ const navIcons = {
 };
 
 export function WorkspaceSidebar() {
-  const { page, setPage, sidebar, setSidebar, navWidth, setNavWidth, t, enrolledCourses, course, lesson, route, moduleGroups, groupedNavigation, renderRouteItem, integrated, stats, openCourse, openLesson, courses, enrollments, enrollCourse } = useWorkspaceContext();
+  const { page, setPage, sidebar, setSidebar, navWidth, setNavWidth, t, enrolledCourses, reviews, course, lesson, route, moduleGroups, groupedNavigation, renderRouteItem, integrated, stats, openCourse, openLesson, courses, enrollments, enrollCourse } = useWorkspaceContext();
   const nextStage = course?.track_id && courses.find((item) => item.track_id === course.track_id && item.stage_number === course.stage_number + 1 && !enrollments.includes(item.id));
   return (
     <>
@@ -44,6 +44,7 @@ export function WorkspaceSidebar() {
                     return (
                       <button
                         key={id}
+                        aria-description={id === "review" ? t("Доступно повторений сегодня: ", "Reviews available today: ") + reviews.session.length : undefined}
                         className={
                           "nav-item " + (page === id ? "selected" : "")
                         }
@@ -53,7 +54,8 @@ export function WorkspaceSidebar() {
                         }}
                       >
                         <Icon size={17} />
-                        <span>{id === "review" && course?.stage_number > 1 ? t("Повторение этапа 1", "Stage 1 review") : t(ru, en)}</span>
+                        <span>{t(ru, en)}</span>
+                        {id === "review" && reviews.session.length > 0 && <span data-testid="review-nav-badge" className="review-nav-badge" aria-hidden="true" title={t("Доступно сегодня: ", "Available today: ") + reviews.session.length + " / " + t("Всего в очереди: ", "Total due: ") + reviews.dueCount}>{reviews.session.length}</span>}
                         <ChevronRight size={14} className="nav-arrow" />
                       </button>
                     );
