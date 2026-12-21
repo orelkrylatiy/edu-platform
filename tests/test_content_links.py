@@ -43,3 +43,14 @@ def test_check_classifies_http_and_curl_failures():
             patch("scripts.check_content_links.time.sleep"),
         ):
             assert check(url) == (expected, responses)
+
+ 
+def test_collect_review_bank_public_source_links(tmp_path):
+    (tmp_path / "content/courses").mkdir(parents=True)
+    (tmp_path / "content/system-analyst").mkdir(parents=True)
+    bank = tmp_path / "src/features/review/review-bank.js"
+    bank.parent.mkdir(parents=True)
+    bank.write_text('export const reviewBank = [{"sourceExercise":{"url":"https://example.org/review"}}];\n', encoding="utf-8")
+    assert collect_links(tmp_path) == {
+        "https://example.org/review": {"src/features/review/review-bank.js:1"},
+    }

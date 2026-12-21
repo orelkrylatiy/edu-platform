@@ -1,10 +1,8 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, BookOpen, Brain, CalendarClock, CheckCircle2, Clock3, RotateCcw } from "lucide-react";
 import { PageTitle } from "../../components/WorkspacePrimitives.jsx";
-import { reviewBank } from "./review-bank.js";
-import { buildReviewQueue, nextReviewState, reviewSourceLinks } from "./schedule.js";
+import { nextReviewState, reviewSourceLinks } from "./schedule.js";
 
-const DAILY_LIMIT = 5;
 function dateLabel(value, language) {
   return new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "en", { day: "numeric", month: "short" }).format(new Date(value));
 }
@@ -15,20 +13,19 @@ function ReviewTask({ item, lesson, index, total, t, onRate, onOpenLesson }) {
   const [saving, setSaving] = useState(false);
   async function rate(value) {
     setSaving(true);
-    await onRate(item, value);
-    setSaving(false);
+    try { await onRate(item, value); } finally { setSaving(false); }
   }
   return (
     <section className="card review-task" data-testid="review-task">
       <div className="section-head">
-        <span className="eyebrow">{item.module.toUpperCase()} / {t("ПОВТОРЕНИЕ", "REVIEW")}</span>
+        <span className="eyebrow">{t("Этап", "Stage")} {item.stage} · {item.module.toUpperCase()}</span>
         <span className="review-task-count">{index + 1} / {total}</span>
       </div>
       <h2>{item.title}</h2>
       <p className="review-prompt">{item.prompt}</p>
-      {item.sourceExercise && <p><a href={item.sourceExercise.url} target="_blank" rel="noopener noreferrer">{item.sourceExercise.label}</a> · {t("оригинальная задача, можно проверить там", "original exercise, you can check there")}</p>}
+      {item.sourceExercise ? <p className="review-card-source"><a href={item.sourceExercise.url} target="_blank" rel="noopener noreferrer">{item.sourceExercise.label}</a> · {item.sourceKind === "exercise" ? t("исходное упражнение — короткое повторение", "source exercise — short recall") : item.sourceKind === "example" ? t("по авторскому примеру", "based on the author’s example") : t("вопрос по документации", "documentation recall")}</p> : <p className="muted">{t("Самостоятельный вопрос на перенос навыка", "Independent transfer prompt")}</p>}
       {item.starter && <pre className="review-code"><code>{item.starter}</code></pre>}
-      <label className="review-answer-label" htmlFor="review-answer">{t("Твоё решение", "Your solution")}</label>
+      <label className="review-answer-label" htmlFor="review-answer">{t("Твой ответ", "Your answer")}</label>
       <textarea id="review-answer" className="review-answer" rows={5} value={answer} onChange={(event) => setAnswer(event.target.value)} placeholder={t("Реши задачу самостоятельно. Можно написать код или краткий расчёт…", "Solve it independently. Write code or a short calculation…")} />
       {!revealed ? (
         <button className="primary" onClick={() => setRevealed(true)}>{answer.trim() ? t("Показать эталон и критерии", "Reveal solution and checks") : t("Не вспомнил — показать эталон", "Forgot — reveal solution")} <ArrowRight size={15}/></button>
@@ -63,83 +60,63 @@ function ReviewTask({ item, lesson, index, total, t, onRate, onOpenLesson }) {
   );
 }
 
-export function ReviewPage({ enrolledCourses, records, save, openLesson, setPage, t, language }) {
-  const course = enrolledCourses.find((item) => item.id === "ml-foundations");
-  const states = useMemo(() => Object.fromEntries(reviewBank.map((item) => [item.id, records["settings:review:" + item.id] || {}])), [records]);
-  const queue = useMemo(() => buildReviewQueue(course, records, reviewBank, states), [course, records, states]);
-  const completedToday = reviewBank.filter((item) => {
-    const stamp = states[item.id]?.lastReviewedAt;
-    return stamp && new Date(stamp).toDateString() === new Date().toDateString();
-  }).length;
-  const totalDue = queue.due.length;
-  const [sessionDone, setSessionDone] = useState({ day: "", ids: [] });
-  const day = new Date().toDateString();
-  const sessionIds = sessionDone.day === day ? sessionDone.ids : [];
-  const available = queue.due.filter((item) => !sessionIds.includes(item.id));
-  const todayCount = Math.max(completedToday, sessionIds.length);
-  const remainingToday = Math.max(0, DAILY_LIMIT - todayCount);
-  const session = available.slice(0, remainingToday);
-  const todayTarget = Math.min(DAILY_LIMIT, completedToday + totalDue);
-  const [activeId, setActiveId] = useState("");
-  const active = session.find((item) => item.id === activeId) || session[0];
-  const nextUpcoming = queue.upcoming.slice(0, 5);
-  const completedPercent = queue.totalLessons ? Math.round(queue.completedLessons / queue.totalLessons * 100) : 0;
-
+export function ReviewPage({ enrolledCourses, reviews, save, openLesson, setPage, t, language }) {
+  const { session, completedToday: todayCount, todayTarget, dailyLimit: DAILY_LIMIT } = reviews;
+  const totalDue = reviews.dueCount;
+  const active = session[0];
+  const nextUpcoming = reviews.upcoming.slice(0, 5);
+  const completedPercent = reviews.totalLessons ? Math.round(reviews.completedLessons / reviews.totalLessons * 100) : 0;
+  function sourceLesson(item) {
+    const course = enrolledCourses.find((course) => course.id === item.courseId);
+    return (Array.isArray(course?.lessons) ? course.lessons : []).find((lesson) => lesson.id === item.lessonId);
+  }
   async function rate(item, rating) {
-    const next = nextReviewState(item.state, rating);
-    const ok = await save("settings", "review:" + item.id, next);
-    if (ok) {
-      setSessionDone((old) => ({ day, ids: [...(old.day === day ? old.ids : []), item.id] }));
-      setActiveId("");
-    }
+    return save("settings", "review:" + item.id, nextReviewState(item.state, rating));
   }
-
   function openSource(lessonId) {
-    if (course) {
-      const lesson = course.lessons.find((item) => item.id === lessonId);
-      if (lesson) openLesson(course, lesson);
-    }
+    const course = enrolledCourses.find((item) => Array.isArray(item.lessons) && item.lessons.some((lesson) => lesson.id === lessonId));
+    const lesson = course?.lessons.find((item) => item.id === lessonId);
+    if (lesson) openLesson(course, lesson);
   }
-
-  if (!course) {
+  if (!reviews.courses.length) {
     return (
       <div className="review-page">
         <PageTitle eyebrow="LEARNING / REVIEW" title={t("Повторение", "Review")} />
         <section className="card review-empty">
           <Brain size={28}/>
-          <h2>{t("Сначала начни Stage 1", "Start Stage 1 first")}</h2>
-          <p>{t("Банк практических повторений сейчас привязан к ML Foundations. Он появится здесь после записи на этот курс.", "The practical review bank is currently linked to ML Foundations. It will appear here after you enroll in that course.")}</p>
+          <h2>{t("Начни обучение ML Engineer", "Start ML Engineer")}</h2>
+          <p>{t("Повторения доступны для пройденных уроков этапов 1 и 2 после зачисления.", "Reviews become available for completed lessons in enrolled stages 1 and 2.")}</p>
           <button className="primary" onClick={() => setPage("catalog")}>{t("Открыть каталог курсов", "Open course catalog")} <ArrowRight size={15}/></button>
         </section>
       </div>
     );
   }
-
   return (
     <div className="review-page">
-      <PageTitle eyebrow="ML ENGINEER / STAGE 1" title={t("Повторение", "Review")} />
-      <p className="page-intro">{t("Короткие практические задачи по уже пройденным урокам. Первое повторение назначается через 7 дней после завершения урока; пропуск не блокирует обучение.", "Short practical tasks from completed lessons. The first review is scheduled 7 days after lesson completion; missing a review never blocks learning.")}</p>
+      <PageTitle eyebrow="ML ENGINEER / REVIEW" title={t("Повторение", "Review")} />
+      <p className="page-intro">{t("Короткие задания по пройденным урокам обоих этапов. Вспомни решение, затем сверься с источником; пересдавать принятые работы не нужно. Первое повторение через 7 дней, не более пяти в день.", "Short recall tasks across both enrolled stages. Recall before checking the source; no resubmission of accepted work. First review after 7 days, up to five per day.")}</p>
       <section className="review-overview">
         <div className="review-overview-main">
           <span className="eyebrow">{t("СЕГОДНЯ", "TODAY")}</span>
-          <strong>{todayTarget}</strong>
+          <strong>{session.length}</strong>
           <span>{t("заданий к повторению", "reviews due")}</span>
-          <div className="review-progress"><i style={{ width: (completedToday ? Math.min(100, completedToday / DAILY_LIMIT * 100) : 0) + "%" }}/></div>
-          <small>{todayCount} / {DAILY_LIMIT} {t("повторений сегодня", "reviews completed today")}</small>
+          <div className="review-progress"><i style={{ width: (todayCount ? Math.min(100, todayCount / DAILY_LIMIT * 100) : 0) + "%" }}/></div>
+          <small>{Math.min(todayCount, DAILY_LIMIT)} / {DAILY_LIMIT} {t("повторений сегодня", "reviews completed today")}</small>
         </div>
-        <div className="review-overview-stat"><Clock3/><strong>5–10</strong><span>{t("минут в день", "minutes a day")}</span></div>
-        <div className="review-overview-stat"><BookOpen/><strong>{queue.completedLessons}/{queue.totalLessons}</strong><span>{t("уроков завершено", "lessons completed")}</span></div>
+        <div className="review-overview-stat"><Clock3/><strong>{session.reduce((sum, item) => sum + item.minutes, 0)}</strong><span>{t("минут осталось", "minutes remaining")}</span></div>
+        <div className="review-overview-stat"><BookOpen/><strong>{reviews.completedLessons}/{reviews.totalLessons}</strong><span>{t("уроков завершено", "lessons completed")}</span></div>
       </section>
       <section className="review-course-progress">
-        <div className="section-head"><strong>{t("Материал Stage 1, доступный для повторения", "Stage 1 material eligible for review")}</strong><span>{completedPercent}%</span></div>
+        <div className="section-head"><strong>{t("Пройдено по записанным этапам", "Completed across enrolled stages")}</strong><span>{completedPercent}%</span></div>
         <div className="review-progress"><i style={{ width: completedPercent + "%" }}/></div>
-        <small className="muted">{t("Задания появляются только после завершения обязательных задач исходного урока и ожидания интервала.", "Reviews appear only after required lesson tasks are complete and the interval has elapsed.")}</small>
+        <small className="muted">{t("Задания появляются только после завершения урока и ожидания интервала.", "Reviews appear after lesson completion and the interval.")}</small>
+        <div className="review-stage-list">{reviews.courses.map((stage) => <div key={stage.id} className="review-upcoming-row"><strong>{t("Этап", "Stage")} {stage.stage}</strong><span>{stage.completed}/{stage.total} · {stage.due} {t("в очереди", "due")}</span></div>)}</div>
       </section>
       {active ? (
         <>
           <div className="section-head review-section-heading"><h2>{t("Очередь на сегодня", "Due today")}</h2><span className="eyebrow">{Math.min(todayCount + 1, todayTarget)} / {todayTarget}</span></div>
-          <ReviewTask key={active.id} item={active} lesson={course.lessons.find((lesson) => lesson.id === active.lessonId)} index={todayCount} total={todayTarget} t={t} onRate={rate} onOpenLesson={openSource}/>
-          {session.length > 1 && <div className="review-queue-list">{session.filter((item) => item.id !== active.id).map((item) => <div className="review-queue-row" key={item.id}><span>{item.module}</span><strong>{item.title}</strong><small>{item.overdueDays ? t("Просрочено на ", "Overdue by ") + item.overdueDays + t(" дн.", " days") : t("Сегодня", "Today")}</small></div>)}</div>}
+          <ReviewTask key={active.id} item={active} lesson={sourceLesson(active)} index={todayCount} total={todayTarget} t={t} onRate={rate} onOpenLesson={openSource}/>
+          {session.length > 1 && <div className="review-queue-list">{session.filter((item) => item.id !== active.id).map((item) => <div className="review-queue-row" key={item.id}><span>{t("Этап", "Stage")} {item.stage} · {item.module}</span><strong>{item.title}</strong><small>{item.overdueDays ? t("Просрочено на ", "Overdue by ") + item.overdueDays + t(" дн.", " days") : t("Сегодня", "Today")}</small></div>)}</div>}
         </>
       ) : totalDue > 0 ? (
         <section className="card review-empty">
@@ -151,16 +128,16 @@ export function ReviewPage({ enrolledCourses, records, save, openLesson, setPage
         <section className="card review-empty">
           <CheckCircle2 size={28}/>
           <h2>{t("На сегодня повторений нет", "Nothing due today")}</h2>
-          <p>{queue.upcoming.length ? t("Следующее повторение: ", "Next review: ") + dateLabel(queue.upcoming[0].dueAt, language) : t("Когда завершишь урок и пройдёт 7 дней, его практическое задание появится здесь автоматически.", "After you complete a lesson and 7 days pass, its practical review will appear here automatically.")}</p>
+          <p>{reviews.upcoming.length ? t("Следующее повторение: ", "Next review: ") + dateLabel(reviews.upcoming[0].dueAt, language) : t("Когда завершишь урок и пройдёт 7 дней, его практическое задание появится здесь автоматически.", "After you complete a lesson and 7 days pass, its practical review will appear here automatically.")}</p>
         </section>
       )}
       {nextUpcoming.length > 0 && (
         <section className="review-upcoming">
           <div className="section-head"><h2>{t("Следующие повторения", "Upcoming reviews")}</h2><CalendarClock size={18}/></div>
-          {nextUpcoming.map((item) => <div className="review-upcoming-row" key={item.id}><div><strong>{item.module} · {item.title}</strong><small>{t("Исходный урок завершён", "Source lesson completed")}: {dateLabel(item.completedAt, language)}</small></div><span>{dateLabel(item.dueAt, language)}</span></div>)}
+          {nextUpcoming.map((item) => <div className="review-upcoming-row" key={item.id}><div><strong>{t("Этап", "Stage")} {item.stage} · {item.module} · {item.title}</strong><small>{t("Исходный урок завершён", "Source lesson completed")}: {dateLabel(item.completedAt, language)}</small></div><span>{dateLabel(item.dueAt, language)}</span></div>)}
         </section>
       )}
-      <p className="review-footnote">{t("Интервалы: 7 → 14 → 30 → 60 → 90 → 180 дней. «Не вспомнил» переносит повторение на завтра, «С трудом» — на 3 дня, «Уверенно» переводит на следующий интервал. Ответы проверяются по эталону и критериям, без фиктивного автозапуска кода.", "Intervals: 7 → 14 → 30 → 60 → 90 → 180 days. Forgot retries tomorrow, Hard in 3 days, and Got it advances to the next interval. Solutions are self-checked against a reference and criteria; code is not falsely presented as auto-executed.")}</p>
+      <p className="review-footnote">{t("Интервалы: 7 → 14 → 30 → 60 → 90 → 180 дней. «Не вспомнил» — завтра и сброс интервала; «С трудом» — через 3 дня и шаг назад; «Уверенно» — следующий интервал. Ответы проверяются по эталону и критериям, без фиктивного автозапуска кода.", "Intervals: 7 → 14 → 30 → 60 → 90 → 180 days. Forgot retries tomorrow and resets the ladder; Hard retries in 3 days and steps back; Got it advances. Solutions are self-checked against a reference and criteria; code is not falsely presented as auto-executed.")}</p>
     </div>
   );
 }

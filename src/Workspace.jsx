@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, UserRound, Check, Clock, Menu, MessageCircle, Moon, PanelRightClose, Settings, Sun, X, Target, Pause, Play, RotateCcw } from "lucide-react";
 import { activity, streakActivity, dateKey, lessonComplete, nextStudyLesson, studyRoute, isReadingOnly, practiceUnits, practiceCovered, routeSkipped, progress, remaining, getWeekDays, weekTotal, streakSummary, focusSummary } from "./learning.js";
 import { createFocusNoise, noiseKind, noiseLevel } from "./focus-noise.js";
@@ -11,6 +11,8 @@ import { SyncStatus } from "./features/sync/SyncStatus.jsx";
 import { WorkspaceContext } from "./features/workspace/WorkspaceContext.js";
 import { WorkspaceMain } from "./features/workspace/WorkspaceMain.jsx";
 import { WorkspaceSidebar } from "./features/workspace/WorkspaceSidebar.jsx";
+import { reviewBank } from "./features/review/review-bank.js";
+import { reviewSummary } from "./features/review/schedule.js";
 import { WorkspaceChatPanel } from "./features/workspace/WorkspaceChatPanel.jsx";
 
 function mergeCourseCatalog(fullCourses = [], summaries = []) {
@@ -316,7 +318,9 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
   useEffect(() => {
     if (ready && page === "catalog") refreshWorkspaceRef.current?.();
   }, [ready, page]);
-  const enrolledCourses = courses.filter((c) => enrollments.includes(c.id));
+  const enrolledCourses = useMemo(() => courses.filter((c) => enrollments.includes(c.id)), [courses, enrollments]);
+  const reviewMinute = Math.floor(now / 60000);
+  const reviews = useMemo(() => reviewSummary(enrolledCourses, records, reviewBank, reviewMinute * 60000), [enrolledCourses, records, reviewMinute]);
   useEffect(() => {
     if (ready && enrolledCourses.length === 0) setPage("catalog");
   }, [ready, enrolledCourses.length]);
@@ -973,6 +977,7 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
     savingTimer,
     t,
     enrolledCourses,
+    reviews,
     course,
     lesson,
     isPractice,

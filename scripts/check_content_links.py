@@ -1,4 +1,4 @@
-"""Check HTTP(S) links in the materialized public courses (not private packs)."""
+"""Check HTTP(S) links in public courses and the review bank (not private packs)."""
 
 import json
 import re
@@ -49,6 +49,13 @@ def collect_links(root=ROOT):
                 for match in URL.finditer(text):
                     url = match.group().rstrip(".,;")
                     links[url].add(location)
+    # The review bank lives in the application branch, not generated course content.
+    bank = root / "src/features/review/review-bank.js"
+    if bank.is_file():
+        relative = str(bank.relative_to(root))
+        for number, line in enumerate(bank.read_text(encoding="utf-8").splitlines(), 1):
+            for match in URL.finditer(line):
+                links[match.group().rstrip(".,;")].add(f"{relative}:{number}")
     return links
 
 
