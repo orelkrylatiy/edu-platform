@@ -85,6 +85,9 @@ class Store:
                         created_at INTEGER NOT NULL,
                         PRIMARY KEY(user_id,course_id)
                     );
+                    CREATE TABLE IF NOT EXISTS enrollment_preferences (
+                        user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE
+                    );
                     CREATE TABLE IF NOT EXISTS course_unlocks (
                         user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
                         course_id TEXT NOT NULL,
@@ -254,6 +257,24 @@ class Store:
                 "INSERT OR IGNORE INTO enrollments(user_id,course_id,created_at) VALUES(?,?,?)",
                 (user_id, course_id, int(time.time())),
             )
+
+    def unenroll(self, user_id: int, course_id: str):
+        with self.connect() as db:
+            db.execute(
+                "DELETE FROM enrollments WHERE user_id=? AND course_id=?",
+                (user_id, course_id),
+            )
+            # Prevent automatic owner enrollment after explicitly leaving a course.
+            db.execute(
+                "INSERT OR IGNORE INTO enrollment_preferences(user_id) VALUES(?)",
+                (user_id,),
+            )
+
+    def default_enrollment_disabled(self, user_id: int) -> bool:
+        with self.connect() as db:
+            return db.execute(
+                "SELECT 1 FROM enrollment_preferences WHERE user_id=?", (user_id,)
+            ).fetchone() is not None
 
     def enrolled(self, user_id: int, course_id: str) -> bool:
         with self.connect() as db:
