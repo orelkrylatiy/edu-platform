@@ -435,6 +435,20 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
   const rhythm = streakSummary(streakActivity(records), new Date(now));
   const focusToday = focusSummary(records, new Date(now));
   const currentInsight = course ? records["insight:" + course.id] : null;
+  const phraseKey = course ? course.id + ":" + language + ":" + localDay : "";
+  const dailyPhrase = records["daily_phrase:" + phraseKey]?.phrase || "";
+  const phraseAttempt = useRef("");
+  useEffect(() => {
+    if (!ready || !course || page !== "home" || initialOffline || dailyPhrase || !navigator.onLine) return;
+    if (insightStatus === "checking" || insightStatus === "refreshing") return;
+    if (!Object.values(providers).some(Boolean) || phraseAttempt.current === phraseKey) return;
+    phraseAttempt.current = phraseKey;
+    accountApi("daily-phrase", {
+      method: "POST",
+      body: JSON.stringify({ course_id: course.id, day: localDay, provider, language }),
+    }).then((result) => syncRef.current?.remember("daily_phrase", phraseKey, result))
+      .catch(() => { /* Keep the course-specific fallback if AI is unavailable. */ });
+  }, [ready, course?.id, page, initialOffline, dailyPhrase, insightStatus, providers, phraseKey, provider, language, localDay]);
   useEffect(() => {
     if (!ready || !course || initialOffline) return;
     const generatedAt = Date.parse(currentInsight?.generated_at || "");
@@ -615,6 +629,7 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
     );
     if (!match || !Array.isArray(value) || !value.length) return [];
     const location = knownScopes.get(match[1]);
+    if (!location) return [];
     return [
       {
         key,
@@ -791,6 +806,24 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
       setPage("home");
       setModal("");
       setChatOpen(false);
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+  async function stopCourse(c) {
+    if (!window.confirm(t("Прекратить прохождение? Прогресс и заметки сохранятся.", "Stop studying this course? Progress and notes will be preserved."))) return;
+    try {
+      const result = await accountApi("enrollments/" + encodeURIComponent(c.id), { method: "DELETE" });
+      setEnrollments(result.enrollments);
+      setChatOpen(false);
+      setHistoryKey("");
+      setTaskId("");
+      setPage(result.enrollments.length ? "courses" : "catalog");
+      const [fullCourses, catalog] = await Promise.all([accountApi("content"), accountApi("catalog")]);
+      const updatedCourses = mergeCourseCatalog(fullCourses, catalog);
+      coursesRef.current = updatedCourses;
+      setCourses(updatedCourses);
+      if (localTicket()?.user.id === user.id) await cacheWorkspace(user, updatedCourses, result.enrollments).catch(() => {});
     } catch (e) {
       setError(e.message);
     }
@@ -1004,6 +1037,8 @@ export function Workspace({ user, initialEnrollments, offline: initialOffline, o
     toggleTimer,
     discardTimer,
     enrollCourse,
+    stopCourse,
+    dailyPhrase,
     openCourse,
     openLesson,
     openDocument,
