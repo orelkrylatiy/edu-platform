@@ -1,3 +1,61 @@
+# Этап 2 — P1, редакторский журнал v4
+
+Дата: 26.12.2026. Статус: черновик, reviewed:false. Не независимое одобрение.
+
+42 урока, 6000 минут, 40 практик: 17 упражнений, 5 лабораторных, 6 примеров, 12 задач самостоятельных проектов; 3 ревью. Этап 1: blob идентичен опубликованной ревизии.
+
+Новые ID для существенно изменённых заданий; старые ID сохранены для неизменённых проектов. Примеры и лабораторные не выдаются за упражнения. Проекты Wine, German, Adult, HAR, Bank — самостоятельная работа, не упражнения UCI.
+
+Проверка 26.12: публичная страница Google Gradient descent exercise содержит три задачи и раскрываемые решения; страницы INRIA M7.01/M7.02 доступны. Полная независимая сверка всех условий, решений, запуск внешних ноутбуков и оценка реального времени остаются открытыми. Метаданные provenance не являются доказательством выполнения или проверки источника.
+
+| Урок | Старые ID того же типа | Новый ID | Тип | Источник и объём |
+|---|---|---|---|---|
+| 0.1. Рабочее окружение ML | ml-classical-0-1-apply | ml-classical-0-1-apply-v4 | author_example | [scikit-learn 1.6 — Getting Started](https://scikit-learn.org/1.6/getting_started.html) — Fitting and predicting: estimator basics |
+| 0.2. Проверка математической готовности | ml-classical-0-2-diagnostic | ml-classical-0-2-diagnostic-v4 | author_lab | [ISLP — Chapter 2 Lab](https://islp.readthedocs.io/en/latest/labs/Ch02-statlearn-lab.html) — Introduction to Numerical Python |
+| 1.1. Что именно мы предсказываем | ml-classical-1-1-apply | ml-classical-1-1-apply-v4 | exercise | [Google ML — Test Your Understanding](https://developers.google.com/machine-learning/intro-to-ml/understanding) — Predictive power; Supervised and unsupervised learning |
+| 1.2. Baseline и момент предсказания | ml-classical-1-2-apply | ml-classical-1-2-apply-v4 | exercise | [INRIA — Quiz M7.01](https://inria.github.io/scikit-learn-mooc/evaluation/evaluation_quiz_m7_01.html) — Вопросы 2–3 (Dummy estimators) |
+| 1.3. Разбиение, первый Pipeline и обобщение | ml-classical-1-3-apply-v2 | ml-classical-1-3-apply-v4 | exercise | [INRIA — Exercise M2.01](https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_ex_01.html) — Всё упражнение |
+| 2.1. Линейная регрессия и OLS | ml-classical-2-1-apply-v2 | ml-classical-2-1-apply-v4 | exercise | [INRIA — Exercise M4.01](https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_01.html) — Prerequisites; Main exercise |
+| 2.2. Градиентный спуск и сходимость | ml-classical-2-2-apply | ml-classical-2-2-apply-v4 | exercise | [Google ML — Gradient descent exercise](https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent-exercise) — Tasks 1–3 |
+| 2.3. Ошибки регрессии и диагностика | ml-classical-2-3-apply | ml-classical-2-3-apply-v4 | author_lab | [ISLP — Chapter 3 Lab — Linear Regression](https://islp.readthedocs.io/en/latest/labs/Ch03-linreg-lab.html) — Simple Linear Regression: от подготовки Boston до графика fitted values / residuals включительно |
+| 2.4. Регуляризация | ml-classical-2-4-apply | ml-classical-2-4-apply-v4 | author_lab | [ISLP — Chapter 6 Lab — Linear Models and Regularization Methods](https://islp.readthedocs.io/en/latest/labs/Ch06-varselect-lab.html) — Подготовка Hitters (данные и матрица X/Y); Ridge Regression and the Lasso, включая The Lasso; без PCR/PLS и subset selection |
+| 2.5. Практикум: Wine Quality | ml-classical-2-5-apply | ml-classical-2-5-apply | project | [Самостоятельный практикум — Wine Quality](https://archive.ics.uci.edu/dataset/186/wine%2Bquality) — 2.5. Практикум: Wine Quality |
+| 3.1. Logistic Regression | ml-classical-3-1-apply-v2 | ml-classical-3-1-apply-v4 | exercise | [Google ML — Calculating a probability](https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function) — Exercise: Check your understanding (оба вопроса) |
+| 3.2. Граница решения и порог | ml-classical-3-2-apply-v2 | ml-classical-3-2-apply-v4 | exercise | [Google ML — Thresholds and the confusion matrix](https://developers.google.com/machine-learning/crash-course/classification/thresholding) — Thresholding interactive; Check your understanding |
+| 3.3. KNN, Naive Bayes и сложность классификатора | ml-classical-3-3-apply-v2 | ml-classical-3-3-apply-v4 | exercise | [INRIA — Exercise M4.04](https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_04.html) — Influence of the parameter C on the decision boundary; Impact of the regularization on the weights (без non-linear feature engineering) |
+| 3.4. Подготовка разных типов признаков | ml-classical-6-1-apply-v2 | ml-classical-6-1-apply-v4 | author_example | [scikit-learn 1.6 — Column Transformer with Mixed Types](https://scikit-learn.org/1.6/auto_examples/compose/plot_column_transformer_mixed_types.html) — От загрузки данных до окончания Use ColumnTransformer by selecting column by names |
+| 3.5. Практикум: German Credit | ml-classical-3-4-apply, ml-classical-3-4-imbalance-v3 | ml-classical-3-4-apply | project | [Самостоятельный практикум — German Credit](https://archive.ics.uci.edu/dataset/144/statlog-german-credit-data) — 3.5. Практикум: German Credit |
+| 3.5. Практикум: German Credit | ml-classical-3-4-apply, ml-classical-3-4-imbalance-v3 | ml-classical-3-4-imbalance-v3 | project | [Самостоятельный практикум — German Credit](https://archive.ics.uci.edu/dataset/144/statlog-german-credit-data) — 3.5. Практикум: German Credit |
+| 4.1. Метрики регрессии | ml-classical-4-1-apply-v2 | ml-classical-4-1-apply-v4 | exercise | [INRIA — Exercise M7.03](https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_ex_02.html) — Всё упражнение |
+| 4.2. Метрики бинарной и многоклассовой классификации | ml-classical-4-2-apply-v2 | ml-classical-4-2-apply-v4 | author_example | [scikit-learn 1.6 — Recognizing hand-written digits](https://scikit-learn.org/1.6/auto_examples/classification/plot_digits_classification.html) — Полный пример: от загрузки digits до confusion matrix |
+| 4.3. ROC-AUC, PR-AUC и threshold | ml-classical-4-3-apply-v2 | ml-classical-4-3-apply-v4 | exercise | [Google ML — ROC and AUC](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc) — ROC curve interactive; Check your understanding |
+| 4.4. Cross-validation | ml-classical-4-4-apply | ml-classical-4-4-apply-v4 | exercise | [INRIA — Quiz M7.02](https://inria.github.io/scikit-learn-mooc/evaluation/evaluation_quiz_m7_02.html) — Вопрос о данных десяти больниц и выборе CV |
+| 4.5. Leakage, неопределённость и калибровка | ml-classical-4-5-apply-v2 | ml-classical-4-5-apply-v4 | author_example | [scikit-learn 1.6 — Common pitfalls](https://scikit-learn.org/1.6/common_pitfalls.html) — Inconsistent preprocessing; Data leakage |
+| 4.6. Ревью 1 — постановка задачи и оценка | ml-classical-4-6-review | ml-classical-4-6-review | assessment | Ревью существующей работы |
+| 5.1. Как дерево выбирает разбиение | ml-classical-5-1-apply-v2 | ml-classical-5-1-apply-v4 | exercise | [INRIA — Exercise M5.01](https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_01.html) — Всё упражнение |
+| 5.2. Ограничение сложности дерева | ml-classical-5-2-apply-v2 | ml-classical-5-2-apply-v4 | exercise | [INRIA — Exercise M5.02](https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_02.html) — Всё упражнение |
+| 5.3. Bagging и Random Forest | ml-classical-5-3-apply-v2 | ml-classical-5-3-apply-v4 | exercise | [INRIA — Exercise M6.02](https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_02.html) — Всё упражнение |
+| 5.4. Практикум: Adult как ML-задача | ml-classical-5-4-apply | ml-classical-5-4-apply | project | [Самостоятельный практикум — Adult](https://archive.ics.uci.edu/dataset/2/adult) — 5.4. Практикум: Adult как ML-задача |
+| 6.1. Pipeline и ColumnTransformer | ml-classical-6-2-apply | ml-classical-6-2-apply | project | [Самостоятельный практикум — Adult](https://archive.ics.uci.edu/dataset/2/adult) — 6.1. Pipeline и ColumnTransformer |
+| 6.2. Feature Engineering и Selection | ml-classical-6-3-apply-v2 | ml-classical-6-3-apply-v4 | exercise | [INRIA — Exercise M4.02](https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_02.html) — От загрузки до сравнения MAE с PolynomialFeatures включительно (без Nystroem) |
+| 6.3. Tuning и Error Analysis | ml-classical-6-4-apply-v2 | ml-classical-6-4-apply-v4 | exercise | [INRIA — Exercise M3.02](https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_ex_03.html) — Всё упражнение |
+| 7.1. Интуиция Gradient Boosting | ml-classical-7-1-apply-v2 | ml-classical-7-1-apply-v4 | exercise | [INRIA — Exercise M6.03](https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_03.html) — Всё упражнение |
+| 7.2. CatBoost на табличных данных | ml-classical-7-2-apply | ml-classical-7-2-apply-v4 | author_example | [CatBoost — Python Tutorial](https://github.com/catboost/tutorials/blob/master/python_tutorial.ipynb) — 1. Data Preparation; 2. CatBoost Basics |
+| 7.3. Validation и overfitting detector | ml-classical-7-3-apply | ml-classical-7-3-apply-v4 | author_example | [CatBoost — Python Tutorial](https://github.com/catboost/tutorials/blob/master/python_tutorial.ipynb) — 3.1 Using the best model; 3.2 Early Stopping |
+| 7.4. Сравнение моделей | ml-classical-7-4-apply | ml-classical-7-4-apply-v4 | project | [Самостоятельный практикум — Adult](https://archive.ics.uci.edu/dataset/2/adult) — 7.4. Сравнение моделей |
+| 7.5. Ревью 2 — модели и pipeline | ml-classical-7-5-review | ml-classical-7-5-review | assessment | Ревью существующей работы |
+| 8.1. K-Means и качество кластеризации | ml-classical-8-1-apply-v2 | ml-classical-8-1-apply-v4 | author_lab | [ISLP — Chapter 12 Lab — Unsupervised Learning](https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html) — K-Means Clustering |
+| 8.2. PCA | ml-classical-8-2-apply-v2 | ml-classical-8-2-apply-v4 | author_lab | [ISLP — Chapter 12 Lab — Unsupervised Learning](https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html) — Principal Components Analysis (USArrests) |
+| 8.3. Практикум: Human Activity Recognition | ml-classical-8-3-apply | ml-classical-8-3-apply | project | [Самостоятельный практикум — Human Activity Recognition](https://archive.ics.uci.edu/dataset/240/human%2Bactivity%2Brecognition%2Busing%2Bsmartphones) — 8.3. Практикум: Human Activity Recognition |
+| 9.1. Постановка задачи и аудит данных | ml-classical-9-1-apply | ml-classical-9-1-apply | project | [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) — 9.1. Постановка задачи и аудит данных |
+| 9.2. Baseline и корректная валидация | ml-classical-9-2-apply | ml-classical-9-2-apply | project | [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) — 9.2. Baseline и корректная валидация |
+| 9.3. Модели и эксперименты | ml-classical-9-3-apply | ml-classical-9-3-apply | project | [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) — 9.3. Модели и эксперименты |
+| 9.4. Финальная оценка и анализ ошибок | ml-classical-9-4-apply | ml-classical-9-4-apply | project | [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) — 9.4. Финальная оценка и анализ ошибок |
+| 9.5. Воспроизводимый репозиторий | ml-classical-9-5-apply | ml-classical-9-5-apply | project | [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) — 9.5. Воспроизводимый репозиторий |
+| 9.6. Финальное ревью проекта | ml-classical-9-6-review | ml-classical-9-6-review | assessment | Ревью существующей работы |
+
+---
+
 # Этап 2 — редакторское ревью v3
 
 Дата: 21.12.2026. Повторное ревью опубликованного v2: исходные авторские задания и бюджет сохранены. `reviewed:false` — не независимое человеческое одобрение.
