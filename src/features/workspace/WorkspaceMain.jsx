@@ -12,7 +12,7 @@ import { useWorkspaceContext } from "./WorkspaceContext.js";
 import { ReviewPage } from "../review/ReviewPage.jsx";
 
 export function WorkspaceMain() {
-  const { accountPrefix, enrollments, courses, records, pendingTasks, providers, error, setError, ready, page, setPage, modal, setModal, sound, setSound, noise, setNoise, noiseVolume, setNoiseVolume, dailyPrompt, setDailyPrompt, insightStatus, courseId,  theme, setTheme, language, setLanguage, setChatOpen, setTaskId, provider, setProvider, month, setMonth, timer, setTimer, savingTimer, t, enrolledCourses, reviews, course, lesson, isPractice, customNotes, lessonUnits, lessonIndex, forwardUnit, covered, skipped, selectedDocument, stats, days, localDay, rhythm, focusToday, seconds, next, save, toggleTask, addCourseNote, deleteCourseNote, finishTimer, toggleTimer, discardTimer, enrollCourse, openCourse, openLesson, openDocument, openChat, exportData, totalSeconds, today, fmt, weekSeconds, lastWeekSeconds, weeklyDelta, streak, activeWeek, insightTitle, insightBody, onLogout, user } = useWorkspaceContext();
+  const { accountPrefix, enrollments, courses, records, pendingTasks, providers, error, setError, ready, page, setPage, modal, setModal, sound, setSound, noise, setNoise, noiseVolume, setNoiseVolume, dailyPrompt, setDailyPrompt, insightStatus, courseId,  theme, setTheme, language, setLanguage, setChatOpen, setTaskId, provider, setProvider, month, setMonth, timer, setTimer, savingTimer, t, enrolledCourses, reviews, course, lesson, isPractice, customNotes, lessonUnits, lessonIndex, forwardUnit, covered, skipped, selectedDocument, stats, days, localDay, rhythm, focusToday, seconds, next, save, toggleTask, addCourseNote, deleteCourseNote, finishTimer, toggleTimer, discardTimer, enrollCourse, stopCourse, dailyPhrase, openCourse, openLesson, openDocument, openChat, exportData, totalSeconds, today, fmt, weekSeconds, lastWeekSeconds, weeklyDelta, streak, activeWeek, insightTitle, insightBody, onLogout, user } = useWorkspaceContext();
   const practicalUnits = practiceUnits(course);
   const extraReading = (course?.practice || []).filter((unit) => unit.route_after === lesson?.id && isReadingOnly(unit));
   return (
@@ -58,7 +58,7 @@ export function WorkspaceMain() {
             ) : (
               <>
                 {page === "home" && course && (
-                  <OverviewPage {...{ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, insightStatus, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }} />
+                  <OverviewPage {...{ t, language, dailyPrompt, dailyPhrase, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, insightStatus, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }} />
                 )}
                 {page === "statistics" && <StatisticsPage key={course?.id} course={course} records={records} courses={enrolledCourses} language={language} day={localDay} />}
                 {page === "courses" && (
@@ -106,6 +106,9 @@ export function WorkspaceMain() {
                                   <ArrowRight size={17} />
                                 </button>
                               </div>
+                              <button className="secondary" onClick={() => stopCourse(c)}>
+                                {t("Прекратить прохождение", "Stop studying")}
+                              </button>
                             </section>
                           );
                         })}
