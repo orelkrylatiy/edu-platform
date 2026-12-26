@@ -98,3 +98,38 @@ test("lesson resources are deduplicated and separate from original-source metada
   const source=reviewBank.find(i=>i.id==="r1-divmod");
   assert.ok(source.sourceExercise.url.endsWith("/python-mod-divmod/problem"));
 });
+
+
+test("Stage 2 v4 has a source-first curriculum and explicit project exceptions", () => {
+  assert.equal(second.lessons.length, 42);
+  assert.equal(second.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0), 6000);
+  assert.equal(second.reviewed, false);
+  const tasks = second.lessons.flatMap((lesson) => lesson.tasks);
+  const ids = [...second.lessons.map((lesson) => lesson.id), ...tasks.map((task) => task.id)];
+  assert.equal(new Set(ids).size, ids.length);
+  const practice = tasks.filter((task) => task.type === "practice");
+  assert.equal(practice.length, 40);
+  assert.equal(tasks.filter((task) => task.type === "assessment").length, 3);
+  const counts = {};
+  for (const task of practice) {
+    const source = task.provenance;
+    assert.ok(source?.label && source.scope, task.id);
+    assert.equal(new URL(source.url).protocol, "https:", task.id);
+    assert.ok(["exercise", "author_lab", "author_example", "project"].includes(source.kind), task.id);
+    counts[source.kind] = (counts[source.kind] || 0) + 1;
+    if (source.kind === "project") {
+      assert.equal(new URL(source.url).hostname, "archive.ics.uci.edu", task.id);
+      assert.equal(source.solution_url, undefined, task.id);
+    } else {
+      assert.equal(new URL(source.solution_url).protocol, "https:", task.id);
+      assert.ok(task.text.includes(source.url) && task.text.includes(source.scope), task.id);
+    }
+  }
+  assert.deepEqual(counts, { author_example: 6, author_lab: 5, exercise: 17, project: 12 });
+  const cards = reviewBank.filter((item) => item.courseId === second.id);
+  assert.equal(cards.length, 37);
+  for (const card of cards) {
+    assert.equal(card.reviewMode, "source_based_recall", card.id);
+    assert.equal(new URL(card.sourceExercise.solutionUrl).protocol, "https:", card.id);
+  }
+});
