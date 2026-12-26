@@ -260,3 +260,48 @@ def test_general_course_chat_and_skill_notes(monkeypatch, tmp_path):
         ).status_code
         == 404
     )
+
+
+def test_stop_course_preserves_progress_and_does_not_restore_default(monkeypatch, tmp_path):
+    monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
+    monkeypatch.setattr(module, "store", Store(tmp_path / "db.sqlite"))
+    client = TestClient(module.app)
+    kw = {"auth": ("learner", "test-password"), "headers": {"X-Workspace": "1"}}
+    assert client.post("/api/enrollments/frontend", **kw).status_code == 200
+    assert client.put("/api/state/note/frontend", **kw, json={"value": "keep"}).status_code == 200
+    for course_id in client.get("/api/enrollments", **kw).json():
+        assert client.delete("/api/enrollments/" + course_id, **kw).status_code == 200
+    assert client.get("/api/auth/me", **kw).json()["enrollments"] == []
+    assert client.get("/api/content", **kw).json() == []
+    assert client.post("/api/chat", **kw, json={"course_id": "frontend", "text": "Hi"}).status_code == 403
+    assert client.post("/api/insights", **kw, json={"course_id": "frontend"}).status_code == 404
+    assert client.post("/api/enrollments/frontend", **kw).status_code == 200
+    assert any(r["id"] == "frontend" and r["value"] == "keep"
+               for r in client.get("/api/state", **kw).json())
+
+
+def test_daily_phrase_is_course_scoped_and_cached(monkeypatch, tmp_path):
+    from datetime import datetime, timezone
+
+    monkeypatch.setenv("WORKSPACE_PASSWORD", "test-password")
+    monkeypatch.setattr(module, "store", Store(tmp_path / "db.sqlite"))
+    client = TestClient(module.app)
+    kw = {"auth": ("learner", "test-password"), "headers": {"X-Workspace": "1"}}
+    assert client.post("/api/enrollments/frontend", **kw).status_code == 200
+    captured = []
+
+    def fake(provider, messages):
+        captured.append(messages)
+        assert "Frontend Engineering" in messages[1]["content"]
+        assert "System Analyst" not in messages[1]["content"]
+        return "Study the next lesson.", "mock"
+
+    monkeypatch.setattr(module, "generate", fake)
+    payload = {"course_id": "frontend", "day": datetime.now(timezone.utc).date().isoformat()}
+    first = client.post("/api/daily-phrase", **kw, json=payload)
+    assert first.status_code == 200
+    assert client.post("/api/daily-phrase", **kw, json=payload).json() == first.json()
+    assert len(captured) == 1
+    assert client.delete("/api/enrollments/frontend", **kw).status_code == 200
+    assert client.post("/api/daily-phrase", **kw, json=payload).status_code == 404
+    assert len(captured) == 1
