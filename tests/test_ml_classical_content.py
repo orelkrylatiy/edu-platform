@@ -18,7 +18,7 @@ def test_classical_ml_manifest():
     assert sum(lesson["minutes"] for lesson in lessons) == 6000
     tasks = [task for lesson in lessons for task in lesson["tasks"]]
     assert sum(not task["optional"] for task in tasks) == 80
-    assert [task["id"] for task in tasks if task["optional"]] == ["ml-classical-0-2-diagnostic"]
+    assert [task["id"] for task in tasks if task["optional"]] == ["ml-classical-0-2-diagnostic-v4"]
     assert [task["id"] for task in tasks if task["type"] == "assessment"] == [
         "ml-classical-4-6-review", "ml-classical-7-5-review", "ml-classical-9-6-review",
     ]
@@ -62,25 +62,34 @@ def test_real_stage2_early_enrollment_preserves_stage1_progress(monkeypatch, tmp
 
 def test_classical_ml_source_first_revision():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
-    assert course["content_version"] == 3
+    assert course["content_version"] == 4
     lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
-    tasks = {task["id"]: task for lesson in lessons.values() for task in lesson["tasks"]}
-    # A new assignment must not inherit a completed checkbox for a retired assignment.
-    revised = [task for key, task in tasks.items() if key.endswith("-apply-v2")]
-    assert len(revised) == 18
-    assert all(not task["optional"] for task in revised)
-    assert all(key.removesuffix("-v2") not in tasks for key in tasks if key.endswith("-v2"))
-    sources = {
-        "inria.github.io/scikit-learn-mooc/python_scripts/": 10,
-        "developers.google.com/machine-learning/crash-course/": 3,
-        "scikit-learn.org/1.6/auto_examples/": 2,
-        "islp.readthedocs.io/en/latest/labs/": 2,
-    }
-    for source, count in sources.items():
-        assert sum(source in task["text"] for task in revised) == count
+    all_tasks = [task for lesson in lessons.values() for task in lesson["tasks"]]
+    tasks = {task["id"]: task for task in all_tasks}
+    assert len(tasks) == len(all_tasks) == 81
+    practice = [task for task in all_tasks if task["type"] == "practice"]
+    assert len(practice) == 40
+    counts = {}
+    for task in practice:
+        source = task["provenance"]
+        kind = source["kind"]
+        counts[kind] = counts.get(kind, 0) + 1
+        assert source["label"] and source["scope"]
+        assert source["url"].startswith("https://")
+        if kind == "project":
+            assert source["url"].startswith("https://archive.ics.uci.edu/")
+            assert "solution_url" not in source
+        else:
+            assert source["solution_url"].startswith("https://")
+            assert source["url"] in task["text"]
+            assert source["scope"] in task["text"]
+    assert counts == {"exercise": 17, "author_lab": 5, "author_example": 6, "project": 12}
+    for key in tasks:
+        if key.endswith("-v4"):
+            assert key.removesuffix("-v4") not in tasks
+            assert key.removesuffix("-v4") + "-v2" not in tasks
     early = lessons["ml-classical-1-3"]
     assert all(term in early["body"] for term in ("Pipeline", "CV", "bias–variance"))
-    assert "digits" in tasks["ml-classical-4-2-apply-v2"]["text"]
 
 
 def test_classical_ml_prerequisite_order_and_weighting():
