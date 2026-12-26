@@ -67,6 +67,21 @@ def test_classical_ml_source_first_revision():
     all_tasks = [task for lesson in lessons.values() for task in lesson["tasks"]]
     tasks = {task["id"]: task for task in all_tasks}
     assert len(tasks) == len(all_tasks) == 81
+    reading = [task for task in all_tasks if task["type"] == "theory"]
+    assert len(reading) == 38
+    for task in reading:
+        source = task["provenance"]
+        assert source["kind"] == "assigned_reading"
+        assert source["scope"] and source["sources"]
+        assert all(item["label"] and item["url"].startswith("https://")
+                   and item["url"] in task["text"] for item in source["sources"])
+    for lesson in lessons.values():
+        practical = [t for t in lesson["tasks"] if t["type"] == "practice"]
+        if practical and lesson["id"] != "ml-classical-0-1" and all(
+            t["provenance"]["kind"] != "project" for t in practical
+        ):
+            assert "## Маршрут" in lesson["body"]
+            assert "## Подход" not in lesson["body"]
     practice = [task for task in all_tasks if task["type"] == "practice"]
     assert len(practice) == 40
     counts = {}
