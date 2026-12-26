@@ -24,7 +24,7 @@ function PixelArt() {
     </div>
   );
 }
-export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, insightStatus, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }) {
+export function OverviewPage({ t, language, dailyPrompt, dailyPhrase, localDay, rhythm, streak, setDailyPrompt, setPage, next, openLesson, course, stats, weekSeconds, activeWeek, records, insightStatus, insightTitle, insightBody, openChat, month, setMonth, days, focusToday }) {
   return (
     <>
   <div className="page-kicker">
@@ -113,10 +113,7 @@ export function OverviewPage({ t, language, dailyPrompt, localDay, rhythm, strea
         <span>{t("система.", "a system.")}</span>
       </h1>
       <p>
-        {t(
-          "Маленькие действия. Видимый прогресс. Глубокое понимание. Продолжим с того места, где ты остановился.",
-          "Small actions. Visible progress. Real understanding. Pick up where you left off.",
-        )}
+        {dailyPhrase || (next ? t("Следующий урок: ", "Next lesson: ") + next.title : t("Повтори изученный материал курса.", "Review the course material."))}
       </p>
       <div className="hero-actions">
         <button
