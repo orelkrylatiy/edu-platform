@@ -48,3 +48,7 @@
 | 9.3. Модели и эксперименты | ml-classical-9-3-apply | project — [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) | 9.3. Модели и эксперименты |
 | 9.4. Финальная оценка и анализ ошибок | ml-classical-9-4-apply | project — [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) | 9.4. Финальная оценка и анализ ошибок |
 | 9.5. Воспроизводимый репозиторий | ml-classical-9-5-apply | project — [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) | 9.5. Воспроизводимый репозиторий |
+
+## Актуальность API
+
+Проверено 27.12.2026: scikit-learn 1.10.0 (стабильная версия, 09.12.2026), CatBoost 1.2.10. Ссылки на разделы scikit-learn 1.10 открыты, включая исправленный model_selection.html; Python 3.12 и закреплённые NumPy/SciPy удовлетворяют требованиям. В основной среде используется alpha вместо устаревшего C; INRIA по-прежнему запускается в авторском отдельном окружении 1.8. Установка и smoke пяти проектов должны быть проверены CI.
