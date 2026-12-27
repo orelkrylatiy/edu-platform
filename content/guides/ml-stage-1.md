@@ -368,6 +368,8 @@ Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегац�
 
 Факультатив. [Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD и накопительный SUM. [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION и UNION ALL. В Exercise 2 используются исходные данные курса DASC 5410.
 
+Для запуска локально скачай [dvdrental](https://neon.com/postgresql/getting-started/sample-database) — открытый образец PostgreSQL с таблицей payment. Не используй подключение и учётные данные университета.
+
 - Реши оригинальное задание [TRU DASC 5410 — Window function in SQL](https://tru-dasc.github.io/DASC_5410_instructors/lectures/lecture10.html). Объём: Exercise 2. Используй авторскую таблицу payment; проверка — Click to reveal solution.
 
 ### Valid Parentheses — 60 мин
