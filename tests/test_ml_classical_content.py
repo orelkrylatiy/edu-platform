@@ -35,7 +35,7 @@ def test_real_stage2_early_enrollment_preserves_stage1_progress(monkeypatch, tmp
     first = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
     required = [task["id"] for lesson in first["lessons"] for task in lesson["tasks"]
                 if not task["optional"]]
-    assert len(required) == 81
+    assert len(required) == 82
     client = TestClient(module.app)
     auth = ("learner", "test-password")
     headers = {"X-Workspace": "1"}
@@ -62,7 +62,7 @@ def test_real_stage2_early_enrollment_preserves_stage1_progress(monkeypatch, tmp
 
 def test_classical_ml_source_first_revision():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
-    assert course["content_version"] == 4
+    assert course["content_version"] == 5
     lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
     all_tasks = [task for lesson in lessons.values() for task in lesson["tasks"]]
     tasks = {task["id"]: task for task in all_tasks}
@@ -77,7 +77,7 @@ def test_classical_ml_source_first_revision():
                    and item["url"] in task["text"] for item in source["sources"])
     for lesson in lessons.values():
         practical = [t for t in lesson["tasks"] if t["type"] == "practice"]
-        if practical and lesson["id"] != "ml-classical-0-1" and all(
+        if practical and all(
             t["provenance"]["kind"] != "project" for t in practical
         ):
             assert "## Маршрут" in lesson["body"]
@@ -98,7 +98,7 @@ def test_classical_ml_source_first_revision():
             assert source["solution_url"].startswith("https://")
             assert source["url"] in task["text"]
             assert source["scope"] in task["text"]
-    assert counts == {"exercise": 17, "author_lab": 5, "author_example": 6, "project": 12}
+    assert counts == {"exercise": 16, "author_lab": 6, "author_example": 6, "project": 12}
     for key in tasks:
         if key.endswith("-v4"):
             assert key.removesuffix("-v4") not in tasks
@@ -124,3 +124,13 @@ def test_classical_ml_prerequisite_order_and_weighting():
     assert "ml-classical-3-4-apply" in {task["id"] for task in german["tasks"]}
     guide = course["documents"][0]["body"]
     assert guide.index("### 3.4.") < guide.index("### 3.5.") < guide.index("### 5.4.")
+
+
+def test_setup_and_source_policy():
+    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
+    setup = course["lessons"][0]
+    assert "00_setup.ipynb" not in str(course)
+    assert "make_regression(n_samples=80" not in str(course)
+    assert "scikit-learn.org/stable/" not in str(course)
+    assert "Правила источников" in course["documents"][0]["body"]
+    assert setup["tasks"][1]["provenance"]["kind"] == "author_example"
