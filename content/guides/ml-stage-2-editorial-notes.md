@@ -48,3 +48,13 @@
 | 9.3. Модели и эксперименты | ml-classical-9-3-apply | [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) | 9.3. Модели и эксперименты |
 | 9.4. Финальная оценка и анализ ошибок | ml-classical-9-4-apply | [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) | 9.4. Финальная оценка и анализ ошибок |
 | 9.5. Воспроизводимый репозиторий | ml-classical-9-5-apply | [Самостоятельный практикум — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing) | 9.5. Воспроизводимый репозиторий |
+
+## v8 — проверка эквивалентности навыков
+
+Три замены: 0.1 — локальная лабораторная Q1–Q2 (файл окружения, Jupyter kernel, рабочий notebook; нет отдельного решения, проверяемый результат указан автором); 1.2 — INRIA M1.03, реальный DummyClassifier, holdout и сравнение accuracy, регрессионный baseline остаётся в Wine; 2.4 — Exercise 6.6, CV для штрафа и сравнение ненулевых коэффициентов, стандартизация внутри Pipeline. Условия источников и доступные решения прочитаны, notebook и зависимости не запускались. 0.2, 3.2 пока без равноценной проверенной замены; частичные аналоги из v7 сохраняются до дальнейшего аудита. Не утверждаем, что источники/карточки повторения проверены заново целиком. 42 урока, 6000 минут, 40 практик (23 внешних, 17 проектных), 3 ревью без изменений.
+
+| Урок | Новый ID | Точный источник | Объём |
+|---|---|---|---|
+| 0.1. Рабочее окружение ML | ml-classical-0-1-apply-original-v8 | [Yong-Yeol Ahn — Setting up Python environments](https://yyahn.com/dviz-course/m01-intro/lab01/) | Assignments, Q1–Q2 |
+| 1.2. Baseline и момент предсказания | ml-classical-1-2-apply-original-v8 | [INRIA — Exercise M1.03](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_ex_01.html) | Всё упражнение |
+| 2.4. Регуляризация | ml-classical-2-4-apply-original-v8 | [Advanced Quantitative Research Methods — Chapter 6](https://chrisw09.github.io/Advanced-Quantitative-Research-Methods/labs/chapter_06_lab.html) | Exercise 6.6 — CV Ridge and Lasso on Hitters [Python] |
