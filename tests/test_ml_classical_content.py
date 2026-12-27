@@ -18,7 +18,7 @@ def test_classical_ml_manifest():
     assert sum(lesson["minutes"] for lesson in lessons) == 6000
     tasks = [task for lesson in lessons for task in lesson["tasks"]]
     assert sum(not task["optional"] for task in tasks) == 80
-    assert [task["id"] for task in tasks if task["optional"]] == ["ml-classical-0-2-diagnostic-original-v7"]
+    assert [task["id"] for task in tasks if task["optional"]] == ["ml-classical-0-2-diagnostic-original-v8"]
     assert [task["id"] for task in tasks if task["type"] == "assessment"] == [
         "ml-classical-4-6-review", "ml-classical-7-5-review", "ml-classical-9-6-review",
     ]
@@ -62,7 +62,7 @@ def test_real_stage2_early_enrollment_preserves_stage1_progress(monkeypatch, tmp
 
 def test_classical_ml_independent_practice():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
-    assert course["content_version"] == 7
+    assert course["content_version"] == 8
     lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
     all_tasks = [task for lesson in lessons.values() for task in lesson["tasks"]]
     tasks = {task["id"]: task for task in all_tasks}
@@ -92,7 +92,8 @@ def test_classical_ml_independent_practice():
         else:
             assert kind == "exercise"
             assert source["url"].startswith("https://")
-            assert source["solution_url"].startswith("https://")
+            if "solution_url" in source:
+                assert source["solution_url"].startswith("https://")
             assert source["url"] in task["text"]
             assert source["scope"] in task["text"]
     assert counts == {"exercise": 23, "project": 17}
@@ -142,10 +143,10 @@ def test_connected_experiments_and_source_policy():
 def test_replaced_practice_sources_and_ids():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
     replacements = {
-        "0-1": "kaggle.com", "0-2": "davidrosenberg.github.io",
-        "1-2": "kaggle.com", "2-2": "mlcourse.ai", "2-3": "dbdmg.polito.it",
-        "2-4": "morrison-lab.github.io", "3-1": "morrison-lab.github.io",
-        "3-2": "developers.google.com", "3-3": "lectures.scientific-python.org",
+        "0-1": "yyahn.com", "0-2": "cs.hmc.edu",
+        "1-2": "oballinger.github.io", "2-2": "seuml.github.io", "2-3": "dbdmg.polito.it",
+        "2-4": "chrisw09.github.io", "3-1": "stat154.berkeley.edu",
+        "3-2": "stat154.berkeley.edu", "3-3": "medford.chbe.gatech.edu",
         "4-4": "inria.github.io",
     }
     seen = set()
@@ -159,6 +160,39 @@ def test_replaced_practice_sources_and_ids():
             seen.add(key)
             suffix = lesson["id"].removeprefix("ml-classical-")
             if suffix in replacements:
-                assert task["id"].endswith("-original-v7")
+                version = 8 if suffix not in {"2-3", "4-4"} else 7
+                assert task["id"].endswith(f"-original-v{version}")
                 assert replacements[suffix] in source["url"]
     assert len(seen) == 23
+
+
+def test_skill_matched_replacements():
+    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
+    lessons = {lesson["id"].removeprefix("ml-classical-"): lesson for lesson in course["lessons"]}
+    expected = {
+        "0-1": ("yyahn.com/dviz-course/m01-intro/lab01/", "Assignments, Q1–Q2", "kernel"),
+        "1-2": ("oballinger.github.io/BASC0005/", "Part 3.3: Main exercise: predict gear type from size and behaviour, пункты 1–3", "DummyClassifier"),
+        "0-2": ("cs.hmc.edu/", "§1.1(a), §1.2(a)(i–ii), §1.2(b)(i–ii), §1.3(a)(i–iii, v)", "градиенты"),
+        "2-2": ("seuml.github.io/", "Task 1: Linear Regression; Task 4 — только сравнение Linear Regression", "полный градиентный спуск"),
+        "3-1": ("stat154.berkeley.edu/", "Setup (TODO 0.1); Part 1: Zero-one loss vs. proxy losses (TODO 1.1–1.5)", "logistic loss"),
+        "3-2": ("stat154.berkeley.edu/", "Part 3: Thresholds and costs (TODO 3.1–3.4)", "out-of-fold"),
+        "3-3": ("medford.chbe.gatech.edu/", "Setup; A2 (Exercise 2), A3 (Exercise 3), Exercise 4, пункт 4: Report the scaling penalty", "стандартизированных"),
+        "2-4": ("chapter_06_lab.html", "Exercise 6.6 — CV Ridge and Lasso on Hitters [Python]", "Pipeline"),
+    }
+    for key, (url, scope, objective) in expected.items():
+        lesson = lessons[key]
+        task = next(t for t in lesson["tasks"] if t["type"] == "practice")
+        assert url in task["provenance"]["url"]
+        assert task["provenance"]["scope"] == scope
+        assert objective in lesson["body"]
+        assert task["text"] in course["documents"][0]["body"]
+
+
+def test_exercises_without_public_solution_are_valid():
+    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
+    lessons = {lesson["id"].removeprefix("ml-classical-"): lesson for lesson in course["lessons"]}
+    for key in ("0-1", "0-2", "1-2", "2-2", "3-1", "3-2"):
+        task = next(t for t in lessons[key]["tasks"] if t["type"] == "practice")
+        assert task["provenance"]["kind"] == "exercise"
+        assert "solution_url" not in task["provenance"]
+        assert task["provenance"]["url"] in task["text"]
