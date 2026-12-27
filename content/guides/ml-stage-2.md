@@ -72,7 +72,7 @@
 **Модуль:** Среда и математика
 
 ## Цель
-Jupyter, виртуальное окружение, фиксация версий библиотек, random state и запуск небольшого эксперимента с чистого окружения
+Jupyter, виртуальное окружение, фиксация версий библиотек, random state и запуск notebook из своего окружения
 
 ## Материал
 [Python venv](https://docs.python.org/3/library/venv.html); [Jupyter](https://docs.jupyter.org/en/latest/); [scikit-learn Getting Started](https://scikit-learn.org/1.10/getting_started.html). venv: создание/активация; Jupyter: запуск notebook; Getting Started: fit/predict.
@@ -80,10 +80,10 @@ Jupyter, виртуальное окружение, фиксация верси�
 ## Подход
 Используй Python 3.12, scikit-learn 1.10.0 и CatBoost 1.2.10 из requirements.txt; версии проверяй через sklearn.show_versions(). В собственном учебном репозитории подготовь .venv, requirements.txt, notebooks/, src/, data/ (сырые данные не коммитить), artifacts/ и .gitignore. В корне общего проекта материалы обучения в learning/ml-classical. Команды: `python -m venv .venv`; активируй окружение (Linux/macOS: `source .venv/bin/activate`; PowerShell: `.venv\Scripts\Activate.ps1`); `python -m pip install -r learning/ml-classical/requirements.txt`; `python -m jupyter lab`. Если работаешь в своём отдельном репозитории, скопируй файл requirements.txt туда. Не устанавливай библиотеки в системный Python. Seed 42 используется далее; одинаковые версии и порядок данных важнее одного seed.
 
-Setup локальной среды нужен для последующих проектов. Первый авторский notebook выполняется в Kaggle (Copy & Edit; нужен бесплатный аккаунт для запуска); синтетический setup-эксперимент не требуется.
+Авторская лабораторная посвящена локальному окружению и kernel; обучение моделей начинается в следующих уроках.
 
 - Изучить [Python venv](https://docs.python.org/3/library/venv.html); [Jupyter](https://docs.jupyter.org/en/latest/); [scikit-learn Getting Started](https://scikit-learn.org/1.10/getting_started.html). venv: создание/активация; Jupyter: запуск notebook; Getting Started: fit/predict.
-- Реши оригинальное задание [Kaggle Learn — Build Your First Machine Learning Model](https://www.kaggle.com/code/dansbecker/exercise-build-your-first-machine-learning-model). Объём: Steps 1–4. Проверка и подсказки — встроенные step.check() и step.solution() в notebook Kaggle. [Решение/проверка автора](https://github.com/Kaggle/learntools/blob/master/learntools/machine_learning/ex3.py).
+- Реши оригинальное задание [Yong-Yeol Ahn — Setting up Python environments](https://yyahn.com/dviz-course/m01-intro/lab01/). Объём: Assignments, Q1–Q2. Проверка — файл окружения, зарегистрированный kernel и notebook с успешными импортами и экспортом, как указано автором.
 
 ### 0.2. Проверка математической готовности — 60 мин
 
@@ -127,10 +127,10 @@ DummyRegressor/DummyClassifier, бизнес-смысл ошибки, какие
 [DummyRegressor](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
 
 ## Подход
-Baseline — точка сравнения. Среднее минимизирует квадратную потерю, медиана — абсолютную. MAE — средний модуль ошибки, RMSE — корень из средней квадратичной ошибки; AP постоянного score равен доле положительного класса. В практике Kaggle проверь разбиение train/validation и MAE первой модели. Dummy-baseline отдельно применяется в проектах Wine, German и Bank; синтетические данные не нужны.
+Baseline — точка сравнения. Среднее минимизирует квадратную потерю, медиана — абсолютную. MAE — средний модуль ошибки, RMSE — корень из средней квадратичной ошибки; AP постоянного score равен доле положительного класса. В упражнении INRIA сравни постоянные предсказания DummyClassifier с точностью модели, приведённой автором. Dummy-baseline отдельно применяется в проектах Wine, German и Bank; синтетические данные не нужны.
 
 - Изучить [DummyRegressor](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
-- Реши оригинальное задание [Kaggle Learn — Model Validation](https://www.kaggle.com/code/dansbecker/exercise-model-validation). Объём: Steps 1–4. Проверка — встроенные step.check() и step.solution() в notebook Kaggle. [Решение/проверка автора](https://github.com/Kaggle/learntools/blob/master/learntools/machine_learning/ex4.py).
+- Реши оригинальное задание [INRIA — Exercise M1.03](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_ex_01.html). Объём: Всё упражнение. После самостоятельной попытки сравни результат с решением автора. [Решение автора](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_sol_01.html).
 
 ### 1.3. Разбиение, первый Pipeline и обобщение — 180 мин
 
@@ -207,10 +207,10 @@ Ridge/L2, Lasso/L1, влияние масштаба признаков, комп
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/1.10/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [Pipeline and ColumnTransformer](https://scikit-learn.org/1.10/modules/compose.html). Регуляризация L1/L2; Ridge и Lasso; ISLP глава 6; Pipeline.
 
 ## Подход
-Ridge штрафует квадрат нормы, Lasso — абсолютные веса. Сравнивай коэффициенты на одинаковом стандартизированном масштабе. В авторском задании используй Hitters; подбор alpha и оценка на validation применяются в следующем проекте Wine.
+Ridge штрафует квадрат нормы, Lasso — абсолютные веса. Сравнивай коэффициенты на одинаковом стандартизированном масштабе. В авторском задании на Hitters подбирается штраф через CV; scaler должен находиться внутри Pipeline, чтобы не обучаться на validation fold. Оценка на закрытом test выполняется позже в проекте Wine.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/1.10/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [Pipeline and ColumnTransformer](https://scikit-learn.org/1.10/modules/compose.html). Регуляризация L1/L2; Ridge и Lasso; ISLP глава 6; Pipeline.
-- Реши оригинальное задание [Machine Learning — Regularization Lab (Morrison Lab)](https://morrison-lab.github.io/lds/chapters/regularization-lab.html). Объём: Exercise 10: Count the zero coefficients of ridge and the lasso on baseball salaries. Используй подготовку данных из Exercise 1 и авторский алгоритм из Exercise 9 как предпосылки; сверка — Solution 10 (Python).
+- Реши оригинальное задание [Advanced Quantitative Research Methods — Chapter 6](https://chrisw09.github.io/Advanced-Quantitative-Research-Methods/labs/chapter_06_lab.html). Объём: Exercise 6.6 — CV Ridge and Lasso on Hitters [Python]. Реши условие перед просмотром worked Python solution и сравни с результатами автора.
 
 ### 2.5. Практикум: Wine Quality — 180 мин
 
