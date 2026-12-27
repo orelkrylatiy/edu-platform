@@ -292,20 +292,7 @@ order_id,user_id,ordered_on,amount
 
 ## Python и pandas
 В окружении Python с pandas выполни `python -m pip install pandas sqlalchemy "psycopg[binary]"`. [SQLAlchemy PostgreSQL/psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) и [pandas.read_sql_query](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html) — пример синхронного подключения.
-```python
-from getpass import getpass
-import pandas as pd
-from sqlalchemy import URL, create_engine, text
-
-url = URL.create("postgresql+psycopg", username=input("DB user: "),
-                 password=getpass("DB password: "),
-                 host="localhost", port=5432, database="ml_sql_lab")
-engine = create_engine(url)
-with engine.connect() as conn:
-    df = pd.read_sql_query(text("SELECT * FROM orders ORDER BY order_id"), conn)
-engine.dispose()
-print(df.shape)
-```
+Самостоятельно создай безопасное подключение через SQLAlchemy URL.create и create_engine (пароль через getpass или переменную окружения), выполни запрос через pandas.read_sql_query и закрой соединение. Готового кода решения здесь нет.
 Если локальный порт отличается, укажи свой. Не публикуй пароль или строку подключения с паролем. Ожидается (6, 4); SELECT COUNT(*) из users — 4, orders — 6, сумма amount — 1729. Сохрани SQL и ноутбук/скрипт для следующего урока.
 
 - Изучить [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html), §1.3–1.4, §2.3–2.4, §2.8–2.9, §3.3; [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) (PK, FK, UNIQUE, NOT NULL, CHECK). Понимать типы integer, text, date, numeric, базовое назначение транзакций и индексов (по пояснению урока), без оптимизации запросов.
