@@ -60,35 +60,27 @@ test("one daily cap across stages, diverse modules, and no repeat on the same da
   assert.equal(q.dueCount,8);
 });
 
-test("every review has a valid owning lesson, unique skill and exact source scope; all Stage 1 lessons and Stage 2 modules covered", () => {
-  const manifest=[first,second];
-  const ids=new Set(),skills=new Set(),sources=new Set(),linked=new Map();
-  for(const item of reviewBank) {
-    assert.ok(!ids.has(item.id),item.id);
-    assert.ok(item.skill&&!skills.has(item.skill),item.skill);
-    ids.add(item.id); skills.add(item.skill);
-    const course=manifest.find(c=>c.id===item.courseId);
-    const lesson=course?.lessons.find(l=>l.id===item.lessonId);
-    assert.ok(lesson,item.lessonId);
-    assert.ok(item.prompt&&item.solution&&item.checks&&item.minutes>=1&&item.minutes<=4,item.id);
-    linked.set(lesson.id,lesson);
-    assert.ok(["exercise","example","reference","transfer"].includes(item.sourceKind),item.id);
-    if(item.sourceKind==="transfer") {
-      assert.equal(item.sourceExercise,undefined,item.id);
-    } else {
-      const source=item.sourceExercise;
-      assert.ok(source?.label&&source.scope&&new URL(source.url).protocol==="https:",item.id);
-      const key=source.url+"#"+source.scope;
-      assert.ok(!sources.has(key),key); sources.add(key);
-    }
+test("every review points to an original exercise and never contains platform-written questions or solutions", () => {
+  const ids = new Set(), skills = new Set(), sources = new Set();
+  for (const item of reviewBank) {
+    assert.ok(!ids.has(item.id), item.id); ids.add(item.id);
+    assert.ok(item.skill && !skills.has(item.skill), item.skill); skills.add(item.skill);
+    const course = [first, second].find(c => c.id === item.courseId);
+    assert.ok(course?.lessons.some(l => l.id === item.lessonId), item.lessonId);
+    assert.equal(item.sourceKind, "exercise", item.id);
+    assert.equal(item.reviewMode, "original_exercise", item.id);
+    assert.equal(item.solution, undefined, item.id);
+    assert.equal(item.checks, undefined, item.id);
+    assert.equal(item.starter, undefined, item.id);
+    assert.equal(item.prompt, "Открой оригинальное упражнение и выполни только указанный раздел на сайте автора. Сверься с проверкой или решением автора.");
+    const source = item.sourceExercise;
+    assert.ok(source?.label && source.scope && new URL(source.url).protocol === "https:", item.id);
+    const key = source.url + "#" + source.scope;
+    assert.ok(!sources.has(key), key); sources.add(key);
   }
-  assert.equal(reviewBank.filter(i=>i.courseId===first.id).length,55);
-  assert.equal(reviewBank.filter(i=>i.courseId===second.id).length,37);
-  assert.equal(reviewBank.filter(i=>i.sourceKind!=="transfer").length,76);
-  assert.ok(first.lessons.every(l=>linked.has(l.id)));
-  assert.deepEqual(new Set(second.lessons.filter(l=>linked.has(l.id)).map(l=>l.module)),new Set(second.lessons.map(l=>l.module)));
-  for(const id of ["py-nested-loops","py-dicts","py-lambda","py-classes","py-inheritance","pandas-filter","pandas-groupby","sql-intro-schema","sql-select-original","sql-group","sql-consolidate","sql-histogram-original","sql-db-relationships","sql-db-rollback","sql-point-in-time","stat-center","stat-distribution","stat-inference","git-workflow"]) assert.ok(ids.has(id),id);
-  for(const id of ["py-input","py-conditions","py-loops","py-sequences","py-comprehension","py-zip-enumerate","py-functions","py-exceptions","numpy-shape","numpy-mask","numpy-axis","numpy-broadcast","numpy-matmul","pandas-merge","sql-filter","sql-join-basic","sql-aggregate","sql-subquery","sql-cte","eda-adult","eda-visual"]) assert.ok(!ids.has(id),id);
+  assert.equal(reviewBank.filter(i => i.courseId === first.id).length, 33);
+  assert.equal(reviewBank.filter(i => i.courseId === second.id).length, 7);
+  assert.ok(!ids.has("sql-intro-schema"));
 });
 
 test("lesson resources are deduplicated and separate from original-source metadata",()=>{
@@ -127,9 +119,9 @@ test("Stage 2 v4 has a source-first curriculum and explicit project exceptions",
   }
   assert.deepEqual(counts, { author_example: 6, author_lab: 5, exercise: 17, project: 12 });
   const cards = reviewBank.filter((item) => item.courseId === second.id);
-  assert.equal(cards.length, 37);
+  assert.equal(cards.length, 7);
   for (const card of cards) {
-    assert.equal(card.reviewMode, "source_based_recall", card.id);
+    assert.equal(card.reviewMode, "original_exercise", card.id);
     assert.equal(new URL(card.sourceExercise.solutionUrl).protocol, "https:", card.id);
   }
 });
