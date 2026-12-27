@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+import sklearn
+import catboost
 import pandas as pd
 from catboost import CatBoostClassifier
 from sklearn.cluster import KMeans
@@ -151,7 +153,7 @@ def bank(path):
     for tr, va in cv.split(train):
         assert tr.max() < va.min() and yt.iloc[tr].nunique() == yt.iloc[va].nunique() == 2
     lr = GridSearchCV(make_pipeline(prep(train), LogisticRegression(max_iter=1000)),
-                      {"logisticregression__C": [.1, 1]}, cv=cv, scoring="average_precision").fit(train, yt)
+                      {"logisticregression__alpha": [10, 1]}, cv=cv, scoring="average_precision").fit(train, yt)
     rf = make_pipeline(prep(train), RandomForestClassifier(n_estimators=30, max_depth=5,
                        random_state=SEED, n_jobs=2)).fit(train, yt)
     baseline = DummyClassifier(strategy="prior").fit(train, yt)
@@ -171,6 +173,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
     root = p.parse_args().data
+    assert sklearn.__version__ == "1.10.0"
+    assert catboost.__version__ == "1.2.10"
     math_smoke()
     for key, check in [("wine", wine), ("german", german), ("adult", adult), ("har", har), ("bank", bank)]:
         read_hashes(root / key)
