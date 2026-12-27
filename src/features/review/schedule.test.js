@@ -111,7 +111,7 @@ test("lesson resources are deduplicated and separate from original-source metada
 });
 
 
-test("Stage 2 v4 has a source-first curriculum and explicit project exceptions", () => {
+test("Stage 2 v5 has a source-first curriculum and explicit project exceptions", () => {
   assert.equal(second.lessons.length, 42);
   assert.equal(second.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0), 6000);
   assert.equal(second.reviewed, false);
@@ -136,7 +136,7 @@ test("Stage 2 v4 has a source-first curriculum and explicit project exceptions",
       assert.ok(task.text.includes(source.url) && task.text.includes(source.scope), task.id);
     }
   }
-  assert.deepEqual(counts, { author_example: 6, author_lab: 5, exercise: 17, project: 12 });
+  assert.deepEqual(counts, { author_example: 6, author_lab: 6, exercise: 16, project: 12 });
   const cards = reviewBank.filter((item) => item.courseId === second.id);
   assert.equal(cards.length, 6);
   for (const card of cards) {
