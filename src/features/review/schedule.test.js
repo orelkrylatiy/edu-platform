@@ -100,7 +100,7 @@ test("lesson resources are deduplicated and separate from original-source metada
 });
 
 test("Classical ML requires independent tasks, with worked examples excluded", () => {
-  assert.equal(second.content_version, 6);
+  assert.equal(second.content_version, 7);
   assert.equal(second.lessons.length, 42);
   assert.equal(second.lessons.reduce((sum, l) => sum + l.minutes, 0), 6000);
   const tasks = second.lessons.flatMap(l => l.tasks);
@@ -111,7 +111,7 @@ test("Classical ML requires independent tasks, with worked examples excluded", (
   for (const task of practices) {
     const source = task.provenance;
     assert.ok(source?.label && source.scope, task.id);
-    assert.ok(["exercise", "course_lab", "project"].includes(source.kind), task.id);
+    assert.ok(["exercise", "project"].includes(source.kind), task.id);
     assert.ok(!/^(Воспроизведи|Выполни авторскую лабораторную)/.test(task.text), task.id);
     assert.ok(!task.text.includes("Выполни ячейки автора"), task.id);
     if (source.kind === "exercise") {
