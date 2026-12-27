@@ -4,16 +4,16 @@
 
 ## Как проходить
 
-Рекомендуемый порядок — завершить обязательные задачи этапа 1 до перехода на этап 2. Платформа также допускает раннее ручное зачисление; факультативы и диагностика 0.2 не являются условием прохождения. Сначала выполни setup 0.1. Рабочие ноутбуки сохраняй в собственном репозитории; не коммить реальные персональные данные, пароли, сырые датасеты. Код запускается локально, в платформе можно отметить выполнение и сохранить ссылку/короткий вывод. Обычная практика — оригинальные задания без готового ответа или явно обозначенные самостоятельные лабораторные и проекты. Разобранные примеры и документация — материалы для изучения, не практика. Для внешних упражнений выполняй только условия автора. Не сдавай одно задание на двух площадках. В карточке указан точный источник и ограничение объёма; решай самостоятельно, затем сверяйся с решением автора, где оно есть.
+Рекомендуемый порядок — завершить обязательные задачи этапа 1 до перехода на этап 2. Платформа также допускает раннее ручное зачисление; факультативы и диагностика 0.2 не являются условием прохождения. Сначала выполни setup 0.1. Рабочие ноутбуки сохраняй в собственном репозитории; не коммить реальные персональные данные, пароли, сырые датасеты. Код запускается локально, в платформе можно отметить выполнение и сохранить ссылку/короткий вывод. Обычная практика — оригинальные задания без готового ответа; самостоятельные проекты выделены отдельно. Разобранные примеры и документация — материалы для изучения, не практика. Для внешних упражнений выполняй только условия автора. Не сдавай одно задание на двух площадках. В карточке указан точный источник и ограничение объёма; решай самостоятельно, затем сверяйся с решением автора, где оно есть.
 
 ### Правила источников
 
-Внешнее упражнение должно содержать самостоятельную задачу; готовый код не является практикой. Не добавляй условия поверх оригинальных задач. Если равноценного готового упражнения нет, сохрани самостоятельную лабораторную с проверяемым результатом (course_lab) или этап проекта (project); не приписывай их внешним авторам. Для внешнего упражнения указывай точный раздел и решение/обратную связь, а ограничения доступа обозначай. Повторение — короткая самостоятельная проверка навыка; происхождение и авторские вопросы различаются. Основное окружение закреплено на scikit-learn 1.10.0 и CatBoost 1.2.10. Ссылки scikit-learn соответствуют версии 1.10; отдельные авторские окружения не смешивать. В старых материалах INRIA с 1.8 встречается C; в основной версии используй alpha=1/C. См. [изменения 1.10](https://scikit-learn.org/1.10/whats_new/v1.10.html).
+Внешнее упражнение должно содержать самостоятельную задачу; готовый код не является практикой. Не добавляй условия поверх оригинальных задач. Если равноценного упражнения нет, зафиксируй пробел для согласования; не подменяй его выдуманным заданием. Самостоятельные проекты остаются отдельно. Для внешнего упражнения указывай точный раздел и решение/обратную связь, а ограничения доступа обозначай. Повторение — короткая самостоятельная проверка навыка; происхождение и авторские вопросы различаются. Основное окружение закреплено на scikit-learn 1.10.0 и CatBoost 1.2.10. Ссылки scikit-learn соответствуют версии 1.10; отдельные авторские окружения не смешивать. В старых материалах INRIA с 1.8 встречается C; в основной версии используй alpha=1/C. См. [изменения 1.10](https://scikit-learn.org/1.10/whats_new/v1.10.html).
 
 ### Как запускать авторские задания
 
 - INRIA: [оглавление](https://inria.github.io/scikit-learn-mooc/toc.html), [репозиторий курса](https://github.com/INRIA/scikit-learn-mooc), [локальная установка](https://github.com/INRIA/scikit-learn-mooc/blob/3335e1195dc0f3782d4e084ae3de2fd4b627f716/local-install-instructions.md). Клонируй репозиторий, перейди на ревизию `3335e1195dc0f3782d4e084ae3de2fd4b627f716` и следуй инструкции автора в отдельном окружении (scikit-learn 1.8, seaborn и другие зависимости). Открой `full-index.ipynb` либо конкретный notebook из `notebooks/`. Относительные пути `../datasets/` работают из каталога ноутбуков. Не устанавливай MOOC зависимости поверх pinned окружения наших UCI лабораторных. Оригинальные задания и решения — у автора; CC BY 4.0.
-- Google ML Crash Course: указанные интерактивы и вопросы проходят на странице автора; обратная связь там же. Разобранные примеры scikit-learn и ISLP — материал для чтения. Politecnico di Torino: скачай студенческие архивы Lab 6 и Lab 7 на странице курса; отдельные PDF solutions открывай после решения. Для CatBoost продолжай собственный Adult проект.
+- Google ML Crash Course: указанные интерактивы и вопросы проходят на странице автора; обратная связь там же. Разобранные примеры scikit-learn и ISLP — материал для чтения. Politecnico di Torino: скачай студенческие архивы Lab 6, Lab 7 и Lab 8 на странице курса; отдельные PDF solutions открывай после решения. Для CatBoost продолжай собственный Adult проект.
 - Все авторские наборы — отдельные учебные эксперименты. Не переиспользуй их holdout как итоговый test наших проектов. Не проходи упражнения INRIA на полном Adult Census: официальный Adult test у нас зарезервирован до 7.5. Если он уже использовался в Stage 1 или вне курса, укажи, что оценка Adult — учебная, а не независимая. Если источник недоступен, сохрани проблему отдельно; не отмечай упражнение как выполненное и не подменяй его чужим решением.
 
 ### Данные и формат
@@ -80,8 +80,10 @@ Jupyter, виртуальное окружение, фиксация верси�
 ## Подход
 Используй Python 3.12, scikit-learn 1.10.0 и CatBoost 1.2.10 из requirements.txt; версии проверяй через sklearn.show_versions(). В собственном учебном репозитории подготовь .venv, requirements.txt, notebooks/, src/, data/ (сырые данные не коммитить), artifacts/ и .gitignore. В корне общего проекта материалы обучения в learning/ml-classical. Команды: `python -m venv .venv`; активируй окружение (Linux/macOS: `source .venv/bin/activate`; PowerShell: `.venv\Scripts\Activate.ps1`); `python -m pip install -r learning/ml-classical/requirements.txt`; `python -m jupyter lab`. Если работаешь в своём отдельном репозитории, скопируй файл requirements.txt туда. Не устанавливай библиотеки в системный Python. Seed 42 используется далее; одинаковые версии и порядок данных важнее одного seed.
 
+Setup локальной среды нужен для последующих проектов. Первый авторский notebook выполняется в Kaggle (Copy & Edit; нужен бесплатный аккаунт для запуска); синтетический setup-эксперимент не требуется.
+
 - Изучить [Python venv](https://docs.python.org/3/library/venv.html); [Jupyter](https://docs.jupyter.org/en/latest/); [scikit-learn Getting Started](https://scikit-learn.org/1.10/getting_started.html). venv: создание/активация; Jupyter: запуск notebook; Getting Started: fit/predict.
-- Создай notebook 00_setup.ipynb: сгенерируй make_regression(n_samples=80, n_features=3, random_state=42), разбей 80/20 с seed 42, обучи LinearRegression, выведи форму X и ошибок MAE. Запусти с чистого kernel, зафиксируй `python --version` и `python -m pip freeze` в lock.txt; assert X.shape == (80,3). Не требуется отдельный отчёт.
+- Реши оригинальное задание [Kaggle Learn — Build Your First Machine Learning Model](https://www.kaggle.com/code/dansbecker/exercise-build-your-first-machine-learning-model). Объём: Steps 1–4. Проверка и подсказки — встроенные step.check() и step.solution() в notebook Kaggle. [Решение/проверка автора](https://github.com/Kaggle/learntools/blob/master/learntools/machine_learning/ex3.py).
 
 ### 0.2. Проверка математической готовности — 60 мин
 
@@ -94,9 +96,9 @@ Jupyter, виртуальное окружение, фиксация верси�
 [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). ISLP глава 2 — введение в статистическое обучение; математика из Stage 1 (факультативы).
 
 ## Подход
-Диагностика, не экзамен: отсутствие ответа или ошибка не блокируют дальнейшие уроки. Вектор [1,2] · [3,4]; матрицы формы (4,3) и (3,2); f(x)=x² при x=3; градиент f(x,y)=x²+y² в (1,2); среднее и population variance [1,2,3]. Для вероятности: в 100 наблюдениях 20 положительных, из них 5 предсказаны положительными, всего 10 предсказаний положительные — чем отличаются P(y=1 | pred=1) и P(pred=1 | y=1)?
+Факультативная самопроверка норм и матричной записи. При пробелах вернись к факультативам математики этапа 1; вероятность, статистика и производные уже проверяются там.
 
-- Факультатив: Реши шесть коротких вопросов диагностики из условия урока самостоятельно. После попытки сверься с ключом в конце документа «Как проходить этап 2»; если есть пробелы, вернись только к соответствующему разделу математики Stage 1. Отметка факультативна.
+- Факультатив: Реши оригинальное задание [NYU DS-GA 1003 — Pre-Lecture 2: Optimization and linear algebra](https://davidrosenberg.github.io/mlcourse/Archive/2018/ConceptChecks/2-PreLec-Check.pdf). Объём: Optimization Prerequisites for Lasso, 1(a–d); Linear Algebra Prerequisites for Linear Regressions, 1(a). После самостоятельной попытки сверься с решением автора. [Решение/проверка автора](https://davidrosenberg.github.io/mlcourse/Archive/2018/ConceptChecks/2-PreLec-Check_sol.pdf).
 
 ### 1.1. Что именно мы предсказываем — 120 мин
 
@@ -125,10 +127,10 @@ DummyRegressor/DummyClassifier, бизнес-смысл ошибки, какие
 [DummyRegressor](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
 
 ## Подход
-Baseline — точка сравнения, а не модель, которую нужно обязательно превзойти. Среднее минимизирует квадратную потерю, медиана — абсолютную. MAE — средний модуль ошибки, RMSE — корень из средней квадратичной ошибки (большие промахи влияют сильнее); обе в единицах target. Accuracy — доля верных ответов. Average precision (AP) суммирует precision, взвешенную приращениями recall, по порогам: высокий AP означает хорошее ранжирование положительного класса, для постоянного score AP равен доле положительных. Подробно разберём метрики в модуле 4. Синтетические наборы make_regression(n_samples=300,n_features=3,noise=10,random_state=42) и make_classification(n_samples=500,n_features=6,weights=[0.8,0.2],random_state=42) нужны для коротких связанных экспериментов 2–3. Сразу сохрани train/validation/test 60/20/20: сначала 20% test, затем 25% оставшегося validation; для классификации stratify на обоих шагах. В 1.3 разберём CV и pipeline на отдельном наборе.
+Baseline — точка сравнения. Среднее минимизирует квадратную потерю, медиана — абсолютную. MAE — средний модуль ошибки, RMSE — корень из средней квадратичной ошибки; AP постоянного score равен доле положительного класса. В практике Kaggle проверь разбиение train/validation и MAE первой модели. Dummy-baseline отдельно применяется в проектах Wine, German и Bank; синтетические данные не нужны.
 
 - Изучить [DummyRegressor](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
-- Сначала зарезервируй 20% test, затем раздели оставшиеся 80% на train и validation 75/25 с seed 42 на обоих шагах (stratify для классификации); обучи DummyRegressor(strategy='mean') и DummyClassifier(strategy='prior') только на train. Сохрани MAE, RMSE, долю положительных и accuracy/average precision на validation. Критерий: постоянное предсказание соответствует train, а не всему набору; сравнение далее использует те же индексы.
+- Реши оригинальное задание [Kaggle Learn — Model Validation](https://www.kaggle.com/code/dansbecker/exercise-model-validation). Объём: Steps 1–4. Проверка — встроенные step.check() и step.solution() в notebook Kaggle. [Решение/проверка автора](https://github.com/Kaggle/learntools/blob/master/learntools/machine_learning/ex4.py).
 
 ### 1.3. Разбиение, первый Pipeline и обобщение — 180 мин
 
@@ -173,10 +175,10 @@ Train/validation/test, Pipeline, CV, overfit/underfit и bias–variance trade-o
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: приближённый численный метод, стохастический градиентный спуск (интуиция); ISLP глава 3.
 
 ## Подход
-Возьми независимую проверяемую задачу X = [[-1],[0],[1],[2]], y=[1,3,5,7]. Инициализируй w=0,b=0; MSE=mean((X@w+b-y)**2). Градиенты 2 X.T@e/n и 2 mean(e). Обновляй w,b одновременно на предыдущем e; lr=0.1, 200 шагов. Не вычисляй обратную матрицу. SGD обновляет веса по отдельному примеру (на практике часто используют мини-батч); здесь достаточно полного GD.
+Полный GD обновляет веса по всем наблюдениям, SGD — по одному наблюдению. В авторском задании реализуется SGDRegressor на NumPy; используй исходный notebook и данные автора.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: приближённый численный метод, стохастический градиентный спуск (интуиция); ISLP глава 3.
-- Реализуй fit_gd и график loss. Проверь, что loss уменьшается, w≈2, b≈3 и max(abs(pred_gd - LinearRegression().fit(X,y).predict(X))) < 1e-4. Проверь, что изменение шага до 2 может вызвать рост loss; объясни эффект масштаба. Это синтетическая проверка оптимизатора, не оценка обобщения.
+- Реши оригинальное задание [mlcourse.ai — Assignment #8 (demo): Implementing an online regressor](https://mlcourse.ai/book/topic08/assignment08_implement_sgd_regressor.html). Объём: Полное demo assignment: SGDRegressor и встроенный тест. После самостоятельной попытки сверься с решением автора. [Решение/проверка автора](https://mlcourse.ai/book/topic08/assignment08_implement_sgd_regressor_solution.html).
 
 ### 2.3. Ошибки регрессии и диагностика — 120 мин
 
@@ -189,10 +191,10 @@ MAE, MSE, RMSE, R², residuals, распределение ошибок, огр�
 [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html); [Яндекс: Метрики классификации и регрессии](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics). Regression metrics: MAE, MSE, RMSE, R²; остатки.
 
 ## Подход
-На validation из 2.1 residual=y−ŷ; MSE штрафует крупную ошибку сильнее, RMSE в единицах y, R² сравнивает с постоянным средним на оцениваемом наборе и может быть отрицательным. Знак residual важен для систематического смещения.
+Residual = y−ŷ; MSE сильнее штрафует крупные ошибки, RMSE в единицах y, R² может быть отрицательным. Скачай студенческий архив Lab 8 (Text) на странице курса; используй данные Housing.csv.
 
 - Изучить [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html); [Яндекс: Метрики классификации и регрессии](https://contest.yandex.ru/tracks/ml/model-evaluation/classification-and-regression-metrics). Regression metrics: MAE, MSE, RMSE, R²; остатки.
-- В 02_regression.ipynb обучи LinearRegression на регрессионном train из 1.2. Сохрани validation predictions и сравни с DummyRegressor. В существующем notebook вычисли MAE и MSE через NumPy и проверь по sklearn; RMSE=sqrt(MSE), R² через r2_score. Построй scatter ŷ vs residual и histogram. Укажи одну наблюдаемую закономерность или её отсутствие. Не переобучай модель по test.
+- Реши оригинальное задание [Politecnico di Torino — Lab 8: Regression with Scikit-Learn](https://dbdmg.polito.it/dbdmg_web/2023/data-science-and-machine-learning-for-engineering-applications/). Объём: Lab 8, упражнения 1.1, 2.1, 3.1–3.4 (до раздела Regression with all input features). После самостоятельной попытки сверься с решением автора. [Решение/проверка автора](https://dbdmg.polito.it/dbdmg_web/wp-content/uploads/2024/05/Lab8_Scikit-Learn_Regression_solutions.pdf).
 
 ### 2.4. Регуляризация — 120 мин
 
@@ -205,10 +207,10 @@ Ridge/L2, Lasso/L1, влияние масштаба признаков, комп
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/1.10/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [Pipeline and ColumnTransformer](https://scikit-learn.org/1.10/modules/compose.html). Регуляризация L1/L2; Ridge и Lasso; ISLP глава 6; Pipeline.
 
 ## Подход
-Ridge штрафует квадрат нормы, Lasso — абсолютные веса. Alpha сравнивается для каждой модели отдельно; масштабирование влияет на штраф. Используй собственную задачу 2.3 без изменения split.
+Ridge штрафует квадрат нормы, Lasso — абсолютные веса. Сравнивай коэффициенты на одинаковом стандартизированном масштабе. В авторском задании используй Hitters; подбор alpha и оценка на validation применяются в следующем проекте Wine.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/1.10/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [Pipeline and ColumnTransformer](https://scikit-learn.org/1.10/modules/compose.html). Регуляризация L1/L2; Ridge и Lasso; ISLP глава 6; Pipeline.
-- Обучи OLS, Pipeline(StandardScaler(), Ridge(alpha=...)) и Pipeline(StandardScaler(), Lasso(alpha=..., max_iter=10000)) на train для alpha из [0.01,0.1,1,10]. Сравни validation RMSE и нормы коэффициентов на одинаковом стандартизированном масштабе (OLS также в pipeline для сравнения). Выбор alpha только validation, test не открывать.
+- Реши оригинальное задание [Machine Learning — Regularization Lab (Morrison Lab)](https://morrison-lab.github.io/lds/chapters/regularization-lab.html). Объём: Exercise 10: Count the zero coefficients of ridge and the lasso on baseball salaries. Используй подготовку данных из Exercise 1 и авторский алгоритм из Exercise 9 как предпосылки; сверка — Solution 10 (Python).
 
 ### 2.5. Практикум: Wine Quality — 180 мин
 
@@ -237,10 +239,10 @@ Ridge штрафует квадрат нормы, Lasso — абсолютные
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/1.10/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html). Линейная классификация и логистическая регрессия; ISLP глава 4; log-loss.
 
 ## Подход
-Сигмоида переводит log-odds в вероятность, log-loss штрафует уверенные ошибки. Для нескольких взаимоисключающих классов LogisticRegression с подходящим solver оценивает распределение вероятностей (softmax); argmax — базовое решение, а оценку по классам разберём в 4.2. На синтетической бинарной задаче 1.2 fit StandardScaler+LogisticRegression только на train.
+Сигмоида переводит log-odds в вероятность, log-loss штрафует уверенные ошибки. Для нескольких классов softmax оценивает распределение вероятностей. В авторском опыте модель оценивает вероятность направления движения S&P 500 на отдельном временном отрезке. LogisticRegression sklearn и log-loss используются далее в German Credit.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/1.10/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html). Линейная классификация и логистическая регрессия; ISLP глава 4; log-loss.
-- В 03_classification.ipynb обучи StandardScaler+LogisticRegression на бинарном train 1.2 и сохрани validation predict_proba, выбрав столбец класса 1 через classes_; сравни log-loss с Dummy prior. Критерий: вероятности корректной формы, test закрыт.
+- Реши оригинальное задание [Machine Learning — Classification Lab (Morrison Lab)](https://morrison-lab.github.io/lds/chapters/classification-lab.html). Объём: Exercise 12 (Lab: a logistic regression with fewer predictors). Подготовка — исходный Smarket из Exercise 16; сверка — Solution 12 (Python).
 
 ### 3.2. Граница решения и порог — 120 мин
 
@@ -253,10 +255,10 @@ Decision boundary, predict vs predict_proba, multiclass на обзорном у
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Logistic Regression, decision threshold и precision/recall; multiclass только обзор.
 
 ## Подход
-Порог превращает вероятность в решение. TP/FN — правильно найденные/пропущенные положительные; FP — отрицательный объект, ошибочно предсказанный положительным; TN — правильно распознанный отрицательный объект. Precision=TP/(TP+FP), recall=TP/(TP+FN). Если знаменатель нулевой, явно оговори соглашение. Изменение порога не переобучает модель: меняются FP/FN, precision и recall. Используй validation probabilities 3.1; test закрыт.
+Порог переводит вероятность в решение. Precision=TP/(TP+FP), recall=TP/(TP+FN). Изменение порога не переобучает модель: меняются FP/FN, precision и recall. В German Credit далее выбирается порог на validation по цене ошибок.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Logistic Regression, decision threshold и precision/recall; multiclass только обзор.
-- На validation probabilities 3.1 подбери порог для recall≥0.7 с наибольшим precision; при недостижимом ограничении зафиксируй это. Сохрани кривую или таблицу порогов и выбранную точку. Test не используй.
+- Реши оригинальное задание [Google MLCC — Thresholds and the confusion matrix](https://developers.google.com/machine-learning/crash-course/classification/thresholding). Объём: Интерактивный график threshold и Check your understanding, вопросы 2–3. Ответы и обратная связь находятся на той же странице.
 
 ### 3.3. KNN, Naive Bayes и сложность классификатора — 120 мин
 
@@ -272,7 +274,7 @@ KNN, масштабирование, GaussianNB; как регуляризаци
 KNN чувствителен к масштабу, GaussianNB предполагает условную независимость признаков. В scikit-learn 1.10 используй alpha: больше alpha — сильнее регуляризация. В старых примерах INRIA 1.8 параметр C обратно пропорционален alpha (alpha = 1/C); C в 1.10 устарел.
 
 - Изучить [Nearest Neighbors](https://scikit-learn.org/1.10/modules/neighbors.html); [Naive Bayes](https://scikit-learn.org/1.10/modules/naive_bayes.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Nearest Neighbors: classification; Gaussian Naive Bayes; ISLP глава 4.
-- На validation 1.2 сравни KNN со scaling и GaussianNB с логистической моделью по log-loss/accuracy без подбора параметров. Достаточно таблицы и краткого вывода о масштабе/условной независимости.
+- Реши оригинальное задание [Scientific Python Lectures — scikit-learn](https://lectures.scientific-python.org/packages/scikit-learn/index.html). Объём: Model Selection via Validation: вопрос о default hyper-parameters и Exercise 73. Сверка — код под вопросом и Solution to Exercise 73.
 
 ### 3.4. Подготовка разных типов признаков — 150 мин
 
@@ -368,10 +370,10 @@ Hold-out, K-Fold, StratifiedKFold, GroupKFold, TimeSeriesSplit; когда ка�
 [Яндекс: Кросс-валидация](https://contest.yandex.ru/tracks/ml/model-evaluation/cross-validation); [Model Selection and Evaluation](https://scikit-learn.org/1.10/model_selection.html); [TimeSeriesSplit](https://scikit-learn.org/1.10/modules/generated/sklearn.model_selection.TimeSeriesSplit.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Holdout, KFold, StratifiedKFold, GroupKFold, TimeSeriesSplit; ISLP глава 5.
 
 ## Подход
-CV уже применялся в 1.3 и 4.1. Здесь не повторяем случайные разбиения: сравни i.i.d., stratified, group и time-aware split по тому, какие наблюдения могут быть зависимы. CV mean/std — описательная оценка по folds, не доверительный интервал. В German train используй stratified CV, не открывая test.
+CV mean/std — описательная оценка по folds, не доверительный интервал. Авторское упражнение использует StratifiedKFold; групповой и временной split изучаются в материалах и применяются при проверке HAR и Bank Marketing.
 
 - Изучить [Яндекс: Кросс-валидация](https://contest.yandex.ru/tracks/ml/model-evaluation/cross-validation); [Model Selection and Evaluation](https://scikit-learn.org/1.10/model_selection.html); [TimeSeriesSplit](https://scikit-learn.org/1.10/modules/generated/sklearn.model_selection.TimeSeriesSplit.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Holdout, KFold, StratifiedKFold, GroupKFold, TimeSeriesSplit; ISLP глава 5.
-- На German train используй StratifiedKFold(n_splits=3,shuffle=True,random_state=42) и cross_validate с существующим pipeline. На искусственных group ids [0,0,1,1,...] и упорядоченных timestamps проверь отсутствие пересечения групп и max(train) < min(val) для GroupKFold и TimeSeriesSplit. Wine duplicates используют группы. Report mean и std CV, не называть std доверительным интервалом.
+- Реши оригинальное задание [INRIA — Exercise M7.02](https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_ex_01.html). Объём: Всё упражнение. После самостоятельной попытки сверься с решением автора. [Решение/проверка автора](https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_sol_01.html).
 
 ### 4.5. Leakage, неопределённость и калибровка — 30 мин
 
@@ -740,8 +742,3 @@ README, запуск с чистого окружения, код обучени
 Обязательное финальное ревью. Чек-лист: target/момент первого звонка; duration/campaign и неизвестная доступность исключены; порядок split и seed; baseline, train-only preprocessing, одинаковый feature contract; validation threshold, один test; error analysis и честные ограничения; чистый запуск. Рубрика оценивает существующую работу, не требует ещё одного отчёта. Если test загрязнён, пометить оценку невалидной и план нового holdout, не перебирать модели на test.
 
 - Применить пять критериев rubric к существующему проекту, исправить блокирующую ошибку в том же артефакте или зафиксировать её отсутствие. Ссылка на repo/notebook и результат ревью. Отметка подтверждает выполнение, не одобрение независимого ревьюера.
-
-
-### Ключ диагностики 0.2 (после решения)
-
-Ответы в порядке вопросов: 11; (4,2); 6; (2,4); 2 и 2/3; 5/10 и 5/20.
