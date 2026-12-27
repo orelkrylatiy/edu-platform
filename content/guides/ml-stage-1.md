@@ -8,7 +8,7 @@
 
 ## Порядок блоков
 
-Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегации, подзапросы, CTE, окна, основы БД, PostgreSQL и подготовка признаков) → статистика → Git → Adult EDA → визуальный анализ. Две отдельные алгоритмические задачи после коллекций, два справочных чтения и одно практическое SQL-углубление после уроков 24.1–24.3 и шесть тем математики после EDA факультативны. Они не влияют на обязательный процент.
+Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегации, подзапросы, CTE, окна, основы БД, PostgreSQL и подготовка признаков) → статистика → Git → Adult EDA → визуальный анализ. Две алгоритмические задачи после Python-коллекций, два справочных чтения и одно практическое SQL-углубление после уроков 24.1–24.3 и шесть математических тем после визуального EDA факультативны; они видны в соответствующих группах практикума. Они не влияют на обязательный процент.
 
 ## Результат этапа
 
@@ -253,94 +253,28 @@ Python → NumPy и pandas → SQL (фильтрация, JOIN, агрегаци
 
 #### Урок 24.2. Практическая работа с PostgreSQL — 90 мин
 
-## Материал и среда
-[PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html): §1.3–1.4 (создание БД и подключение), §2.3–2.4 (CREATE TABLE, типы, INSERT), §2.8–2.9 (UPDATE, DELETE), §3.3 (внешний ключ); §3.4 — факультативно. [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html): CHECK, NOT NULL, PRIMARY KEY, FOREIGN KEY, UNIQUE. Индекс ускоряет некоторые запросы к таблице, но требует места и обновлений при записи. ACID: атомарность, согласованность ограничений, изоляция параллельных транзакций, долговечность подтверждённых изменений.
+## Материал и практика
+- [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html) — главы 1–3, указанные в заданиях. Работай с оригинальными таблицами и командами автора в отдельной учебной БД.
+- [pandas: SQL queries](https://pandas.pydata.org/docs/user_guide/io.html#sql-queries) — авторские примеры чтения SQL.
 
-Цель лабораторной — не повторять SELECT из предыдущих задач, а пройти путь от пустой PostgreSQL-базы до таблиц, ограничений, импорта и получения данных в Python. Та же база пригодится в 24.3, поэтому не нужно создавать новый датасет.
+Не используй базу платформы.
 
-Работай в отдельной локальной учебной БД ml_sql_lab (не в БД платформы). Если PostgreSQL ещё не установлен, выбери пакет своей ОС на [официальной странице загрузки](https://www.postgresql.org/download/), установи сервер и клиент psql, запусти сервер. Время первой установки может быть дополнительным. Через psql подключись к существующей локальной БД под своим учебным пользователем с правом создавать БД; выполни CREATE DATABASE ml_sql_lab; затем \c ml_sql_lab. Не используй реальные данные и не сохраняй пароль в коде.
-
-## Данные лабораторной
-Создай два CSV в рабочей папке, используя приведённые учебные данные (синтетические, не из внешнего источника).
-
-users.csv
-```csv
-user_id,city,registered_on
-1,Almaty,2024-12-01
-2,Astana,2024-12-01
-3,Almaty,2024-12-01
-4,Karaganda,2025-02-05
-```
-
-orders.csv
-```csv
-order_id,user_id,ordered_on,amount
-101,1,2024-12-20,50
-102,1,2025-01-10,100
-103,1,2025-01-25,300
-104,1,2025-02-01,999
-105,2,2025-01-20,80
-106,4,2025-02-06,200
-```
-
-Создай users(user_id INTEGER PRIMARY KEY, city TEXT NOT NULL, registered_on DATE NOT NULL) и orders(order_id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(user_id), ordered_on DATE NOT NULL, amount NUMERIC(10,2) NOT NULL CHECK (amount >= 0)). В psql из папки с файлами выполни команды [\copy](https://www.postgresql.org/docs/18/app-psql.html) (каждая в одной строке, без SQL-терминатора):
-```sql
-\copy users FROM 'users.csv' WITH (FORMAT csv, HEADER true)
-\copy orders FROM 'orders.csv' WITH (FORMAT csv, HEADER true)
-```
-Проверь COUNT(*) для обеих таблиц, число уникальных идентификаторов, отсутствие покупок без пользователя и отрицательных сумм. Выполни BEGIN; добавь временного пользователя (ID 99), измени его город и удали его. В той же транзакции измени город пользователя 1 на тестовое значение. Выполни ROLLBACK и убедись, что пользователь 99 отсутствует, а город пользователя 1 снова Almaty. В отдельной транзакции BEGIN; попробуй вставить покупку с отсутствующим user_id (например, 9999): ожидается отказ внешнего ключа. Выполни ROLLBACK после ошибки.
-
-## Python и pandas
-В окружении Python с pandas выполни `python -m pip install pandas sqlalchemy "psycopg[binary]"`. [SQLAlchemy PostgreSQL/psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) и [pandas.read_sql_query](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html) — пример синхронного подключения.
-```python
-from getpass import getpass
-import pandas as pd
-from sqlalchemy import URL, create_engine, text
-
-url = URL.create("postgresql+psycopg", username=input("DB user: "),
-                 password=getpass("DB password: "),
-                 host="localhost", port=5432, database="ml_sql_lab")
-engine = create_engine(url)
-with engine.connect() as conn:
-    df = pd.read_sql_query(text("SELECT * FROM orders ORDER BY order_id"), conn)
-engine.dispose()
-print(df.shape)
-```
-Если локальный порт отличается, укажи свой. Не публикуй пароль или строку подключения с паролем. Ожидается (6, 4); SELECT COUNT(*) из users — 4, orders — 6, сумма amount — 1729. Сохрани SQL и ноутбук/скрипт для следующего урока.
-
-- Изучить [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html), §1.3–1.4, §2.3–2.4, §2.8–2.9, §3.3; [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) (PK, FK, UNIQUE, NOT NULL, CHECK). Понимать типы integer, text, date, numeric, базовое назначение транзакций и индексов (по пояснению урока), без оптимизации запросов.
-- Создать учебную БД ml_sql_lab и обе таблицы по схеме в уроке. Импортировать приведённые CSV через [psql \copy](https://www.postgresql.org/docs/18/app-psql.html), проверить 4 пользователя, 6 покупок, уникальность ключей, отсутствие нарушений FK и отрицательных сумм; выполнить INSERT, UPDATE, DELETE и проверить ROLLBACK по изменению города, проверить отказ FK на некорректной покупке. Критерий — исходные данные сохранены и проверки проходят.
-- Подключить Python к учебной БД через [SQLAlchemy PostgreSQL/psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html), получить таблицу orders через [pandas.read_sql_query](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html). Критерий — DataFrame размера (6, 4), сумма amount = 1729; SQL и скрипт/ноутбук сохранены без пароля.
+- Изучи [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html), §1.3–1.4, §2.3–2.4, §2.8–2.9, §3.3–3.4.
+- Воспроизведи примеры [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html): §1.3–1.4, §2.3–2.4, §2.8–2.9, §3.3–3.4. Используй исходные таблицы и команды автора.
+- Воспроизведи авторские примеры [pandas — SQL queries](https://pandas.pydata.org/docs/user_guide/io.html#sql-queries), разделы Writing DataFrames и Reading SQL queries. Используй исходный пример автора.
 
 #### Урок 24.3. Аналитический SQL и подготовка признаков для ML — 120 мин
 
 ## Материал
-- [Conditional expressions](https://www.postgresql.org/docs/18/functions-conditional.html) — CASE WHEN и COALESCE. Не заменяй NULL нулём автоматически: 0 заказов — не то же самое, что неизвестный средний чек.
-- [Value expressions](https://www.postgresql.org/docs/18/sql-expressions.html) — §4.2.9 Type Casts (CAST).
-- Факультативно: [Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; при равных датах сортируй по order_id, указывай ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.
-- [Date/time functions](https://www.postgresql.org/docs/18/functions-datetime.html) — DATE_TRUNC, INTERVAL, разница двух DATE в днях.
-- Факультативно: [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION удаляет одинаковые строки, UNION ALL сохраняет их.
-- [Feast: Point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins) — только идея восстановления состояния признаков на историческую дату; устанавливать Feast не нужно.
+- [PostgreSQL — Date/time functions](https://www.postgresql.org/docs/18/functions-datetime.html) — DATE_TRUNC и INTERVAL.
+- [Feast — Point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins) — оригинальный пример исторического соединения признаков.
 
-## Практика: продолжаем лабораторную 24.2
-Здесь цель — подготовить признаки для будущего обучения модели так, как они были бы доступны на историческую дату. Не повторяй импорт: используй ту же базу.
-Дата расчёта — DATE '2025-02-01' (начало дня). В этой задаче предполагаем, что запись была доступна сразу в дату события; в реальности надо учитывать и время поступления данных. События с ordered_on >= дате расчёта запрещены. Пользователи, зарегистрированные на эту дату или позже, также исключаются.
+## Практика
+- [PostgreSQL Exercises — Return a count of bookings for each month](https://pgexercises.com/questions/date/bookingspermonth.html).
+- [Feast Quickstart](https://github.com/feast-dev/feast/blob/master/docs/getting-started/quickstart.md) — подготовка окружения и построение training dataset, без online serving.
 
-## Итоговая задача: одна строка на пользователя
-Создай CTE с историей покупок до даты расчёта и отдельный CTE агрегации по user_id. Для исторических покупок посчитай COUNT(order_id), AVG(amount), MAX(ordered_on), количество заказов за [дата расчёта − INTERVAL '30 days', дата расчёта). Используй LEFT JOIN от зарегистрированных пользователей, COALESCE для отсутствующих количеств, CASE WHEN для целочисленного бинарного has_orders (1 при наличии заказов, иначе 0). Количество дней с покупки — дата расчёта минус MAX(ordered_on); если покупок нет, days_since_purchase и avg_order остаются NULL.
-
-Ожидаемый результат (порядок по user_id):
-
-| user_id | total_orders | avg_order | orders_last_30d | days_since_purchase | has_orders |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 3 | 150 | 2 | 7 | 1 |
-| 2 | 1 | 80 | 1 | 12 | 1 |
-| 3 | 0 | NULL | 0 | NULL | 0 |
-
-Проверь: 3 строки и 3 уникальных user_id, отсутствует пользователь 4. Добавление или изменение покупки пользователя 1 с датой >= '2025-02-01' не меняет ни один признак (проверку можно сделать в транзакции с откатом). Выгрузи SQL-результат в pandas через уже настроенное подключение; сохрани запрос и DataFrame в CSV без индекса. Таргет и обучение модели — этап 2; эти данные только для проверки подготовки признаков.
-
-- Изучить [CASE и COALESCE](https://www.postgresql.org/docs/18/functions-conditional.html), [CAST, §4.2.9](https://www.postgresql.org/docs/18/sql-expressions.html), [DATE_TRUNC и INTERVAL](https://www.postgresql.org/docs/18/functions-datetime.html); понять принцип [point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins), без установки Feast. LAG, LEAD, UNION и накопительные агрегаты — в факультативе после урока.
-- Собрать итоговую таблицу признаков на 2025-02-01 из users/orders по точному условию и ожидаемой таблице урока: один пользователь — одна строка, 3 уникальных ID, нулевые счётчики и NULL для неизвестных значений, будущие покупки и регистрации исключены. Проверить неизменность признаков при изменении будущей покупки. Получить результат в pandas, сохранить SQL и CSV. Критерий — все поля совпадают с ожидаемой таблицей; модель не обучать.
+- Изучи [Date/time functions](https://www.postgresql.org/docs/18/functions-datetime.html) (DATE_TRUNC, INTERVAL) и [Feast — Point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins) целиком.
+- Реши оригинальное упражнение [Return a count of bookings for each month](https://pgexercises.com/questions/date/bookingspermonth.html). Сверь с Expected Results и Answers and Discussion.
 
 #### Урок 25. Выборка и меры центральной тенденции — 200 мин
 
@@ -429,17 +363,10 @@ print(df.shape)
 
 После: Урок 24.3. Аналитический SQL и подготовка признаков для ML (факультатив).
 
-Факультатив. Используй уже созданную лабораторную БД, не повторяй импорт.
+## Материал и практика
+[PostgreSQL Tutorial — Window Functions](https://www.postgresql.org/docs/18/tutorial-window.html) и [Combining Queries](https://www.postgresql.org/docs/18/queries-union.html). Воспроизведи примеры автора из первого раздела; второй прочитай.
 
-[Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; при равных датах сортируй по order_id, указывай ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION удаляет одинаковые строки, UNION ALL сохраняет их.
-
-Дата расчёта — DATE '2025-02-01' (начало дня). В этой задаче предполагаем, что запись была доступна сразу в дату события; в реальности надо учитывать и время поступления данных. События с ordered_on >= дате расчёта запрещены. Пользователи, зарегистрированные на эту дату или позже, также исключаются.
-
-Сначала потренируй конструкции на одной истории покупок:
-1. Отфильтруй историю до даты расчёта и для пользователя 1 отсортируй по ordered_on, order_id. Выведи предыдущую и следующую даты покупки (LAG, LEAD), накопительную сумму и месяц через CAST(DATE_TRUNC('month', ordered_on) AS date). Суммы 50, 150, 450; предыдущие даты NULL, 2024-12-20, 2025-01-10; следующие даты 2025-01-10, 2025-01-25, NULL. LEAD нужен только для анализа последовательности — не используй его как признак, доступный в момент исходного события.
-2. Объедини два набора SELECT user_id FROM users WHERE city = 'Almaty' и SELECT user_id FROM users WHERE user_id = 1: UNION возвращает 1 и 3, UNION ALL — 1, 1, 3 (порядок не гарантируется без ORDER BY).
-
-- На данных 24.2 выполнить два запроса из факультатива: история пользователя 1 до 2025-02-01 с [LAG, LEAD и накопительным SUM](https://www.postgresql.org/docs/18/functions-window.html), DATE_TRUNC и CAST; сравнить [UNION и UNION ALL](https://www.postgresql.org/docs/18/queries-union.html). Критерий — даты, накопительные суммы и число строк совпадают с указанными результатами.
+- Воспроизведи примеры [Window Functions](https://www.postgresql.org/docs/18/tutorial-window.html) на исходной таблице автора. Прочитай [Combining Queries](https://www.postgresql.org/docs/18/queries-union.html).
 
 ### Valid Parentheses — 60 мин
 
@@ -498,3 +425,4 @@ print(df.shape)
 
 - Изучить [OpenStax Calculus 3, §4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient): определение градиента и смысл направления наибольшего роста. Не читать доказательства, касательные к линиям уровня и трёхмерные обобщения.
 - Решить оригинальное упражнение §4.6 №280: получить обе компоненты градиента и вычислить их в точке P(1, 2). Проверить подстановкой координат в полученные частные производные.
+
