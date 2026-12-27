@@ -41,13 +41,13 @@ def test_ml_foundations_replacement_sources():
 
 def test_ml_foundations_route_anchors():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    assert course["content_version"] == 11
+    assert course["content_version"] == 12
     units = {unit["id"]: unit for unit in course["practice"]}
     prefix = "ml-foundations-"
     assert len(course["lessons"]) == 33
     assert len(units) == 11
-    assert sum(len(lesson["tasks"]) for lesson in course["lessons"] + course["practice"]) == 110
-    assert sum(not t["optional"] for lesson in course["lessons"] for t in lesson["tasks"]) == 81
+    assert sum(len(lesson["tasks"]) for lesson in course["lessons"] + course["practice"]) == 111
+    assert sum(not t["optional"] for lesson in course["lessons"] for t in lesson["tasks"]) == 82
     assert not any("-mock-" in key for key in units)
     assert not any(unit.get("reuse_task_id") for unit in units.values())
     assert set(units) == {prefix + s for s in ("algo-parentheses", "algo-binary", "math-vectors", "math-norms", "math-derivative", "math-optimization", "math-multivariable", "math-gradient", "db-model-extra", "db-index-extra", "sql-feature-extra")}
@@ -106,7 +106,7 @@ def test_database_foundations_core_and_electives():
     ]
     core = lessons[start + 1:start + 4]
     assert [lesson["minutes"] for lesson in core] == [45, 90, 120]
-    assert sum(len(lesson["tasks"]) for lesson in core) == 6
+    assert sum(len(lesson["tasks"]) for lesson in core) == 7
     assert all(not task["optional"] for lesson in core for task in lesson["tasks"])
     units = {unit["id"].removeprefix(prefix): unit for unit in course["practice"]}
     for suffix, anchor, minutes in [
@@ -118,6 +118,11 @@ def test_database_foundations_core_and_electives():
         assert unit["route_after"] == prefix + anchor
         assert unit["minutes"] == minutes
         assert all(task["optional"] for task in unit["tasks"])
-    assert "2025-02-01" in core[-1]["body"]
-    assert "LEFT JOIN" in core[-1]["body"]
-    assert "pandas.read_sql_query" in core[1]["body"]
+    assert "2025-02-01" not in core[-1]["body"]
+    assert "Feast Quickstart" in core[-1]["body"]
+    assert "pandas" in core[1]["body"]
+    for lesson in core[1:]:
+        for task in lesson["tasks"]:
+            if task["type"] == "practice":
+                assert task["provenance"]["kind"] in ("exercise", "author_lab", "author_example")
+                assert task["provenance"]["url"] in task["text"]

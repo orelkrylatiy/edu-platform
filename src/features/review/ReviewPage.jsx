@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { ArrowRight, BookOpen, Brain, CalendarClock, CheckCircle2, Clock3, RotateCcw } from "lucide-react";
 import { PageTitle } from "../../components/WorkspacePrimitives.jsx";
-import { nextReviewState, reviewSourceLinks } from "./schedule.js";
+import { nextReviewState } from "./schedule.js";
 
 function dateLabel(value, language) {
   return new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "en", { day: "numeric", month: "short" }).format(new Date(value));
 }
 
-function ReviewTask({ item, lesson, index, total, t, onRate, onOpenLesson }) {
-  const [answer, setAnswer] = useState("");
-  const [revealed, setRevealed] = useState(false);
+function ReviewTask({ item, index, total, t, onRate, onOpenLesson }) {
   const [saving, setSaving] = useState(false);
   async function rate(value) {
     setSaving(true);
@@ -23,34 +21,16 @@ function ReviewTask({ item, lesson, index, total, t, onRate, onOpenLesson }) {
       </div>
       <h2>{item.title}</h2>
       <p className="review-prompt">{item.prompt}</p>
-      {item.sourceExercise ? <p className="review-card-source"><a href={item.sourceExercise.url} target="_blank" rel="noopener noreferrer">{item.sourceExercise.label}</a> <span className="muted">({item.sourceExercise.scope})</span> · {item.sourceKind === "exercise" ? t("исходное упражнение — короткое повторение", "source exercise — short recall") : item.sourceKind === "example" ? t("по авторскому примеру", "based on the author’s example") : t("вопрос по документации", "documentation recall")}</p> : <p className="muted">{t("Самостоятельный вопрос на перенос навыка", "Independent transfer prompt")}</p>}
-      {item.starter && <pre className="review-code"><code>{item.starter}</code></pre>}
-      <label className="review-answer-label" htmlFor="review-answer">{t("Твой ответ", "Your answer")}</label>
-      <textarea id="review-answer" className="review-answer" rows={5} value={answer} onChange={(event) => setAnswer(event.target.value)} placeholder={t("Реши задачу самостоятельно. Можно написать код или краткий расчёт…", "Solve it independently. Write code or a short calculation…")} />
-      {!revealed ? (
-        <button className="primary" onClick={() => setRevealed(true)}>{answer.trim() ? t("Показать эталон и критерии", "Reveal solution and checks") : t("Не вспомнил — показать эталон", "Forgot — reveal solution")} <ArrowRight size={15}/></button>
-      ) : (
-        <div className="review-solution" aria-live="polite">
-          <div className="section-head"><strong>{t("Эталонное решение", "Reference solution")}</strong><span className="eyebrow">{t("СВЕРЬ СВОЙ ОТВЕТ", "COMPARE")}</span></div>
-          <pre className="review-code"><code>{item.solution}</code></pre>
-          <p><strong>{t("Что проверить:", "What to check:")}</strong> {item.checks}</p>
-          <p className="muted">{t("Решение проверяется самостоятельно по критериям. Платформа не выдаёт текстовое совпадение за корректное выполнение кода.", "Compare your work against the criteria. The platform does not pretend that text matching is code execution.")}</p>
-          {reviewSourceLinks(lesson).length > 0 && (
-            <details className="review-source-links">
-              <summary>{t("Материалы и оригинальные задания урока", "Lesson resources and original exercises")}</summary>
-              <p className="muted">{t("Если есть пробел, вернись к источнику или проверь навык на оригинальной задаче. Повторно сдавать уже принятое задание не нужно.", "If needed, revisit the source or check the skill on the original exercise. No resubmission is required.")}</p>
-              <ul>{reviewSourceLinks(lesson).map(({ label, url }) => (
-                <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>
-              ))}</ul>
-            </details>
-          )}
-          <div className="review-rating">
-            <button className="secondary" disabled={saving} onClick={() => void rate("again")}><RotateCcw size={15}/> {t("Не вспомнил · 1 день", "Forgot · 1 day")}</button>
-            <button className="secondary" disabled={saving} onClick={() => void rate("hard")}>{t("С трудом · 3 дня", "Hard · 3 days")}</button>
-            <button className="primary" disabled={saving} onClick={() => void rate("good")}><CheckCircle2 size={15}/> {t("Уверенно", "Got it")}</button>
-          </div>
-        </div>
-      )}
+      <p className="review-card-source">
+        <a href={item.sourceExercise.url} target="_blank" rel="noopener noreferrer">{item.sourceExercise.label} <ArrowRight size={15}/></a>
+        <span className="muted"> · {item.sourceExercise.scope}</span>
+      </p>
+      <p className="muted">{t("Выполни оригинальное упражнение и проверь ответ у автора. Затем оцени, насколько уверенно справился.", "Complete the original exercise and check your answer at the source. Then rate how confidently you solved it.")}</p>
+      <div className="review-rating">
+        <button className="secondary" disabled={saving} onClick={() => void rate("again")}><RotateCcw size={15}/> {t("Не вспомнил · 1 день", "Forgot · 1 day")}</button>
+        <button className="secondary" disabled={saving} onClick={() => void rate("hard")}>{t("С трудом · 3 дня", "Hard · 3 days")}</button>
+        <button className="primary" disabled={saving} onClick={() => void rate("good")}><CheckCircle2 size={15}/> {t("Уверенно", "Got it")}</button>
+      </div>
       <div className="review-source">
         <BookOpen size={15}/>
         <button className="text-button" onClick={() => onOpenLesson(item.lessonId)}>{t("Открыть исходный урок", "Open source lesson")} <ArrowRight size={14}/></button>
@@ -128,7 +108,7 @@ export function ReviewPage({ enrolledCourses, reviews, save, openLesson, setPage
         <section className="card review-empty">
           <CheckCircle2 size={28}/>
           <h2>{t("На сегодня повторений нет", "Nothing due today")}</h2>
-          <p>{reviews.upcoming.length ? t("Следующее повторение: ", "Next review: ") + dateLabel(reviews.upcoming[0].dueAt, language) : t("Когда завершишь урок и пройдёт 7 дней, его практическое задание появится здесь автоматически.", "After you complete a lesson and 7 days pass, its practical review will appear here automatically.")}</p>
+          <p>{reviews.upcoming.length ? t("Следующее повторение: ", "Next review: ") + dateLabel(reviews.upcoming[0].dueAt, language) : t("Оригинальные упражнения появятся здесь через 7 дней после завершения связанных уроков.", "Original exercises appear 7 days after their linked lessons are completed.")}</p>
         </section>
       )}
       {nextUpcoming.length > 0 && (
@@ -137,7 +117,7 @@ export function ReviewPage({ enrolledCourses, reviews, save, openLesson, setPage
           {nextUpcoming.map((item) => <div className="review-upcoming-row" key={item.id}><div><strong>{t("Этап", "Stage")} {item.stage} · {item.module} · {item.title}</strong><small>{t("Исходный урок завершён", "Source lesson completed")}: {dateLabel(item.completedAt, language)}</small></div><span>{dateLabel(item.dueAt, language)}</span></div>)}
         </section>
       )}
-      <p className="review-footnote">{t("Интервалы: 7 → 14 → 30 → 60 → 90 → 180 дней. «Не вспомнил» — завтра и сброс интервала; «С трудом» — через 3 дня и шаг назад; «Уверенно» — следующий интервал. Ответы проверяются по эталону и критериям, без фиктивного автозапуска кода.", "Intervals: 7 → 14 → 30 → 60 → 90 → 180 days. Forgot retries tomorrow and resets the ladder; Hard retries in 3 days and steps back; Got it advances. Solutions are self-checked against a reference and criteria; code is not falsely presented as auto-executed.")}</p>
+      <p className="review-footnote">{t("Интервалы: 7 → 14 → 30 → 60 → 90 → 180 дней. «Не вспомнил» — завтра и сброс интервала; «С трудом» — через 3 дня и шаг назад; «Уверенно» — следующий интервал. Ответы проверяются в оригинальном источнике.", "Intervals: 7 → 14 → 30 → 60 → 90 → 180 days. Forgot retries tomorrow and resets the ladder; Hard retries in 3 days and steps back; Got it advances. Answers are checked at the original source.")}</p>
     </div>
   );
 }
