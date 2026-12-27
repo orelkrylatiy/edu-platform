@@ -134,3 +134,21 @@ def test_setup_and_source_policy():
     assert "scikit-learn.org/stable/" not in str(course)
     assert "Правила источников" in course["documents"][0]["body"]
     assert setup["tasks"][1]["provenance"]["kind"] == "author_example"
+
+
+def test_retired_custom_diagnostics_and_baseline_do_not_reappear():
+    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
+    guide = course["documents"][0]["body"]
+    for marker in ("Вектор [1,2]", "Сначала зарезервируй 20%", "75/25 с seed 42", "population variance [1,2,3]", "00_setup.ipynb"):
+        assert marker not in str(course)
+    lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
+    diagnostic = lessons["ml-classical-0-2"]["tasks"][0]
+    assert diagnostic["optional"] and diagnostic["provenance"]["kind"] == "author_lab"
+    baseline = lessons["ml-classical-1-2"]["tasks"][1]
+    assert baseline["provenance"]["kind"] == "exercise"
+    for lesson in lessons.values():
+        for task in lesson["tasks"]:
+            assert task["text"] in guide
+            if task["type"] == "practice" and task["provenance"]["kind"] != "project":
+                assert task["text"].startswith(("Реши оригинальное задание", "Выполни авторскую лабораторную", "Воспроизведи авторский пример"))
+                assert "## Подход" not in lesson["body"]
