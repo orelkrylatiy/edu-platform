@@ -7,7 +7,7 @@ function dateLabel(value, language) {
   return new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "en", { day: "numeric", month: "short" }).format(new Date(value));
 }
 
-function ReviewTask({ item, lesson, index, total, t, onRate, onOpenLesson }) {
+function ReviewTask({ item, index, total, t, onRate, onOpenLesson }) {
   const [saving, setSaving] = useState(false);
   async function rate(value) {
     setSaving(true);
