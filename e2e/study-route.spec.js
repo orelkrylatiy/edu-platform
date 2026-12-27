@@ -43,7 +43,7 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await expect(page.locator(".next-card h2")).toContainText("Урок 6.");
   const sidebar = page.locator(".sidebar");
   const route = sidebar.locator(".lessons .lesson-link");
-  await expect(route).toHaveCount(course.lessons.length + 9);
+  await expect(route).toHaveCount(course.lessons.length + course.practice.length);
   await expect(sidebar.locator(".module-group")).toHaveCount(8);
   await expect(sidebar.locator(".module-group").filter({hasText:"NumPy"})).toHaveCount(1);
   await expect(sidebar.locator(".module-group").filter({hasText:"Pandas"})).toHaveCount(1);
@@ -57,7 +57,7 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await expect(route.filter({hasText:"Урок 30. Визуальный анализ данных"})).toHaveCount(1);
   const routeTitles = await route.allTextContents();
   const dbStart = routeTitles.findIndex((title) => title.includes("Урок 24. CTE"));
-  for (const [offset, title] of ["Урок 24.1.", "Урок 24.2.", "Урок 24.3.", "SQL: история событий", "Урок 25."].entries()) {
+  for (const [offset, title] of ["Урок 24.1.", "Базы данных: нормализация", "Урок 24.2.", "PostgreSQL: зачем нужны индексы", "Урок 24.3.", "SQL: история событий", "Урок 25."].entries()) {
     expect(routeTitles[dbStart + offset + 1]).toContain(title);
   }
   expect(routeTitles[7]).toContain("Урок 8.");
@@ -85,9 +85,9 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await page.locator(".nav-item").filter({ hasText: "Обзор" }).click();
   await expect(page.locator(".next-card h2")).toHaveText("Binary Search");
   await page.locator(".nav-item").filter({ hasText: "Практикум" }).click();
-  await expect(page.locator(".practice-card")).toHaveCount(9);
-  await expect(page.getByTestId("practice-summary")).toContainText("15 заданий");
-  await expect(page.getByTestId("practice-summary")).toContainText("9 привязаны к урокам");
+  await expect(page.locator(".practice-card")).toHaveCount(course.practice.length);
+  await expect(page.getByTestId("practice-summary")).toContainText("17 заданий");
+  await expect(page.getByTestId("practice-summary")).toContainText("11 привязаны к урокам");
   await expect(
     page.locator(".practice-card").filter({ hasText: "Резерв: повторная проверка" }),
   ).toHaveCount(0);
@@ -156,7 +156,7 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await page.reload();
   await expect(sidebar.getByRole("combobox", {name:"Активный курс"})).toHaveValue("ml-classical");
   await sidebar.getByRole("combobox", {name:"Активный курс"}).selectOption(id);
-  await expect(route).toHaveCount(42);
+  await expect(route).toHaveCount(course.lessons.length + course.practice.length);
   await expect(sidebar).not.toContainText("100%");
   const state = await (await page.request.get("/api/state")).json();
   expect(state.find(r=>r.kind==="task"&&r.id===last.id)?.value).not.toBe(true);
