@@ -426,3 +426,6 @@ Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегац�
 - Изучить [OpenStax Calculus 3, §4.6 Directional Derivatives and the Gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient): определение градиента и смысл направления наибольшего роста. Не читать доказательства, касательные к линиям уровня и трёхмерные обобщения.
 - Решить оригинальное упражнение §4.6 №280: получить обе компоненты градиента и вычислить их в точке P(1, 2). Проверить подстановкой координат в полученные частные производные.
 
+## Дополнение к обновлённым лабораторным
+
+- Выполни [Feast Quickstart](https://github.com/feast-dev/feast/blob/master/docs/getting-started/quickstart.md): настройка окружения и построение training dataset из исторических признаков. Остановись до materialization и online serving. Сверь с выводом автора.
