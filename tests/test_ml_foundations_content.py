@@ -152,7 +152,7 @@ def test_practice_requires_independent_work():
 
 def test_historical_feature_exercise_uses_raw_events():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    lesson = next(l for l in course["lessons"] if l["id"] == "ml-foundations-sql-ml-features")
+    lesson = next(item for item in course["lessons"] if item["id"] == "ml-foundations-sql-ml-features")
     task = next(t for t in lesson["tasks"] if t["type"] == "practice")
     assert "sqlpad.io/" in task["provenance"]["url"]
     assert task["provenance"]["scope"] == "Question 1: Build a feature using only information known at the cutoff"
@@ -162,7 +162,7 @@ def test_historical_feature_exercise_uses_raw_events():
 
 def test_postgres_pandas_analogue_uses_local_author_database():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    lesson = next(l for l in course["lessons"] if l["id"] == "ml-foundations-db-postgres-lab")
+    lesson = next(item for item in course["lessons"] if item["id"] == "ml-foundations-db-postgres-lab")
     task = next(t for t in lesson["tasks"] if "postgres-pandas" in t["id"])
     assert "maarthala.github.io/data-engineering-lab/unit3/databases/" in task["provenance"]["url"]
     assert task["provenance"]["scope"] == "Challenge"
