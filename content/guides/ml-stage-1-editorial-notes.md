@@ -203,3 +203,18 @@ Pass 3: checked ordered lessons, counts, ID uniqueness, old lesson/practice/rubr
 
 ### Final scope adjustment before publication
 Owner requested the lighter core and explicitly approved merge after verification. This supersedes the initial v11 time/count paragraph above: 24.1=45, 24.2=90, 24.3=120 minutes, total core addition 255 min; 3 new anchored optional blocks (45+15+30 minutes), with deeper normalization/NoSQL/OLTP, index/transaction reading and event-analysis practice. Required tasks 81, all tasks 110 (including 17 in 11 elective activities), 33 lessons, core 3885 min, all lessons 4000 min, elective 690 min. Old 30 lesson objects, 87 lesson tasks, 8 elective objects and 5 rubric criteria unchanged. Optionality and anchors preserve progress semantics. New links include PostgreSQL 18 tutorial-transactions, inspected in previous source pass. 18 distinct new URLs; deeper links excluded from the mandatory route. No additional report or duplicate SQL submissions. Native SQL and full CI verified separately on exact integration pin before merge.
+
+---
+
+# Этап 1 — редакторская ревизия v14
+
+Reviewed: false. Изменены только четыре SQL-практики, их теоретический контекст и критерий рубрики. У неизменённых задач сохранены ID; четыре новые задачи и новый критерий не наследуют старые отметки.
+
+| Навык | Выбранный источник | Проверка и ограничения |
+|---|---|---|
+| PostgreSQL, DDL, ключи, CSV | [freeCodeCamp World Cup Database](https://github.com/freeCodeCamp/learn-world-cup-database/blob/main/TUTORIAL.md), Parts 1–2 | Проверены инструкции и user stories 1.1; исполнитель тестов не запускался. CRUD и rollback остаются в теории, не в этом упражнении. |
+| Python и SQL | [Think and Compute, Lab 11](https://thinkcompute.github.io/lab-11.html), Exercise 4.1 | Условие, исходные файлы и раскрываемое решение доступны на странице. SQLite вместо PostgreSQL; подключение PostgreSQL остаётся материалом. |
+| Исторические признаки | [System Design Sandbox, Point-in-Time Feature Joins](https://www.systemdesignsandbox.com/learn/point-in-time-feature-joins) | Проверены условие, SQL-replay, результаты, тест на будущие версии и критерии. Это новый независимый ресурс, не университетская платформа; преимущество — точное совпадение навыка point-in-time. Нет отдельной практики RFM-агрегаций и выгрузки в pandas в этом задании. |
+| Оконные функции | [TRU DASC 5410, Lecture 10](https://tru-dasc.github.io/DASC_5410_instructors/lectures/lecture10.html), Exercise 2 | Проверены условие и раскрываемое решение. Университетский сервер требует аккаунта; локальный публичный dvdrental предоставлен отдельной ссылкой. Импорт не запускался. |
+
+Существующие оригинальные упражнения и проекты не перерабатывались. Карточки повторения остаются отдельным незавершённым фронтом ревизии; их источник и независимость необходимо проверять отдельно. Общий плановый бюджет сохранён, не подтверждён замером реального времени выполнения.
