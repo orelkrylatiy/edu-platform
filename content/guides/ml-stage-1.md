@@ -12,7 +12,7 @@ Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегац�
 
 ## Результат этапа
 
-Принятые обязательные упражнения Python, NumPy, pandas и SQL; локальная база PostgreSQL и воспроизводимый датасет признаков без утечки из будущего; завершённые уроки 1.1–1.10 Stepik; воспроизводимый ноутбук Adult Dataset с ответами на все 10 вопросов и три выбранные задачи визуального анализа с двумя графиками. Этап 1 не является полной подготовкой к работе ML Engineer.
+Принятые обязательные упражнения Python, NumPy, pandas и SQL; локальная база PostgreSQL и SQL-упражнение на исторические признаки без утечки из будущего; завершённые уроки 1.1–1.10 Stepik; воспроизводимый ноутбук Adult Dataset с ответами на все 10 вопросов и три выбранные задачи визуального анализа с двумя графиками. Этап 1 не является полной подготовкой к работе ML Engineer.
 
 ## Самооценка
 
@@ -36,9 +36,9 @@ Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегац�
 - 2 — Все указанные SQLBolt пройдены, четыре результата PostgreSQL Exercises совпадают с Expected Results, четыре задачи DataLemur приняты, включая Highest-Grossing Items.
 
 ### Базы данных и SQL: подготовка признаков
-- 0 — Нет рабочей локальной БД или SQL-датасета.
-- 1 — БД и связанные таблицы созданы, но проверки или выгрузка признаков не завершены.
-- 2 — БД с ограничениями и импортом CSV работает; DataFrame получен; итоговая таблица содержит три уникальных пользователя и ожидаемые признаки без утечки из будущего.
+- 0 — Нет выполненных заданий по БД и историческим признакам.
+- 1 — Часть оригинальных заданий выполнена; есть незавершённые проверки.
+- 2 — World Cup: пройдены проверки структуры и импорта; City report: результат совпадает с решением автора; Point-in-Time Feature Joins: SQL и тест на будущие строки соответствуют критериям автора.
 
 ### Статистика: материал и встроенные задания
 - 0 — Не начаты указанные уроки Stepik.
@@ -256,48 +256,12 @@ Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегац�
 ## Материал и среда
 [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html): §1.3–1.4 (создание БД и подключение), §2.3–2.4 (CREATE TABLE, типы, INSERT), §2.8–2.9 (UPDATE, DELETE), §3.3 (внешний ключ); §3.4 — факультативно. [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html): CHECK, NOT NULL, PRIMARY KEY, FOREIGN KEY, UNIQUE. Индекс ускоряет некоторые запросы к таблице, но требует места и обновлений при записи. ACID: атомарность, согласованность ограничений, изоляция параллельных транзакций, долговечность подтверждённых изменений.
 
-Цель лабораторной — не повторять SELECT из предыдущих задач, а пройти путь от пустой PostgreSQL-базы до таблиц, ограничений, импорта и получения данных в Python. Та же база пригодится в 24.3, поэтому не нужно создавать новый датасет.
-
-Работай в отдельной локальной учебной БД ml_sql_lab (не в БД платформы). Если PostgreSQL ещё не установлен, выбери пакет своей ОС на [официальной странице загрузки](https://www.postgresql.org/download/), установи сервер и клиент psql, запусти сервер. Время первой установки может быть дополнительным. Через psql подключись к существующей локальной БД под своим учебным пользователем с правом создавать БД; выполни CREATE DATABASE ml_sql_lab; затем \c ml_sql_lab. Не используй реальные данные и не сохраняй пароль в коде.
-
-## Данные лабораторной
-Создай два CSV в рабочей папке, используя приведённые учебные данные (синтетические, не из внешнего источника).
-
-users.csv
-```csv
-user_id,city,registered_on
-1,Almaty,2024-12-01
-2,Astana,2024-12-01
-3,Almaty,2024-12-01
-4,Karaganda,2025-02-05
-```
-
-orders.csv
-```csv
-order_id,user_id,ordered_on,amount
-101,1,2024-12-20,50
-102,1,2025-01-10,100
-103,1,2025-01-25,300
-104,1,2025-02-01,999
-105,2,2025-01-20,80
-106,4,2025-02-06,200
-```
-
-Создай users(user_id INTEGER PRIMARY KEY, city TEXT NOT NULL, registered_on DATE NOT NULL) и orders(order_id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(user_id), ordered_on DATE NOT NULL, amount NUMERIC(10,2) NOT NULL CHECK (amount >= 0)). В psql из папки с файлами выполни команды [\copy](https://www.postgresql.org/docs/18/app-psql.html) (каждая в одной строке, без SQL-терминатора):
-```sql
-\copy users FROM 'users.csv' WITH (FORMAT csv, HEADER true)
-\copy orders FROM 'orders.csv' WITH (FORMAT csv, HEADER true)
-```
-Проверь COUNT(*) для обеих таблиц, число уникальных идентификаторов, отсутствие покупок без пользователя и отрицательных сумм. Выполни BEGIN; добавь временного пользователя (ID 99), измени его город и удали его. В той же транзакции измени город пользователя 1 на тестовое значение. Выполни ROLLBACK и убедись, что пользователь 99 отсутствует, а город пользователя 1 снова Almaty. В отдельной транзакции BEGIN; попробуй вставить покупку с отсутствующим user_id (например, 9999): ожидается отказ внешнего ключа. Выполни ROLLBACK после ошибки.
-
-## Python и pandas
-В окружении Python с pandas выполни `python -m pip install pandas sqlalchemy "psycopg[binary]"`. [SQLAlchemy PostgreSQL/psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) и [pandas.read_sql_query](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html) — пример синхронного подключения.
-Самостоятельно создай безопасное подключение через SQLAlchemy URL.create и create_engine (пароль через getpass или переменную окружения), выполни запрос через pandas.read_sql_query и закрой соединение. Готового кода решения здесь нет.
-Если локальный порт отличается, укажи свой. Не публикуй пароль или строку подключения с паролем. Ожидается (6, 4); SELECT COUNT(*) из users — 4, orders — 6, сумма amount — 1729. Сохрани SQL и ноутбук/скрипт для следующего урока.
+## Практика
+Используй отдельную учебную БД, не БД платформы. Для freeCodeCamp — исходные файлы World Cup Database и тесты автора. Для упражнения с pandas — отдельная SQLite база из исходного лабораторного задания; переносить его на PostgreSQL не нужно. [SQLAlchemy PostgreSQL/psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) и [pandas.read_sql_query](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html) — справка для подключения к PostgreSQL. Не сохраняй пароль в коде.
 
 - Изучить [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html), §1.3–1.4, §2.3–2.4, §2.8–2.9, §3.3; [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) (PK, FK, UNIQUE, NOT NULL, CHECK). Понимать типы integer, text, date, numeric, базовое назначение транзакций и индексов (по пояснению урока), без оптимизации запросов.
-- Создать учебную БД ml_sql_lab и обе таблицы по схеме в уроке. Импортировать приведённые CSV через [psql \copy](https://www.postgresql.org/docs/18/app-psql.html), проверить 4 пользователя, 6 покупок, уникальность ключей, отсутствие нарушений FK и отрицательных сумм; выполнить INSERT, UPDATE, DELETE и проверить ROLLBACK по изменению города, проверить отказ FK на некорректной покупке. Критерий — исходные данные сохранены и проверки проходят.
-- Подключить Python к учебной БД через [SQLAlchemy PostgreSQL/psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html), получить таблицу orders через [pandas.read_sql_query](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html). Критерий — DataFrame размера (6, 4), сумма amount = 1729; SQL и скрипт/ноутбук сохранены без пароля.
+- Реши оригинальное задание [freeCodeCamp — World Cup Database](https://github.com/freeCodeCamp/learn-world-cup-database/blob/main/TUTORIAL.md). Объём: Part 1: Create the database; Part 2: Insert the data. Проверка — соответствующие user stories 1.1 и тесты автора; Part 3 не входит в объём.
+- Реши оригинальное задание [Think and Compute — Storing and querying data with SQLite](https://thinkcompute.github.io/lab-11.html). Объём: Exercise 4.1: City report from the database. Используй подготовку базы из Part 1 и сверяйся с Solution под Exercise 4.1.
 
 #### Урок 24.3. Аналитический SQL и подготовка признаков для ML — 120 мин
 
@@ -309,25 +273,11 @@ order_id,user_id,ordered_on,amount
 - Факультативно: [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION удаляет одинаковые строки, UNION ALL сохраняет их.
 - [Feast: Point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins) — только идея восстановления состояния признаков на историческую дату; устанавливать Feast не нужно.
 
-## Практика: продолжаем лабораторную 24.2
-Здесь цель — подготовить признаки для будущего обучения модели так, как они были бы доступны на историческую дату. Не повторяй импорт: используй ту же базу.
-Дата расчёта — DATE '2025-02-01' (начало дня). В этой задаче предполагаем, что запись была доступна сразу в дату события; в реальности надо учитывать и время поступления данных. События с ordered_on >= дате расчёта запрещены. Пользователи, зарегистрированные на эту дату или позже, также исключаются.
-
-## Итоговая задача: одна строка на пользователя
-Создай CTE с историей покупок до даты расчёта и отдельный CTE агрегации по user_id. Для исторических покупок посчитай COUNT(order_id), AVG(amount), MAX(ordered_on), количество заказов за [дата расчёта − INTERVAL '30 days', дата расчёта). Используй LEFT JOIN от зарегистрированных пользователей, COALESCE для отсутствующих количеств, CASE WHEN для целочисленного бинарного has_orders (1 при наличии заказов, иначе 0). Количество дней с покупки — дата расчёта минус MAX(ordered_on); если покупок нет, days_since_purchase и avg_order остаются NULL.
-
-Ожидаемый результат (порядок по user_id):
-
-| user_id | total_orders | avg_order | orders_last_30d | days_since_purchase | has_orders |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 3 | 150 | 2 | 7 | 1 |
-| 2 | 1 | 80 | 1 | 12 | 1 |
-| 3 | 0 | NULL | 0 | NULL | 0 |
-
-Проверь: 3 строки и 3 уникальных user_id, отсутствует пользователь 4. Добавление или изменение покупки пользователя 1 с датой >= '2025-02-01' не меняет ни один признак (проверку можно сделать в транзакции с откатом). Выгрузи SQL-результат в pandas через уже настроенное подключение; сохрани запрос и DataFrame в CSV без индекса. Таргет и обучение модели — этап 2; эти данные только для проверки подготовки признаков.
+## Практика
+Один прогноз — одна строка признаков, доступных на момент предсказания. В оригинальном упражнении учитываются время события и время доступности версии признака. Не используй будущие строки.
 
 - Изучить [CASE и COALESCE](https://www.postgresql.org/docs/18/functions-conditional.html), [CAST, §4.2.9](https://www.postgresql.org/docs/18/sql-expressions.html), [DATE_TRUNC и INTERVAL](https://www.postgresql.org/docs/18/functions-datetime.html); понять принцип [point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins), без установки Feast. LAG, LEAD, UNION и накопительные агрегаты — в факультативе после урока.
-- Собрать итоговую таблицу признаков на 2025-02-01 из users/orders по точному условию и ожидаемой таблице урока: один пользователь — одна строка, 3 уникальных ID, нулевые счётчики и NULL для неизвестных значений, будущие покупки и регистрации исключены. Проверить неизменность признаков при изменении будущей покупки. Получить результат в pandas, сохранить SQL и CSV. Критерий — все поля совпадают с ожидаемой таблицей; модель не обучать.
+- Реши оригинальное задание [System Design Sandbox — Point-in-Time Feature Joins](https://www.systemdesignsandbox.com/learn/point-in-time-feature-joins). Объём: Reconstruct a prediction; Write the replay query; Catch a silent regression. После самостоятельной попытки сверяйся с Work through the two clocks, авторским запросом и Score your answer.
 
 #### Урок 25. Выборка и меры центральной тенденции — 200 мин
 
@@ -416,17 +366,9 @@ order_id,user_id,ordered_on,amount
 
 После: Урок 24.3. Аналитический SQL и подготовка признаков для ML (факультатив).
 
-Факультатив. Используй уже созданную лабораторную БД, не повторяй импорт.
+Факультатив. [Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD и накопительный SUM. [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION и UNION ALL. В Exercise 2 используются исходные данные курса DASC 5410.
 
-[Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; при равных датах сортируй по order_id, указывай ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION удаляет одинаковые строки, UNION ALL сохраняет их.
-
-Дата расчёта — DATE '2025-02-01' (начало дня). В этой задаче предполагаем, что запись была доступна сразу в дату события; в реальности надо учитывать и время поступления данных. События с ordered_on >= дате расчёта запрещены. Пользователи, зарегистрированные на эту дату или позже, также исключаются.
-
-Сначала потренируй конструкции на одной истории покупок:
-1. Отфильтруй историю до даты расчёта и для пользователя 1 отсортируй по ordered_on, order_id. Выведи предыдущую и следующую даты покупки (LAG, LEAD), накопительную сумму и месяц через CAST(DATE_TRUNC('month', ordered_on) AS date). Суммы 50, 150, 450; предыдущие даты NULL, 2024-12-20, 2025-01-10; следующие даты 2025-01-10, 2025-01-25, NULL. LEAD нужен только для анализа последовательности — не используй его как признак, доступный в момент исходного события.
-2. Объедини два набора SELECT user_id FROM users WHERE city = 'Almaty' и SELECT user_id FROM users WHERE user_id = 1: UNION возвращает 1 и 3, UNION ALL — 1, 1, 3 (порядок не гарантируется без ORDER BY).
-
-- На данных 24.2 выполнить два запроса из факультатива: история пользователя 1 до 2025-02-01 с [LAG, LEAD и накопительным SUM](https://www.postgresql.org/docs/18/functions-window.html), DATE_TRUNC и CAST; сравнить [UNION и UNION ALL](https://www.postgresql.org/docs/18/queries-union.html). Критерий — даты, накопительные суммы и число строк совпадают с указанными результатами.
+- Реши оригинальное задание [TRU DASC 5410 — Window function in SQL](https://tru-dasc.github.io/DASC_5410_instructors/lectures/lecture10.html). Объём: Exercise 2. Используй авторскую таблицу payment; проверка — Click to reveal solution.
 
 ### Valid Parentheses — 60 мин
 
