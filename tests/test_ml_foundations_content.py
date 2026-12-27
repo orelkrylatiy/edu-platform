@@ -41,7 +41,7 @@ def test_ml_foundations_replacement_sources():
 
 def test_ml_foundations_route_anchors():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    assert course["content_version"] == 14
+    assert course["content_version"] == 15
     units = {unit["id"]: unit for unit in course["practice"]}
     prefix = "ml-foundations-"
     assert len(course["lessons"]) == 33
@@ -63,7 +63,7 @@ def test_ml_foundations_route_anchors():
     assert sum(len(unit["tasks"]) for unit in course["practice"]) == 17
     assert "17 заданий" in course["practice_description"]
     assert len(course["rubric"]) == 6
-    assert {r["id"] for r in course["rubric"]} == {prefix + "rubric-" + suffix for suffix in ("v8-python", "v9-data", "v9-sql", "v8-statistics", "v9-eda", "v14-database-features")}
+    assert {r["id"] for r in course["rubric"]} == {prefix + "rubric-" + suffix for suffix in ("v8-python", "v9-data", "v9-sql", "v8-statistics", "v9-eda", "v15-database-features")}
     assert all(len(r["levels"]) == 3 for r in course["rubric"])
     assert len(course["skill_scale"]) == 5
     assert all(t["type"] != "assessment" for u in units.values() for t in u["tasks"])
@@ -141,7 +141,31 @@ def test_practice_requires_independent_work():
     for task in tasks:
         source = task["provenance"]
         assert source["kind"] == "exercise"
-        assert source["url"].startswith("https://") and source["solution_url"].startswith("https://")
+        assert source["url"].startswith("https://")
+        if "solution_url" in source:
+            assert source["solution_url"].startswith("https://")
         assert source["url"] in task["text"] and source["scope"] in task["text"]
-        assert task["id"].endswith("-original-v7")
+        version = 8 if task["id"].startswith(("ml-foundations-v11-sql-features-dataset", "ml-foundations-v11-db-postgres-pandas")) else 7
+        assert task["id"].endswith(f"-original-v{version}")
     assert len({(t["provenance"]["url"], t["provenance"]["scope"]) for t in tasks}) == 4
+
+
+def test_historical_feature_exercise_uses_raw_events():
+    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
+    lesson = next(item for item in course["lessons"] if item["id"] == "ml-foundations-sql-ml-features")
+    task = next(t for t in lesson["tasks"] if t["type"] == "practice")
+    assert "sqlpad.io/" in task["provenance"]["url"]
+    assert task["provenance"]["scope"] == "Question 1: Build a feature using only information known at the cutoff"
+    assert "из сырых событий" in lesson["body"]
+    assert task["text"] in course["documents"][0]["body"]
+
+
+def test_postgres_pandas_analogue_uses_local_author_database():
+    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
+    lesson = next(item for item in course["lessons"] if item["id"] == "ml-foundations-db-postgres-lab")
+    task = next(t for t in lesson["tasks"] if "postgres-pandas" in t["id"])
+    assert "maarthala.github.io/data-engineering-lab/unit3/databases/" in task["provenance"]["url"]
+    assert task["provenance"]["scope"] == "Challenge"
+    assert "02_shopflow.sql" in lesson["body"]
+    assert "SQLite" not in lesson["body"]
+    assert task["text"] in course["documents"][0]["body"]
