@@ -38,7 +38,7 @@ Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегац�
 ### Базы данных и SQL: подготовка признаков
 - 0 — Нет выполненных заданий по БД и историческим признакам.
 - 1 — Часть оригинальных заданий выполнена; есть незавершённые проверки.
-- 2 — World Cup: пройдены проверки структуры и импорта; City report: результат совпадает с решением автора; Point-in-Time Feature Joins: SQL и тест на будущие строки соответствуют критериям автора.
+- 2 — World Cup: пройдены проверки структуры и импорта; ShopFlow Challenge: SQL-агрегация и доли категорий в DataFrame соответствуют условию автора; SQLPad Question 1: исторические агрегаты совпадают с ожидаемым результатом автора, включая пользователей без событий.
 
 ### Статистика: материал и встроенные задания
 - 0 — Не начаты указанные уроки Stepik.
@@ -257,27 +257,27 @@ Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегац�
 [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html): §1.3–1.4 (создание БД и подключение), §2.3–2.4 (CREATE TABLE, типы, INSERT), §2.8–2.9 (UPDATE, DELETE), §3.3 (внешний ключ); §3.4 — факультативно. [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html): CHECK, NOT NULL, PRIMARY KEY, FOREIGN KEY, UNIQUE. Индекс ускоряет некоторые запросы к таблице, но требует места и обновлений при записи. ACID: атомарность, согласованность ограничений, изоляция параллельных транзакций, долговечность подтверждённых изменений.
 
 ## Практика
-Используй отдельную учебную БД, не БД платформы. Для freeCodeCamp — исходные файлы World Cup Database и тесты автора. Для упражнения с pandas — отдельная SQLite база из исходного лабораторного задания; переносить его на PostgreSQL не нужно. [SQLAlchemy PostgreSQL/psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) и [pandas.read_sql_query](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html) — справка для подключения к PostgreSQL. Не сохраняй пароль в коде.
+Используй отдельную учебную БД, не БД платформы. Для freeCodeCamp — исходные файлы World Cup Database и тесты автора. Для задачи Epireum используй оригинальный [SQL-файл ShopFlow](https://github.com/maarthala/data-engineering-lab/blob/main/local/init_scripts/lab-db/02_shopflow.sql) в отдельном локальном учебном экземпляре PostgreSQL. Скачай файл и запусти в psql, подключившись к служебной БД postgres; скрипт создаёт БД shopflow и удаляет существующую одноимённую БД, поэтому не запускай его на сервере с нужными данными. В notebook подключись к своей локальной shopflow вместо lab-db автора. Весь lakehouse и Spark не нужны. [SQLAlchemy PostgreSQL/psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) и [pandas.read_sql_query](https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html) — справка для подключения к PostgreSQL. Не сохраняй пароль в коде.
 
 - Изучить [PostgreSQL Tutorial](https://www.postgresql.org/docs/18/tutorial.html), §1.3–1.4, §2.3–2.4, §2.8–2.9, §3.3; [Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) (PK, FK, UNIQUE, NOT NULL, CHECK). Понимать типы integer, text, date, numeric, базовое назначение транзакций и индексов (по пояснению урока), без оптимизации запросов.
 - Реши оригинальное задание [freeCodeCamp — World Cup Database](https://github.com/freeCodeCamp/learn-world-cup-database/blob/main/TUTORIAL.md). Объём: Part 1: Create the database; Part 2: Insert the data. Проверка — соответствующие user stories 1.1 и тесты автора; Part 3 не входит в объём.
-- Реши оригинальное задание [Think and Compute — Storing and querying data with SQLite](https://thinkcompute.github.io/lab-11.html). Объём: Exercise 4.1: City report from the database. Используй подготовку базы из Part 1 и сверяйся с Solution под Exercise 4.1.
+- Реши оригинальное задание [Epireum — 3.6 SQL from Python (Postgres & lakehouse)](https://maarthala.github.io/data-engineering-lab/unit3/databases/). Объём: Challenge. Используй исходную базу ShopFlow и подключение PostgreSQL из подготовки урока; результат — DataFrame по условию автора.
 
 #### Урок 24.3. Аналитический SQL и подготовка признаков для ML — 120 мин
 
 ## Материал
 - [Conditional expressions](https://www.postgresql.org/docs/18/functions-conditional.html) — CASE WHEN и COALESCE. Не заменяй NULL нулём автоматически: 0 заказов — не то же самое, что неизвестный средний чек.
 - [Value expressions](https://www.postgresql.org/docs/18/sql-expressions.html) — §4.2.9 Type Casts (CAST).
-- Факультативно: [Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; при равных датах сортируй по order_id, указывай ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.
+- Факультативно: [Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; для накопительного окна явно учитывай порядок и рамку ROWS.
 - [Date/time functions](https://www.postgresql.org/docs/18/functions-datetime.html) — DATE_TRUNC, INTERVAL, разница двух DATE в днях.
 - Факультативно: [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION удаляет одинаковые строки, UNION ALL сохраняет их.
 - [Feast: Point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins) — только идея восстановления состояния признаков на историческую дату; устанавливать Feast не нужно.
 
 ## Практика
-Один прогноз — одна строка признаков, доступных на момент предсказания. В оригинальном упражнении учитываются время события и время доступности версии признака. Не используй будущие строки.
+Один прогноз — одна строка признаков, доступных на момент предсказания. В оригинальном упражнении из сырых событий рассчитываются оконные агрегаты с учётом времени события и времени его появления в данных. Не используй будущие строки.
 
 - Изучить [CASE и COALESCE](https://www.postgresql.org/docs/18/functions-conditional.html), [CAST, §4.2.9](https://www.postgresql.org/docs/18/sql-expressions.html), [DATE_TRUNC и INTERVAL](https://www.postgresql.org/docs/18/functions-datetime.html); понять принцип [point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins), без установки Feast. LAG, LEAD, UNION и накопительные агрегаты — в факультативе после урока.
-- Реши оригинальное задание [System Design Sandbox — Point-in-Time Feature Joins](https://www.systemdesignsandbox.com/learn/point-in-time-feature-joins). Объём: Reconstruct a prediction; Write the replay query; Catch a silent regression. После самостоятельной попытки сверяйся с Work through the two clocks, авторским запросом и Score your answer.
+- Реши оригинальное задание [SQLPad — SQL for Data Scientists: Time, Leakage, and Denominators](https://www.sqlpad.io/tutorial/ultimate-guide-to-sql-interview-questions-for-data-scientists-in-2024/). Объём: Question 1: Build a feature using only information known at the cutoff. Используй исходный fixture и сравни результат с ожидаемой таблицей и запросом автора после самостоятельной попытки.
 
 #### Урок 25. Выборка и меры центральной тенденции — 200 мин
 
