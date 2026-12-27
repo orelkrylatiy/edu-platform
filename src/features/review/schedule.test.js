@@ -90,7 +90,7 @@ test("review exercises must not duplicate any assigned practice or assessment ac
   };
   const assigned = new Set();
   for (const course of [first, second]) {
-    for (const lesson of course.lessons) {
+    for (const lesson of [...course.lessons, ...(course.practice || [])]) {
       for (const task of lesson.tasks.filter(t => t.type !== "theory")) {
         for (const url of task.text.match(/https?:\/\/[^\s)\]>]+/g) || []) assigned.add(normalize(url));
         if (task.provenance?.url) assigned.add(normalize(task.provenance.url));
