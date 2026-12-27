@@ -100,7 +100,7 @@ test("lesson resources are deduplicated and separate from original-source metada
 });
 
 test("Classical ML requires independent tasks, with worked examples excluded", () => {
-  assert.equal(second.content_version, 7);
+  assert.equal(second.content_version, 8);
   assert.equal(second.lessons.length, 42);
   assert.equal(second.lessons.reduce((sum, l) => sum + l.minutes, 0), 6000);
   const tasks = second.lessons.flatMap(l => l.tasks);
@@ -116,8 +116,28 @@ test("Classical ML requires independent tasks, with worked examples excluded", (
     assert.ok(!task.text.includes("Выполни ячейки автора"), task.id);
     if (source.kind === "exercise") {
       assert.equal(new URL(source.url).protocol, "https:", task.id);
-      assert.equal(new URL(source.solution_url).protocol, "https:", task.id);
+      if (source.solution_url !== undefined) {
+        assert.equal(new URL(source.solution_url).protocol, "https:", task.id);
+      }
       assert.ok(task.text.includes(source.scope), task.id);
     }
+  }
+});
+
+test("new skill-matched exercises do not duplicate review-bank sources", () => {
+  const revised = [first, second]
+    .flatMap(course => [...course.lessons, ...course.practice])
+    .flatMap(lesson => lesson.tasks)
+    .filter(task => task.id.endsWith("-original-v8"));
+  assert.equal(revised.length, 10);
+  const sourceKeys = new Set(
+    reviewBank.filter(item => item.sourceExercise).map(item => {
+      const { url, scope } = item.sourceExercise;
+      return url + "#" + scope;
+    }),
+  );
+  for (const task of revised) {
+    const { url, scope } = task.provenance;
+    assert.ok(!sourceKeys.has(url + "#" + scope), task.id);
   }
 });
