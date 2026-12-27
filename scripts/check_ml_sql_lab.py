@@ -1,21 +1,27 @@
-"""Exercise Stage 1's actual published fixture against isolated CI PostgreSQL.
+"""Smoke-test PostgreSQL / pandas integration with an isolated CI fixture.
 
 Never run against the application database; this script requires the disposable
 ml_sql_lab service provisioned by the quality workflow.
 """
-import json
 import os
-import re
-from pathlib import Path
 
 import pandas as pd
 import psycopg
 from sqlalchemy import URL, create_engine, text
 
-ROOT = Path(__file__).resolve().parents[1]
-course = json.loads((ROOT / "content/courses/ml-foundations.json").read_text(encoding="utf-8"))
-lesson = next(item for item in course["lessons"] if item["id"] == "ml-foundations-db-postgres-lab")
-users_csv, orders_csv = re.findall(r"```csv\n(.*?)\n```", lesson["body"], re.S)
+# Disposable regression fixture: not a learner-facing assignment.
+users_csv = """user_id,city,registered_on
+1,Almaty,2024-12-01
+2,Astana,2024-12-01
+3,Almaty,2024-12-01
+4,Karaganda,2025-02-05"""
+orders_csv = """order_id,user_id,ordered_on,amount
+101,1,2024-12-20,50
+102,1,2025-01-10,100
+103,1,2025-01-25,300
+104,1,2025-02-01,999
+105,2,2025-01-20,80
+106,4,2025-02-06,200"""
 
 password = os.environ["LAB_DB_PASSWORD"]
 port = int(os.environ["LAB_DB_PORT"])
