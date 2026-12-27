@@ -41,7 +41,7 @@ def test_ml_foundations_replacement_sources():
 
 def test_ml_foundations_route_anchors():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
-    assert course["content_version"] == 13
+    assert course["content_version"] == 14
     units = {unit["id"]: unit for unit in course["practice"]}
     prefix = "ml-foundations-"
     assert len(course["lessons"]) == 33
@@ -63,7 +63,7 @@ def test_ml_foundations_route_anchors():
     assert sum(len(unit["tasks"]) for unit in course["practice"]) == 17
     assert "17 заданий" in course["practice_description"]
     assert len(course["rubric"]) == 6
-    assert {r["id"] for r in course["rubric"]} == {prefix + "rubric-" + suffix for suffix in ("v8-python", "v9-data", "v9-sql", "v8-statistics", "v9-eda", "v11-database-features")}
+    assert {r["id"] for r in course["rubric"]} == {prefix + "rubric-" + suffix for suffix in ("v8-python", "v9-data", "v9-sql", "v8-statistics", "v9-eda", "v14-database-features")}
     assert all(len(r["levels"]) == 3 for r in course["rubric"])
     assert len(course["skill_scale"]) == 5
     assert all(t["type"] != "assessment" for u in units.values() for t in u["tasks"])
@@ -118,8 +118,8 @@ def test_database_foundations_core_and_electives():
         assert unit["route_after"] == prefix + anchor
         assert unit["minutes"] == minutes
         assert all(task["optional"] for task in unit["tasks"])
-    assert "2025-02-01" in core[-1]["body"]
-    assert "LEFT JOIN" in core[-1]["body"]
+    assert "момент предсказания" in core[-1]["body"]
+    assert "будущие строки" in core[-1]["body"]
     assert "pandas.read_sql_query" in core[1]["body"]
 
 
@@ -133,7 +133,15 @@ def test_practice_requires_independent_work():
     lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
     lab = lessons["ml-foundations-db-postgres-lab"]
     feature = lessons["ml-foundations-sql-ml-features"]
-    assert lab["body"].count("```csv") == 2
-    assert all(term in lab["body"] for term in ("PRIMARY KEY", "FOREIGN KEY", "NUMERIC", "ml_sql_lab"))
-    assert all(term in feature["body"] for term in ("2025-02-01", "LEFT JOIN", "NULL", "orders_last_30d"))
-    assert "Feast Quickstart" not in feature["body"]
+    assert "```csv" not in lab["body"]
+    assert "2025-02-01" not in feature["body"]
+    units = [lab, feature] + [u for u in course["practice"] if u["id"].endswith("sql-feature-extra")]
+    tasks = [t for u in units for t in u["tasks"] if t["type"] == "practice"]
+    assert len(tasks) == 4
+    for task in tasks:
+        source = task["provenance"]
+        assert source["kind"] == "exercise"
+        assert source["url"].startswith("https://") and source["solution_url"].startswith("https://")
+        assert source["url"] in task["text"] and source["scope"] in task["text"]
+        assert task["id"].endswith("-original-v7")
+    assert len({(t["provenance"]["url"], t["provenance"]["scope"]) for t in tasks}) == 4
