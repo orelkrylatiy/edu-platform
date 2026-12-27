@@ -8,7 +8,7 @@
 
 ### Правила источников
 
-Внешнее упражнение должно содержать самостоятельную задачу; готовый код не является практикой. Не добавляй условия поверх оригинальных задач. Если равноценного упражнения нет, зафиксируй пробел для согласования; не подменяй его выдуманным заданием. Самостоятельные проекты остаются отдельно. Для внешнего упражнения указывай точный раздел и решение/обратную связь, а ограничения доступа обозначай. Повторение — короткая самостоятельная проверка навыка; происхождение и авторские вопросы различаются. Основное окружение закреплено на scikit-learn 1.10.0 и CatBoost 1.2.10. Ссылки scikit-learn соответствуют версии 1.10; отдельные авторские окружения не смешивать. В старых материалах INRIA с 1.8 встречается C; в основной версии используй alpha=1/C. См. [изменения 1.10](https://scikit-learn.org/1.10/whats_new/v1.10.html).
+Внешнее упражнение должно содержать самостоятельную задачу; готовый код не является практикой. Не добавляй условия поверх оригинальных задач. Если равноценного упражнения нет, зафиксируй пробел для согласования; не подменяй его выдуманным заданием. Самостоятельные проекты остаются отдельно. Для внешнего упражнения указывай точный раздел; решение или обратная связь — если доступны, но не обязательны. Ограничения доступа обозначай. Повторение — короткая самостоятельная проверка навыка; происхождение и авторские вопросы различаются. Основное окружение закреплено на scikit-learn 1.10.0 и CatBoost 1.2.10. Ссылки scikit-learn соответствуют версии 1.10; отдельные авторские окружения не смешивать. В старых материалах INRIA с 1.8 встречается C; в основной версии используй alpha=1/C. См. [изменения 1.10](https://scikit-learn.org/1.10/whats_new/v1.10.html).
 
 ### Как запускать авторские задания
 
@@ -96,9 +96,9 @@ Jupyter, виртуальное окружение, фиксация верси�
 [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). ISLP глава 2 — введение в статистическое обучение; математика из Stage 1 (факультативы).
 
 ## Подход
-Факультативная самопроверка норм и матричной записи. При пробелах вернись к факультативам математики этапа 1; вероятность, статистика и производные уже проверяются там.
+Факультативная диагностика: скалярное и матричное умножение, производные и градиенты, выборочное среднее, дисперсия и условная вероятность. При пробелах вернись к факультативам Stage 1.
 
-- Факультатив: Реши оригинальное задание [NYU DS-GA 1003 — Pre-Lecture 2: Optimization and linear algebra](https://davidrosenberg.github.io/mlcourse/Archive/2018/ConceptChecks/2-PreLec-Check.pdf). Объём: Optimization Prerequisites for Lasso, 1(a–d); Linear Algebra Prerequisites for Linear Regressions, 1(a). После самостоятельной попытки сверься с решением автора. [Решение/проверка автора](https://davidrosenberg.github.io/mlcourse/Archive/2018/ConceptChecks/2-PreLec-Check_sol.pdf).
+- Факультатив: Реши оригинальное задание [Harvey Mudd College — CS 158, Problem Set 1: Math Prerequisites](https://www.cs.hmc.edu/~yjw/teaching/cs158/psets/ps1_exercises.pdf). Объём: §1.1(a), §1.2(a)(i–ii), §1.2(b)(i–ii), §1.3(a)(i–iii, v). Реши указанные пункты Necessary Minimum Background Test.
 
 ### 1.1. Что именно мы предсказываем — 120 мин
 
@@ -127,10 +127,10 @@ DummyRegressor/DummyClassifier, бизнес-смысл ошибки, какие
 [DummyRegressor](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
 
 ## Подход
-Baseline — точка сравнения. Среднее минимизирует квадратную потерю, медиана — абсолютную. MAE — средний модуль ошибки, RMSE — корень из средней квадратичной ошибки; AP постоянного score равен доле положительного класса. В упражнении INRIA сравни постоянные предсказания DummyClassifier с точностью модели, приведённой автором. Dummy-baseline отдельно применяется в проектах Wine, German и Bank; синтетические данные не нужны.
+Baseline — точка сравнения. Среднее минимизирует квадратную потерю, медиана — абсолютную. MAE — средний модуль ошибки, RMSE — корень из средней квадратичной ошибки; AP постоянного score равен доле положительного класса. В оригинальном упражнении на данных Global Fishing Watch сравниваются DummyClassifier и RandomForestClassifier на одном разбиении. Внутреннее устройство Random Forest изучается позже. Dummy-baseline отдельно применяется в проектах Wine, German и Bank; синтетические данные не нужны.
 
 - Изучить [DummyRegressor](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyRegressor.html); [DummyClassifier](https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyClassifier.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). DummyRegressor mean/median, DummyClassifier prior/most_frequent; ISLP глава 2.
-- Реши оригинальное задание [INRIA — Exercise M1.03](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_ex_01.html). Объём: Всё упражнение. После самостоятельной попытки сравни результат с решением автора. [Решение автора](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_sol_01.html).
+- Реши оригинальное задание [BASC0005 — Supervised Learning, Global Fishing Watch](https://oballinger.github.io/BASC0005/notebooks/W09.%20Supervised%20Learning.html). Объём: Part 3.3: Main exercise: predict gear type from size and behaviour, пункты 1–3. Используй исходный CSV и подготовку v24 из Part 3.1; сравни две модели по условиям автора.
 
 ### 1.3. Разбиение, первый Pipeline и обобщение — 180 мин
 
@@ -175,10 +175,10 @@ Train/validation/test, Pipeline, CV, overfit/underfit и bias–variance trade-o
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: приближённый численный метод, стохастический градиентный спуск (интуиция); ISLP глава 3.
 
 ## Подход
-Полный GD обновляет веса по всем наблюдениям, SGD — по одному наблюдению. В авторском задании реализуется SGDRegressor на NumPy; используй исходный notebook и данные автора.
+Полный GD обновляет параметры по всем наблюдениям, SGD — по одному наблюдению. В авторском notebook реализуй полный градиентный спуск для линейной регрессии, сравни с sklearn. Данные уже подготовлены автором; не подбирай параметры по test.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). МНК: приближённый численный метод, стохастический градиентный спуск (интуиция); ISLP глава 3.
-- Реши оригинальное задание [mlcourse.ai — Assignment #8 (demo): Implementing an online regressor](https://mlcourse.ai/book/topic08/assignment08_implement_sgd_regressor.html). Объём: Полное demo assignment: SGDRegressor и встроенный тест. После самостоятельной попытки сверься с решением автора. [Решение/проверка автора](https://mlcourse.ai/book/topic08/assignment08_implement_sgd_regressor_solution.html).
+- Реши оригинальное задание [Southeast University — Laboratory 1: Linear Models](https://seuml.github.io/ml-spring-2024/homework/). Объём: Task 1: Linear Regression; Task 4 — только сравнение Linear Regression. Открой Jupyter Notebook и два файла diabetes_train/diabetes_test из Laboratory 1. Условия и исходные данные автора; другие модели не нужны.
 
 ### 2.3. Ошибки регрессии и диагностика — 120 мин
 
@@ -239,10 +239,10 @@ Ridge штрафует квадрат нормы, Lasso — абсолютные
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/1.10/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html). Линейная классификация и логистическая регрессия; ISLP глава 4; log-loss.
 
 ## Подход
-Сигмоида переводит log-odds в вероятность, log-loss штрафует уверенные ошибки. Для нескольких классов softmax оценивает распределение вероятностей. В авторском опыте модель оценивает вероятность направления движения S&P 500 на отдельном временном отрезке. LogisticRegression sklearn и log-loss используются далее в German Credit.
+Сигмоида переводит log-odds в вероятность, log-loss штрафует уверенные ошибки. Для нескольких классов softmax оценивает распределение вероятностей. В лабораторной исследуй изменения logistic loss и zero-one loss при изменении параметров. В scikit-learn 1.10 для отсутствия штрафа используй alpha=0 вместо устаревшего C=np.inf из условия.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Linear Models](https://scikit-learn.org/1.10/modules/linear_model.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python); [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html). Линейная классификация и логистическая регрессия; ISLP глава 4; log-loss.
-- Реши оригинальное задание [Machine Learning — Classification Lab (Morrison Lab)](https://morrison-lab.github.io/lds/chapters/classification-lab.html). Объём: Exercise 12 (Lab: a logistic regression with fewer predictors). Подготовка — исходный Smarket из Exercise 16; сверка — Solution 12 (Python).
+- Реши оригинальное задание [UC Berkeley STAT 154 — Lab 7: Proxy Losses, Logistic Regression and ROC Curves](https://stat154.berkeley.edu/fall-2026/labs/lab7_classification/lab7_exercise_2026.html). Объём: Setup (TODO 0.1); Part 1: Zero-one loss vs. proxy losses (TODO 1.1–1.5). Используй simulator.py автора; выполни только указанный раздел.
 
 ### 3.2. Граница решения и порог — 120 мин
 
@@ -255,10 +255,10 @@ Decision boundary, predict vs predict_proba, multiclass на обзорном у
 [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Logistic Regression, decision threshold и precision/recall; multiclass только обзор.
 
 ## Подход
-Порог переводит вероятность в решение. Precision=TP/(TP+FP), recall=TP/(TP+FN). Изменение порога не переобучает модель: меняются FP/FN, precision и recall. В German Credit далее выбирается порог на validation по цене ошибок.
+Порог переводит вероятность в решение. Precision=TP/(TP+FP), recall=TP/(TP+FN). Изменение порога не переобучает модель: меняются FP/FN, precision и recall. Выбирай порог на out-of-fold предсказаниях, а test используй для итоговой оценки. В scikit-learn 1.10 для отсутствия штрафа используй alpha=0 вместо устаревшего C=np.inf из условия.
 
 - Изучить [Яндекс: Линейные модели](https://contest.yandex.ru/tracks/ml/supervised-learning/linear-models); [scikit-learn Metrics and scoring](https://scikit-learn.org/1.10/modules/model_evaluation.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Logistic Regression, decision threshold и precision/recall; multiclass только обзор.
-- Реши оригинальное задание [Google MLCC — Thresholds and the confusion matrix](https://developers.google.com/machine-learning/crash-course/classification/thresholding). Объём: Интерактивный график threshold и Check your understanding, вопросы 2–3. Ответы и обратная связь находятся на той же странице.
+- Реши оригинальное задание [UC Berkeley STAT 154 — Lab 7: Proxy Losses, Logistic Regression and ROC Curves](https://stat154.berkeley.edu/fall-2026/labs/lab7_classification/lab7_exercise_2026.html). Объём: Part 3: Thresholds and costs (TODO 3.1–3.4). Используй Setup из предыдущего урока и выполни только указанный раздел.
 
 ### 3.3. KNN, Naive Bayes и сложность классификатора — 120 мин
 
@@ -271,10 +271,10 @@ KNN, масштабирование, GaussianNB; как регуляризаци
 [Nearest Neighbors](https://scikit-learn.org/1.10/modules/neighbors.html); [Naive Bayes](https://scikit-learn.org/1.10/modules/naive_bayes.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Nearest Neighbors: classification; Gaussian Naive Bayes; ISLP глава 4.
 
 ## Подход
-KNN чувствителен к масштабу, GaussianNB предполагает условную независимость признаков. В scikit-learn 1.10 используй alpha: больше alpha — сильнее регуляризация. В старых примерах INRIA 1.8 параметр C обратно пропорционален alpha (alpha = 1/C); C в 1.10 устарел.
+KNN чувствителен к масштабу, GaussianNB предполагает условную независимость признаков. В лабораторной модели сравниваются на одинаковом разбиении, KNN — на исходных и стандартизированных признаках с фиксированным k. В scikit-learn 1.10 используй alpha: больше alpha — сильнее регуляризация. В старых примерах INRIA 1.8 параметр C обратно пропорционален alpha (alpha = 1/C); C в 1.10 устарел.
 
 - Изучить [Nearest Neighbors](https://scikit-learn.org/1.10/modules/neighbors.html); [Naive Bayes](https://scikit-learn.org/1.10/modules/naive_bayes.html); [ISLP, Python edition, главы и авторские материалы](https://www.statlearning.com/resources-python). Nearest Neighbors: classification; Gaussian Naive Bayes; ISLP глава 4.
-- Реши оригинальное задание [Scientific Python Lectures — scikit-learn](https://lectures.scientific-python.org/packages/scikit-learn/index.html). Объём: Model Selection via Validation: вопрос о default hyper-parameters и Exercise 73. Сверка — код под вопросом и Solution to Exercise 73.
+- Реши оригинальное задание [Georgia Tech — Problems: Alternate Classification Methods](https://www.medford.chbe.gatech.edu/DA4CHE/problem_sets/Topic3.3-Alternate_Classification_Models_Problems.html). Объём: Setup; A2 (Exercise 2), A3 (Exercise 3), Exercise 4, пункт 4: Report the scaling penalty. Скачай notebook с данными автора; реши указанные пункты.
 
 ### 3.4. Подготовка разных типов признаков — 150 мин
 
