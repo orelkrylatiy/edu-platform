@@ -38,7 +38,7 @@ Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегац�
 ### Базы данных и SQL: подготовка признаков
 - 0 — Нет выполненных заданий по БД и историческим признакам.
 - 1 — Часть оригинальных заданий выполнена; есть незавершённые проверки.
-- 2 — World Cup: пройдены проверки структуры и импорта; City report: результат совпадает с решением автора; Point-in-Time Feature Joins: SQL и тест на будущие строки соответствуют критериям автора.
+- 2 — World Cup: пройдены проверки структуры и импорта; City report: результат совпадает с решением автора; SQLPad Question 1: исторические агрегаты совпадают с ожидаемым результатом автора, включая пользователей без событий.
 
 ### Статистика: материал и встроенные задания
 - 0 — Не начаты указанные уроки Stepik.
@@ -268,16 +268,16 @@ Python → NumPy → Pandas → SQL (фильтрация, JOIN, агрегац�
 ## Материал
 - [Conditional expressions](https://www.postgresql.org/docs/18/functions-conditional.html) — CASE WHEN и COALESCE. Не заменяй NULL нулём автоматически: 0 заказов — не то же самое, что неизвестный средний чек.
 - [Value expressions](https://www.postgresql.org/docs/18/sql-expressions.html) — §4.2.9 Type Casts (CAST).
-- Факультативно: [Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; при равных датах сортируй по order_id, указывай ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.
+- Факультативно: [Window functions](https://www.postgresql.org/docs/18/functions-window.html) — LAG, LEAD, накопительный SUM с OVER; для накопительного окна явно учитывай порядок и рамку ROWS.
 - [Date/time functions](https://www.postgresql.org/docs/18/functions-datetime.html) — DATE_TRUNC, INTERVAL, разница двух DATE в днях.
 - Факультативно: [Combining queries](https://www.postgresql.org/docs/18/queries-union.html) — UNION удаляет одинаковые строки, UNION ALL сохраняет их.
 - [Feast: Point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins) — только идея восстановления состояния признаков на историческую дату; устанавливать Feast не нужно.
 
 ## Практика
-Один прогноз — одна строка признаков, доступных на момент предсказания. В оригинальном упражнении учитываются время события и время доступности версии признака. Не используй будущие строки.
+Один прогноз — одна строка признаков, доступных на момент предсказания. В оригинальном упражнении из сырых событий рассчитываются оконные агрегаты с учётом времени события и времени его появления в данных. Не используй будущие строки.
 
 - Изучить [CASE и COALESCE](https://www.postgresql.org/docs/18/functions-conditional.html), [CAST, §4.2.9](https://www.postgresql.org/docs/18/sql-expressions.html), [DATE_TRUNC и INTERVAL](https://www.postgresql.org/docs/18/functions-datetime.html); понять принцип [point-in-time joins](https://docs.feast.dev/v0.50-branch/getting-started/concepts/point-in-time-joins), без установки Feast. LAG, LEAD, UNION и накопительные агрегаты — в факультативе после урока.
-- Реши оригинальное задание [System Design Sandbox — Point-in-Time Feature Joins](https://www.systemdesignsandbox.com/learn/point-in-time-feature-joins). Объём: Reconstruct a prediction; Write the replay query; Catch a silent regression. После самостоятельной попытки сверяйся с Work through the two clocks, авторским запросом и Score your answer.
+- Реши оригинальное задание [SQLPad — SQL for Data Scientists: Time, Leakage, and Denominators](https://www.sqlpad.io/tutorial/ultimate-guide-to-sql-interview-questions-for-data-scientists-in-2024/). Объём: Question 1: Build a feature using only information known at the cutoff. Используй исходный fixture и сравни результат с ожидаемой таблицей и запросом автора после самостоятельной попытки.
 
 #### Урок 25. Выборка и меры центральной тенденции — 200 мин
 
