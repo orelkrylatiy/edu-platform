@@ -134,6 +134,6 @@ def test_practice_requires_independent_work():
     lab = lessons["ml-foundations-db-postgres-lab"]
     feature = lessons["ml-foundations-sql-ml-features"]
     assert lab["body"].count("```csv") == 2
-    assert all(term in lab["body"] for term in ("PRIMARY KEY", "FOREIGN KEY", "numeric", "ml_sql_lab"))
+    assert all(term in lab["body"] for term in ("PRIMARY KEY", "FOREIGN KEY", "NUMERIC", "ml_sql_lab"))
     assert all(term in feature["body"] for term in ("2025-02-01", "LEFT JOIN", "NULL", "orders_last_30d"))
     assert "Feast Quickstart" not in feature["body"]
