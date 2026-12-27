@@ -78,9 +78,28 @@ test("every review points to an original exercise and never contains platform-wr
     const key = source.url + "#" + source.scope;
     assert.ok(!sources.has(key), key); sources.add(key);
   }
-  assert.equal(reviewBank.filter(i => i.courseId === first.id).length, 33);
-  assert.equal(reviewBank.filter(i => i.courseId === second.id).length, 7);
+  assert.equal(reviewBank.filter(i => i.courseId === first.id).length, 7);
+  assert.equal(reviewBank.filter(i => i.courseId === second.id).length, 6);
   assert.ok(!ids.has("sql-intro-schema"));
+});
+
+test("review exercises must not duplicate any assigned practice or assessment across either ML stage", () => {
+  const normalize = (raw) => {
+    const url = new URL(raw);
+    return url.hostname.replace(/^www\./, "") + url.pathname.replace(/\/$/, "").replace(/\/problem$/, "");
+  };
+  const assigned = new Set();
+  for (const course of [first, second]) {
+    for (const lesson of course.lessons) {
+      for (const task of lesson.tasks.filter(t => t.type !== "theory")) {
+        for (const url of task.text.match(/https?:\/\/[^\s)\]>]+/g) || []) assigned.add(normalize(url));
+        if (task.provenance?.url) assigned.add(normalize(task.provenance.url));
+      }
+    }
+  }
+  for (const card of reviewBank) {
+    assert.ok(!assigned.has(normalize(card.sourceExercise.url)), card.id + ": already assigned in the curriculum");
+  }
 });
 
 test("lesson resources are deduplicated and separate from original-source metadata",()=>{
@@ -119,7 +138,7 @@ test("Stage 2 v4 has a source-first curriculum and explicit project exceptions",
   }
   assert.deepEqual(counts, { author_example: 6, author_lab: 5, exercise: 17, project: 12 });
   const cards = reviewBank.filter((item) => item.courseId === second.id);
-  assert.equal(cards.length, 7);
+  assert.equal(cards.length, 6);
   for (const card of cards) {
     assert.equal(card.reviewMode, "original_exercise", card.id);
     assert.equal(new URL(card.sourceExercise.solutionUrl).protocol, "https:", card.id);
