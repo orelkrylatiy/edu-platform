@@ -18,7 +18,7 @@ def test_classical_ml_manifest():
     assert sum(lesson["minutes"] for lesson in lessons) == 6000
     tasks = [task for lesson in lessons for task in lesson["tasks"]]
     assert sum(not task["optional"] for task in tasks) == 80
-    assert [task["id"] for task in tasks if task["optional"]] == ["ml-classical-0-2-diagnostic-v4"]
+    assert [task["id"] for task in tasks if task["optional"]] == ["ml-classical-0-2-diagnostic"]
     assert [task["id"] for task in tasks if task["type"] == "assessment"] == [
         "ml-classical-4-6-review", "ml-classical-7-5-review", "ml-classical-9-6-review",
     ]
@@ -35,7 +35,7 @@ def test_real_stage2_early_enrollment_preserves_stage1_progress(monkeypatch, tmp
     first = next(c for c in load_courses(public_only=True) if c["id"] == "ml-foundations")
     required = [task["id"] for lesson in first["lessons"] for task in lesson["tasks"]
                 if not task["optional"]]
-    assert len(required) == 82
+    assert len(required) == 81
     client = TestClient(module.app)
     auth = ("learner", "test-password")
     headers = {"X-Workspace": "1"}
@@ -60,13 +60,14 @@ def test_real_stage2_early_enrollment_preserves_stage1_progress(monkeypatch, tmp
                       json={"value": True}).status_code == 200
 
 
-def test_classical_ml_source_first_revision():
+def test_classical_ml_independent_practice():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
-    assert course["content_version"] == 5
+    assert course["content_version"] == 6
     lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
     all_tasks = [task for lesson in lessons.values() for task in lesson["tasks"]]
     tasks = {task["id"]: task for task in all_tasks}
     assert len(tasks) == len(all_tasks) == 81
+    assert len({*lessons, *tasks}) == len(lessons) + len(tasks)
     reading = [task for task in all_tasks if task["type"] == "theory"]
     assert len(reading) == 38
     for task in reading:
@@ -75,13 +76,6 @@ def test_classical_ml_source_first_revision():
         assert source["scope"] and source["sources"]
         assert all(item["label"] and item["url"].startswith("https://")
                    and item["url"] in task["text"] for item in source["sources"])
-    for lesson in lessons.values():
-        practical = [t for t in lesson["tasks"] if t["type"] == "practice"]
-        if practical and all(
-            t["provenance"]["kind"] != "project" for t in practical
-        ):
-            assert "## Маршрут" in lesson["body"]
-            assert "## Подход" not in lesson["body"]
     practice = [task for task in all_tasks if task["type"] == "practice"]
     assert len(practice) == 40
     counts = {}
@@ -90,19 +84,20 @@ def test_classical_ml_source_first_revision():
         kind = source["kind"]
         counts[kind] = counts.get(kind, 0) + 1
         assert source["label"] and source["scope"]
-        assert source["url"].startswith("https://")
+        assert not task["text"].startswith(("Воспроизведи", "Выполни авторскую лабораторную"))
+        assert "Выполни ячейки автора" not in task["text"]
         if kind == "project":
             assert source["url"].startswith("https://archive.ics.uci.edu/")
             assert "solution_url" not in source
+        elif kind == "course_lab":
+            assert "url" not in source and "solution_url" not in source
         else:
+            assert kind == "exercise"
+            assert source["url"].startswith("https://")
             assert source["solution_url"].startswith("https://")
             assert source["url"] in task["text"]
             assert source["scope"] in task["text"]
-    assert counts == {"exercise": 16, "author_lab": 6, "author_example": 6, "project": 12}
-    for key in tasks:
-        if key.endswith("-v4"):
-            assert key.removesuffix("-v4") not in tasks
-            assert key.removesuffix("-v4") + "-v2" not in tasks
+    assert counts == {"exercise": 13, "course_lab": 10, "project": 17}
     early = lessons["ml-classical-1-3"]
     assert all(term in early["body"] for term in ("Pipeline", "CV", "bias–variance"))
 
@@ -121,34 +116,37 @@ def test_classical_ml_prerequisite_order_and_weighting():
     weighting = next(task for task in german["tasks"] if task["id"] == "ml-classical-3-4-imbalance-v3")
     assert not weighting["optional"]
     assert all(term in weighting["text"] for term in ("class_weight='balanced'", "validation", "FP+5*FN"))
-    assert "ml-classical-3-4-apply" in {task["id"] for task in german["tasks"]}
+    assert "ml-classical-3-4-apply-v6" in {task["id"] for task in german["tasks"]}
     guide = course["documents"][0]["body"]
     assert guide.index("### 3.4.") < guide.index("### 3.5.") < guide.index("### 5.4.")
 
 
-def test_setup_and_source_policy():
+def test_connected_experiments_and_source_policy():
     course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
-    setup = course["lessons"][0]
-    assert "00_setup.ipynb" not in str(course)
-    assert "make_regression(n_samples=80" not in str(course)
+    lessons = {lesson["id"].removeprefix("ml-classical-"): lesson for lesson in course["lessons"]}
+    def assignment(key):
+        return next(t for t in lessons[key]["tasks"] if t["type"] == "practice")
+
+    assert "00_setup.ipynb" in assignment("0-1")["text"]
+    assert "make_regression(n_samples=80" in assignment("0-1")["text"]
     assert "scikit-learn.org/stable/" not in str(course)
+    assert "scikit-learn.org/1.6/" not in str(course)
+    assert "scikit-learn 1.10.0" in lessons["0-1"]["body"]
+    assert "alpha = 1/C" in lessons["3-3"]["body"]
     assert "Правила источников" in course["documents"][0]["body"]
-    assert setup["tasks"][1]["provenance"]["kind"] == "author_example"
-
-
-def test_retired_custom_diagnostics_and_baseline_do_not_reappear():
-    course = next(c for c in load_courses(public_only=True) if c["id"] == "ml-classical")
-    guide = course["documents"][0]["body"]
-    for marker in ("Вектор [1,2]", "Сначала зарезервируй 20%", "75/25 с seed 42", "population variance [1,2,3]", "00_setup.ipynb"):
-        assert marker not in str(course)
-    lessons = {lesson["id"]: lesson for lesson in course["lessons"]}
-    diagnostic = lessons["ml-classical-0-2"]["tasks"][0]
-    assert diagnostic["optional"] and diagnostic["provenance"]["kind"] == "author_lab"
-    baseline = lessons["ml-classical-1-2"]["tasks"][1]
-    assert baseline["provenance"]["kind"] == "exercise"
-    for lesson in lessons.values():
-        for task in lesson["tasks"]:
-            assert task["text"] in guide
-            if task["type"] == "practice" and task["provenance"]["kind"] != "project":
-                assert task["text"].startswith(("Реши оригинальное задание", "Выполни авторскую лабораторную", "Воспроизведи авторский пример"))
-                assert "## Подход" not in lesson["body"]
+    assert "DummyRegressor" in assignment("1-2")["text"]
+    assert "fit_gd" in assignment("2-2")["text"]
+    assert "residual" in assignment("2-3")["text"]
+    assert "Ridge" in assignment("2-4")["text"] and "Lasso" in assignment("2-4")["text"]
+    assert "predict_proba" in assignment("3-1")["text"]
+    assert "recall" in assignment("3-2")["text"]
+    assert "GaussianNB" in assignment("3-3")["text"]
+    assert "german.ipynb" in assignment("6-1")["text"]
+    assert "Lab 7" in assignment("4-2")["provenance"]["scope"]
+    assert "GroupKFold" in assignment("4-4")["text"]
+    assert "TimeSeriesSplit" in assignment("4-4")["text"]
+    assert "Adult train" in assignment("7-2")["text"]
+    assert "eval_set" in assignment("7-3")["text"]
+    assert "Lab 6" in assignment("8-1")["provenance"]["scope"]
+    assert "PCA(n_components=10)" in assignment("8-2")["text"]
+    assert "train" in assignment("8-2")["text"]
