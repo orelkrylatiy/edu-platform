@@ -60,7 +60,7 @@ test("one daily cap across stages, diverse modules, and no repeat on the same da
   assert.equal(q.dueCount,8);
 });
 
-test("every review has a valid owning lesson, unique skill and exact source scope; all Stage 1 lessons and Stage 2 modules covered", () => {
+test("every review has a valid owning lesson, unique skill and exact source scope; all Stage 1 lessons and instructional Stage 2 modules covered", () => {
   const manifest=[first,second];
   const ids=new Set(),skills=new Set(),sources=new Set(),linked=new Map();
   for(const item of reviewBank) {
@@ -83,10 +83,10 @@ test("every review has a valid owning lesson, unique skill and exact source scop
     }
   }
   assert.equal(reviewBank.filter(i=>i.courseId===first.id).length,55);
-  assert.equal(reviewBank.filter(i=>i.courseId===second.id).length,37);
-  assert.equal(reviewBank.filter(i=>i.sourceKind!=="transfer").length,76);
+  assert.equal(reviewBank.filter(i=>i.courseId===second.id).length,20);
+  assert.equal(reviewBank.filter(i=>i.sourceKind!=="transfer").length,59);
   assert.ok(first.lessons.every(l=>linked.has(l.id)));
-  assert.deepEqual(new Set(second.lessons.filter(l=>linked.has(l.id)).map(l=>l.module)),new Set(second.lessons.map(l=>l.module)));
+  assert.deepEqual(new Set(second.lessons.filter(l=>linked.has(l.id)).map(l=>l.module)),new Set(second.lessons.filter(l=>l.module!=="Среда и математика").map(l=>l.module)));
   for(const id of ["py-nested-loops","py-dicts","py-lambda","py-classes","py-inheritance","pandas-filter","pandas-groupby","sql-intro-schema","sql-select-original","sql-group","sql-consolidate","sql-histogram-original","sql-db-relationships","sql-db-rollback","sql-point-in-time","stat-center","stat-distribution","stat-inference","git-workflow"]) assert.ok(ids.has(id),id);
   for(const id of ["py-input","py-conditions","py-loops","py-sequences","py-comprehension","py-zip-enumerate","py-functions","py-exceptions","numpy-shape","numpy-mask","numpy-axis","numpy-broadcast","numpy-matmul","pandas-merge","sql-filter","sql-join-basic","sql-aggregate","sql-subquery","sql-cte","eda-adult","eda-visual"]) assert.ok(!ids.has(id),id);
 });
@@ -100,12 +100,12 @@ test("lesson resources are deduplicated and separate from original-source metada
 });
 
 test("Classical ML requires independent tasks, with worked examples excluded", () => {
-  assert.equal(second.content_version, 8);
+  assert.equal(second.content_version, 9);
   assert.equal(second.lessons.length, 42);
   assert.equal(second.lessons.reduce((sum, l) => sum + l.minutes, 0), 6000);
   const tasks = second.lessons.flatMap(l => l.tasks);
   const practices = tasks.filter(t => t.type === "practice");
-  assert.equal(practices.length, 40);
+  assert.equal(practices.length, 43);
   assert.equal(tasks.filter(t => t.type === "assessment").length, 3);
   assert.equal(new Set(tasks.map(t => t.id)).size, tasks.length);
   for (const task of practices) {
@@ -128,8 +128,8 @@ test("new skill-matched exercises do not duplicate review-bank sources", () => {
   const revised = [first, second]
     .flatMap(course => [...course.lessons, ...course.practice])
     .flatMap(lesson => lesson.tasks)
-    .filter(task => task.id.endsWith("-original-v8"));
-  assert.equal(revised.length, 10);
+    .filter(task => task.id.endsWith("-original-v8") && task.provenance?.kind === "exercise");
+  assert.equal(revised.length, 9);
   const sourceKeys = new Set(
     reviewBank.filter(item => item.sourceExercise).map(item => {
       const { url, scope } = item.sourceExercise;
@@ -140,4 +140,14 @@ test("new skill-matched exercises do not duplicate review-bank sources", () => {
     const { url, scope } = task.provenance;
     assert.ok(!sourceKeys.has(url + "#" + scope), task.id);
   }
+});
+
+
+test("Stage 2 review uses only independent original questions, with retired IDs not reused", () => {
+  const cards = reviewBank.filter(i => i.courseId === second.id);
+  assert.ok(cards.every(i => i.sourceKind === "exercise"));
+  const lessonExerciseUrls = new Set(second.lessons.flatMap(l => l.tasks).filter(t => t.provenance?.kind === "exercise").map(t => t.provenance.url));
+  const overlaps = cards.filter(i => lessonExerciseUrls.has(i.sourceExercise.url)).map(i => i.id);
+  assert.deepEqual(overlaps, []);
+  for (const id of ["r2-env", "r2-curves", "r2-ols", "r2-metrics", "r2-tree", "r2-forest", "r2-poly", "r2-tuning", "r2-boost", "r2-c"]) assert.ok(!cards.some(i => i.id === id), id);
 });
