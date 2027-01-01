@@ -165,7 +165,9 @@ test("streamlined route has unique practice and persists reversible deferrals", 
 
   // Both stages share a daily recall queue; use this account, not another registration.
   // The first five optional-only Python lessons were intentionally skipped earlier.
-  for (const task of second.lessons[0].tasks.filter(t=>!t.optional)) await mark(task);
+  const recallLesson = second.lessons.find(l=>l.id==="ml-classical-1-3");
+  expect(recallLesson).toBeDefined();
+  for (const task of recallLesson.tasks.filter(t=>!t.optional)) await mark(task);
   await page.clock.setFixedTime(new Date(Date.now()+8*86400000));
   await page.reload();
   const badge=page.getByTestId("review-nav-badge");
@@ -180,9 +182,9 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await expect(badge).toHaveText("4");
   // The next different module is Stage 2, not another overdue Python card.
   await expect(reviewTask).toContainText("Этап 2");
-  await expect(reviewTask.getByRole("heading")).toContainText("Python: изолировать зависимости");
+  await expect(reviewTask.getByRole("heading")).toContainText("Google MLCC: не подбирать по test");
   await reviewTask.getByRole("button",{name:"Открыть исходный урок"}).click();
-  await expect(page.locator(".page-title")).toContainText("Рабочее окружение ML");
+  await expect(page.locator(".page-title")).toContainText("Разбиение, первый Pipeline и обобщение");
   await expect(sidebar.getByRole("combobox",{name:"Активный курс"})).toHaveValue("ml-classical");
   await page.reload();
   await expect(badge).toHaveText("4");
