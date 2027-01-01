@@ -932,60 +932,6 @@ export const reviewBank = [
     "checks": "X — годы, Y — количество, hue — класс; не подменять количества долями."
   },
   {
-    "id": "r2-env",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-0-1",
-    "module": "Среда и математика",
-    "skill": "venv-isolation",
-    "title": "Python: изолировать зависимости",
-    "minutes": 2,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "Python · venv",
-      "url": "https://docs.python.org/3/library/venv.html",
-      "scope": "Creating virtual environments"
-    },
-    "prompt": "В официальной инструкции venv создай командой отдельное окружение .venv. Почему requirements лучше устанавливать внутри него?",
-    "solution": "python -m venv .venv\n# после активации: python -m pip install -r requirements.txt\nЗависимости изолированы от системного Python.",
-    "checks": "Не устанавливать зависимости глобально; активировать соответствующее окружение."
-  },
-  {
-    "id": "r2-task",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-1-1",
-    "module": "Постановка ML-задачи",
-    "skill": "supervised-task",
-    "title": "Google: виды задач ML",
-    "minutes": 2,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "Google · Introduction to ML",
-      "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
-      "scope": "Supervised learning / future ride time"
-    },
-    "prompt": "В исходной таблице примеров модель прогнозирует время поездки по дорожной обстановке. Это регрессия, классификация или кластеризация? Что здесь target?",
-    "solution": "Supervised regression: целевая величина — время до прибытия (числовое значение), признаки — доступные дорожные условия.",
-    "checks": "Цель числовая, есть исторические метки."
-  },
-  {
-    "id": "r2-baseline",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-1-2",
-    "module": "Постановка ML-задачи",
-    "skill": "dummy-prior",
-    "title": "scikit-learn: Dummy prior",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "scikit-learn · DummyClassifier",
-      "url": "https://scikit-learn.org/1.10/modules/generated/sklearn.dummy.DummyClassifier.html",
-      "scope": "strategy prior"
-    },
-    "prompt": "Что возвращают predict и predict_proba у DummyClassifier(strategy='prior'), если в train 80% отрицательных меток и 20% положительных?",
-    "solution": "predict → класс 0; predict_proba → [0.8, 0.2] при classes_=[0,1].",
-    "checks": "Baseline не использует признаки; частоты берутся из train."
-  },
-  {
     "id": "r2-split",
     "courseId": "ml-classical",
     "lessonId": "ml-classical-1-3",
@@ -1002,42 +948,6 @@ export const reviewBank = [
     "prompt": "Авторский вопрос: исследователь после каждого измерения на test меняет признаки и гиперпараметры. Что не так с таким экспериментом?",
     "solution": "Модель и выбор конфигурации неявно адаптируются к test; оценка перестаёт быть независимой. Использовать validation для выбора, test — после заморозки.",
     "checks": "Не использовать test как validation."
-  },
-  {
-    "id": "r2-curves",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-1-3",
-    "module": "Постановка ML-задачи",
-    "skill": "learning-vs-validation-curve",
-    "title": "INRIA M2.01: две кривые",
-    "minutes": 3,
-    "sourceKind": "exercise",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M2.01",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/cross_validation_ex_01.html",
-      "scope": "Validation and learning curves"
-    },
-    "prompt": "По авторскому упражнению вспомни: какая кривая меняет gamma классификатора, а какая объём train? Что сравнивают по обеим кривым?",
-    "solution": "Validation curve — параметр gamma; learning curve — число обучающих объектов. Сравнивают train и CV score для диагностики bias/variance.",
-    "checks": "Не смешивать CV validation с закрытым итоговым test."
-  },
-  {
-    "id": "r2-ols",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-2-1",
-    "module": "Регрессия",
-    "skill": "linear-fit",
-    "title": "INRIA M4.01: сравнить линейные модели",
-    "minutes": 3,
-    "sourceKind": "exercise",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M4.01",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_01.html",
-      "scope": "Main exercise / goodness_fit_measure"
-    },
-    "prompt": "В Main exercise автор просит получить скалярную оценку качества двух линейных моделей по true_values и predictions. Напиши функцию средней квадратичной ошибки.",
-    "solution": "def goodness_fit_measure(true_values, predictions):\n    return np.mean((true_values - predictions)**2)",
-    "checks": "Одно число, минимум соответствует меньшей ошибке (MSE — допустимый выбор)."
   },
   {
     "id": "r2-gd",
@@ -1076,24 +986,6 @@ export const reviewBank = [
     "checks": "Квадрат ошибки увеличивает вес больших промахов."
   },
   {
-    "id": "r2-ridge",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-2-4",
-    "module": "Регрессия",
-    "skill": "l2-regularization",
-    "title": "scikit-learn: Ridge",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "scikit-learn · Linear Models",
-      "url": "https://scikit-learn.org/1.10/modules/linear_model.html#ridge-regression-and-classification",
-      "scope": "Ridge objective"
-    },
-    "prompt": "В формуле Ridge из документации назови добавляемый штраф и объясни роль alpha.",
-    "solution": "К RSS добавляется alpha * ||w||²; больше alpha — сильнее штраф больших весов, обычно сильнее shrinkage.",
-    "checks": "Не утверждать, что больший alpha всегда улучшает метрику."
-  },
-  {
     "id": "r2-logistic",
     "courseId": "ml-classical",
     "lessonId": "ml-classical-3-1",
@@ -1130,456 +1022,6 @@ export const reviewBank = [
     "checks": "FP — ложная тревога, FN — пропуск положительного."
   },
   {
-    "id": "r2-c",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-3-3",
-    "module": "Классификация",
-    "skill": "classifier-complexity",
-    "title": "INRIA M4.04: параметр C",
-    "minutes": 2,
-    "sourceKind": "exercise",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M4.04",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_04.html",
-      "scope": "Influence of C / underfit-overfit"
-    },
-    "prompt": "В эксперименте автора меняют C у LogisticRegression. Что произойдёт с силой регуляризации при уменьшении C, и чем опасны крайние значения?",
-    "solution": "В окружении INRIA 1.8 C обратно силе регуляризации: малое C сильнее ограничивает веса, может недообучать; чрезмерно большое — повышать variance. В основном окружении 1.10 используй alpha = 1/C.",
-    "checks": "Не выводить универсальный оптимум из одной картинки."
-  },
-  {
-    "id": "r2-knn",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-3-3",
-    "module": "Классификация",
-    "skill": "knn-weights",
-    "title": "scikit-learn: голосование KNN",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "scikit-learn · Nearest Neighbors",
-      "url": "https://scikit-learn.org/1.10/modules/neighbors.html",
-      "scope": "Nearest Neighbors Classification / weights"
-    },
-    "prompt": "В документации сравниваются uniform и distance. Как различается вклад соседей в прогноз KNeighborsClassifier?",
-    "solution": "uniform — равный голос каждого из k соседей; distance — более близкие получают больший вес. Масштабы признаков важны для расстояний.",
-    "checks": "Вес соседей не является class_weight."
-  },
-  {
-    "id": "r2-nb",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-3-3",
-    "module": "Классификация",
-    "skill": "naive-bayes",
-    "title": "scikit-learn: наивное предположение",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "scikit-learn · Naive Bayes",
-      "url": "https://scikit-learn.org/1.10/modules/naive_bayes.html",
-      "scope": "Conditional independence"
-    },
-    "prompt": "Какое предположение в описании Naive Bayes называется наивным и почему оно упрощает оценку вероятностей?",
-    "solution": "Признаки условно независимы при заданном классе; совместное правдоподобие факторизуется в произведение по признакам.",
-    "checks": "Не утверждать, что признаки независимы вообще."
-  },
-  {
-    "id": "r2-mixed",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-6-1",
-    "module": "Классификация",
-    "skill": "mixed-features",
-    "title": "scikit-learn: разные типы признаков",
-    "minutes": 3,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "scikit-learn · Column Transformer with Mixed Types",
-      "url": "https://scikit-learn.org/1.10/auto_examples/compose/plot_column_transformer_mixed_types.html",
-      "scope": "Selecting columns by names"
-    },
-    "prompt": "В оригинальном Titanic-примере вспомни, какие преобразования применены к числовым и категориальным колонкам до LogisticRegression.",
-    "solution": "Числа: median SimpleImputer + StandardScaler. Категории: OneHotEncoder(handle_unknown='ignore') и SelectPercentile(chi2). Объединить ColumnTransformer, затем модель в Pipeline.",
-    "checks": "Не масштабировать категории как непрерывные числа; fit только на train."
-  },
-  {
-    "id": "r2-weight",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-3-4",
-    "module": "Классификация",
-    "skill": "class-weight",
-    "title": "scikit-learn: веса классов",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "scikit-learn · LogisticRegression",
-      "url": "https://scikit-learn.org/1.10/modules/generated/sklearn.linear_model.LogisticRegression.html",
-      "scope": "class_weight balanced"
-    },
-    "prompt": "По документации объясни, как balanced назначает веса редкому и частому классу и отличается ли это от изменения threshold после обучения.",
-    "solution": "Вес класса n_samples/(n_classes*n_class); редкий класс получает больший вес. Меняется оптимизация при fit, тогда как порог меняет только решения.",
-    "checks": "Частоты использовать из train; выигрыш не гарантирован."
-  },
-  {
-    "id": "r2-metrics",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-4-1",
-    "module": "Оценка и валидация",
-    "skill": "multi-scorer",
-    "title": "INRIA M7.03: несколько метрик CV",
-    "minutes": 3,
-    "sourceKind": "exercise",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M7.03",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/metrics_ex_02.html",
-      "scope": "Final cross_validate step"
-    },
-    "prompt": "Автор просит посчитать R² и MAE за один вызов CV с KFold 10. Напиши вызов с правильными именами scorer и восстанови знак MAE.",
-    "solution": "results = cross_validate(model, X, y, cv=KFold(n_splits=10), scoring=['r2','neg_mean_absolute_error'])\nmae = -results['test_neg_mean_absolute_error'].mean()",
-    "checks": "CV scores оценивают на folds; знак только у neg MAE."
-  },
-  {
-    "id": "r2-precision",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-4-2",
-    "module": "Оценка и валидация",
-    "skill": "precision-recall",
-    "title": "Google MLCC: precision и recall",
-    "minutes": 2,
-    "sourceKind": "exercise",
-    "sourceExercise": {
-      "label": "Google MLCC · Accuracy, recall, precision",
-      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
-      "scope": "Check your understanding / formulas"
-    },
-    "prompt": "В двух первых проверочных вопросах автора надо выбрать правильные знаменатели для recall и precision. Запиши обе формулы и смысл знаменателей.",
-    "solution": "recall=TP/(TP+FN) — доля найденных реальных положительных; precision=TP/(TP+FP) — доля верных среди predicted positive.",
-    "checks": "Разные знаменатели; нулевой знаменатель надо оговорить."
-  },
-  {
-    "id": "r2-multiclass",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-4-2",
-    "module": "Оценка и валидация",
-    "skill": "multiclass-averaging",
-    "title": "scikit-learn: отчёт по классам",
-    "minutes": 2,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "scikit-learn · Recognizing hand-written digits",
-      "url": "https://scikit-learn.org/1.10/auto_examples/classification/plot_digits_classification.html",
-      "scope": "Classification report / averages"
-    },
-    "prompt": "В отчёте классификации цифр есть macro avg и weighted avg. Как они усредняют метрики по 10 классам и зачем различать их?",
-    "solution": "Macro — одинаковый вес каждого класса; weighted — вес по support класса. Macro лучше показывает проблемы редких классов.",
-    "checks": "Не подменять per-class precision/recall только общей accuracy."
-  },
-  {
-    "id": "r2-roc",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-4-3",
-    "module": "Оценка и валидация",
-    "skill": "roc-auc",
-    "title": "Google MLCC: смысл площади ROC",
-    "minutes": 2,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "Google MLCC · ROC and AUC",
-      "url": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc",
-      "scope": "Area under the curve (AUC)"
-    },
-    "prompt": "В авторском разъяснении AUC=1 у идеального ранжировщика. Как интерпретировать AUC=0,5 и какие оси ROC?",
-    "solution": "ROC: FPR по X, TPR по Y; AUC=0.5 соответствует случайному по парам ранжированию (с половинным учётом ties).",
-    "checks": "AUC не равна accuracy при одном пороге."
-  },
-  {
-    "id": "r2-cv-time",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-4-4",
-    "module": "Оценка и валидация",
-    "skill": "time-ordered-cv",
-    "title": "scikit-learn: временная CV",
-    "minutes": 3,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "scikit-learn · TimeSeriesSplit",
-      "url": "https://scikit-learn.org/1.10/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
-      "scope": "Examples / six samples"
-    },
-    "prompt": "В примере документации 6 объектов и TimeSeriesSplit(n_splits=5), gap=0. Назови train/test индексы первого и последнего fold.",
-    "solution": "Первый: train [0], test [1]. Последний: train [0,1,2,3,4], test [5].",
-    "checks": "Тренировка только на прошлом; test не перемешивается."
-  },
-  {
-    "id": "r2-calibration",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-4-5",
-    "module": "Оценка и валидация",
-    "skill": "probability-calibration",
-    "title": "scikit-learn: калибровка",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "scikit-learn · Probability calibration",
-      "url": "https://scikit-learn.org/1.10/modules/calibration.html",
-      "scope": "Calibration curves"
-    },
-    "prompt": "Что измеряют оси reliability diagram? Что означает, если в группе средняя предсказанная вероятность 0.8, а доля положительных 0.5?",
-    "solution": "X — средняя прогнозная вероятность, Y — эмпирическая доля положительных. В этом bin модель переоценивает вероятность.",
-    "checks": "Калибровка не то же самое, что ранжирование."
-  },
-  {
-    "id": "r2-tree",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-5-1",
-    "module": "Деревья и Random Forest",
-    "skill": "tree-explain",
-    "title": "INRIA M5.01: проверить дерево",
-    "minutes": 3,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M5.01",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_01.html",
-      "scope": "Visualize the tree / decision boundary"
-    },
-    "prompt": "После обучения дерева в авторском упражнении нарисуй дерево и плоскость решения. Что код должен показывать и как понять правило первого узла? Для повторения напиши только вызов и объяснение.",
-    "solution": "plot_tree(model, feature_names=feature_names, filled=True)\nВ корне проверяется условие по признаку; левая ветвь — если условие выполнено, правая — иначе.",
-    "checks": "Читать признак, порог и ветвь; не кодировать правило по памяти из чужих данных."
-  },
-  {
-    "id": "r2-tree-extrap",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-5-2",
-    "module": "Деревья и Random Forest",
-    "skill": "tree-extrapolation",
-    "title": "INRIA M5.02: экстраполяция",
-    "minutes": 2,
-    "sourceKind": "exercise",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M5.02",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/trees_ex_02.html",
-      "scope": "Compare prediction outside training range"
-    },
-    "prompt": "В оригинальном эксперименте линейная регрессия и дерево depth=3 учатся на ограниченном диапазоне X. Как ведут себя предсказания за его границами?",
-    "solution": "Линейная модель продолжает линейную зависимость; регрессионное дерево возвращает константу соответствующего крайнего листа.",
-    "checks": "Экстраполяция линейной модели возможна, но точность не гарантируется."
-  },
-  {
-    "id": "r2-forest",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-5-3",
-    "module": "Деревья и Random Forest",
-    "skill": "forest-averaging",
-    "title": "INRIA M6.02: лес против деревьев",
-    "minutes": 2,
-    "sourceKind": "exercise",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M6.02",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_02.html",
-      "scope": "Individual tree predictions and forest"
-    },
-    "prompt": "В эксперименте автора сравниваются предсказания отдельных деревьев и всего RandomForestRegressor. Как лес вычисляет итоговый прогноз и зачем усреднять?",
-    "solution": "Среднее предсказаний деревьев. Декорреляция и усреднение обычно снижают variance по сравнению с одним деревом.",
-    "checks": "Регрессор усредняет числовые прогнозы; не голосование классов."
-  },
-  {
-    "id": "r2-pipeline",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-6-2",
-    "module": "Признаки и Pipeline",
-    "skill": "preprocessing-leakage",
-    "title": "scikit-learn: неверный preprocessing",
-    "minutes": 3,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "scikit-learn · Common pitfalls",
-      "url": "https://scikit-learn.org/1.10/common_pitfalls.html",
-      "scope": "Inconsistent preprocessing"
-    },
-    "prompt": "В исходном примере StandardScaler обучен на X_train, но X_test передали модели необработанным. Как исправить код с Pipeline?",
-    "solution": "model = make_pipeline(StandardScaler(), LinearRegression())\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)",
-    "checks": "fit только на train; тот же transform применяется к test."
-  },
-  {
-    "id": "r2-poly",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-6-3",
-    "module": "Признаки и Pipeline",
-    "skill": "polynomial-features",
-    "title": "INRIA M4.02: число признаков",
-    "minutes": 3,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M4.02",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/linear_models_ex_02.html",
-      "scope": "Inspect transformed columns / two-feature recall variant"
-    },
-    "prompt": "По авторскому вопросу о выходе PolynomialFeatures: для двух исходных признаков и degree=2, include_bias=False перечисли все выходные признаки.",
-    "solution": "x1, x2, x1², x1*x2, x2² — пять столбцов.",
-    "checks": "Не включать константу; взаимодействие учитывается один раз."
-  },
-  {
-    "id": "r2-tuning",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-6-4",
-    "module": "Признаки и Pipeline",
-    "skill": "randomized-search",
-    "title": "INRIA M3.02: бюджет поиска",
-    "minutes": 2,
-    "sourceKind": "exercise",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M3.02",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/parameter_tuning_ex_03.html",
-      "scope": "RandomizedSearchCV vs GridSearchCV"
-    },
-    "prompt": "Автор задаёт n_iter=20. Что ограничивает этот параметр, чем поиск отличается от GridSearchCV и почему используется neg_mean_absolute_error?",
-    "solution": "20 конфигураций, а не 20 folds. Grid перебирает все комбинации. Search максимизирует score, поэтому MAE отрицательна; для отчёта сменить знак.",
-    "checks": "Не подбирать на итоговом test."
-  },
-  {
-    "id": "r2-permutation",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-6-4",
-    "module": "Признаки и Pipeline",
-    "skill": "permutation-importance",
-    "title": "scikit-learn: важность перестановкой",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "scikit-learn · Permutation feature importance",
-      "url": "https://scikit-learn.org/1.10/modules/permutation_importance.html",
-      "scope": "Held-out set / model dependence"
-    },
-    "prompt": "В документации перемешивают один столбец и снова считают score. Почему желательно делать это на validation и почему результат не является причинностью?",
-    "solution": "Падение score оценивает зависимость конкретной модели от признака на отложенных данных; корреляции между признаками и контекст модели влияют на результат.",
-    "checks": "Важность не равна причинному эффекту."
-  },
-  {
-    "id": "r2-boost",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-7-1",
-    "module": "Gradient Boosting и CatBoost",
-    "skill": "boosting-overfit",
-    "title": "INRIA M6.03: число деревьев",
-    "minutes": 2,
-    "sourceKind": "exercise",
-    "sourceExercise": {
-      "label": "INRIA · Exercise M6.03",
-      "url": "https://inria.github.io/scikit-learn-mooc/python_scripts/ensemble_ex_03.html",
-      "scope": "Validation curve / number of trees"
-    },
-    "prompt": "В авторском сравнении строят validation curve по n_estimators для Random Forest и Gradient Boosting. Как выбрать разумное число деревьев по MAE и чему служит early stopping?",
-    "solution": "Выбрать число по validation MAE (меньше лучше, neg score меняет знак); у бустинга остановка может предотвратить дальнейшее переобучение.",
-    "checks": "Не выбирать по test; не считать больше деревьев универсально лучше."
-  },
-  {
-    "id": "r2-cat-categories",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-7-2",
-    "module": "Gradient Boosting и CatBoost",
-    "skill": "catboost-native-categorical",
-    "title": "CatBoost: категории",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "CatBoost · Categorical features",
-      "url": "https://catboost.ai/docs/en/features/categorical-features",
-      "scope": "Warning: preprocessing"
-    },
-    "prompt": "Как следует передавать категориальные признаки CatBoost, учитывая предупреждение автора о предварительном one-hot?",
-    "solution": "Передавать исходные категории и указать cat_features; самостоятельно one-hot не обязателен и не рекомендуется в документации.",
-    "checks": "Не кодировать произвольные категории порядковыми числами; CatBoost иногда внутренне использует one-hot."
-  },
-  {
-    "id": "r2-early",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-7-3",
-    "module": "Gradient Boosting и CatBoost",
-    "skill": "early-stopping",
-    "title": "CatBoost: остановка обучения",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "CatBoost · Overfitting detector",
-      "url": "https://catboost.ai/docs/en/concepts/overfitting-detector",
-      "scope": "Iter"
-    },
-    "prompt": "Что делает overfitting detector Iter и почему eval_set нельзя заменять итоговым test?",
-    "solution": "Останавливает обучение после заданного числа итераций без улучшения выбранной validation-метрики; test при такой настройке загрязнится.",
-    "checks": "Заранее выбрать метрику и независимый validation."
-  },
-  {
-    "id": "r2-clusters",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-8-1",
-    "module": "Unsupervised Learning",
-    "skill": "silhouette-k",
-    "title": "scikit-learn: silhouette и k",
-    "minutes": 2,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "scikit-learn · Silhouette analysis on KMeans",
-      "url": "https://scikit-learn.org/1.10/auto_examples/cluster/plot_kmeans_silhouette_analysis.html",
-      "scope": "Silhouette plots / interpretation"
-    },
-    "prompt": "В авторском примере silhouette близкие к 1, 0 и отрицательные значения имеют разный смысл. Назови его и объясни, почему количество кластеров нельзя выбирать только по inertia.",
-    "solution": "1 — хорошо отделён, 0 — около границы, отрицательный — возможно ближе к другому кластеру. Inertia не растёт с k, поэтому сама по себе не выбирает k.",
-    "checks": "Silhouette сравнивать без меток для выбора k."
-  },
-  {
-    "id": "r2-pca",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-8-2",
-    "module": "Unsupervised Learning",
-    "skill": "pca-variance",
-    "title": "ISLP Ch12: PCA и масштаб",
-    "minutes": 2,
-    "sourceKind": "example",
-    "sourceExercise": {
-      "label": "ISLP · Chapter 12 Lab",
-      "url": "https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html",
-      "scope": "Principal Components Analysis / USArrests"
-    },
-    "prompt": "В лабораторной USArrests признаки имеют разные шкалы. Что сделать до PCA и что означает explained_variance_ratio_?",
-    "solution": "Стандартизировать показатели; доля дисперсии, объяснённая каждой главной компонентой. Сумма первых k — доля дисперсии в k компонентах.",
-    "checks": "Fit scaler/PCA только на train в предсказательном эксперименте."
-  },
-  {
-    "id": "r2-group-holdout",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-8-3",
-    "module": "Unsupervised Learning",
-    "skill": "group-holdout",
-    "title": "HAR: независимые участники",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "UCI · HAR / official split",
-      "url": "https://archive.ics.uci.edu/dataset/240/human%2Bactivity%2Brecognition%2Busing%2Bsmartphones",
-      "scope": "Dataset Information / train-test subjects"
-    },
-    "prompt": "В UCI HAR много наблюдений каждого участника. Почему случайная разбивка строк может завысить качество и что проверять в official split?",
-    "solution": "Наблюдения одного участника коррелируют; проверить, что множества subject_train и subject_test не пересекаются, выбирать параметры только на train subjects.",
-    "checks": "Не применять shuffle по отдельным строкам."
-  },
-  {
-    "id": "r2-bank-contract",
-    "courseId": "ml-classical",
-    "lessonId": "ml-classical-9-1",
-    "module": "Итоговый проект",
-    "skill": "feature-availability",
-    "title": "UCI Bank: утечка через duration",
-    "minutes": 2,
-    "sourceKind": "reference",
-    "sourceExercise": {
-      "label": "UCI · Bank Marketing dataset",
-      "url": "https://archive.ics.uci.edu/dataset/222/bank%2Bmarketing",
-      "scope": "Variable duration"
-    },
-    "prompt": "В описании UCI duration — длительность последнего звонка. Можно ли использовать её для решения, кому звонить до первого контакта?",
-    "solution": "Нет: длительность ещё неизвестна; модель получила бы постфактум информацию. Исключить признак по заранее заданному feature contract.",
-    "checks": "При другом моменте решения доступность может отличаться."
-  },
-  {
     "id": "r2-bank-final",
     "courseId": "ml-classical",
     "lessonId": "ml-classical-9-4",
@@ -1596,5 +1038,257 @@ export const reviewBank = [
     "prompt": "Во втором вопросе автора после перемешивания и разбиения test loss неожиданно слишком низкий. Назови наиболее вероятную из предложенных причин и практическую проверку.",
     "solution": "Дубликаты или пересекающиеся объекты в train и test. Проверить идентификаторы/дубликаты, при необходимости групповой или временной split. Не настраивать модель по test.",
     "checks": "Не считать удивительно низкий loss гарантией успеха."
+  },
+  {
+    "id": "r2-baseline-quiz-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-1-2",
+    "module": "Постановка ML-задачи",
+    "skill": "dummy-prior",
+    "title": "INRIA · Dummy baseline",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "INRIA · Dummy baseline",
+      "url": "https://inria.github.io/scikit-learn-mooc/evaluation/evaluation_quiz_m7_01.html",
+      "scope": "Quiz M7.01, question 2"
+    },
+    "prompt": "Использует ли dummy classifier/regressor значения входных признаков при предсказании?",
+    "solution": "Нет. Dummy-стратегия опирается на статистику target или заданную константу, не на значения X.",
+    "checks": "Не путать наличие X в интерфейсе fit/predict с использованием значений признаков."
+  },
+  {
+    "id": "r2-ridge-google-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-2-4",
+    "module": "Регрессия",
+    "skill": "l2-regularization",
+    "title": "Google MLCC · L2 regularization",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "Google MLCC · L2 regularization",
+      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/regularization",
+      "scope": "Exercises: Check your understanding, question 1"
+    },
+    "prompt": "Как L2-регуляризация обычно влияет на сложность модели?",
+    "solution": "Сложность обычно уменьшается: штраф ограничивает величину коэффициентов.",
+    "checks": "Не гарантировать улучшение test score."
+  },
+  {
+    "id": "r2-mixed-ubc-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-6-1",
+    "module": "Классификация",
+    "skill": "mixed-features",
+    "title": "UBC · Choose a representation",
+    "minutes": 3,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "UBC · Choose a representation",
+      "url": "https://ubc-mds.github.io/DSCI_571_sup-learn-1_book/book/04_preprocessing-pipelines-column-transformers.html#exercise-4.3-choose-a-representation",
+      "scope": "Exercise 4.3"
+    },
+    "prompt": "Выбери преобразование для веса товара в граммах, размера одежды S/M/L, канадской провинции и числового идентификатора клиента. Укажи предположения.",
+    "solution": "Вес — scaling при чувствительном к масштабу алгоритме; размер — ordinal с известным порядком; провинция — one-hot; идентификатор — не считать числовым сигналом (обычно исключить).",
+    "checks": "Обосновать представление значением признака, а не dtype."
+  },
+  {
+    "id": "r2-pipeline-ubc-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-6-2",
+    "module": "Признаки и Pipeline",
+    "skill": "preprocessing-leakage",
+    "title": "UBC · Check a mixed-feature workflow",
+    "minutes": 3,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "UBC · Check a mixed-feature workflow",
+      "url": "https://ubc-mds.github.io/DSCI_571_sup-learn-1_book/book/04_preprocessing-pipelines-column-transformers.html#exercise-4.5-check-a-mixed-feature-workflow",
+      "scope": "Exercise 4.5"
+    },
+    "prompt": "Почему preprocessor.fit_transform(X_train) перед cross_validate(KNeighborsClassifier(), ...) даёт утечку? Исправь workflow и объясни судьбу колонки, отсутствующей в ColumnTransformer.",
+    "solution": "Передай Pipeline(preprocessor, KNeighborsClassifier()) и сырой X_train в cross_validate. Каждый transformer fit только на train текущего fold; remainder='drop' по умолчанию исключает остальные колонки.",
+    "checks": "Валидационный fold не влияет на imputer/scaler/encoder."
+  },
+  {
+    "id": "r2-calibration-ubc-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-4-5",
+    "module": "Оценка и валидация",
+    "skill": "probability-calibration",
+    "title": "UBC · Find the leakage",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "UBC · Find the leakage",
+      "url": "https://ubc-mds.github.io/DSCI_571_sup-learn-1_book/book/04_preprocessing-pipelines-column-transformers.html#exercise-4.2-find-the-leakage",
+      "scope": "Exercise 4.2"
+    },
+    "prompt": "Первый студент импутирует и масштабирует все данные до split. Второй сначала делает split, но масштабирует весь X_train перед cross_validate. Что неверно в каждом случае и как исправить?",
+    "solution": "Первый использует статистики test, второй — статистики validation folds. Split до fit, затем Pipeline внутри cross_validate.",
+    "checks": "Не открывать test для настройки; преобразования обучаются на train соответствующего уровня."
+  },
+  {
+    "id": "r2-precision-google-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-4-2",
+    "module": "Оценка и валидация",
+    "skill": "precision-recall",
+    "title": "Google MLCC · Recall and precision",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "Google MLCC · Recall and precision",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "scope": "Exercise: Check your understanding, questions 1–2"
+    },
+    "prompt": "Для TP=5, TN=6, FP=3, FN=2 вычисли recall; для TP=3, TN=4, FP=2, FN=1 вычисли precision.",
+    "solution": "Recall=5/7≈0.714; precision=3/5=0.6.",
+    "checks": "Recall делится на реальные positives; precision — на predicted positives."
+  },
+  {
+    "id": "r2-roc-google-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-4-3",
+    "module": "Оценка и валидация",
+    "skill": "roc-auc",
+    "title": "Google MLCC · ROC/AUC",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "Google MLCC · ROC/AUC",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc",
+      "scope": "Exercise: Check your understanding, question 1"
+    },
+    "prompt": "У четырёх авторских моделей ROC-AUC равны 0.77, 0.508, 0.623 и 0.31. Какая лучше по ROC-AUC?",
+    "solution": "Первая: 0.77 — наибольшая площадь под ROC.",
+    "checks": "Сравнение именно по ROC-AUC, не по всем бизнес-метрикам."
+  },
+  {
+    "id": "r2-tree-quiz-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-5-1",
+    "module": "Деревья и Random Forest",
+    "skill": "tree-explain",
+    "title": "INRIA · Decision tree split",
+    "minutes": 3,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "INRIA · Decision tree split",
+      "url": "https://inria.github.io/scikit-learn-mooc/trees/trees_quiz_m5_02.html",
+      "scope": "Quiz M5.02, question 1"
+    },
+    "prompt": "Использует ли один split дерева scikit-learn один признак, сочетание признаков или отдельное разделение для каждого класса?",
+    "solution": "Один признак и правило по его порогу.",
+    "checks": "Это обычный CART split, не обlique tree."
+  },
+  {
+    "id": "r2-tree-extrap-quiz-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-5-2",
+    "module": "Деревья и Random Forest",
+    "skill": "tree-extrapolation",
+    "title": "INRIA · Tree depth",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "INRIA · Tree depth",
+      "url": "https://inria.github.io/scikit-learn-mooc/trees/trees_quiz_m5_04.html",
+      "scope": "Quiz M5.04, question 2"
+    },
+    "prompt": "Выбери корректный способ подбора max_depth: максимизация train score, validation score в CV или test score?",
+    "solution": "Validation score в CV. Train может поощрять переобучение; test сохраняется для итоговой оценки.",
+    "checks": "Подбор только на training data через CV."
+  },
+  {
+    "id": "r2-forest-quiz-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-5-3",
+    "module": "Деревья и Random Forest",
+    "skill": "forest-averaging",
+    "title": "INRIA · Random forest vs bagging",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "INRIA · Random forest vs bagging",
+      "url": "https://inria.github.io/scikit-learn-mooc/ensemble/ensemble_quiz_m6_01.html",
+      "scope": "Quiz M6.01, question 3"
+    },
+    "prompt": "Какие отличия random forest от bagging верны: базовые модели всегда деревья; пороги полностью случайны; есть случайность по объектам и признакам?",
+    "solution": "Первое и третье. В random forest выбор подмножества признаков случаен, порог обычного split оптимизируется.",
+    "checks": "Не путать RandomForest и ExtraTrees."
+  },
+  {
+    "id": "r2-boost-quiz-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-7-1",
+    "module": "Gradient Boosting и CatBoost",
+    "skill": "boosting-overfit",
+    "title": "INRIA · Boosting",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "INRIA · Boosting",
+      "url": "https://inria.github.io/scikit-learn-mooc/ensemble/ensemble_quiz_m6_02.html",
+      "scope": "Quiz M6.02, question 2"
+    },
+    "prompt": "Как обучается boosting: параллельные модели на разных выборках, последовательные модели с исправлением предыдущих ошибок, линейная комбинация слабых моделей?",
+    "solution": "Второе и третье.",
+    "checks": "Не путать последовательный boosting с независимым bagging."
+  },
+  {
+    "id": "r2-permutation-quiz-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-6-4",
+    "module": "Признаки и Pipeline",
+    "skill": "permutation-importance",
+    "title": "INRIA · Feature importance",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "INRIA · Feature importance",
+      "url": "https://inria.github.io/scikit-learn-mooc/interpretation/interpretation_quiz.html",
+      "scope": "Quiz, question 1"
+    },
+    "prompt": "Может ли важность признаков измениться при смене модели, split, гиперпараметров или random_state при тех же данных?",
+    "solution": "Да, во всех четырёх случаях это возможно.",
+    "checks": "Важность зависит от модели и данных, не равна причинности."
+  },
+  {
+    "id": "r2-poly-quiz-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-6-3",
+    "module": "Признаки и Pipeline",
+    "skill": "polynomial-features",
+    "title": "INRIA · Feature selection",
+    "minutes": 3,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "INRIA · Feature selection",
+      "url": "https://inria.github.io/scikit-learn-mooc/feature_selection/feature_selection_quiz.html",
+      "scope": "Quiz, question 2"
+    },
+    "prompt": "На каком наборе данных выбирать признаки: на всех данных, training или testing?",
+    "solution": "На training; внутри CV — только train текущего fold.",
+    "checks": "Не использовать validation/test для fit selector."
+  },
+  {
+    "id": "r2-clusters-quiz-v9",
+    "courseId": "ml-classical",
+    "lessonId": "ml-classical-8-1",
+    "module": "Unsupervised Learning",
+    "skill": "silhouette-k",
+    "title": "INRIA · Clustering metrics",
+    "minutes": 2,
+    "sourceKind": "exercise",
+    "sourceExercise": {
+      "label": "INRIA · Clustering metrics",
+      "url": "https://inria.github.io/scikit-learn-mooc/clustering/clustering_quiz_m4_01.html",
+      "scope": "Quiz M4.01, question 5, first two statements"
+    },
+    "prompt": "Каким метрикам необходимы истинные метки: ARI, AMI, WCSS, silhouette?",
+    "solution": "ARI и AMI требуют reference labels; WCSS и silhouette измеряют внутреннюю структуру без них.",
+    "checks": "Не использовать ground truth для выбора unsupervised модели."
   }
 ];
