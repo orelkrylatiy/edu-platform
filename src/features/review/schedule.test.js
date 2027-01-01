@@ -100,12 +100,12 @@ test("lesson resources are deduplicated and separate from original-source metada
 });
 
 test("Classical ML requires independent tasks, with worked examples excluded", () => {
-  assert.equal(second.content_version, 8); // Production remains pinned to v8 until the content review is released.
+  assert.equal(second.content_version, 9);
   assert.equal(second.lessons.length, 42);
   assert.equal(second.lessons.reduce((sum, l) => sum + l.minutes, 0), 6000);
   const tasks = second.lessons.flatMap(l => l.tasks);
   const practices = tasks.filter(t => t.type === "practice");
-  assert.equal(practices.length, 40);
+  assert.equal(practices.length, 43);
   assert.equal(tasks.filter(t => t.type === "assessment").length, 3);
   assert.equal(new Set(tasks.map(t => t.id)).size, tasks.length);
   for (const task of practices) {
@@ -128,8 +128,8 @@ test("new skill-matched exercises do not duplicate review-bank sources", () => {
   const revised = [first, second]
     .flatMap(course => [...course.lessons, ...course.practice])
     .flatMap(lesson => lesson.tasks)
-    .filter(task => task.id.endsWith("-original-v8"));
-  assert.equal(revised.length, 10);
+    .filter(task => task.id.endsWith("-original-v8") && task.provenance?.kind === "exercise");
+  assert.equal(revised.length, 9);
   const sourceKeys = new Set(
     reviewBank.filter(item => item.sourceExercise).map(item => {
       const { url, scope } = item.sourceExercise;
@@ -147,8 +147,7 @@ test("Stage 2 review uses only independent original questions, with retired IDs 
   const cards = reviewBank.filter(i => i.courseId === second.id);
   assert.ok(cards.every(i => i.sourceKind === "exercise"));
   const lessonExerciseUrls = new Set(second.lessons.flatMap(l => l.tasks).filter(t => t.provenance?.kind === "exercise").map(t => t.provenance.url));
-  // Google ROC quiz belongs to v8's route; the draft v9 replaces that lesson practice with TU/e.
   const overlaps = cards.filter(i => lessonExerciseUrls.has(i.sourceExercise.url)).map(i => i.id);
-  assert.deepEqual(overlaps.filter(id => id !== "r2-roc-google-v9"), []);
+  assert.deepEqual(overlaps, []);
   for (const id of ["r2-env", "r2-curves", "r2-ols", "r2-metrics", "r2-tree", "r2-forest", "r2-poly", "r2-tuning", "r2-boost", "r2-c"]) assert.ok(!cards.some(i => i.id === id), id);
 });
