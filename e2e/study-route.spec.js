@@ -152,7 +152,7 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   await expect(route.filter({hasText:"0.2. Проверка математической готовности"})).toContainText("факультатив");
   const second = (await (await page.request.get("/api/content")).json()).find(c=>c.id==="ml-classical");
   expect(second.lessons).toHaveLength(42);
-  expect(second.content_version).toBe(8);
+  expect(second.content_version).toBe(9);
   await mark(second.lessons[0].tasks[0]);
   await page.reload();
   await expect(sidebar.getByRole("combobox", {name:"Активный курс"})).toHaveValue("ml-classical");
