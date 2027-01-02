@@ -163,29 +163,46 @@ test("streamlined route has unique practice and persists reversible deferrals", 
   expect(state.find(r=>r.kind==="task"&&r.id===last.id)?.value).not.toBe(true);
   expect(state.find(r=>r.kind==="task"&&r.id===second.lessons[0].tasks[0].id).value).toBe(true);
 
-  // Both stages share a daily recall queue; use this account, not another registration.
-  // The first five optional-only Python lessons were intentionally skipped earlier.
+  // One new independent reinforcement task across enrolled stages, with long spacing.
   const recallLesson = second.lessons.find(l=>l.id==="ml-classical-1-3");
   expect(recallLesson).toBeDefined();
   for (const task of recallLesson.tasks.filter(t=>!t.optional)) await mark(task);
-  await page.clock.setFixedTime(new Date(Date.now()+8*86400000));
+  const baseTime = Date.now();
+  await page.clock.setFixedTime(new Date(baseTime+13*86400000));
   await page.reload();
   const badge=page.getByTestId("review-nav-badge");
-  await expect(badge).toHaveText("5");
+  await expect(badge).toHaveCount(0);
   await page.getByRole("button",{name:"Повторение",exact:true}).click();
-  await expect(page.locator(".review-stage-list")).toContainText("Этап 1");
-  await expect(page.locator(".review-stage-list")).toContainText("Этап 2");
+  await expect(page.getByTestId("review-empty")).toContainText("Следующее задание");
+  await page.clock.setFixedTime(new Date(baseTime+15*86400000));
+  await page.reload();
+  await expect(badge).toHaveText("1");
   const reviewTask=page.getByTestId("review-task");
   await expect(reviewTask).toContainText("Этап 1");
-  await reviewTask.getByRole("button",{name:"Не вспомнил — показать эталон"}).click();
-  await reviewTask.getByRole("button",{name:"Уверенно"}).click();
-  await expect(badge).toHaveText("4");
-  // The next different module is Stage 2, not another overdue Python card.
+  const firstTitle = await reviewTask.getByRole("heading").textContent();
+  await expect(reviewTask.locator("textarea")).toHaveCount(0);
+  await expect(reviewTask.getByText(/эталон|не вспомнил|с трудом/i)).toHaveCount(0);
+  await reviewTask.getByRole("button",{name:"Выполнено",exact:true}).click();
+  await expect(page.getByTestId("review-empty")).toContainText("Следующее задание");
+  await expect(badge).toHaveCount(0);
+  await expect(page.getByTestId("sync-status")).toHaveText("Синхронизировано");
+  await page.reload();
+  await expect(badge).toHaveCount(0);
+  await page.clock.setFixedTime(new Date(baseTime+36*86400000+60000));
+  await page.reload();
+  await expect(badge).toHaveText("1");
   await expect(reviewTask).toContainText("Этап 2");
-  await expect(reviewTask.getByRole("heading")).toContainText("Google MLCC: не подбирать по test");
+  await expect(reviewTask.getByRole("heading")).not.toHaveText(firstTitle);
+  await expect(reviewTask.getByRole("heading")).toContainText("Разбиение истории клиентов");
   await reviewTask.getByRole("button",{name:"Открыть исходный урок"}).click();
   await expect(page.locator(".page-title")).toContainText("Разбиение, первый Pipeline и обобщение");
   await expect(sidebar.getByRole("combobox",{name:"Активный курс"})).toHaveValue("ml-classical");
+  await page.getByRole("button",{name:"Повторение",exact:true}).click();
+  await reviewTask.getByRole("button",{name:"Пропустить",exact:true}).click();
+  await expect(page.getByTestId("review-empty")).toContainText("Следующее задание");
+  await expect(badge).toHaveCount(0);
+  await expect(page.getByTestId("sync-status")).toHaveText("Синхронизировано");
   await page.reload();
-  await expect(badge).toHaveText("4");
+  await expect(badge).toHaveCount(0);
 });
+

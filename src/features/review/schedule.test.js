@@ -1,102 +1,100 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildReviewQueue, nextReviewState, reviewSummary, REVIEW_INTERVALS, DAILY_REVIEW_LIMIT, reviewSourceLinks } from "./schedule.js";
+import { reviewSummary, completeReview, FIRST_REVIEW_DAYS, REVIEW_GAP_DAYS } from "./schedule.js";
 import { reviewBank } from "./review-bank.js";
 import first from "../../../content/courses/ml-foundations.json" with { type: "json" };
 import second from "../../../content/courses/ml-classical.json" with { type: "json" };
-const now = Date.parse("2026-12-21T12:00:00Z");
+
 const DAY = 86400000;
-const oldDate = new Date(now - 8 * DAY).toISOString();
+const now = Date.parse("2026-12-21T12:00:00Z");
+const iso = (date) => new Date(date).toISOString();
 const course = { id: "ml-foundations", stage_number: 1, lessons: [{ id: "lesson-1", tasks: [{ id: "task-a" }, { id: "task-b", optional: true }] }] };
 const stage2 = { id: "ml-classical", stage_number: 2, lessons: [{id: "lesson-2", tasks: [{id:"task-c"}]}] };
-const bank = [{id:"review-a", courseId:course.id, lessonId:"lesson-1", module:"Python"}, {id:"review-b", courseId:stage2.id, lessonId:"lesson-2", module:"ML"}];
+const bank = [
+  {id:"reinforce-v2-a", courseId:course.id, lessonId:"lesson-1", module:"Python"},
+  {id:"reinforce-v2-b", courseId:course.id, lessonId:"lesson-1", module:"Python"},
+  {id:"reinforce-v2-c", courseId:stage2.id, lessonId:"lesson-2", module:"ML"},
+];
+const oldDate = iso(now - 14 * DAY);
 const bothComplete = { "task:task-a":true, "task-date:task-a":oldDate, "task:task-c":true, "task-date:task-c":oldDate };
+const q = (records, time=now, courses=[course,stage2]) => reviewSummary(courses,records,bank,time);
+const key = (id) => "settings:review:" + id;
 
-test("both stages are scheduled after all required tasks and seven days; catalog-only stages excluded", () => {
-  const q = buildReviewQueue([course, stage2], bothComplete, bank, {}, now);
-  assert.deepEqual(q.due.map(x=>x.id), ["review-a","review-b"]);
-  assert.deepEqual(q.due.map(x=>x.stage), [1,2]);
-  assert.equal(q.completedLessons, 2);
-  assert.equal(buildReviewQueue([course], bothComplete, bank, {}, now).due.length, 1);
-  assert.equal(buildReviewQueue([{id:"ml-classical",lessons:42}], bothComplete, bank, {}, now).due.length, 0);
-  const early = buildReviewQueue([course], {"task:task-a":true,"task-date:task-a":new Date(now-6*DAY).toISOString()},bank,{},now);
-  assert.equal(early.due.length,0);
-  assert.equal(early.upcoming.length,1);
-  assert.equal(buildReviewQueue([course], {}, bank, {}, now).due.length, 0);
-  assert.equal(buildReviewQueue([course], {"task:task-a":true}, bank, {}, now).due.length, 0);
+test("first exercise becomes eligible exactly 14 days after required tasks are complete; optional tasks and catalog-only stages do not block/unlock it", () => {
+  assert.equal(FIRST_REVIEW_DAYS, 14);
+  assert.equal(q(bothComplete,now-1).session.length,0);
+  assert.equal(q(bothComplete,now-1).nextDueAt,now);
+  assert.equal(q(bothComplete).session[0].id,bank[0].id);
+  assert.equal(q(bothComplete).session.length,1);
+  assert.equal(q(bothComplete,now,[stage2]).session[0].id,bank[2].id);
+  assert.equal(q(bothComplete,now,[{id:"ml-classical",lessons:42}]).session.length,0);
+  assert.equal(q({ "task:task-a":true }).nextDueAt,null);
+  assert.equal(q({ ...bothComplete, "task:task-a":false },now,[course]).session.length,0);
+  assert.equal(q({},now,[course]).nextDueAt,null);
 });
 
-test("interval ladder and difficult/forgotten ratings recover appropriately", () => {
-  let state = {};
-  for (const days of [14,30,60,90,180,180]) {
-    state = nextReviewState(state,"good",now);
-    assert.equal(Date.parse(state.nextDueAt),now+days*DAY);
-  }
-  assert.deepEqual(REVIEW_INTERVALS,[7,14,30,60,90,180]);
-  const hard=nextReviewState(state,"hard",now);
-  assert.equal(hard.intervalIndex,4);
-  assert.equal(Date.parse(hard.nextDueAt),now+3*DAY);
-  const forgot=nextReviewState(state,"again",now);
-  assert.equal(forgot.intervalIndex,0);
-  assert.equal(Date.parse(forgot.nextDueAt),now+DAY);
-  assert.equal(Date.parse(nextReviewState(forgot,"good",now+DAY).nextDueAt),now+15*DAY);
+test("global 21-day cooldown and no repeats; skip consumes only that task, next stage preferred", () => {
+  assert.equal(REVIEW_GAP_DAYS,21);
+  const completed = { ...bothComplete, [key(bank[0].id)]:completeReview("completed",now) };
+  assert.deepEqual(completed[key(bank[0].id)],{version:2,status:"completed",lastReviewedAt:iso(now)});
+  assert.equal(q(completed).session.length,0);
+  assert.equal(q(completed,now+20*DAY).session.length,0);
+  assert.equal(q(completed).nextDueAt,now+21*DAY);
+  const next=now+21*DAY;
+  assert.equal(q(completed,next).session[0].id,bank[2].id);
+  const skipped={...completed,[key(bank[2].id)]:completeReview("skipped",next)};
+  assert.equal(q(skipped,next).session.length,0);
+  assert.equal(q(skipped,next+21*DAY).session[0].id,bank[1].id);
+  const all={...skipped,[key(bank[1].id)]:completeReview("completed",next+21*DAY)};
+  assert.equal(q(all,now+1000*DAY).session.length,0);
+  assert.equal(q(all,now+1000*DAY).nextDueAt,null);
+  assert.throws(()=>completeReview("again",now));
 });
 
-test("one daily cap across stages, diverse modules, and no repeat on the same day", () => {
-  const all=[...Array.from({length:7},(_,i)=>({id:"a"+i,courseId:course.id,lessonId:"lesson-1",module:"Python"})),bank[1]];
-  let q=reviewSummary([course,stage2],bothComplete,all,now);
-  assert.equal(q.session.length,DAILY_REVIEW_LIMIT);
-  assert.equal(q.dueCount,8);
-  assert.ok(q.session.some(x=>x.courseId===stage2.id));
-  const rated={"settings:review:a0":nextReviewState({},"good",now)};
-  q=reviewSummary([course,stage2],{...bothComplete,...rated},all,now);
-  assert.equal(q.session.length,4);
-  assert.equal(q.completedToday,1);
-  assert.equal(q.session[0].id,"review-b"); // A new module is first even after re-computing the session.
-  assert.ok(!q.session.some(x=>x.id==="a0"));
-  const five=Object.fromEntries(Array.from({length:5},(_,i)=>["settings:review:retired-"+i,nextReviewState({},"good",now)]));
-  q=reviewSummary([course,stage2],{...bothComplete,...five},all,now);
-  assert.equal(q.session.length,0);
-  assert.equal(q.dueCount,8);
+test("missing weeks never create a backlog or same-day catch-up; reload and legacy migration keep spacing", () => {
+  const legacy={...bothComplete,[key("r1-old")]:{version:1,lastReviewedAt:iso(now-2*DAY),lastRating:"again",nextDueAt:iso(now-1*DAY)}};
+  assert.equal(q(legacy).session.length,0);
+  assert.equal(q(legacy).nextDueAt,now+19*DAY);
+  const delayed=now+120*DAY;
+  const active=q(legacy,delayed).session[0];
+  assert.equal(q(legacy,delayed).session.length,1);
+  assert.equal(q(JSON.parse(JSON.stringify(legacy)),delayed).session[0].id,active.id);
+  const done={...legacy,[key(active.id)]:completeReview("completed",delayed)};
+  assert.equal(q(done,delayed).nextDueAt,delayed+21*DAY);
+  assert.equal(q(done,delayed+21*DAY).session.length,1);
+  assert.notEqual(q(done,delayed+21*DAY).session[0].id,active.id);
+  // A retired rating never acts as proof of new content completion.
+  assert.equal(q(legacy,delayed).session[0].id,bank[0].id);
 });
 
-test("every review has a valid owning lesson, unique skill and exact source scope; all Stage 1 lessons and instructional Stage 2 modules covered", () => {
-  const manifest=[first,second];
-  const ids=new Set(),skills=new Set(),sources=new Set(),linked=new Map();
+test("entire original exercise bank is unique, self-contained, correctly anchored, and has no course task copies or answers", () => {
+  const manifests=[first,second];
+  const ids=new Set(),titles=new Set(),prompts=new Set(),linked=new Set();
+  const courseTasks=manifests.flatMap(c=>[...c.lessons,...c.practice]).flatMap(l=>l.tasks);
+  const normalized=(s)=>s.trim().replace(/\s+/g," ").toLowerCase();
+  const texts=new Set(courseTasks.map(t=>normalized(t.text)));
   for(const item of reviewBank) {
-    assert.ok(!ids.has(item.id),item.id);
-    assert.ok(item.skill&&!skills.has(item.skill),item.skill);
-    ids.add(item.id); skills.add(item.skill);
-    const course=manifest.find(c=>c.id===item.courseId);
-    const lesson=course?.lessons.find(l=>l.id===item.lessonId);
+    const lesson=manifests.find(c=>c.id===item.courseId)?.lessons.find(l=>l.id===item.lessonId);
     assert.ok(lesson,item.lessonId);
-    assert.ok(item.prompt&&item.solution&&item.checks&&item.minutes>=1&&item.minutes<=4,item.id);
-    linked.set(lesson.id,lesson);
-    assert.ok(["exercise","example","reference","transfer"].includes(item.sourceKind),item.id);
-    if(item.sourceKind==="transfer") {
-      assert.equal(item.sourceExercise,undefined,item.id);
-    } else {
-      const source=item.sourceExercise;
-      assert.ok(source?.label&&source.scope&&new URL(source.url).protocol==="https:",item.id);
-      const key=source.url+"#"+source.scope;
-      assert.ok(!sources.has(key),key); sources.add(key);
-    }
+    assert.equal(item.module,lesson.module);
+    assert.ok(item.id.startsWith("reinforce-v2-")&&!ids.has(item.id),item.id);
+    assert.ok(item.title&&!titles.has(item.title),item.title);
+    assert.ok(item.prompt.length>70&&!prompts.has(item.prompt),item.id);
+    assert.ok(item.minutes>=3&&item.minutes<=8,item.id);
+    assert.ok(!texts.has(normalized(item.prompt)),item.id);
+    assert.ok(!/https?:\/\//.test(item.prompt),item.id);
+    assert.deepEqual(Object.keys(item).sort(),["courseId","id","lessonId","minutes","module","prompt","title"].sort());
+    ids.add(item.id);titles.add(item.title);prompts.add(item.prompt);linked.add(item.lessonId);
   }
-  assert.equal(reviewBank.filter(i=>i.courseId===first.id).length,55);
-  assert.equal(reviewBank.filter(i=>i.courseId===second.id).length,20);
-  assert.equal(reviewBank.filter(i=>i.sourceKind!=="transfer").length,59);
+  assert.equal(reviewBank.length,88);
+  assert.equal(reviewBank.filter(i=>i.courseId===first.id).length,45);
+  assert.equal(reviewBank.filter(i=>i.courseId===second.id).length,43);
   assert.ok(first.lessons.every(l=>linked.has(l.id)));
-  assert.deepEqual(new Set(second.lessons.filter(l=>linked.has(l.id)).map(l=>l.module)),new Set(second.lessons.filter(l=>l.module!=="Среда и математика").map(l=>l.module)));
-  for(const id of ["py-nested-loops","py-dicts","py-lambda","py-classes","py-inheritance","pandas-filter","pandas-groupby","sql-intro-schema","sql-select-original","sql-group","sql-consolidate","sql-histogram-original","sql-db-relationships","sql-db-rollback","sql-point-in-time","stat-center","stat-distribution","stat-inference","git-workflow"]) assert.ok(ids.has(id),id);
-  for(const id of ["py-input","py-conditions","py-loops","py-sequences","py-comprehension","py-zip-enumerate","py-functions","py-exceptions","numpy-shape","numpy-mask","numpy-axis","numpy-broadcast","numpy-matmul","pandas-merge","sql-filter","sql-join-basic","sql-aggregate","sql-subquery","sql-cte","eda-adult","eda-visual"]) assert.ok(!ids.has(id),id);
-});
-
-test("lesson resources are deduplicated and separate from original-source metadata",()=>{
-  const links=reviewSourceLinks(first.lessons.find(l=>l.id==="ml-foundations-py-53"));
-  assert.ok(links.some(l=>l.url==="https://www.hackerrank.com/challenges/exceptions/problem"));
-  assert.equal(new Set(links.map(l=>l.url)).size,links.length);
-  const source=reviewBank.find(i=>i.id==="r1-divmod");
-  assert.ok(source.sourceExercise.url.endsWith("/python-mod-divmod/problem"));
+  // Stage 2's formal project reviews are not repeated as reinforcement activities.
+  assert.deepEqual(second.lessons.filter(l=>!linked.has(l.id)).map(l=>l.id),[
+    "ml-classical-4-6","ml-classical-7-5","ml-classical-9-6"
+  ]);
+  assert.ok(second.lessons.filter(l=>linked.has(l.id)).every(l=>reviewBank.some(i=>i.lessonId===l.id)));
 });
 
 test("Classical ML requires independent tasks, with worked examples excluded", () => {
@@ -124,30 +122,20 @@ test("Classical ML requires independent tasks, with worked examples excluded", (
   }
 });
 
-test("new skill-matched exercises do not duplicate review-bank sources", () => {
-  const revised = [first, second]
-    .flatMap(course => [...course.lessons, ...course.practice])
-    .flatMap(lesson => lesson.tasks)
-    .filter(task => task.id.endsWith("-original-v8") && task.provenance?.kind === "exercise");
-  assert.equal(revised.length, 9);
-  const sourceKeys = new Set(
-    reviewBank.filter(item => item.sourceExercise).map(item => {
-      const { url, scope } = item.sourceExercise;
-      return url + "#" + scope;
-    }),
-  );
-  for (const task of revised) {
-    const { url, scope } = task.provenance;
-    assert.ok(!sourceKeys.has(url + "#" + scope), task.id);
-  }
+
+test("later eligible lessons do not displace a slot that is already open", () => {
+  const prior = now - 60 * DAY;
+  const records = {
+    ...bothComplete,
+    "task-date:task-c":iso(now-13*DAY),
+    [key("reinforce-v2-a")]:completeReview("completed",prior),
+  };
+  assert.equal(q(records).session[0].id,bank[1].id);
+  assert.equal(q(records,now+2*DAY).session[0].id,bank[1].id);
 });
 
-
-test("Stage 2 review uses only independent original questions, with retired IDs not reused", () => {
-  const cards = reviewBank.filter(i => i.courseId === second.id);
-  assert.ok(cards.every(i => i.sourceKind === "exercise"));
-  const lessonExerciseUrls = new Set(second.lessons.flatMap(l => l.tasks).filter(t => t.provenance?.kind === "exercise").map(t => t.provenance.url));
-  const overlaps = cards.filter(i => lessonExerciseUrls.has(i.sourceExercise.url)).map(i => i.id);
-  assert.deepEqual(overlaps, []);
-  for (const id of ["r2-env", "r2-curves", "r2-ols", "r2-metrics", "r2-tree", "r2-forest", "r2-poly", "r2-tuning", "r2-boost", "r2-c"]) assert.ok(!cards.some(i => i.id === id), id);
+test("only the oldest eligible slot is shown; unchecking its owning lesson invalidates it", () => {
+  const records={...bothComplete,"task-date:task-c":iso(now-15*DAY)};
+  assert.equal(q(records).session[0].id,bank[2].id);
+  assert.equal(q({...records,"task:task-c":false}).session[0].id,bank[0].id);
 });

@@ -1,119 +1,83 @@
-export const REVIEW_INTERVALS = [7, 14, 30, 60, 90, 180];
-export const DAILY_REVIEW_LIMIT = 5;
+export const FIRST_REVIEW_DAYS = 14;
+export const REVIEW_GAP_DAYS = 21;
 export const REVIEW_COURSES = ["ml-foundations", "ml-classical"];
-
 const DAY = 86400000;
-
-function requiredTasks(lesson) {
-  const required = (lesson?.tasks || []).filter((task) => !task.optional);
-  return required.length ? required : lesson?.tasks || [];
-}
+const PREFIX = "settings:review:";
 
 function completionDate(lesson, records) {
-  const tasks = requiredTasks(lesson);
+  const required = (lesson.tasks || []).filter((task) => !task.optional);
+  const tasks = required.length ? required : lesson.tasks || [];
   if (!tasks.length || !tasks.every((task) => records["task:" + task.id] === true)) return null;
-  const dates = tasks.map((task) => records["task-date:" + task.id]);
-  if (dates.some((value) => !value)) return null;
-  const timestamps = dates.map((value) => Date.parse(value));
-  if (timestamps.some((value) => !Number.isFinite(value))) return null;
-  return Math.max(...timestamps);
+  const dates = tasks.map((task) => Date.parse(records["task-date:" + task.id] || ""));
+  return dates.every(Number.isFinite) ? Math.max(...dates) : null;
 }
 
-// Both enrolled ML stages share one queue. A catalog-only stage cannot produce due cards.
-export function buildReviewQueue(courses, records, bank, states = {}, now = Date.now()) {
+function used(state) {
+  return state?.version === 2 && ["completed", "skipped"].includes(state.status) &&
+    Number.isFinite(Date.parse(state.lastReviewedAt || ""));
+}
+
+// One shared, non-blocking reinforcement slot across enrolled stages. Each
+// authored exercise is used only once; the next slot waits from the last action,
+// not the original due date, so missed weeks never become a catch-up queue.
+export function reviewSummary(courses, records, bank, now = Date.now()) {
   const eligible = (Array.isArray(courses) ? courses : [courses]).filter(
     (course) => REVIEW_COURSES.includes(course?.id) && Array.isArray(course.lessons),
   );
   const lessons = new Map(eligible.flatMap((course) =>
     course.lessons.map((lesson) => [lesson.id, { lesson, course }])));
-  const completed = new Map([...lessons].map(([id, { lesson }]) => [id, completionDate(lesson, records)]));
+  const byId = new Map(bank.map((item) => [item.id, item]));
+  let lastAction = -Infinity;
+  const stageHistory = new Map();
+  const moduleHistory = new Map();
+  for (const [key, state] of Object.entries(records)) {
+    if (!key.startsWith(PREFIX)) continue;
+    const time = Date.parse(state?.lastReviewedAt || "");
+    if (!Number.isFinite(time)) continue;
+    // Legacy ratings can postpone a new slot but never consume a new exercise.
+    if (state.version === 1 || used(state)) lastAction = Math.max(lastAction, time);
+    if (!used(state)) continue;
+    const item = byId.get(key.slice(PREFIX.length));
+    if (!item) continue;
+    stageHistory.set(item.courseId, Math.max(time, stageHistory.get(item.courseId) ?? -Infinity));
+    const group = item.courseId + ":" + item.module;
+    moduleHistory.set(group, Math.max(time, moduleHistory.get(group) ?? -Infinity));
+  }
+
   const scheduled = bank.flatMap((item) => {
     const owner = lessons.get(item.lessonId);
-    if (!owner || (item.courseId && item.courseId !== owner.course.id)) return [];
-    const completedAt = completed.get(item.lessonId);
+    if (!owner || item.courseId !== owner.course.id || used(records[PREFIX + item.id])) return [];
+    const completedAt = completionDate(owner.lesson, records);
     if (completedAt === null) return [];
-    const state = states[item.id] || {};
-    const storedDue = Date.parse(state.nextDueAt || "");
-    const firstDue = completedAt + REVIEW_INTERVALS[0] * DAY;
-    const dueAt = Number.isFinite(storedDue) ? Math.max(firstDue, storedDue) : firstDue;
-    return [{ ...item, courseId: owner.course.id, stage: owner.course.stage_number || REVIEW_COURSES.indexOf(owner.course.id) + 1, completedAt, dueAt, state, overdueDays: Math.max(0, Math.floor((now - dueAt) / DAY)) }];
-  }).sort((a, b) => a.dueAt - b.dueAt || a.id.localeCompare(b.id));
+    const firstDue = completedAt + FIRST_REVIEW_DAYS * DAY;
+    const dueAt = Math.max(firstDue, lastAction + REVIEW_GAP_DAYS * DAY);
+    return [{
+      ...item,
+      stage: owner.course.stage_number || REVIEW_COURSES.indexOf(owner.course.id) + 1,
+      dueAt,
+      firstDue,
+    }];
+  });
+
+  // Once a slot opens, later-eligible exercises cannot displace that slot.
+  // Among exercises eligible at its opening, prefer the least recently served
+  // stage/module, then original due date and stable authored order.
+  const slotDue = scheduled.length ? Math.min(...scheduled.map((item) => item.dueAt)) : null;
+  const due = scheduled.filter((item) => item.dueAt === slotDue && item.dueAt <= now).sort((a, b) => {
+    const compareAge = (left, right) => left === right ? 0 : left < right ? -1 : 1;
+    return compareAge(stageHistory.get(a.courseId) ?? -Infinity, stageHistory.get(b.courseId) ?? -Infinity)
+      || compareAge(moduleHistory.get(a.courseId + ":" + a.module) ?? -Infinity, moduleHistory.get(b.courseId + ":" + b.module) ?? -Infinity)
+      || a.firstDue - b.firstDue;
+  });
+  const active = due[0];
   return {
-    due: scheduled.filter((item) => item.dueAt <= now),
-    upcoming: scheduled.filter((item) => item.dueAt > now),
-    completedLessons: [...completed.values()].filter((date) => date !== null).length,
-    totalLessons: lessons.size,
-    courses: eligible.map((course) => ({
-      id: course.id,
-      stage: course.stage_number || REVIEW_COURSES.indexOf(course.id) + 1,
-      total: course.lessons.length,
-      completed: course.lessons.filter((lesson) => completed.get(lesson.id) !== null).length,
-      due: scheduled.filter((item) => item.courseId === course.id && item.dueAt <= now).length,
-    })),
+    session: active ? [active] : [],
+    nextDueAt: active ? null : slotDue,
+    courses: eligible.map((course) => course.id),
   };
 }
 
-/** Shared by sidebar and review page: one cap across stages, no same-day repeat.
- * Prefer diverse modules, then fill the remaining places from the oldest overdue cards.
- * Existing and retired state records count towards today's cap but never mark a new card as reviewed.
- */
-export function reviewSummary(courses, records, bank, now = Date.now()) {
-  const states = Object.fromEntries(bank.map((item) => [item.id, records["settings:review:" + item.id] || {}]));
-  const queue = buildReviewQueue(courses, records, bank, states, now);
-  const day = new Date(now).toDateString();
-  const ratedToday = new Set(Object.entries(records).flatMap(([key, value]) =>
-    key.startsWith("settings:review:") && value?.lastReviewedAt &&
-    new Date(value.lastReviewedAt).toDateString() === day ? [key.slice("settings:review:".length)] : []));
-  const available = queue.due.filter((item) => !ratedToday.has(item.id));
-  const remaining = Math.max(0, DAILY_REVIEW_LIMIT - ratedToday.size);
-  const selected = [];
-  const selectedIds = new Set();
-  const modules = new Set(bank.filter((item) => ratedToday.has(item.id)).map((item) => item.courseId + ':' + item.module));
-  for (const item of available) {
-    if (selected.length >= remaining) break;
-    const group = item.courseId + ":" + item.module;
-    if (modules.has(group)) continue;
-    modules.add(group);
-    selectedIds.add(item.id);
-    selected.push(item);
-  }
-  for (const item of available) {
-    if (selected.length >= remaining) break;
-    if (selectedIds.has(item.id)) continue;
-    selectedIds.add(item.id);
-    selected.push(item);
-  }
-  return { ...queue, session: selected, dueCount: available.length,
-    completedToday: ratedToday.size, todayTarget: Math.min(DAILY_REVIEW_LIMIT, ratedToday.size + available.length),
-    dailyLimit: DAILY_REVIEW_LIMIT };
-}
-
-export function nextReviewState(previous = {}, rating, now = Date.now()) {
-  const index = Math.max(0, Math.min(REVIEW_INTERVALS.length - 1, Number.isInteger(previous.intervalIndex) ? previous.intervalIndex : 0));
-  // A forgotten item starts the ladder again; a difficult item steps back.
-  const nextIndex = rating === "good" ? Math.min(index + 1, REVIEW_INTERVALS.length - 1) : rating === "hard" ? Math.max(0, index - 1) : 0;
-  const delay = rating === "good" ? REVIEW_INTERVALS[nextIndex] : rating === "hard" ? 3 : 1;
-  return {
-    version: 1,
-    intervalIndex: nextIndex,
-    nextDueAt: new Date(now + delay * DAY).toISOString(),
-    lastReviewedAt: new Date(now).toISOString(),
-    lastRating: rating,
-    attempts: (previous.attempts || 0) + 1,
-  };
-}
-
-/** Links to the original lesson resources, not invented external copies of the review. */
-export function reviewSourceLinks(lesson) {
-  if (!lesson) return [];
-  const sources = [...(lesson.tasks || []).filter((task) => task.type === "practice"),
-    ...(lesson.tasks || []).filter((task) => task.type !== "practice"),
-    { text: lesson.body || "" }];
-  const links = new Map();
-  for (const { text = "" } of sources) {
-    for (const match of text.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
-      if (!links.has(match[2])) links.set(match[2], { label: match[1], url: match[2] });
-    }
-  }
-  return [...links.values()];
+export function completeReview(status, now = Date.now()) {
+  if (!["completed", "skipped"].includes(status)) throw new Error("Invalid review status");
+  return { version: 2, status, lastReviewedAt: new Date(now).toISOString() };
 }
