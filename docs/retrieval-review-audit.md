@@ -1,24 +1,72 @@
-# Retrieval review — stages 1 and 2 (2026-12-21)
+# Optional reinforcement — Stage 1 and Stage 2
 
-This is an audit of active recall, not a second curriculum. The public bank now has **92 cards: 55 Foundations and 37 Classical ML**, 48 scoped original exercises, 16 recall checks on actual author examples, 12 checks against documentation, and 16 existing, explicitly labelled transfer prompts. 76 cards have an exact direct source and scope. No original task statement or solution is copied wholesale; source labels and independently written answer criteria are distinct. Do not mistake examples or documentation checks for external exercises. No external platform submission or auto-grade is required.
+The reinforcement feature is not a second course, an exam or a mastery score.
+It shows **one fresh exercise** after a delay; the learner solves it wherever
+they prefer. No written answer, solution reveal, rating, daily quota or
+catch-up list. Done means the learner chose to mark the exercise complete;
+Skip dismisses it without claiming mastery. Neither modifies course progress.
 
-## Pass 1: coverage and workload
+## Editorial audit (current main content pin)
 
-Stage 1: every one of 33 existing lessons has at least one card. Python (including copying/sets/itertools), NumPy (shape/flatten, mask, axis, broadcasts, matrix product, standardization), pandas (filter, group, merge, missing/duplicates/dtype), SQL (projection, ranges, outer joins, NULL, aggregation/HAVING, correlated subquery, CTE/window, cardinality, constraints, transactions, normalization, indexes, cutoff), statistics (center/sampling/CLT/spread/quartiles/CI/p-value), Git and EDA. The review does not attempt every subtopic (e.g. deeper Python scope/default args, pandas weighted interval merge, local PostgreSQL ingestion, full EDA). Core practice remains in the lessons. No requirement to repeat full notebooks.
+Reviewed against the exact content revision
+`bfb7b87ad53872a619d99f1411fe1f765bb6613d` (Foundations v15, Classical ML v9),
+including required and optional practice/assessment tasks. Course manifests
+and `content.lock` are unchanged.
 
-Stage 2: all ten modules are represented; setup, task type, baseline, split and curves, loss and optimization, regularization, logistic probability, threshold/complexity/KNN/NB, mixed types and weighting, regression and class metrics including multiclass, temporal CV/calibration, trees/forest, pipelines, engineered features/search/importance, boosting/CatBoost, silhouette/PCA/subject split, Bank feature availability and test contamination. Optional math, independent labs, cumulative assessments and full project submission are not cloned into the review; they are integrated in the course. First-stage concepts are not duplicated just to fill Stage 2. All cards 1–4 planned minutes. A single cap of 5 per local day across the enrolled stages; due cards are oldest-first within modules, favor different modules not yet reviewed today (including after each rating), and never repeat the same card on the same day. The navigation count is remaining available today (0–5), not total overdue or completed tasks. Actual minutes remain estimates.
+1. **Overlap:** the previous bank had 75 cards (55 + 20); 28 Foundations
+   cards linked to URLs also present in course practice or assessment. Some
+   were the very same exercise/scope (If-Else, Loops, List Comprehensions,
+   Zipped!, NumPy numbered exercises, LeetCode Pandas, SQLBolt full lesson
+   sets, PGExercises, DataLemur and mlcourse.ai). URL overlap is a conservative
+   indicator, not necessarily proof of identical scope. No Stage 2 original
+   practice URL matched its then-current review cards. That bank still
+   recycled the same question after every rating. All 75 prior IDs are retired,
+   not rewritten or reused.
+2. **Replacement:** 88 original, self-contained transfer exercises, 45 in
+   Foundations and 43 in Classical ML, with fresh IDs, titles and concrete
+   fixtures/scenarios. They are authored for this feature, not claimed as
+   exercises taken from external websites. Same concepts are intentionally
+   tested in different contexts, e.g. packing and park fees instead of
+   HackerRank I/O/branching, sensor calibration instead of NumPy 100,
+   devices/rooms instead of SQLBolt's movie/company schemas, shipping data
+   instead of Adult EDA, new numerical fixtures and decision scenarios in ML.
+   All 33 Foundations lessons and 39 Classical ML lessons have at least
+   one task; the three formal project review/assessment lessons are excluded
+   (no duplicate project submission). Previously uncovered math, OLS, KNN,
+   Naive Bayes, PCA, CatBoost, CV and reproducibility now have exercises.
+   All task anchors and module names were checked against the pinned manifests.
+   The questions use concepts from their owning lessons or earlier material;
+   they give data/schema, requested output and relevant boundary assumptions.
+3. **Identity/checks:** unique identifiers, titles and prompts; no external
+   exercise URL, copied course task text, answer, model solution or rating
+   fields in the bank. Automated checks reject exact course-text duplicates,
+   invalid anchors, missing planned coverage and duplicate prompts/IDs. Manual
+   comparison covers the question intent and fixtures; it cannot establish
+   that no similar question exists anywhere online or inside a gated platform.
+   No claim of external exercise acceptance or automated solution grading.
 
-## Pass 2: source inspection
+## Cadence and state
 
-- HackerRank: actual Mod Divmod, If-Else, Loops, sWAP cASE, Set .add(), List Comprehensions, Zipped!, Write a function, Exceptions, itertools.product(), Transpose and Flatten, Sum and Prod — inspected tasks, not assumed from titles. Original exercises already accepted in lessons may be recalled mentally from their short selected scope; no second submission.
-- NumPy 100: verified numbered exercises 22, 24, 25, 58 in source. LeetCode: 1378, 2887, 2882, 2886 — public problem schemas and requirements checked directly. Retain transfer tasks for filtering and grouping rather than guessing unrelated exercise numbers.
-- SQLBolt exercises 1/2/7/8/10: exact task numbers and scope; DataLemur original Data Science Skills and Histogram of Tweets; PGExercises correlated subquery and ranking. PostgreSQL 18 transaction and index examples, IBM 3NF example. Do not claim database setup or ingestion is tested by SQL recall.
-- OpenStax Introductory Statistics 2e: Try It 1.13, 2.33 (NumPy recall rather than calculator), 2.23 (boxplot recall scope), 9.10; Stepik gated exercises are not copied or given guessed numbers. mlcourse.ai Assignment 1 #7 and Assignment 2 §2.4: source questions and required outputs inspected.
-- Google MLCC: checks on data partitions, gradient descent, loss, sigmoid, confusion matrix, precision/recall; ROC example; Intro to ML supervised example. INRIA: M2.01, M4.01, M4.02, M4.04, M7.03, M5.01, M5.02, M6.02, M3.02, M6.03 sections. sklearn 1.6: Dummy, Ridge, nearest neighbors, Naive Bayes, LogisticRegression weighting, mixed-type transformer, digits classification report, TimeSeriesSplit, calibration, common pitfalls, permutation importance, silhouette. CatBoost source documentation, ISLP Ch12 USArrests, UCI HAR split and Bank variable availability. Recall is deliberately scoped to a concept/operation, not repeated notebook execution.
-- Direct source links and per-source scopes are in `src/features/review/review-bank.js`. CI checks links, IDs, compiled app and schedule behavior, including the badge and cross-stage navigation on the existing study-route test account. Source statements/sections were inspected as web text, not an external autograder run; some interactive data and solutions require login. Original examples not executed end-to-end; verification of numeric answers is by independent reasoning/spot checks, not claimed external acceptance.
-
-## Pass 3: identity, uniqueness, scheduling
-
-All 92 IDs, skill keys and explicit source URL + scope pairs unique. The original three source exercise IDs survive plus sixteen unchanged transfer IDs. 21 retired cards are absent from the new bank: py-input, py-conditions, py-loops, py-sequences, py-comprehension, py-zip-enumerate, py-functions, py-exceptions, numpy-shape, numpy-mask, numpy-axis, numpy-broadcast, numpy-matmul, pandas-merge, sql-filter, sql-join-basic, sql-aggregate, sql-subquery, sql-cte, eda-adult, eda-visual. Their old review states remain stored, never applied to new exercises; they still count towards the local-day cap if reviewed today. Existing course checkboxes, notes, rubric scores, and content.lock untouched. Only enrolled courses with completed required tasks and recorded completion times can produce cards. Forgotten resets the interval ladder, hard steps back, success lengthens the interval. No false mastery or external completion; a review rating remains self-assessment. The old guide was Stage 1-only and is superseded.
-
-The system intentionally repeats a skill on future spaced dates. Duplicate tasks/skills within the bank and same-day repeats are prevented; repeat submission of accepted exercises is unnecessary. It does not promise a fresh variant of every source question on each interval.
+- First eligibility: 14 elapsed days after the last required task of the
+  owning lesson was completed, with valid recorded dates; for optional-only
+  lessons, all their tasks must be completed. Only enrolled ML stages are
+  eligible. Unchecking the owning lesson removes its exercise from selection.
+- Global spacing: at least 21 elapsed days after the last Done or Skip,
+  across both stages. Dates are computed from the actual action, not an
+  overdue date. Missing weeks produce no daily catch-up queue. The badge
+  is either absent or 1. When the slot opens selection favors the least
+  recently served stage/module among exercises eligible at opening; ties use
+  earliest original eligibility and stable authored order. A later-eligible
+  exercise cannot displace an open slot.
+- Settings `review:<exercise-id>` retain version 2 status (completed or
+  skipped) and lastReviewedAt. No answers, ratings, interval-index or
+  next-due state is written. One-used exercises never appear again, even
+  after several years; when eligible unused bank entries run out the feature
+  waits for further course progress/new authored entries. Finite bank is
+  deliberately not recycled or auto-generated. Existing version 1 rating
+  records remain stored and may impose the global quiet period but cannot
+  mark any new exercise as done. Existing course checkboxes/notes/rubric
+  records are unchanged; settings sync remains the existing per-account sync.
+- Time estimates 4–6 minutes are guidance, not timers. No review blocks
+  continuing the course. The original lesson link is optional context, not a
+  duplicate submission or solution.

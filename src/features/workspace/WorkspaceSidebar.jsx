@@ -44,7 +44,7 @@ export function WorkspaceSidebar() {
                     return (
                       <button
                         key={id}
-                        aria-description={id === "review" ? t("Доступно повторений сегодня: ", "Reviews available today: ") + reviews.session.length : undefined}
+                        aria-description={id === "review" ? t("Доступно заданий: ", "Exercises available: ") + reviews.session.length : undefined}
                         className={
                           "nav-item " + (page === id ? "selected" : "")
                         }
@@ -55,7 +55,7 @@ export function WorkspaceSidebar() {
                       >
                         <Icon size={17} />
                         <span>{t(ru, en)}</span>
-                        {id === "review" && reviews.session.length > 0 && <span data-testid="review-nav-badge" className="review-nav-badge" aria-hidden="true" title={t("Доступно сегодня: ", "Available today: ") + reviews.session.length + " / " + t("Всего в очереди: ", "Total due: ") + reviews.dueCount}>{reviews.session.length}</span>}
+                        {id === "review" && reviews.session.length > 0 && <span data-testid="review-nav-badge" className="review-nav-badge" aria-hidden="true" title={t("Доступно новое задание", "New exercise available")}>{reviews.session.length}</span>}
                         <ChevronRight size={14} className="nav-arrow" />
                       </button>
                     );
@@ -160,3 +160,4 @@ export function WorkspaceSidebar() {
     </>
   );
 }
+
